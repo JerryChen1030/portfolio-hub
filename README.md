@@ -1,6 +1,6 @@
 # Portfolio Hub
 
-彥睿的個人網站：閱讀筆記 × 作品集。Astro＋TypeScript 打造的靜態網站，建置時產生純 HTML／CSS 檔案，執行期不呼叫任何 AI API，沒有登入、CMS 或資料庫。
+個人網站：閱讀筆記 × 作品集。Astro＋TypeScript 打造的靜態網站，建置時產生純 HTML／CSS 檔案，執行期不呼叫任何 AI API，沒有登入、CMS 或資料庫。
 
 ## 網站結構
 
