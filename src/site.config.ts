@@ -7,6 +7,7 @@ export const siteConfig = {
     { href: '/reading', label: '閱讀' },
     { href: '/notes', label: '筆記' },
     { href: '/work', label: '作品' },
+    { href: '/translations', label: '譯文' },
     { href: '/about', label: '關於' },
   ],
 };
