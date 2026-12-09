@@ -42,4 +42,22 @@ const project = defineCollection({
   }),
 });
 
-export const collections = { reading, digest, project };
+// 公開譯文（W-0418）：只收授權明確可公開衍生譯本的文件；檔案放 public/translations/，這裡只放中繼資料。
+const translation = defineCollection({
+  type: 'content',
+  schema: z.object({
+    title: z.string(),
+    originalTitle: z.string(),
+    publisher: z.string(),
+    published: z.string().regex(/^\d{4}(-\d{2})?$/),
+    sourceUrl: z.string().url(),
+    license: z.enum(['CC BY 4.0']),
+    attribution: z.string(),
+    html: z.string().regex(/^\/translations\/[a-z0-9-]+\.bilingual\.html$/),
+    pdf: z.string().regex(/^\/translations\/[a-z0-9-]+\.zh-TW\.dual\.pdf$/).optional(),
+    order: z.number().int().positive(),
+    private: z.boolean().default(false),
+  }),
+});
+
+export const collections = { reading, digest, project, translation };
