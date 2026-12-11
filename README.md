@@ -10,8 +10,9 @@
 | `/reading` | 閱讀筆記列表 |
 | `/notes` | 筆記／摘要列表（對應 `digest` collection） |
 | `/work` | 作品集列表 |
+| `/translations` | 雙語譯文目錄（對應 `translation` collection；每篇連到 `public/translations/` 的雙語 HTML 與 PDF） |
 | `/about` | 關於我 |
-| `/rss.xml` | RSS 訂閱（閱讀筆記＋筆記） |
+| `/rss.xml` | RSS 訂閱（閱讀筆記＋筆記＋譯文；譯文連到各自的雙語 HTML） |
 
 ## 內容管理
 
@@ -20,6 +21,9 @@
 - `src/content/reading/` — 閱讀筆記
 - `src/content/digest/` — 精選摘要（欄位對齊 Roger publication：`person`、`sourceUrl`、`sourceType`，可選 `description`／`readingMinutes`／`cover`；正文順序固定為「原文連結 → Takeaway → 我的 3 句摘要」）
 - `src/content/project/` — 作品集項目（`featured: true` 的項目會出現在首頁精選作品）
+- `src/content/translation/` — 雙語譯文（只收 CC BY 4.0 可公開衍生者；譯文檔放 `public/translations/`，樣式統一引用 `public/translations/bilingual.css`，細節見 `AGENTS.md`）
+
+共四個 collection。提交前可跑 `npm run lint`、`npm run typecheck`、`npm run build`、`npm run check:repo`，CI（`.github/workflows/ci.yml`）在 push 與 PR 時會依序執行。
 
 任何項目加上 `private: true` 就不會出現在列表、首頁或 RSS 裡（但不做登入保護，仍是公開可存取的網址，不要用來放真正敏感的內容）。
 
