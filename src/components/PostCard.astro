@@ -1,21 +1,48 @@
 ---
+interface Link {
+  label: string;
+  href: string;
+  rel?: string;
+}
+
 interface Props {
   href: string;
   title: string;
   date: Date;
   description?: string;
   badge?: string;
+  /** 標題下方的副標（例如譯文的原文標題） */
+  subtitle?: string;
+  /** 日期後方的附註（例如出版機構） */
+  meta?: string;
+  /** 卡片底部的連結列 */
+  links?: Link[];
+  /** 日期顯示精度；只知道年月的資料用 'month'，避免顯示出不存在的日 */
+  dateFormat?: 'day' | 'month';
 }
 
-const { href, title, date, description, badge } = Astro.props;
-const formattedDate = date.toLocaleDateString('zh-TW', { year: 'numeric', month: '2-digit', day: '2-digit' });
+const { href, title, date, description, badge, subtitle, meta, links, dateFormat = 'day' } = Astro.props;
+const formattedDate = date.toLocaleDateString(
+  'zh-TW',
+  dateFormat === 'month'
+    ? { year: 'numeric', month: '2-digit', timeZone: 'UTC' }
+    : { year: 'numeric', month: '2-digit', day: '2-digit', timeZone: 'UTC' }
+);
 ---
 
 <article class="post-card">
   {badge && <span class="badge">{badge}</span>}
   <h3><a href={href}>{title}</a></h3>
+  {subtitle && <p class="subtitle" lang="en">{subtitle}</p>}
   <time datetime={date.toISOString()}>{formattedDate}</time>
+  {meta && <span class="card-meta"> · {meta}</span>}
   {description && <p>{description}</p>}
+  {links && links.length > 0 && (
+    <p class="links">
+      {links.map((link) => <a href={link.href} rel={link.rel}>{link.label}</a>)}
+    </p>
+  )}
+  <div class="extra"><slot /></div>
 </article>
 
 <style>
@@ -26,7 +53,12 @@ const formattedDate = date.toLocaleDateString('zh-TW', { year: 'numeric', month:
   .post-card:last-child { border-bottom: none; }
   .post-card h3 { margin: 0.15rem 0; font-size: 1.05rem; }
   .post-card time { font-size: 0.8rem; color: var(--muted); }
+  .post-card .card-meta { font-size: 0.8rem; color: var(--muted); }
   .post-card p { margin: 0.4rem 0 0; color: var(--muted); }
+  .post-card .subtitle { margin: 0.1rem 0 0.2rem; font-size: 0.9rem; font-style: italic; }
+  .post-card .links { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 0.5rem; }
+  .post-card .extra:empty { display: none; }
+  .post-card .extra { margin-top: 0.5rem; font-size: 0.75rem; color: var(--muted); }
   .badge {
     display: inline-block;
     font-size: 0.7rem;

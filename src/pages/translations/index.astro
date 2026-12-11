@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import PostCard from '../../components/PostCard.astro';
 
 const entries = (await getCollection('translation', ({ data }) => !data.private)).sort(
   (a, b) => a.data.order - b.data.order
@@ -17,20 +18,22 @@ const entries = (await getCollection('translation', ({ data }) => !data.private)
   </p>
 
   {entries.map((entry) => (
-    <article class="tr-card">
-      <h2>{entry.data.title}</h2>
-      <p class="orig" lang="en">{entry.data.originalTitle}</p>
-      <p class="meta">{entry.data.publisher} · {entry.data.published}</p>
-      <p class="links">
-        <a href={entry.data.html}>中英對照（HTML）</a>
-        {entry.data.pdf && <a href={entry.data.pdf}>中英對照（PDF）</a>}
-        <a href={entry.data.sourceUrl} rel="noopener">原文</a>
-      </p>
-      <p class="attr">
-        {entry.data.attribution}
-        授權：<a href="https://creativecommons.org/licenses/by/4.0/deed.zh-hant" rel="license noopener">{entry.data.license}</a>
-      </p>
-    </article>
+    <PostCard
+      href={entry.data.html}
+      title={entry.data.title}
+      subtitle={entry.data.originalTitle}
+      date={entry.data.published}
+      dateFormat="month"
+      meta={entry.data.publisher}
+      links={[
+        { label: '中英對照（HTML）', href: entry.data.html },
+        ...(entry.data.pdf ? [{ label: '中英對照（PDF）', href: entry.data.pdf }] : []),
+        { label: '原文', href: entry.data.sourceUrl, rel: 'noopener' },
+      ]}
+    >
+      {entry.data.attribution}
+      授權：<a href="https://creativecommons.org/licenses/by/4.0/deed.zh-hant" rel="license noopener">{entry.data.license}</a>
+    </PostCard>
   ))}
 </BaseLayout>
 
@@ -42,14 +45,4 @@ const entries = (await getCollection('translation', ({ data }) => !data.private)
     border-left: 3px solid var(--border);
     padding-left: 0.75rem;
   }
-  .tr-card {
-    padding: 1.1rem 0;
-    border-bottom: 1px solid var(--border);
-  }
-  .tr-card:last-child { border-bottom: none; }
-  .tr-card h2 { margin: 0; font-size: 1.1rem; }
-  .tr-card .orig { margin: 0.2rem 0 0; font-size: 0.9rem; color: var(--muted); font-style: italic; }
-  .tr-card .meta { margin: 0.2rem 0 0; font-size: 0.8rem; color: var(--muted); }
-  .tr-card .links { margin: 0.5rem 0 0; display: flex; flex-wrap: wrap; gap: 1rem; }
-  .tr-card .attr { margin: 0.5rem 0 0; font-size: 0.75rem; color: var(--muted); }
 </style>

@@ -76,6 +76,8 @@ const pageTitle = title ? `${title}｜${siteConfig.name}` : `${siteConfig.name}�
       }
       a { color: var(--accent); }
       h1, h2, h3 { line-height: 1.3; }
+      /* 內文頁（reading／notes／work 的 [slug]）標題下方的 meta 列；:global 才會套到 slot 內的元素 */
+      :global(.meta) { color: var(--muted); font-size: 0.9rem; margin-top: -0.5rem; }
     </style>
   </head>
   <body>
