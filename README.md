@@ -42,13 +42,15 @@ npm run build
 
 輸出在 `dist/`，純靜態檔案，可直接部署到任何靜態主機。
 
-## 部署到 Cloudflare Pages
+## 部署到 Cloudflare Workers（靜態資源）
 
-1. 到 Cloudflare Dashboard → Workers & Pages → 建立專案 → 連接這個 GitHub repo。
-2. Build command 填 `npm run build`，Build output directory 填 `dist`。
+部署設定在 `wrangler.jsonc`：Worker 名稱 `portfolio-hub`，靜態資源目錄 `./dist`，不含 Worker 程式碼。
+
+1. 到 Cloudflare Dashboard → Workers & Pages → 建立 → Workers → 匯入這個 GitHub repo。
+2. Build command 填 `npm run build`，Deploy command 用預設的 `npx wrangler deploy`。
 3. 之後每次 push 到預設分支會自動重新建置部署。
 
-也可以用 CLI（`npx wrangler pages deploy dist`）手動部署已建置好的 `dist/` 目錄。
+也可以用 CLI 手動部署：先 `npm run build`，再 `npx wrangler deploy`（讀 `wrangler.jsonc`，上傳 `dist/`）。
 
 ## 部署到 GitHub Pages
 
