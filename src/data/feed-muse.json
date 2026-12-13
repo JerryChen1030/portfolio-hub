@@ -1,6 +1,6 @@
 [
  {
-  "id": "m340",
+  "id": "m339",
   "kind": "report",
   "line": "intl",
   "tags": [
@@ -1002,6 +1002,20 @@
   "url": "https://thechronicle.com.ph/dmw-cordillera-launches-product-hub-to-support-ofw-entrepreneurs/"
  },
  {
+  "id": "m287",
+  "kind": "news",
+  "line": "intl",
+  "tags": [
+   "勞動市場統計"
+  ],
+  "doc_type": "統計數據",
+  "date": "2026-12-04",
+  "source": "CEO.com.pl",
+  "title": "OECD預估澳洲2027年成長1.3%",
+  "summary": "CEO.com.pl12月4日報導，澳洲，OECD展望預估澳洲GDP由2026年成長2.0%放緩至2027年1.3%，2028年回升1.9%；失業率由2026年4.6%升至2027年5.4%，2028年4.9%。進口能源變貴與緊縮貨幣壓低家戶購買力與房市，資料中心支撐2026年固定資本形成成長5.4%，2027年投資成長降至2.0%。10月CPI年增4.9%，汽油價年增約30%；CPI年平均2026年4.0%、2027年2.8%、2028年1.9%。央行11月第5度升息至4.85%，OECD假設維持至2027年下半年、2028年底降至3.6%；民間消費2027年成長0.9%，政府債務2028年占GDP69.0%。OECD建議財政整頓、放寬土地使用，並把AI技能放進職業教育與成人培訓；聖嬰延長可能減損農業。",
+  "url": "https://ceo.com.pl/en/australia-oecd-growth-rates-unemployment-2027-2028/"
+ },
+ {
   "id": "m289",
   "kind": "news",
   "line": "gov",
@@ -1383,6 +1397,36 @@
   "url": "https://www.mol.gov.tw/1607/1632/1633/101437/"
  },
  {
+  "id": "m007",
+  "kind": "news",
+  "line": "tw",
+  "tags": [
+   "職業訓練與技能",
+   "中高齡就業"
+  ],
+  "doc_type": "政策計畫",
+  "date": "2026-12-02",
+  "source": "udn.com",
+  "title": "勞動部修正企業人力資源提升計畫及小型企業人力提升計畫，數位與淨零雙軸轉型補助最高80%",
+  "summary": "UDN 12月1日報導，勞動部於2026-12-01舉辦記者會，宣布修正發布「企業人力資源提升計畫」及「小型企業人力提升計畫」。企業配合雙軸轉型政策，辦理3門以上人工智慧或淨零碳排課程，外部訓練補助比率由70%提升至80%；辦理經本署認證的iCAP課程，補助比率由50%提升至70%。申請受理截止日由前年度12月放寬至當年度9月30日，並將在職中高齡及退休後再就業兩項訓練補助計畫整併納入統一申辦。（另有 1 家報導）來源：UDN（2026-12-01）",
+  "url": "https://udn.com/news/story/7269/9912694"
+ },
+ {
+  "id": "m008",
+  "kind": "news",
+  "line": "tw",
+  "tags": [
+   "身心障礙就業",
+   "職業訓練與技能"
+  ],
+  "doc_type": "新聞",
+  "date": "2026-12-02",
+  "source": "n.yam.com",
+  "title": "臺北市勞動力重建運用處辦身障職訓專班，93人結訓",
+  "summary": "蕃新聞（Talknews說新聞）12月1日報導，臺北市，臺北市勞動力重建運用處表示115年身心障礙者職業訓練專班已結束。專班與民間專業團體及社會企業合作設7個班級，共93名學員完成訓練。課程兼顧理論與實務，針對不同障別特質及市場需求規劃，涵蓋四大亮點領域。學員中有人學會建築資訊模型（BIM）技術，也有視障學員學習NVDA軟體，結訓前獲原公司邀請重返職場。來源：蕃新聞（Talknews說新聞）（2026-12-01）",
+  "url": "https://n.yam.com/Article/20261201835768"
+ },
+ {
   "id": "m256",
   "kind": "news",
   "line": "gov",
@@ -1505,6 +1549,20 @@
   "url": "https://webtv.un.org/en/asset/k1t/k1tfk76lku"
  },
  {
+  "id": "m309",
+  "kind": "news",
+  "line": "intl",
+  "tags": [
+   "職業訓練與技能"
+  ],
+  "doc_type": "新聞",
+  "date": "2026-12-02",
+  "source": "worldculturefestival.vn",
+  "title": "越南APEC 2027將辦逾200場活動，嘉萊ISOM率先登場",
+  "summary": "worldculturefestival.vn報導，越南嘉萊省，APEC 2027非正式資深官員會議（ISOM）將於2026年12月7至9日在嘉萊省歸仁舉行，為越南主辦年揭開序幕，包含優先事項國際會議、資深官員會議與貿易暨投資委員會非正式會議，與會者有21個會員經濟體資深官員、國際組織、專家與企業界。越南2027年規劃逾200場活動，其中11場部長級會議與高層對話，涵蓋貿易、財政、永續能源、數位轉型、人力資源、中小企業、性別平等、教育、科技、創意產業、文化、健康與氣候變遷因應。活動分布在嘉萊、慶和、河內、峴港、胡志明市、芹苴與安江七個省市，最後在2027年11月於富國島舉行經濟領袖週，預計逾10,000名代表與逾3,000名國內外記者出席。這是越南繼2006與2017年後第三次主辦。",
+  "url": "https://worldculturefestival.vn/en/apec-2027-to-chuc-hon-200-hoat-dong-gia-lai-mo-man-voi-isom-phu-quoc-don-tuan-le-cap-cao"
+ },
+ {
   "id": "m310",
   "kind": "news",
   "line": "gov",
@@ -1614,6 +1672,22 @@
   "url": "https://barrierfreejapan.com/2026/12/01/registration-and-notification-to-become-mandatory-for-disability-employment-businesses-chronic-illnesses-to-be-included-in-quotas/"
  },
  {
+  "id": "m009",
+  "kind": "news",
+  "line": "gov",
+  "tags": [
+   "身心障礙就業",
+   "勞資關係"
+  ],
+  "doc_type": "新聞",
+  "date": "2026-11-30",
+  "source": "labortoday.co.kr",
+  "title": "韓國身障就業公團工會要求撤回身障就業成功套餐民間委託",
+  "summary": "每日勞動新聞11月30日報導，韓國，勞動部關係機關工會韓國障礙人雇用公團支部（委員長金智恩）表示，國會預算決算特別委員會審議將障礙人就業成功套餐（障礙人就業成功包）委託民間辦理，要求撤回。據該報取得的預算案調整小組委員會資料，在野黨幹事劉相凡議員要求新設「障礙人民間專門雇用服務試辦計畫」，並增列30億韓元。僱用勞動部表示，公共與民間互相競爭、補充有助提升障礙人雇用服務品質而表示贊成，公團亦表示同意並徵詢法律意見。工會批評事前未與勞方協商，主張應以增補人力與改善待遇取代委託，並預告若不撤回將展開對國會、政府與公團的抗爭。來源：每日勞動新聞（2026-11-30）",
+  "region": "韓國",
+  "url": "https://www.labortoday.co.kr/news/articleView.html?idxno=237983"
+ },
+ {
   "id": "m010",
   "kind": "news",
   "line": "gov",
@@ -1643,6 +1717,20 @@
   "summary": "ablenews.co.kr 11月27日報導，韓國，密阿爾福利財團（밀알복지재단）文化藝術中心與韓國國際協力團（KOICA）簽署業務協約，內容為增進身障者福利及活化就業。KOICA透過與財團合作，自今年起直接僱用15名發展障礙藝術家，其中音樂類5名、美術類10名，並提供教育支援，這些藝術家為KOICA所屬職員。雙方先前已在韓國身障者雇用公團支持下，於KOICA本部辦理文化體驗型職場身障認識改善教育，展出約20件作品。財團表示，將建立結合教育與僱用的身障藝術人穩定就業模式。來源：ablenews.co.kr（2026-11-27）",
   "region": "韓國",
   "url": "https://www.ablenews.co.kr/news/articleView.html?idxno=234922"
+ },
+ {
+  "id": "m012",
+  "kind": "news",
+  "line": "tw",
+  "tags": [
+   "身心障礙就業"
+  ],
+  "doc_type": "新聞",
+  "date": "2026-11-30",
+  "source": "peopo.org",
+  "title": "方舟庇護商店就業轉銜 協助身障者進入一般就業職場",
+  "summary": "PeoPo 公民新聞11月29日報導，方舟就業服務協會於2026年11月感恩節前分享，其109年底於高雄捷運中央公園站成立的方舟庇護商店，6年來共培育22位身障者就業，其中13位已轉銜至一般競爭性職場穩定就業，轉銜率約6成。目前在職的5位庇護員工中，已有1位錄取新工作。來源：PeoPo 公民新聞（2026-11-29）",
+  "url": "https://www.peopo.org/news/865671"
  },
  {
   "id": "m308",
@@ -1841,6 +1929,20 @@
   "url": "https://www.krivet.re.kr/kor/sub.do?menuSn=23&pstNo=NH0000000892"
  },
  {
+  "id": "m023",
+  "kind": "news",
+  "line": "intl",
+  "tags": [
+   "職業訓練與技能"
+  ],
+  "doc_type": "研究報告",
+  "date": "2026-11-27",
+  "source": "cedefop.europa.eu",
+  "title": "Cedefop發布職業教育訓練卓越與包容專文",
+  "summary": "歐洲職業訓練發展中心（Cedefop）2026年11月19日於歐洲技能與職業教育訓練週舉辦「職業教育訓練的未來」會議，探討卓越與包容如何形塑高品質、面向未來的職業教育訓練體系。Cedefop涵蓋30國、25年的研究顯示，卓越與包容在各國政策中的份量同步提升，「包容性卓越」概念逐漸浮現；包容已不限於對弱勢群體的補償措施，卓越也日益連結品質、吸引力、創新與進階發展。研究比較8國後指出，平衡卓越與包容沒有單一路徑，各國依勞動市場壓力、人口結構與社會期待形成不同軌跡。會議並提出三種未來情境，聚焦高階職業教育訓練可近性、學徒制、卓越中心、人工智慧應用治理與教師訓練者能力，強調須有可調適的機構、受支持的教師、雇主與工會合作及可靠證據。來源：歐洲職業訓練發展中心（2026-11-26）",
+  "url": "https://www.cedefop.europa.eu/en/news/excellence-inclusion-vet-ambitions-policies-choices-ahead"
+ },
+ {
   "id": "m024",
   "kind": "news",
   "line": "gov",
@@ -1898,6 +2000,35 @@
   "title": "UNESCO-UNEVOC 2027 TVET 領導計畫申請至1月31日",
   "summary": "UNESCO-UNEVOC11月27日發布，2027年TVET領導計畫自2026年12月1日至2027年1月31日只受理線上申請，主題為領導具韌性的技職教育與訓練系統。計畫由UNESCO-UNEVOC執行、德國聯邦教育等部出資、德國聯邦職業教育研究所支援；官網列15個自學模組、已訓練逾800名領導者、觸及逾100國，不收參與費。對象為中高階技職專業人員，包括技職、技能或就業系統與機構領導者、公共技職機關管理者及政策制定執行者。採混成學習，2027年5月線上前置，6月在德國波昂上5天實體課程，7月至11月行動規劃與追蹤，6月起加入校友社群；內容涵蓋資金、人力與數位系統風險，課程資格調整，雇主夥伴關係，公平包容及監測檢討，結業發證書。",
   "url": "https://www.unevoc.unesco.org/en/tvet-leadership-programme"
+ },
+ {
+  "id": "m307",
+  "kind": "news",
+  "line": "intl",
+  "tags": [
+   "職業訓練與技能"
+  ],
+  "doc_type": "新聞",
+  "date": "2026-11-27",
+  "source": "Bao Chinh Phu",
+  "title": "越南公布APEC 2027主題與三大優先事項",
+  "summary": "Bao Chinh Phu 11月27日報導，越南河內，越南APEC 2027國家委員會當天舉行國際記者會，由外交部常務副部長Nguyen Minh Vu公布主題「共同建設韌性、創新與共享繁榮的新時代」與三大優先事項；越南曾於2006與2017年主辦。三大優先事項為提升經濟生產力、促進區域貿易與投資、強化經濟韌性與活力並改善人民生活品質：生產力指向以科學技術、創新、數位轉型與綠色經濟創造新成長動能；貿易投資要維持整合動能、擴大市場、加強連結與動員發展資源；韌性是提高適應波動、及時轉型把握機會的能力，讓人民分享發展成果。Nguyen Minh Vu說主題與優先事項經與會員經濟體諮詢，承接2026年成果與2040年太子城願景，記者會同時啟用APEC 2027線上入口網站。",
+  "url": "https://en.baochinhphu.vn/print/viet-nam-unveils-apec-2027-theme-and-priorities-111261127143621957.htm"
+ },
+ {
+  "id": "m027",
+  "kind": "news",
+  "line": "intl",
+  "tags": [
+   "社會保障",
+   "勞動市場統計"
+  ],
+  "doc_type": "研究報告",
+  "date": "2026-11-26",
+  "source": "ilo.org",
+  "title": "菲律賓貧困改善的可持續性",
+  "summary": "ILO新聞11月26日報導，菲律賓統計局報告顯示，菲律賓貧困人口比例從2023年15.5%下降至2025年9.7%，全國18個地區皆下降。國際勞工組織研究簡報探討此進展的基礎，指出維持成果不能只靠經濟成長，須讓勞工獲得體面工作、足夠收入與社會保障，並支持微中小企業提升生產力；一次失業、災害或重病都可能使家庭再度陷入貧困，非正式與低薪勞工風險更高。來源：ILO新聞（2026-11-26）",
+  "url": "https://www.ilo.org/resource/article/can-philippines-make-its-poverty-gains-last"
  },
  {
   "id": "m028",
@@ -1972,6 +2103,22 @@
   "title": "勞動力發展署以多元培力就業計畫協助身障者就業",
   "summary": "經濟日報11月25日報導，臺灣，勞動部勞動力發展署表示運用多元就業開發方案與培力就業計畫協助身障者就業。截至今年9月底，已協助2萬2千名身障者成功就業，並舉台南市安安社會福利發展協會為案例。來源：經濟日報（2026-11-25）",
   "url": "https://udn.com/news/story/7238/9900922"
+ },
+ {
+  "id": "m033",
+  "kind": "news",
+  "line": "tw",
+  "tags": [
+   "職業訓練與技能",
+   "創業",
+   "中高齡就業"
+  ],
+  "doc_type": "新聞",
+  "date": "2026-11-26",
+  "source": "storm.mg",
+  "title": "高分署職訓班助54歲學員結訓後微型創業",
+  "summary": "風傳媒11月25日報導，高雄市，勞動部勞動力發展署高屏澎東分署委託高雄市國際禮儀協會辦理的「旗美高龜」職訓班，使54歲學員陳文富結訓後投入地方導覽與微型創業。課程含旅客服務、觀光資源盤點與遊程設計。高分署表示將持續依產業需求開辦職訓課程。來源：風傳媒（2026-11-25）",
+  "url": "https://www.storm.mg/article/11184901"
  },
  {
   "id": "m034",
@@ -2078,6 +2225,21 @@
   "title": "馬偕急診醫值班中風 申請職業病醫療給付遭駁回",
   "summary": "淡水馬偕醫院急診醫師去年8月值夜班時腦出血中風，申請職業病醫療給付遭駁回，報導指駁回理由為無急性意外事故、非屬職業病。當事人公開發文表示將離開急診，引發關注。",
   "url": "https://udn.com/news/story/7269/9884253"
+ },
+ {
+  "id": "m038",
+  "kind": "news",
+  "line": "tw",
+  "tags": [
+   "勞動條件與工時",
+   "勞資關係"
+  ],
+  "doc_type": "新聞",
+  "date": "2026-11-18",
+  "source": "cna.com.tw",
+  "title": "上百輛計程車赴勞動部抗議70歲強制退休",
+  "summary": "全民計程車司機聯誼會11/17發動上百輛計程車到勞動部前抗議，指職業駕駛屆滿70歲不得執業屬年齡歧視、侵害工作權，並質疑車行開立受僱單但勞動部不承認僱傭關係。勞動部表示，實務多為承攬契約，個案可循行政或民事途徑確認勞動契約；70歲執業限制等訴求屬交通部權責，將函請交通部處理。自由時報、聯合報、中時、央廣等亦有報導。",
+  "url": "https://www.cna.com.tw/news/ahel/202611170262.aspx"
  },
  {
   "id": "m039",
@@ -2200,6 +2362,20 @@
   "url": "https://www.chinatimes.com/realtimenews/20261115001745-260405?chdtv"
  },
  {
+  "id": "m048",
+  "kind": "news",
+  "line": "intl",
+  "tags": [
+   "勞動市場統計"
+  ],
+  "doc_type": "統計數據",
+  "date": "2026-11-16",
+  "source": "apec.org",
+  "title": "APEC政策支援小組11/15發布區域展望：2026年成長率上修至3.4%",
+  "summary": "APEC政策支援小組（PSU）於深圳發布最新報告，預測2026年APEC區域成長3.4%（原預測3.2%），2027年放緩至3.1%。2026年上半年商品出口值年增22.5%，貨物與服務出口量預估2026年增6.9%、2027年降至3.8%。來源為apec.org官方新聞稿；領袖週11/14起，AELM 11/18–19。",
+  "url": "https://www.apec.org/press/news-releases/2026/1115_ARTA"
+ },
+ {
   "id": "m049",
   "kind": "news",
   "line": "gov",
@@ -2291,6 +2467,21 @@
   "summary": "韓國雇用勞動部與韓國身障者僱用公團（KEAD）於11月11日在首爾舉辦成果分享會，表揚郵政金融開發院、NEOWIZ、MUSINSA Retail Service等提升身障者僱用之機構，並展示AI回答錯誤與偏誤驗證、發展障礙者個人防護具檢測等新職務共27案。勞動部表示2027年身障者僱用支援預算案為9,876億韓元，較本年增加630億韓元（6.8%），將擴充工作支援人力與處遇改善、重度身障者通勤及輔具支援。Herald Business、Newsis、Financial News 等多家媒體同題報導。",
   "region": "韓國",
   "url": "https://www.ablenews.co.kr/news/articleView.html?idxno=234561"
+ },
+ {
+  "id": "m055",
+  "kind": "news",
+  "line": "gov",
+  "tags": [
+   "身心障礙就業"
+  ],
+  "doc_type": "政策計畫",
+  "date": "2026-11-12",
+  "source": "moh.gov.sg",
+  "title": "新加坡宣布強化身障者僱用補助：Enabling Employment Credit 上調並增設約3,000萬星元補助級距",
+  "summary": "新加坡社會及家庭發展部高級政務次長蔡瑞隆與社會政策統籌部長王乙康於11月10日 Enabling Mark 相關活動宣布，自2027年1月起 Enabling Employment Credit 適用月薪上限由4,000星元調至5,000星元，對失業6個月以上新進身障員工之額外工資補貼由20%提高至30%（每月上限600星元），補貼期間由9個月延長為12個月，2027年7月起改為按季撥付。另於2027年上半年將三項雇主補助整併為 Enabling Employment Grant，並編列約3,000萬星元設立 Stronger Support–Enabling Employment Grant，支持僱用中度支持需求身障者之企業。新加坡工作年齡身障者就業率目前逾三分之一，目標2030年達40%；同日逾190家組織獲Enabling Mark認證，並推出Enabling Mark 2.0，著重有意義的包容成果，包括留任與職涯發展。",
+  "region": "新加坡",
+  "url": "https://www.moh.gov.sg/newsroom/speech-by-mr-ong-ye-kung--minister-for-health-and-coordinating-minister-for-social-policies--at-the-enabling-mark-awards/"
  },
  {
   "id": "m056",
@@ -2576,18 +2767,18 @@
   "url": "https://www.ilo.org/resource/news/wide-variations-pay-and-uneven-recognition-working-hours-across-recorded"
  },
  {
-  "id": "m073",
+  "id": "m074",
   "kind": "news",
   "line": "intl",
   "tags": [
-   "社會保障"
+   "職業安全衛生"
   ],
   "doc_type": "新聞",
   "date": "2026-11-10",
-  "source": "ilo.org",
-  "title": "全球會議呼籲加速落實普惠社會保障",
-  "summary": "國際勞工組織（ILO）、世界銀行及弗里德里希·艾伯特基金會於2026年11月4日在日內瓦ILO總部共同舉辦「變動世界中的普惠社會保障」會議，各國政府、勞資組織與公民社會代表出席，強調將政治承諾轉化為具體社會保障政策的迫切性。ILO《2024–2026年世界社會保障報告》指出，全球僅52.4%人口受至少一項社會保障給付覆蓋，仍有38億人未受任何保障。與會者同時強調，氣候變遷、人口結構轉變與科技轉型加深了建立完善社保體系的必要性，而債務壓力與公共預算緊縮則制約各國投入能力。 【國際勞工組織全球會議提出家務勞工未來十五年體面勞動優先事項】國際勞工組織與國際社會保障協會於2026年11月3日至5日在烏拉圭蒙特維多合辦全球會議，並獲西班牙國際",
-  "url": "https://www.ilo.org/resource/news/global-conference-calls-renewed-action-universal-social-protection"
+  "source": "osha.europa.eu",
+  "title": "OSHwiki 新增視聽產業心理社會風險專題",
+  "summary": "歐盟職業安全衛生署（EU-OSHA）於OSHwiki平台上線視聽產業心理社會風險專題，指出長工時、緊迫期限與工作不安全感是影視、廣播與數位媒體從業人員的主要挑戰。自由接案合約、不規律班表與激烈競爭加劇壓力並妨礙工作生活平衡，霸凌、騷擾與支持不足更使情況惡化。專題提出實務對策，包括較佳的工作量規劃、主管支持，以及更安全、包容的工作環境。來源：EU-OSHA（2026-11-12）",
+  "url": "https://osha.europa.eu/en/oshnews/new-oshwiki-behind-scenes-psychosocial-risks-audiovisual-sector"
  },
  {
   "id": "m075",
@@ -2634,6 +2825,20 @@
   "summary": "英國工作及年金部（DWP）11/4 發布年度分析：2026 年 4 至 6 月共有 560 萬名身障者工作，身障就業率為 53.0%，非身障者為 82.4%，差距為 29.4 個百分點。與上年同季相比，身障就業率上升 0.2、差距縮小 0.3 個百分點，均未達統計顯著。心理健康問題或同時有 3 種以上健康狀況者的就業率較低；2014–2025 年，無工作的身障者進入就業的比率為 10.1%，非身障者則為 27.2%。",
   "region": "英國",
   "url": "https://www.gov.uk/government/statistics/the-employment-of-disabled-people-2026/the-employment-of-disabled-people-2026"
+ },
+ {
+  "id": "m078",
+  "kind": "news",
+  "line": "tw",
+  "tags": [
+   "勞動市場統計"
+  ],
+  "doc_type": "新聞",
+  "date": "2026-11-06",
+  "source": "cna.com.tw",
+  "title": "APEC視訊雙部長會議代表安排引發降級疑慮 外交部說明經濟部長與國發會主委因故改派",
+  "summary": "外交部國際組織司專門委員連澤於2026年11月5日行政院會後記者會表示，原定出席APEC外交及經貿雙部長視訊會議的經濟部長龔明鑫與國發會主委葉俊顯，因臨時另有要公，改由經濟部江文若政務次長與國發會高仙桂政務副主委出席。外交部並未能澄清外界對中國主辦會議將我方代表降級的疑慮。中央社、太報等均有報導，APEC領袖會議將於2026年11月18日至19日在中國深圳舉行。",
+  "url": "https://www.cna.com.tw/news/aipl/202611050169.aspx"
  },
  {
   "id": "m079",
@@ -2695,6 +2900,20 @@
   "url": "https://www.ilo.org/resource/article/accel-africa-gender-labb-turning-gender-equality-commitments-action-address"
  },
  {
+  "id": "m083",
+  "kind": "news",
+  "line": "intl",
+  "tags": [
+   "勞動市場統計"
+  ],
+  "doc_type": "研究報告",
+  "date": "2026-11-06",
+  "source": "ilo.org",
+  "title": "中東危機可能重塑亞太就業：ILO簡報",
+  "summary": "國際勞工組織2026年11月5日於曼谷發布簡報，指出中東危機可能加速亞太各國降低進口化石燃料依賴、強化能源安全，帶動再生能源、儲能與電氣化投資並創造就業，但新增工作未必落在面臨失業與重組的同一批勞工、產業與社區。簡報建議將就業與社會考量納入能源安全及投資規劃，協調能源、產業、就業、技能與社會保障政策；工程師、電工、營造、安裝與維運等職缺需求將增加，須結合再培訓、技能提升、就業服務與移動支持，並重視女性、青年與非正式勞工。工作品質、合理工資、職安衛、社會保障與勞工權利須與創造就業並進。來源：國際勞工組織（2026-11-05）",
+  "url": "https://www.ilo.org/resource/news/middle-east-crisis-could-reshape-jobs-across-asia-pacific-ilo-brief-says"
+ },
+ {
   "id": "m084",
   "kind": "news",
   "line": "tw",
@@ -2707,6 +2926,21 @@
   "title": "移工政策進入深水區，零付費新制加重雇主用人成本",
   "summary": "聯合報於2026年11月3日報導，勞動部研擬推動製造業、漁撈業移工零付費，已寫入台美對等貿易協定，我方承諾3年內落實。勞動部長洪申翰在立法院答詢時表示，預計今年下半年至明年上半年推出政策。報導指雇主擔憂用人成本增加，商總理事長、就業服務業者與船東均呼籲需有配套，學者則強調執行與稽核能力是關鍵。",
   "url": "https://udn.com/news/story/7314/9853285"
+ },
+ {
+  "id": "m085",
+  "kind": "news",
+  "line": "tw",
+  "tags": [
+   "勞動條件與工時",
+   "跨國勞動力與移工"
+  ],
+  "doc_type": "新聞",
+  "date": "2026-11-05",
+  "source": "ctv.com.tw",
+  "title": "最低工資破3萬 外籍移工與台人同薪 勞工怒吼該脫鉤",
+  "summary": "中視新聞2026年11月3日報導，2027年1月1日起每月最低工資將由29,500元調升至30,900元，突破3萬元；製造、營造、機構看護與海洋漁撈等部分外籍移工與本國勞工適用同一最低工資，引發薪資應否脫鉤的討論。主張脫鉤者以香港本國與外籍勞工薪資分級為例，並指台灣生活成本高；反對者認為脫鉤可能促使企業為降低成本改聘低薪移工，排擠本國勞工並使薪資向下競爭。家事移工薪資則由勞雇雙方約定，不得低於20,000元。來源：中視新聞（2026-11-03）、中時新聞網（2026-11-05）",
+  "url": "https://www.ctv.com.tw/Article/-%E7%94%9F%E6%B4%BB%E4%B8%80%E6%8A%8A%E7%BD%A9-%E6%9C%80%E4%BD%8E%E5%B7%A5%E8%B3%87-%E7%A0%B43%E8%90%AC-%E5%A4%96%E7%B1%8D%E7%A7%BB%E5%B7%A5%E8%88%87-%E5%8F%B0%E4%BA%BA%E5%90%8C%E8%96%AA-%E5%8B%9E%E5%B7%A5%E6%80%92%E5%90%BC-%E8%A9%B2%E8%84%AB%E9%89%A4-"
  },
  {
   "id": "m086",
@@ -2793,6 +3027,52 @@
   "title": "前三季重大職災 營造業死亡逆增 逾7成為下包商勞工",
   "summary": "勞動部職安署於2026-11-03公布今年前三季全產業重大職業災害統計，截至9月30日死亡193人，較去年同期減少20人。營造業死亡102人，較去年同期增加9人，其中逾七成為下包商勞工，且62%屬墜落災害。職安署表示已啟動全台科技廠房工程專案勞檢，盤點55個大型廠房工地。",
   "url": "https://udn.com/news/story/7315/9855470"
+ },
+ {
+  "id": "m092",
+  "kind": "news",
+  "line": "tw",
+  "tags": [
+   "勞資關係"
+  ],
+  "doc_type": "新聞",
+  "date": "2026-11-05",
+  "source": "today.line.me",
+  "title": "APEC深圳峰會我國領袖代表人選 企業界三人呼聲高",
+  "summary": "據經濟日報報導，APEC領袖峰會將於11月18日至19日在中國大陸深圳舉行，總統府、外交部、陸委會等國安團隊傾向由企業界人士擔任我國領袖代表。外界點名宏碁創辦人施振榮、台積電董事長魏哲家、東洋藥品董事長林全為可能人選；前兩年擔任領袖代表的林信義已以健康因素婉拒再任。報導並提及，9月在南京舉行的APEC人資部長會議由勞動部長洪申翰出席。",
+  "url": "https://today.line.me/tw/v3/article/zNMQv0P"
+ },
+ {
+  "id": "m093",
+  "kind": "news",
+  "line": "gov",
+  "tags": [
+   "身心障礙就業",
+   "勞動條件與工時"
+  ],
+  "doc_type": "政策計畫",
+  "date": "2026-11-05",
+  "source": "ablenews.co.kr",
+  "title": "2026年身心障礙者就業事業福利型工作內涵",
+  "summary": "韓國身心障礙者開發院製作易懂版身心障礙者就業事業指南，本篇說明福利型工作。該類工作每週14小時、每月56小時，因工時較短沒有年假，也沒有退職金。2026年基準月薪為577,920韓元，保險費扣除後實領可能不同；參與型與連結型均加入就業保險與職業災害保險。病假為10日，連續超過5日且不含週末及國定假日者須附證明；本人結婚特別休假5日、子女結婚1日、死亡1至5日、收養或本人及配偶生育各20日，每年另最多可認列21小時、每月10小時的求職諮詢或職業教育時間。",
+  "region": "韓國",
+  "url": "https://www.ablenews.co.kr/news/articleView.html?idxno=233612"
+ },
+ {
+  "id": "m094",
+  "kind": "news",
+  "line": "gov",
+  "tags": [
+   "AI 與就業法規",
+   "勞動條件與工時"
+  ],
+  "doc_type": "研究報告",
+  "date": "2026-11-05",
+  "source": "krivet.re.kr",
+  "title": "韓國勞動檢查人工智慧支援的五大功能與三階段路徑圖",
+  "summary": "韓國職業能力研究院發布《僱用勞動行政生成式人工智慧活用方案研究》，分析勞動檢查官與產業安全檢查官職務，提出五大人工智慧支援功能：判例與指引連結、申訴案件受理基礎資訊蒐集自動化、案件自動分類、調查報告書撰寫輔助、處理結果回覆自動摘要。三階段路徑圖為超短期先推動基礎資訊蒐集自動化，2年內導入判例指引連結與案件自動分類，3年內導入報告書輔助與回覆摘要。現職檢查官最看重基礎資訊蒐集與判例指引連結，認為有助提升正確性、迅速性與減輕負擔，同時提醒外部人工智慧有不正確與資安疑慮，應以內部資料為基礎的封閉型系統為主，並驗證幻覺等可信度問題。來源：韓國職業能力研究院",
+  "region": "韓國",
+  "url": "https://www.krivet.re.kr/kor/sub.do?menuSn=23&pstNo=NH0000000865"
  },
  {
   "id": "m095",
@@ -2891,6 +3171,21 @@
   "url": "https://www.ethicaltrade.org/resources/blog/eti-welcomes-uk-commitment-to-mandatory-human-rights-due-diligence"
  },
  {
+  "id": "m101",
+  "kind": "news",
+  "line": "aiwork",
+  "tags": [
+   "職務與技能需求",
+   "再訓練與轉職"
+  ],
+  "doc_type": "新聞",
+  "date": "2026-11-05",
+  "source": "cedefop.europa.eu",
+  "title": "人工智慧素養成為歐洲勞動力的新基本技能",
+  "summary": "Cedefop報導指出，人工智慧素養正成為歐洲勞動力的新基本技能。歐洲培訓基金會、Cedefop、Eurofound、歐盟執委會、國際勞工組織與聯合國教科文組織聯合報告《人工智慧時代的技能版圖變化》將人工智慧素養分為技術、分析與資料、倫理與社會三個面向，協助勞工判斷產出是否可靠並決定何時需要人類監督。Cedefop 2024年11個歐盟國家調查顯示，40%至60%成年勞工的人工智慧素養偏低，2023至2024年僅約15%參加相關訓練。報告呼籲將人工智慧素養納入初等教育、職業教育訓練、高等教育、成人學習與職場訓練，並強化教師與訓練者能力，特別支持可能被落下的勞工。來源：Cedefop",
+  "url": "https://www.cedefop.europa.eu/en/news/ai-literacy-new-basic-skill-europes-workforce"
+ },
+ {
   "id": "m102",
   "kind": "news",
   "line": "intl",
@@ -2906,6 +3201,20 @@
   "url": "https://www.apec.org/press/news-releases/2026/apec-advances-trade--ai-cooperation-ahead-of-leaders--week"
  },
  {
+  "id": "m103",
+  "kind": "news",
+  "line": "intl",
+  "tags": [
+   "跨國勞動力與移工"
+  ],
+  "doc_type": "新聞",
+  "date": "2026-11-05",
+  "source": "apec.org",
+  "title": "亞太經合部長呼籲強化區域開放與互聯互通",
+  "summary": "亞太經濟合作發布新聞指出，各經濟體外交與貿易部長於週二以視訊召開第37屆部長會議，檢視中國2026年主辦年進展，並為11月19日於深圳舉行的經濟領袖會議作準備。會議由中國外交部長王毅與商務部長王文濤共同主持，會中呼籲維持開放且相互連結的亞太經濟、強化供應鏈韌性，並就新興科技加強合作。王毅將亞太自由貿易區與強化互聯互通視為區域經濟整合的兩項驅動力，並主張支持以世界貿易組織為核心的多邊貿易體制，促進貨品、人員、資金與資料跨境流通。王文濤提醒產業供應鏈碎片化及數位與綠色轉型進展不均可能擴大差距，並列出強化港口建設與單一窗口、加速貿易程序數位化，以及透過能力建構協助開發中經濟體等優先事項。",
+  "url": "https://www.apec.org/press/news-releases/2026/1104_AMM"
+ },
+ {
   "id": "m104",
   "kind": "news",
   "line": "intl",
@@ -2919,6 +3228,21 @@
   "title": "越南在亞太經合部長會議提出合作主張並前瞻2027年主辦",
   "summary": "越南通訊社報導，第37屆亞太經濟合作部長會議於11月3日線上舉行，21個成員經濟體聚焦亞太共同體與經濟整合，並討論深圳經濟領袖會議籌備。越南代表團由外交部長黎懷忠與工貿部副部長梁黃泰率領，黎懷忠肯定中國主辦2026年會議，並提出三項區域合作主張。第一項主張要求促進人工智慧與數位技術的負責任有效應用、建構區域創新網絡，並使勞動力具備面向未來的技能；第二項則從促進流動著手，建構開放且相互連結的亞太。會中另討論人力資源與數位技能、中小企業支持及布特拉加亞願景2040行動計畫的五年執行，多個成員經濟體並對越南主辦2027年會議表達期待。",
   "url": "https://en.vietnamplus.vn/vietnam-advances-cooperation-initiatives-ahead-of-apec-2027-post354789.vnp"
+ },
+ {
+  "id": "m105",
+  "kind": "news",
+  "line": "intl",
+  "tags": [
+   "職業訓練與技能",
+   "社會保障"
+  ],
+  "doc_type": "新聞",
+  "date": "2026-11-05",
+  "source": "ilo.org",
+  "title": "尼泊爾推動體面工作、社會保護與照護經濟國家優先事項",
+  "summary": "ILO與UNWomen聯合新聞稿於2026-11-03發布，報導尼泊爾國家計畫委員會與青年勞動就業部於2026年10月30至31日舉辦共創工作坊，討論全球加速器國家路線圖、國家就業政策與國家照護經濟促進政策。與會者提出TVET應強化三級政府協調、落實國家資格架構（NQF）、建立訓練機構與技術人力整合數位資料庫並改善技能測試。社會保護方面，建議發展更具彈性、以需求為基礎的方案。",
+  "url": "https://www.ilo.org/resource/news/nepal-advances-national-priorities-decent-jobs-social-protection-and-care"
  },
  {
   "id": "m106",
@@ -3062,7 +3386,7 @@
   "url": "https://www.jobsandskills.gov.au/publications/adult-learner-cohorts-unpacking-adult-learning-participation-and-demand"
  },
  {
-  "id": "m335",
+  "id": "m334",
   "kind": "report",
   "line": "gov",
   "tags": [
@@ -3094,6 +3418,37 @@
   "url": "https://www.rappler.com/philippines/supreme-court-decision-employees-cannot-forced-early-retirement-without-consent/"
  },
  {
+  "id": "m115",
+  "kind": "news",
+  "line": "gov",
+  "tags": [
+   "勞動市場統計",
+   "就業服務"
+  ],
+  "doc_type": "統計數據",
+  "date": "2026-10-29",
+  "source": "leforem.be",
+  "title": "MOU-Le Forem｜瓦隆區2026年9月求職者統計",
+  "summary": "Le Forem於2026-10-28公布，9月底瓦隆區（含德語區）未就業求職者計261,858人，較上年同期減少2.8%（7,587人），較8月微增0.3%，求職率為15.7%。其中領取失業或就業過渡津貼者占24.2%；年初至今Le Forem發布職缺316,996筆，年增5.2%。另有比利時媒體7sur7以求職者減少為題報導。",
+  "region": "歐盟成員國",
+  "url": "https://www.leforem.be/a-propos/espace-presse/communiques-presse/situation-demande-emploi-wallonie-septembre-2026.html"
+ },
+ {
+  "id": "m116",
+  "kind": "news",
+  "line": "intl",
+  "tags": [
+   "勞動條件與工時",
+   "勞動市場統計"
+  ],
+  "doc_type": "研究報告",
+  "date": "2026-10-29",
+  "source": "eurofound.europa.eu",
+  "title": "歐洲生活與工作條件改善基金會：歐盟每11名受僱者約有1人非自願從事定期或部分工時工作",
+  "summary": "該基金會2026年10月14日發布分析，依歐盟勞動力調查資料，2024年非自願定期或部分工時受僱者占8.8%，低於2006年之11.2%及2015年高峰12.7%。國別差異大，義大利18%、西班牙逾17%，立陶宛與羅馬尼亞低於2%；女性占59%，波蘭於2016年修法限制定期契約後由近22%降至7%。",
+  "url": "https://www.eurofound.europa.eu/en/publications/all/one-in-11-eu-employees-forced-to-accept-temporary-or-part-time-employment"
+ },
+ {
   "id": "m117",
   "kind": "news",
   "line": "intl",
@@ -3110,6 +3465,37 @@
   "url": "https://www.eurofound.europa.eu/en/publications/all/a-seat-at-the-table-but-who-decides-social-partners-in-the-governance-of-public-employment-and-social-security-institutions"
  },
  {
+  "id": "m118",
+  "kind": "news",
+  "line": "intl",
+  "tags": [
+   "跨國勞動力與移工",
+   "婦女就業",
+   "勞動市場統計"
+  ],
+  "doc_type": "研究報告",
+  "date": "2026-10-29",
+  "source": "asean.org",
+  "title": "東協第2版就業展望：2050年需約520萬名長照工作者",
+  "summary": "東協秘書處10/28發布第2版東協就業展望，聚焦高齡社會長照工作的勞動保護、勞動移動與移工。報告估計東協至2050年需約520萬名長照工作者，為目前約230萬人需求的兩倍以上，且逾四分之三照顧工作者為女性。",
+  "url": "https://asean.org/asean-launches-the-2nd-edition-of-the-asean-employment-outlook-to-support-long-term-care-workforce-and-protection-of-care-workers/"
+ },
+ {
+  "id": "m119",
+  "kind": "news",
+  "line": "gov",
+  "tags": [
+   "勞動條件與工時"
+  ],
+  "doc_type": "政策計畫",
+  "date": "2026-10-29",
+  "source": "gov.uk",
+  "title": "英國2027年4月起國家生活工資調升3.9%至13.21英鎊",
+  "summary": "英國政府10/28宣布全數採納低薪委員會建議，21歲以上國家生活工資自2027年4月起調升50便士（3.9%）至13.21英鎊，18–20歲調至11.27英鎊，16–17歲及學徒調至8.31英鎊，增幅一致為3.9%。委員會說明本次仍未達中位數工資三分之二的參考點，但高於2027–28年通膨預測區間，可維持實質水準。",
+  "region": "英國",
+  "url": "https://www.gov.uk/government/news/lpc-recommendations-take-the-national-living-wage-to-1321"
+ },
+ {
   "id": "m120",
   "kind": "news",
   "line": "gov",
@@ -3124,6 +3510,36 @@
   "summary": "英國Business Disability Forum於10月21日年會發布委託民調公司對全英16至24歲青年所做之調查。84%身障青年認為與障礙相關之阻礙將影響未來求職，僅35%對現在或未來就業前景持正面看法。願意在面試時向雇主提出支持/需求者僅37%，知道去哪裡找工作者為49%。目前為該組織官網單一來源。 businessdisabilityforum.org.uk/disabled-young-people-work-confidence-research",
   "region": "英國",
   "url": "https://businessdisabilityforum.org.uk/disabled-young-people-work-confidence-research/"
+ },
+ {
+  "id": "m121",
+  "kind": "news",
+  "line": "tw",
+  "tags": [
+   "勞資關係"
+  ],
+  "doc_type": "新聞",
+  "date": "2026-10-29",
+  "source": "cna.com.tw",
+  "title": "美光台中工會勞資協議遭質疑，勞動部：屬一般性協議，有疑義可提民事訴訟",
+  "summary": "桃園市產業總工會與美光桃園工會10/28赴勞動部前記者會，質疑美光與台中工會10/21簽署的協議含逾3年和平條款、恐違團體協約法，且會員不知情下簽字。勞動部回應該協議屬一般性協議、非團體協約，不受3年期限限制，會員若有疑義可循民事訴訟；桃園工會暫定11/6再與資方協商。多家媒體亦有報導，部分報導引工會質疑部方護航；風險等級中。",
+  "url": "https://www.cna.com.tw/news/ahel/202610280194.aspx"
+ },
+ {
+  "id": "m122",
+  "kind": "news",
+  "line": "gov",
+  "tags": [
+   "社會保障",
+   "中高齡就業"
+  ],
+  "doc_type": "法規",
+  "date": "2026-10-29",
+  "source": "ajupress.com",
+  "title": "韓國憲法法院4比4維持公務員年金給付年齡逐步延至65歲",
+  "summary": "韓國憲法法院10/22就公務員年金法第11條作成決定，4位合憲、4位違憲，因違憲需6票而維持現制；年金給付年齡2024–26年為62歲，之後每3年延1歲，2033年起為65歲。不同意見認為退休60歲與給付年齡間形成所得斷層，建議延後退休年齡銜接。本則目前為單一媒體轉述，判決原文待查。",
+  "region": "韓國",
+  "url": "https://www.ajupress.com/view/20261027114070680"
  },
  {
   "id": "m123",
@@ -3174,6 +3590,64 @@
   "url": "https://www.krivet.re.kr/kor/sub.do?menuSn=23&pstNo=NH0000000861"
  },
  {
+  "id": "m126",
+  "kind": "news",
+  "line": "gov",
+  "tags": [
+   "職業安全衛生"
+  ],
+  "doc_type": "研究報告",
+  "date": "2026-10-29",
+  "source": "safeworkaustralia.gov.au",
+  "title": "澳洲安全工作局發布模範職業安全衛生法最佳實務檢討最終報告",
+  "summary": "澳洲安全工作局2026年10月19日發布模範職業安全衛生（WHS）法最佳實務檢討最終報告。檢討範圍包括各轄區對模範法之差異規定，以及近年相關政府檢討與調查結果，共提出21項建議，以維持並強化各轄區法規調和、改善模範法。本則僅見該局官網。",
+  "region": "澳紐",
+  "url": "https://www.safeworkaustralia.gov.au/doc/best-practice-review-model-work-health-and-safety-laws"
+ },
+ {
+  "id": "m127",
+  "kind": "news",
+  "line": "tw",
+  "tags": [
+   "社會保障"
+  ],
+  "doc_type": "法規",
+  "date": "2026-10-28",
+  "source": "udn.com",
+  "title": "勞保費率自2027年依法調升至13%達法定上限",
+  "summary": "勞保局公告，依《勞工保險條例》，普通事故保險費率自2027年1月1日起由12.5%調升至13%（含就業保險1%），勞保本體以12%計收，已達法定上限，再調須修法。媒體估算近62.6萬雇主全年新增法定成本約131.4億元、受僱勞工年增保費約37.5億；一年約挹注勞保財務230億，潛藏負債與年金改革壓力仍在。經濟日報／聯合報導，另見勞保局公告。風險等級：中。",
+  "url": "https://udn.com/news/story/7238/9832476"
+ },
+ {
+  "id": "m128",
+  "kind": "news",
+  "line": "tw",
+  "tags": [
+   "婦女就業",
+   "勞動條件與工時"
+  ],
+  "doc_type": "法規",
+  "date": "2026-10-28",
+  "source": "udn.com",
+  "title": "育兒假修法黨團協商卡關：勞動部同意放寬至8歲，民眾黨堅持12歲",
+  "summary": "立法院衛環委員會 10/8 就性平工作法、就保法修正黨團協商，勞動部同意育兒假適用年齡由 6 歲放寬至 8 歲（含），藍綠立委肯定，民眾黨立委邱慧洳堅持 12 歲及增訂親職教育假、家庭照顧假，相關條文保留。僅育兒減少工時條文達成共識維持現行法，其餘待院長再召集協商；屬立法程序進展，非針對勞動部之指控，風險：低。",
+  "url": "https://udn.com/news/story/7238/9803207"
+ },
+ {
+  "id": "m129",
+  "kind": "news",
+  "line": "tw",
+  "tags": [
+   "勞資關係"
+  ],
+  "doc_type": "新聞",
+  "date": "2026-10-28",
+  "source": "cna.com.tw",
+  "title": "美光桃園工會取得罷工權，勞動部籲資方提可行方案",
+  "summary": "台灣美光桃園晶圓工會 10/7 開票，1,994 票同意取得罷工權及設置糾察線權，工會未定罷工日期，媒體轉述可能採突襲式行動；台中美光工會則預定 10/22 進行第二次勞資調解。勞動部表示尊重結果並籲資方與工會協商，將與桃園市政府、中科管理局協助溝通；屬勞資爭議進展，非針對勞動部之批評，風險：低（10/7 發布，10/8 晨掃納入窗內）。",
+  "url": "https://www.cna.com.tw/news/ahel/202610070228.aspx"
+ },
+ {
   "id": "m130",
   "kind": "news",
   "line": "tw",
@@ -3204,6 +3678,21 @@
   "url": "https://www.cna.com.tw/news/ahel/202610140198.aspx"
  },
  {
+  "id": "m132",
+  "kind": "news",
+  "line": "tw",
+  "tags": [
+   "社會保障",
+   "勞資關係"
+  ],
+  "doc_type": "新聞",
+  "date": "2026-10-28",
+  "source": "udn.com",
+  "title": "勞團催提高勞退雇主提繳率，勞動部稱審慎研議",
+  "summary": "五一行動聯盟10/13赴政院、立院要求將勞退雇主最低提繳率自6%調高並優先排審（立委已提約17案）。勞動部回應以開放態度審慎評估、持續蒐集意見，並稱7月底勞工自提比率逾2成。風險中。",
+  "url": "https://udn.com/news/story/7238/9811786"
+ },
+ {
   "id": "m133",
   "kind": "news",
   "line": "tw",
@@ -3220,6 +3709,20 @@
   "url": "https://udn.com/news/story/7269/9821802"
  },
  {
+  "id": "m134",
+  "kind": "news",
+  "line": "tw",
+  "tags": [
+   "跨國勞動力與移工"
+  ],
+  "doc_type": "政策計畫",
+  "date": "2026-10-28",
+  "source": "udn.com",
+  "title": "勞動部規劃提高外國技術人力薪資門檻",
+  "summary": "聯合報2026年10月10日報導，勞動部「移工留才久用方案」推動後，截至2026年8月底外國技術人力達56,887人，其中產業類26,968人、家庭看護27,925人。勞動部年初首度公告調高薪資門檻，製造、營造等產業類須達35,000元、家庭看護須達26,000元；因2027年最低工資將調升至30,900元，勞動力發展署表示將視最低工資與各職類薪資調查水準，評估再上調外國技術人力薪資門檻，並評估是否直接連動最低工資調整。來源：聯合報（2026-10-10）",
+  "url": "https://udn.com/news/story/7238/9805692"
+ },
+ {
   "id": "m135",
   "kind": "news",
   "line": "tw",
@@ -3233,6 +3736,21 @@
   "title": "勞團批外國技術人力薪資門檻僅比最低工資多100元，恐「技術人力移工化」",
   "summary": "中時 10/10 報導，機構看護及多元陪伴技術人力薪資門檻 3.1 萬元、旅宿 3.2 萬元，與 116 年最低工資 30,900 元僅差 100 元至 1,100 元；台灣勞動陣線批勞動部調整進度緩慢、形同變相開放服務業移工。勞動部跨國勞動力延攬中心表示將與相關部會評估，優先討論這三類門檻；屬例行政策批評且部方已回應，風險：低。",
   "url": "https://www.chinatimes.com/newspapers/20261010000363-260110"
+ },
+ {
+  "id": "m136",
+  "kind": "news",
+  "line": "tw",
+  "tags": [
+   "跨國勞動力與移工",
+   "勞動條件與工時"
+  ],
+  "doc_type": "政策計畫",
+  "date": "2026-10-28",
+  "source": "tw.news.yahoo.com",
+  "title": "勞動部擬以公平招募換移工膳宿費扣至5000元 移工團體批評",
+  "summary": "中時報導，勞動部向移工來源國提案，若採移工零付費的「公平招募」，來台移工膳宿費可扣至每月5,000元。桃園市群眾協會、台灣國際勞工協會及陽明交大教授邱羽凡批評公平招募不應成為交換條件，並指勞動部未與移工團體討論。",
+  "url": "https://tw.news.yahoo.com/%E6%8B%BF%E9%A3%9F%E5%AE%BF%E4%BA%A4%E6%8F%9B%E5%85%AC%E5%B9%B3-%E6%B0%91%E5%9C%98%E8%BD%9F%E5%A4%A7%E9%8C%AF%E7%89%B9%E9%8C%AF-201000436.html"
  },
  {
   "id": "m137",
@@ -3262,6 +3780,20 @@
   "title": "NOWnews「移工之島」專題：履約人員名義引進印尼技師遭換約，NGO批勞政監督缺口",
   "summary": "NOWnews 10/8 專題報導，謝菲爾德綠能以就服法「履約人員」名義引進印尼技師，入境後換約改做粗工、未納勞健保；NGO 批發展署反映後地方勞工局處理慢且查無不法，立委林月琴與學者籲修就服法及許可管理辦法。勞動部回應配合移民署調查，移民署認定無人口販運；10/8 已貼群組，風險：中。",
   "url": "https://www.nownews.com/news/6881383"
+ },
+ {
+  "id": "m139",
+  "kind": "news",
+  "line": "tw",
+  "tags": [
+   "跨國勞動力與移工"
+  ],
+  "doc_type": "新聞",
+  "date": "2026-10-28",
+  "source": "news.pts.org.tw",
+  "title": "履約人員剝削案續：勞動部將啟動專案調查，民團擬對移民署提行政救濟",
+  "summary": "台權會 10/10 表示將就移民署未認定人口販運被害人提出行政救濟；勞動部官員表示將針對引進人數過多或有申訴的履約案啟動專案調查，違法者廢止聘僱許可。公視 10/8 報導中勞發署跨國勞動力管理組坦言入境後稽查有人力與技術盲點；勞動部尚無正式新聞稿，10/12 已貼群組，風險：中。",
+  "url": "https://news.pts.org.tw/article/830567"
  },
  {
   "id": "m140",
@@ -3307,6 +3839,38 @@
   "url": "https://www.rti.org.tw/news?uid=3&pid=240143"
  },
  {
+  "id": "m143",
+  "kind": "news",
+  "line": "gov",
+  "tags": [
+   "身心障礙就業",
+   "職業訓練與技能"
+  ],
+  "doc_type": "政策計畫",
+  "date": "2026-10-28",
+  "source": "suse.org.uk",
+  "title": "蘇格蘭政府出資「Apt Making It Work」身障留任就業計畫發布成果報告及四份雇主指引",
+  "summary": "蘇格蘭支持性就業聯盟（SUSE）10/8 發布由蘇格蘭政府出資之「Apt Making It Work」成果報告，該計畫以全額補助之諮詢與訓練協助19家民間、志願及社會企業雇主改善身障者及長期健康狀況者之留任與職場實務，屬蘇格蘭2038年將身障就業落差減半目標之試辦計畫。同日發布入職與在職支持、職場對話、數位無障礙、職場諮商四份雇主指引；蘇格蘭政府官網已將報告列為獨立報告刊載。",
+  "region": "英國",
+  "url": "https://www.suse.org.uk/blog/employers-showcase-inclusive-employment-progress-as-suse-launches-new-workplace-guides/"
+ },
+ {
+  "id": "m144",
+  "kind": "news",
+  "line": "gov",
+  "tags": [
+   "就業服務",
+   "青年就業"
+  ],
+  "doc_type": "政策計畫",
+  "date": "2026-10-28",
+  "source": "press.actiris.be",
+  "title": "MOU夥伴Actiris公布邁向布魯塞爾70%就業率路線圖",
+  "summary": "Actiris於2026-10-21公布路線圖，配合布魯塞爾首都區2030年就業率70%目標，估計可額外協助約9,000人就業。路線圖有四軸：密集個別化陪伴（新登記求職者15日內聯繫、70%人力投入求職陪伴、加強青年）、擴大至法蘭德斯與瓦隆就業、預判退休潮釋出職缺、作為經濟發展夥伴。其中與VDAB合作每年增加10%經轉介赴法蘭德斯就業人數，並納入更多Le Forem職缺；2027年另推青年雇用獎勵。本則為Actiris官方新聞稿，屬單一來源。",
+  "region": "歐盟成員國",
+  "url": "https://press.actiris.be/actiris-devoile-sa-feuille-de-route-vers-les-70-de-taux-demploi"
+ },
+ {
   "id": "m145",
   "kind": "news",
   "line": "gov",
@@ -3320,6 +3884,22 @@
   "summary": "瓦隆區政府「就業路徑」法令草案已於2026-10-09送交瓦隆議會，明定Le Forem為求職者就業路徑整體協調者，並對低就業力者提供強化輔導。地方就業機構（ALE）制度將於2026-12-31終止，2027-01-01起改由Le Forem管理之限時數服務機制；原311個據點人員將重新配置至43個單一接觸點。瓦隆區就業網於2026-10-23發布說明，比利時媒體Sudinfo於10-22亦有報導。 emploi.wallonie.be/actualite/reforme-des-agences-locales-pour-l-emploi-ale-ce-qu-il-faut-savoir",
   "region": "歐盟成員國",
   "url": "https://emploi.wallonie.be/actualite/reforme-des-agences-locales-pour-l-emploi-ale-ce-qu-il-faut-savoir"
+ },
+ {
+  "id": "m146",
+  "kind": "news",
+  "line": "gov",
+  "tags": [
+   "社會保障",
+   "中高齡就業"
+  ],
+  "doc_type": "法規",
+  "date": "2026-10-28",
+  "source": "franceinfo.fr",
+  "title": "法國2027社會安全財政法案擬限縮年金調升",
+  "summary": "法國政府10/1提出2027年社會安全財政法案，第35條擬於2027年例外不全額依通膨調整基本年金：每月合計年金1,260歐元（約淨最低工資85%）以下者照通膨全額調整，以上者由政府以命令訂定調幅，最低可凍漲但不得減額，預估2027年節省約40億歐元。法案現於國民議會審議中，內容仍可能修改。",
+  "region": "歐盟成員國",
+  "url": "https://www.franceinfo.fr/economie/budget/pensions-de-retraite-gel-des-allocations-familiales-taxe-sur-les-produits-sucres-ce-que-contient-le-projet-de-loi-de-financement-de-la-securite-sociale-presente-par-le-gouvernement_8217778.html"
  },
  {
   "id": "m147",
@@ -3336,6 +3916,54 @@
   "summary": "法國國民議會10月22日審議2027年社會安全財源法案時，以45票對36票通過第2748號修正案，讓繳費滿168季（42年）且年滿62歲之受僱者可在法定退休年齡前申請「提前退休休假」，期間由雇主支付相當於全額年金之報酬，並以減免社會保險費抵銷。勞動部長Farandou反對，認為恐加重企業負擔並不利高齡就業；因議會分裂，該法案能否通過仍不確定。本則為媒體報導，最終條文待查。 actu.capital.fr/votre-retraite",
   "region": "歐盟成員國",
   "url": "https://actu.capital.fr/votre-retraite/retraites-les-deputes-votent-un-dispositif-pour-un-depart-anticipe-a-62-ans-1531182"
+ },
+ {
+  "id": "m148",
+  "kind": "news",
+  "line": "gov",
+  "tags": [
+   "中高齡就業",
+   "社會保障"
+  ],
+  "doc_type": "政策計畫",
+  "date": "2026-10-28",
+  "source": "julkaisut.valtioneuvosto.fi",
+  "title": "芬蘭財政部官員建議最低退休年齡逐步升至70歲",
+  "summary": "芬蘭財政部（VM）10/7發布官員政策建議書《Luota tulevaan》（VM 2026:42），據媒體轉述，建議最低老年年金請領年齡每個出生世代提高6個月，自2032年起適用1967年次世代，1976年次者達70歲（2046年退休），之後回到與平均餘命連動。VM估計可增加5萬至12萬就業人口；STTK及SAK經濟學者提出質疑，雇主團體EK認為有據。此為部內官員建議、非政府定案；官方摘要頁未載退休年齡細節，數字依芬蘭媒體報導。",
+  "region": "歐盟成員國",
+  "url": "https://julkaisut.valtioneuvosto.fi/items/e0340574-1295-4a84-b3d4-4d4efbff17d4"
+ },
+ {
+  "id": "m149",
+  "kind": "news",
+  "line": "gov",
+  "tags": [
+   "勞動條件與工時",
+   "社會保障",
+   "職業安全衛生"
+  ],
+  "doc_type": "法規",
+  "date": "2026-10-28",
+  "source": "bbc.com",
+  "title": "印尼國會通過《勞動保護法》，定期契約最長4年",
+  "summary": "印尼國會10/6院會通過23章313條《勞動保護法》，係回應2024年憲法法院就《創造就業法》的判決。定期契約上限2年、得延長2次各1年，另新增資遣費準備金與失業保障，禁止扣留學歷證件，並強化職安衛、勞動檢查及彈性工作與非正式部門工作者保障。勞團批評審議不到一個月且草案未公開，至少47條委由政府規章訂定；正式公布施行日期待查。",
+  "region": "東南亞",
+  "url": "https://www.bbc.com/indonesia/articles/ck8dzm91rllzo"
+ },
+ {
+  "id": "m150",
+  "kind": "news",
+  "line": "gov",
+  "tags": [
+   "身心障礙就業"
+  ],
+  "doc_type": "政策計畫",
+  "date": "2026-10-28",
+  "source": "thevibes.com",
+  "title": "馬來西亞經濟部：公部門身障者任用比率擬於2030年由0.31%提升至至少1%",
+  "summary": "馬來西亞經濟部長Akmal Nasrullah表示，依第十三期大馬計畫（RMK13），公部門身障者占比須由2024年之0.31%提升至2030年至少1%，私部門則未訂具體目標。部長並稱成效不宜僅以人數衡量，應納入薪資、工作品質、訓練與職涯發展。本則係The Vibes轉述部長受訪內容，屬單一來源，官方文件待查。",
+  "region": "東南亞",
+  "url": "https://www.thevibes.com/articles/news/128478/disabled-workers-public-sector-representation-must-more-than-triple-by-2030"
  },
  {
   "id": "m151",
@@ -3367,6 +3995,22 @@
   "summary": "馬來西亞政府10月9日於2027年度預算案宣布，月最低工資自2027年6月起由RM1,700調升至RM2,000，年營收低於RM5,000萬的微中小企業暫時豁免；另將對半技術勞工及大專畢業生導入每月RM2,500起薪基準，預估逾400萬名勞工受惠。人力資源部長Ramanan 10月16日就《2027年最低工資令》說明，調幅經全國工資諮詢理事會評估通膨與物價影響後定案，並將分階段實施。Malay Mail、Malaysiakini、NST等媒體亦有報導。 bernama.com/news.php",
   "region": "東南亞",
   "url": "https://bernama.com/en/news.php?id=2621437"
+ },
+ {
+  "id": "m153",
+  "kind": "news",
+  "line": "gov",
+  "tags": [
+   "身心障礙就業",
+   "職業訓練與技能"
+  ],
+  "doc_type": "政策計畫",
+  "date": "2026-10-28",
+  "source": "channelnewsasia.com",
+  "title": "新加坡SG Enable成立身障者持續教育與訓練諮詢委員會，「訓練與安置」計畫擴及五大產業",
+  "summary": "新加坡國家身障機構SG Enable於2026年10月12日宣布成立「身障者持續教育與訓練諮詢委員會」，成員15名，任期至2028年3月31日；委員會將統一各訓練機構課程標準，並對接「Enabling Skills and Competencies Framework」，以因應身障者18歲畢業後支持銜接不足（post-18 cliff）問題。同日宣布「Sector Train-and-Place」計畫由旅宿業擴及餐飲、物流、資通訊、醫療、人資行政五產業，預計2026至2030年培訓並支持800名身障者；95%課程費補助擴及合格主流課程，另推出成人教育者能力發展框架及訓練機構能力發展補助。本則為10月4日身障家庭保障工作小組建議之後續措施。委員會成員任期自2026年9月1日起至2028年3月31日；「訓練與安置」計畫參與者銜接就業後，可獲得最長一年的職場轉銜支持。",
+  "region": "新加坡",
+  "url": "https://www.channelnewsasia.com/singapore/disabilities-jobs-lifelong-learning-advisory-committee-sg-enable-6451941"
  },
  {
   "id": "m154",
@@ -3587,6 +4231,21 @@
   "url": "https://www.ablenews.co.kr/news/articleView.html?idxno=234198"
  },
  {
+  "id": "m169",
+  "kind": "news",
+  "line": "gov",
+  "tags": [
+   "身心障礙就業"
+  ],
+  "doc_type": "法規",
+  "date": "2026-10-28",
+  "source": "mhlw.go.jp",
+  "title": "日本厚勞省研議修正身障雇用「事業協同組合等算定特例」",
+  "summary": "厚生勞動省勞政審障害者雇用分科會 10/6 第143回會議討論算定特例修正；事務局指出特例組合增至13個，其中6個之雇用量多來自就勞繼續支援A型事業所，偏離中小企業共同創造雇用之本意。修正方向包括雇用不足事業主之最低發注義務、LLP適用擴及500人以下企業、申請時確認新創雇用量，並擬將在宅就業支援團體等納入虐待等不當對應之認定基準。目前屬事務局提案討論階段，業界媒體交叉報導。",
+  "region": "日本",
+  "url": "https://www.mhlw.go.jp/stf/newpage_76573.html"
+ },
+ {
   "id": "m170",
   "kind": "news",
   "line": "gov",
@@ -3648,6 +4307,35 @@
   "url": "https://www.mhlw.go.jp/stf/newpage_76825.html"
  },
  {
+  "id": "m174",
+  "kind": "news",
+  "line": "gov",
+  "tags": [
+   "身心障礙就業"
+  ],
+  "doc_type": "研究報告",
+  "date": "2026-10-28",
+  "source": "gao.gov",
+  "title": "美國審計總署報告建議勞動部恢復聯邦承包商身障雇用（復健法第503條）稽核",
+  "summary": "美國審計總署（GAO）於2026年10月6日公開報告GAO-26-107937，指出勞動部自2025年1月起暫停聯邦承包商第503條合規稽核及積極平權計畫（AAP）認證；2017至2025會計年度共532件稽核曾發現違規，且負責稽核之聯邦承包商合規計畫辦公室（OFCCP）人力縮減未經策略性人力規劃。GAO提出8項建議，含恢復稽核與認證、進行策略性人力規劃、公布合理調整資源與合規最佳實務。勞動部同意其中6項，對恢復稽核與認證2項未表示同意或反對，並表示目前無恢復計畫。另勞動部第503條修正規則已於2026年9月21日生效，取消身障者自我認定邀請與7%運用目標。",
+  "region": "美國",
+  "url": "https://www.gao.gov/products/gao-26-107937"
+ },
+ {
+  "id": "m175",
+  "kind": "news",
+  "line": "intl",
+  "tags": [
+   "職業訓練與技能"
+  ],
+  "doc_type": "新聞",
+  "date": "2026-10-28",
+  "source": "voctech.org",
+  "title": "東南亞技職教育訓練中心召開第37屆理事會，發布技職機構綠色教育準備度架構",
+  "summary": "東南亞教育部長組織技職教育訓練中心於10月13日在汶萊召開第37屆理事會，由汶萊教育部長主持開幕。會中發布「綠色教育準備度指數（GERI）架構與技職機構評估工具」，供區域技職機構評估綠色轉型準備程度。10月14日另以「創新、包容與夥伴關係引領雙軸轉型」為主題舉辦分享會。目前為該中心官網單一來源。",
+  "url": "https://voctech.org/seameo-voctech-commences-its-37th-governing-board-meeting/"
+ },
+ {
   "id": "m176",
   "kind": "news",
   "line": "intl",
@@ -3660,6 +4348,20 @@
   "title": "東協啟動勞動統計人員網絡，新加坡主導至2030年",
   "summary": "東協10/27於新加坡啟動「東協勞動統計人員網絡」，由新加坡人力部人力研究與統計署擔任2026–2030年召集單位。網絡將設東協勞動統計辦公室與勞動市場知識入口網，協助會員國掌握AI、綠色轉型與平台工作對勞動市場的影響。 asean.org/asean-launches-its-labour-statisticians-network-to-strengthen-labour-market-information-and-prepare-for-the-future-of-work",
   "url": "https://asean.org/asean-launches-its-labour-statisticians-network-to-strengthen-labour-market-information-and-prepare-for-the-future-of-work/"
+ },
+ {
+  "id": "m177",
+  "kind": "news",
+  "line": "intl",
+  "tags": [
+   "社會保障"
+  ],
+  "doc_type": "研究報告",
+  "date": "2026-10-28",
+  "source": "adb.org",
+  "title": "ADB：亞太包容與韌性社會保障體系指導原則",
+  "summary": "亞洲開發銀行2026年9月報告提出建構包容與韌性社會保障體系之9項指導原則，涵蓋生命週期保障、平等與包容、參與、賦權與公正轉型、韌性、透明與課責、人權、國家自主及財務永續，並就政策、方案設計與執行三層次提出建議。",
+  "url": "https://www.adb.org/publications/guiding-principles-social-protection-systems"
  },
  {
   "id": "m178",
@@ -3675,6 +4377,21 @@
   "title": "ADBI：管理AI轉型—亞洲勞動力之技能提升與再培訓",
   "summary": "亞洲開發銀行研究院（ADBI）2026年10月政策簡報指出，AI可執行例行認知工作，衝擊亞洲以製造業及商業流程外包（BPO）低成本勞力為基礎之出口成長模式，部分亞洲經濟體高達77%工作高度暴露於自動化，若AI採用快於勞動力調適，恐使成長與就業脫鉤並推升青年失業。簡報在技能、社會保障、就業及AI治理四領域提出7項建議，包括AI素養課程、公私協力TVET、個人「技能帳戶」與微證書、可攜式安全網與轉職所得支持，以及職場AI透明與不歧視規範。官方網頁受防爬限制，以上依ADB官方頁面摘要及PDF檢索內容。",
   "url": "https://www.adb.org/adbi/publications/managing-the-ai-transition-upskilling-and-reskilling-asias-workforce-in-the-age-of-automation"
+ },
+ {
+  "id": "m179",
+  "kind": "news",
+  "line": "intl",
+  "tags": [
+   "就業服務",
+   "職業訓練與技能"
+  ],
+  "doc_type": "研究報告",
+  "date": "2026-10-28",
+  "source": "employment-social-affairs.ec.europa.eu",
+  "title": "歐盟執委會DG EMPL：新工作世界之終身職涯輔導（PES Network研究）",
+  "summary": "歐盟公立就業服務網絡（PES Network）2026年9月29日發布研究，盤點各國公立就業服務機構（PES）終身職涯輔導現況並提出8項前瞻建議。主要發現包括：各國體系多元且分散，多數將職涯輔導納入積極勞動市場方案，僅少數國家有專法；PES轉向以個人能動性與職涯發展為先之模式；數位自助工具結合個別諮詢之混合模式已成常態，諮詢人員須具數位與資料判讀能力；PES漸成整合輔導、技能評估、勞動市場情報與訓練之策略中介，惟成效評估仍具挑戰。",
+  "url": "https://employment-social-affairs.ec.europa.eu/news/lifelong-career-guidance-new-world-work-2026-09-29_en"
  },
  {
   "id": "m180",
@@ -3765,6 +4482,21 @@
   "url": "https://www.consilium.europa.eu/en/press/press-releases/2026/10/19/council-greenlights-measures-to-protect-workers-from-exposure-to-hazardous-substances/"
  },
  {
+  "id": "m186",
+  "kind": "news",
+  "line": "intl",
+  "tags": [
+   "勞動市場統計",
+   "職業訓練與技能"
+  ],
+  "doc_type": "研究報告",
+  "date": "2026-10-28",
+  "source": "oecd.org",
+  "title": "OECD報告：繪製經合組織國家技能短缺地圖",
+  "summary": "人口老化將導致勞動力萎縮，而數位化、人工智慧和綠色轉型正在迅速重塑技能需求。彌合雇主所需技能與員工現有技能之間的差距需要及時且準確的數據。經合組織「就業技能」資料庫對38個國家的技能失衡情況進行了統一且客觀的衡量。結果顯示，經合組織各成員國的勞動市場普遍存在持續的職業失衡現象。高技能職業的短缺尤其突出，例如資訊通訊技術專家、科學和工程專業人員、衛生專業人員和教師。相較之下，低技能職業則更常出現勞動力過剩的情況。凸顯勞動力市場壓力的日益兩極化，並強調制定以改善技能匹配和提高勞動力適應能力的政策緊迫性。",
+  "url": "https://www.oecd.org/en/publications/mapping-skill-shortages-in-oecd-countries_735f9485-en.html"
+ },
+ {
   "id": "m187",
   "kind": "news",
   "line": "intl",
@@ -3795,6 +4527,20 @@
   "url": "https://www.oecd.org/en/publications/international-review-of-micro-credential-systems_bd913f1c-en.html"
  },
  {
+  "id": "m189",
+  "kind": "news",
+  "line": "intl",
+  "tags": [
+   "身心障礙就業"
+  ],
+  "doc_type": "新聞",
+  "date": "2026-10-28",
+  "source": "indico.un.org",
+  "title": "UNESCAP 亞太身心障礙者十年（2023–2032）工作小組首次會議",
+  "summary": "UNESCAP 於 10/7～8 在曼谷召開亞太身心障礙者十年工作小組首次會議，由20個成員國及20個公民社會組織代表組成，檢視十年行動之六項優先領域推動情形，其中包括民間部門參與身障就業。本則為聯合國會議頁單一來源，會議成果文件待查。",
+  "url": "https://indico.un.org/event/1024691/"
+ },
+ {
   "id": "m190",
   "kind": "news",
   "line": "intl",
@@ -3808,6 +4554,22 @@
   "title": "UNESCAP將於12/9召開亞太身障者經濟賦權區域論壇",
   "summary": "論壇訂於曼谷聯合國會議中心舉行、採邀請制，以亞太身障者十年雅加達宣言為基礎，聚焦就業、創業、包容性採購與身障資料監測。官方活動頁單一來源，議程與名單待查。",
   "url": "https://www.unescap.org/events/2026/asia-pacific-regional-forum-investing-economic-empowerment-persons-disabilities"
+ },
+ {
+  "id": "m191",
+  "kind": "news",
+  "line": "intl",
+  "tags": [
+   "勞動條件與工時",
+   "職業安全衛生",
+   "社會保障"
+  ],
+  "doc_type": "新聞",
+  "date": "2026-10-28",
+  "source": "ilo.org",
+  "title": "ILO 呼籲強化全球漁業勞工保護，促廣批《漁業工作公約》第188號",
+  "summary": "ILO 專家於歐洲議會活動指出，應擴大批准並有效實施《漁業工作公約》（C188），以改善漁工勞動條件、職安衛、醫療與社會保障，並因應強迫勞動風險與歐盟強迫勞動產品禁令（自 2027 年 12 月起）。公約目前僅 27 國批准，遠低於《海事勞工公約》113 批准；批准國可對入港外國漁船實施港口國檢查。歐盟指令無法完全取代 C188。",
+  "url": "https://www.ilo.org/resource/news/ilo-calls-stronger-labour-protections-global-fisheries"
  },
  {
   "id": "m192",
@@ -3942,7 +4704,7 @@
   "url": "https://www.jobsandskills.gov.au/news/occupation-shortages-continue-ease-while-new-analysis-reveals-whats-driving-persistent-gaps"
  },
  {
-  "id": "m334",
+  "id": "m333",
   "kind": "report",
   "line": "gov",
   "tags": [
@@ -3958,7 +4720,7 @@
   "url": "https://www.jobsandskills.gov.au/publications/jobs-and-skills-report-2026"
  },
  {
-  "id": "m337",
+  "id": "m336",
   "kind": "report",
   "line": "gov",
   "tags": [
@@ -3974,7 +4736,22 @@
   "url": "https://www.jobsandskills.gov.au/publications/australian-labour-market-migrants-october-2026"
  },
  {
-  "id": "m347",
+  "id": "m337",
+  "kind": "report",
+  "line": "gov",
+  "tags": [
+   "職業訓練與技能"
+  ],
+  "doc_type": "研究報告",
+  "date": "2026-10",
+  "source": "Jobs and Skills Australia",
+  "title": "Systems at Work：澳洲成人學習趨勢與成果（Jobs and Skills Australia）",
+  "summary": "Jobs and Skills Australia成人學習系統報告提出三支柱變革理論：學習培養技能、工作認可運用並獎勵技能、回報判斷影響未來投資。證據顯示，學習發生處多帶來技能提升與正向勞動市場成果，完成率與及格率普遍提升。但除法規遵循類單科職業教育註冊外，參與率中期未增，未滿足需求占比持續增長，雇主對認證與非認證訓練的滿意度下降。想學者與實際參與者之間落差顯著，顯示系統問題不在學習成效本身，而在參與誘因、認可機制與投資回報的連結。三支柱框架指出，學習投資的回報取決於工作場所是否認可與運用新技能；若職務設計不變，培訓容易流於形式。雇主滿意度下降與未滿足需求上升並存，提示供給端與需求端訊號並未對齊。",
+  "region": "澳紐",
+  "url": "https://www.jobsandskills.gov.au/publications/systems-work-trends-adult-learning-and-outcomes"
+ },
+ {
+  "id": "m346",
   "kind": "report",
   "line": "intl",
   "tags": [
@@ -4005,7 +4782,7 @@
   "url": "https://www.jobsandskills.gov.au/publications/recent-trends-displaced-workers-australia"
  },
  {
-  "id": "m346",
+  "id": "m345",
   "kind": "report",
   "line": "intl",
   "tags": [
@@ -4019,7 +4796,7 @@
   "url": "http://data.europa.eu/doi/10.2801/3242917"
  },
  {
-  "id": "m343",
+  "id": "m342",
   "kind": "report",
   "line": "intl",
   "tags": [
@@ -4032,6 +4809,21 @@
   "title": "Cedefop VET 認可資料集文件（Symeonidis／Villalba）",
   "summary": "本資料集為Cedefop外國職業教育與訓練資歷認可研究的完整數據，涵蓋歐盟27國加挪威、冰島共30個體系。逐國列出資訊中心、主管機關與適用法律基礎，並依四種目的對照安排：進修、受監管職業就業、非受監管職業就業與勞動市場驗證。資料集供研究者與政策制定者比較各國認可程序的負責單位與法源，辨識程序破碎與透明度落差的來源，是洞察2026年第4期分析的底層證據。使用者可依國家或目的篩選，快速找到負責機關與法源，適合政策比較與個案諮詢前的初步查證。資料集與洞察報告互相參照：報告提出破碎化診斷，資料集提供逐國證據，使結論可被檢驗與更新。涵蓋30個體系的完整對照，是此資料集的主要價值。",
   "url": "https://www.cedefop.europa.eu/en/datasets/recognition-validation-VET-arrangements"
+ },
+ {
+  "id": "m315",
+  "kind": "news",
+  "line": "tw",
+  "tags": [
+   "身心障礙就業",
+   "就業服務"
+  ],
+  "doc_type": "政策計畫",
+  "date": "2026-06-02",
+  "source": "mol.gov.tw",
+  "title": "職務再設計擴大納入未領證失智症者等四類對象",
+  "summary": "勞動部2026年6月2日公告修正「推動職務再設計服務計畫」，三大重點為升級服務範圍、放寬個人申請範疇及優化補助分攤原則。未取得身心障礙證明的失智者、單側聽損者、精神病人與特殊教育學生，適用職務再設計服務範圍放寬至與身心障礙者相同，除受僱在職期間外，也包括招募階段評量與人力協助、初進職場支持、職場人力協助、接受職業訓練期間及居家就業。個人申請由就業輔具與職場人力協助擴大至全方位需求，不限雇主提出。補助審查改以扣除社政實際補助額後的餘額為評估基準，並依障礙程度與工作問題的關聯性、就業需求性、迫切性、合理性及職場使用時間比率審查。有需求的企業與民眾可向公立就業服務機構或地方政府申請，或透過勞動力發展署職務再設計官網線上申請。來源：勞動部全球資訊網（2026-06-02）",
+  "url": "https://www.mol.gov.tw/1607/1632/1633/90851/"
  },
  {
   "id": "m276",
@@ -4064,6 +4856,21 @@
   "url": "https://www.oecd.org/en/publications/making-sick-leave-work_8284ad10-en.html"
  },
  {
+  "id": "m319",
+  "kind": "report",
+  "line": "intl",
+  "tags": [
+   "創業",
+   "婦女就業"
+  ],
+  "doc_type": "研究報告",
+  "date": "2026",
+  "source": "ABAC",
+  "title": "ABAC 2026 報告（呈交 APEC 經濟領袖）",
+  "summary": "ABAC 2026年報告以開放、連結、協同為主題呈交APEC領袖。開放面主張更新奧特亞羅瓦行動計畫、以務實早期成果加速亞太自由貿易區、推動市場多元化與削減非關稅障礙，並指出食品貿易非關稅措施成本達關稅四倍，同時倡議數位貿易規則、女性經濟參與與同酬框架。連結面主張抗災低碳基礎設施、供應鏈韌性、無紙化貿易與航空開放天空。協同面主張以公私夥伴動員基礎設施、能源、醫療與氣候投資，推動AI與量子創新友善治理，並以AI for all使微中小企業與發展中經濟體取得數位基礎設施、技能與融資。報告定位為企業界對領袖的年度建言，強調亞太成長動能須靠開放市場與連結基礎設施維持，並提醒保護主義與供應鏈碎片化將推高成本、削弱中小企業參與區域價值鏈的機會。",
+  "url": "https://www2.abaconline.org/content/download/22643112"
+ },
+ {
   "id": "m322",
   "kind": "report",
   "line": "intl",
@@ -4077,6 +4884,34 @@
   "title": "ILO《泰國公正轉型評估模型》",
   "summary": "泰國公正轉型評估模型由ILO、泰國國家經濟社會發展委員會、法政大學與劍橋計量經濟學合作建立，整合經濟、勞動、社會與環境數據，評估政策對GDP、投資、產業產出、生產力、就業與排放的影響。情境模擬顯示，碳稅搭配綠色補貼可使2050年排放約低於基準10%，且GDP與就業大致中性；無收入再循環的碳稅則具緊縮效果；排放交易加碳邊境調整反而使排放高於基準10%至12%，形成棕色成長。報告結論為政策設計而非氣候雄心決定成長與脫碳能否並行，就業效應可能滯後，須主動管理轉型。模型價值在於把氣候政策的總體與就業效果放在同一框架比較，避免只看減碳量而忽略分配與轉型成本。報告建議泰國以收入再循環支持受影響勞工與地區，並建立持續監測。",
   "url": "https://www.un-page.org/knowledge-hub/just-transition-assessment-model-for-thailand-2/"
+ },
+ {
+  "id": "m326",
+  "kind": "report",
+  "line": "intl",
+  "tags": [
+   "職業訓練與技能"
+  ],
+  "doc_type": "研究報告",
+  "date": "2026",
+  "source": "APEC",
+  "title": "APEC CTI 綠色供應鏈能力建構研討會報告",
+  "summary": "APEC貿易暨投資委員會2026年5月20至21日於蘇州舉辦綠色供應鏈能力建構工作坊，50名政府、產業與學術參與者出席，經濟體包括汶萊、智利、中國、香港、印尼、菲律賓、美國與越南，另有世界資源研究所等機構參與。工作坊彙總家電、農食與能源領域的綠色供應鏈實務，辨識區域差距。報告指出，各經濟體與產業在技術與風險因應能力上差異顯著，微中小企業與基層生產者最需要支持，能力建構應依產業與發展程度分級設計。綠色供應鏈涉及產品碳足跡、採購標準與供應商能力，落差主要出現在中小供應商的量測與申報能力。工作坊建議以試點與技術援助協助基層生產者，並透過區域合作協調要求，避免多重標準推高合規成本。",
+  "url": "https://apec.org/publications/2026/11/capacity-building-workshop-on-green-supply-chains-to-address-environmental-challenges"
+ },
+ {
+  "id": "m327",
+  "kind": "report",
+  "line": "intl",
+  "tags": [
+   "職業訓練與技能"
+  ],
+  "doc_type": "研究報告",
+  "date": "2026",
+  "source": "APEC",
+  "title": "APEC EWG 再生能源政策能力建構研討會報告",
+  "summary": "APEC能源工作小組2026年3月31日於曼谷舉辦再生能源政策能力建構工作坊，探討再生能源政策與投資是否走在正軌。報告指出，許可、輸電、電網接入、融資、機構能力、土地規劃與專案可融資性等執行挑戰，正成為比技術成本更嚴峻的障礙；化石燃料仍主導多數經濟體電力，投資集中於少數經濟體。對策包括輸電、儲能與電網現代化、企業購電協議、再生能源專區、競爭性採購、混合融資與擔保。工作對齊APEC 2030年再生能源占比翻倍目標與COP28三倍容量目標。報告強調，目標設定已多，瓶頸在執行：電網與輸電投資、許可速度與融資條件決定專案能否落地。企業購電與競爭性採購被視為動員民間資本的關鍵工具，專區模式則降低土地與接入的不確定性。",
+  "url": "https://apec.org/publications/2026/10/capacity-building-workshop-for-new-and-renewable-energy-policy"
  },
  {
   "id": "m328",
@@ -4123,7 +4958,7 @@
   "url": "https://www.apec.org/publications/2026/11/apec-senior-officials'-report-on-economic-and-technical-cooperation-2026"
  },
  {
-  "id": "m341",
+  "id": "m340",
   "kind": "report",
   "line": "intl",
   "tags": [
@@ -4138,7 +4973,7 @@
   "url": "http://data.europa.eu/doi/10.2801/9711581"
  },
  {
-  "id": "m342",
+  "id": "m341",
   "kind": "report",
   "line": "intl",
   "tags": [
@@ -4153,7 +4988,7 @@
   "url": "http://data.europa.eu/doi/10.2801/2307117"
  },
  {
-  "id": "m345",
+  "id": "m344",
   "kind": "report",
   "line": "intl",
   "tags": [
@@ -4168,7 +5003,7 @@
   "url": "http://data.europa.eu/doi/10.2801/1918733"
  },
  {
-  "id": "m348",
+  "id": "m347",
   "kind": "report",
   "line": "intl",
   "tags": [
@@ -4182,7 +5017,7 @@
   "url": "http://data.europa.eu/doi/10.2801/2766978"
  },
  {
-  "id": "m344",
+  "id": "m343",
   "kind": "report",
   "line": "intl",
   "tags": [
@@ -4196,7 +5031,7 @@
   "url": "https://uvm.dk/media/dnjkw1rs/250912-herning-declaration-eu2025-final-version-supported-on-12-september-2025.pdf"
  },
  {
-  "id": "m336",
+  "id": "m335",
   "kind": "report",
   "line": "gov",
   "tags": [
@@ -4227,7 +5062,7 @@
   "url": "https://www.apec.org/docs/default-source/publications/2024/6/224_hrd_online-micro-credentials-toolkit.pdf"
  },
  {
-  "id": "m339",
+  "id": "m338",
   "kind": "report",
   "line": "aiwork",
   "tags": [
@@ -4241,5 +5076,34 @@
   "title": "歐盟指令 2024/2831（平台工作工作條件）",
   "summary": "歐盟2024/2831號指令改善平台工作條件並保護個人資料，2024年10月23日通過，成員國須於2026年12月2日前轉置國內法。三支柱為正確就業身分認定、演算法管理與透明度：身分認定採事實重於契約原則，設可推翻的僱傭關係法律推定，由成員國依其勞工法定義控制與從屬事實；演算法管理要求透明、公平與人工監督，禁止處理情緒、心理狀態等敏感資料，禁止預測行使基本權利傾向，重大決定須人工審查並可申訴；透明度涵蓋跨境平台工作。指令適用於在歐盟組織平台工作的平台，不論其設立地。指令是全球首部專門規範平台工作演算法管理的區域立法，影響範圍及於在歐盟營運的跨國平台。轉置期限屆至後，各成員國推定標準的寬嚴將決定實際涵蓋人數，值得後續追蹤。",
   "url": "https://eur-lex.europa.eu/eli/dir/2024/2831/2024-11-11"
+ },
+ {
+  "id": "m329",
+  "kind": "report",
+  "line": "intl",
+  "tags": [
+   "創業",
+   "婦女就業"
+  ],
+  "doc_type": "政策計畫",
+  "date": "2020",
+  "source": "APEC",
+  "title": "APEC 布城願景 2040（Putrajaya Vision 2040）",
+  "summary": "布城願景2040為2020年APEC領袖宣言附件A，描繪2040年開放、動態、韌性與和平的亞太社群。三大驅動力為貿易與投資、創新與數位化、強勁平衡安全永續包容成長：貿易面追求自由開放、公平、非歧視、透明可預測的環境，支持WTO規則、亞太自由貿易區、無縫連結與韌性供應鏈；數位面強化數位基礎設施、縮小數位落差，促進數據流動與信任；成長面重視微中小企業、女性與未開發經濟潛力者。願景採自願、非約束與共識原則，附實施計畫與進度檢視機制。願景承接茂物目標與2020年後議程，把貿易投資、數位化與包容成長並列，顯示APEC議程由市場開放擴及韌性與分配。實施採奧特亞羅瓦行動計畫逐項落實，並以集體與個別行動檢視進度。",
+  "url": "https://www.apec.org/Meeting-Papers/Leaders-Declarations/2020/2020_aelm/Annex-A"
+ },
+ {
+  "id": "m320",
+  "kind": "report",
+  "line": "intl",
+  "tags": [
+   "職業訓練與技能"
+  ],
+  "doc_type": "研究報告",
+  "date": "2017",
+  "source": "APEC",
+  "title": "APEC CSOM 文件 2017/CSOM/006",
+  "summary": "APEC網際網路與數位經濟路徑圖於2017年定稿，是一份動態文件，引導各經濟體推動數位經濟發展。路徑圖列出11個重點領域：數位基礎設施發展、促進互通性、達成普及寬頻、整體政府政策架構、監管一致與合作、賦能技術與創新採用、增進ICT使用信任與安全、尊重國內法下促進資訊與數據自由流動、改善基準衡量、提升包容性，以及促進電子商務與數位貿易合作。各領域由相關論壇分工推進，並隨技術與政策演變持續更新，作為APEC數位議程的共同框架。路徑圖不具約束力，靠各經濟體自願對齊與能力建構推進，後續APEC數位議程如AI倡議與數據流動討論皆以此為基礎。包容性與信任安全被列為獨立領域，顯示數位發展不只談基礎建設，也談參與機會與風險治理。",
+  "url": "https://www.apec.org/docs/default-source/groups/ecsg/17_csom_006.pdf"
  }
 ]
