@@ -2799,20 +2799,6 @@
   "url": "https://www.gov.uk/government/statistics/the-employment-of-disabled-people-2026/the-employment-of-disabled-people-2026"
  },
  {
-  "id": "m078",
-  "kind": "news",
-  "line": "tw",
-  "tags": [
-   "勞動市場統計"
-  ],
-  "doc_type": "新聞",
-  "date": "2026-11-06",
-  "source": "cna.com.tw",
-  "title": "APEC視訊雙部長會議代表安排引發降級疑慮 外交部說明經濟部長與國發會主委因故改派",
-  "summary": "外交部國際組織司專門委員連澤於2026年11月5日行政院會後記者會表示，原定出席APEC外交及經貿雙部長視訊會議的經濟部長龔明鑫與國發會主委葉俊顯，因臨時另有要公，改由經濟部江文若政務次長與國發會高仙桂政務副主委出席。外交部並未能澄清外界對中國主辦會議將我方代表降級的疑慮。中央社、太報等均有報導，APEC領袖會議將於2026年11月18日至19日在中國深圳舉行。",
-  "url": "https://www.cna.com.tw/news/aipl/202611050169.aspx"
- },
- {
   "id": "m079",
   "kind": "news",
   "line": "tw",
@@ -4660,6 +4646,22 @@
   "summary": "Jobs and Skills Australia10月21日發布，澳洲，2026年職業缺工清單評估1,021個職業，279個全國缺工、占27%，低於2025年29%與2023年高峰36%；42個職業退出缺工、28個新進。技術與技工近半數職業缺工，專業人員37%；127個職業2021至2026年連續缺工，兩大類占90%，集中建設、電機電信、健康、幼兒教育與工程。缺工職業職缺填補率57%，非缺工78%。同日成因分析把100個ANZSCO單位群組主因分為合適申請者不足43個、教育與訓練供給受限36個、留任困難21個；汽車技工主因訓練，註冊護理師主因合適度；技工偏訓練，專業人員偏合適度。2026年只公布全國評級，不再公布州與領地評級；清單是時點分析，不是簽證清單。",
   "region": "澳紐",
   "url": "https://www.jobsandskills.gov.au/news/occupation-shortages-continue-ease-while-new-analysis-reveals-whats-driving-persistent-gaps"
+ },
+ {
+  "id": "m333",
+  "kind": "report",
+  "line": "gov",
+  "tags": [
+   "勞動市場統計",
+   "職業訓練與技能"
+  ],
+  "doc_type": "研究報告",
+  "date": "2026-10",
+  "source": "Jobs and Skills Australia",
+  "title": "Jobs and Skills Report 2026（澳洲）",
+  "summary": "澳洲就業與技能報告2026指出，澳洲參與率接近歷史高點，失業率自2021年12月起維持4.5%或以下，為1970年代以來最長期間。短缺職業占比由2023年36%降至2025年29%，但長期短缺仍存。短缺成因不一，部分源於供給管線，部分源於工作吸引力與設計、技能低估與參與障礙；33%女性與27%男性從事低於技能潛力的職業。報告主張同時處理技能供給與需求表達、職場學習、媒合與障礙排除，並以生產力、包容性、國家韌性三個視角檢視勞動市場表現。報告把短缺理解為供給、需求與媒合三面問題，單靠擴大培訓名額不足以解決工作設計與吸引力造成的缺工。女性與男性技能低估的差距，也指向職涯中斷與照護責任對技能運用的長期影響。",
+  "region": "澳紐",
+  "url": "https://www.jobsandskills.gov.au/publications/jobs-and-skills-report-2026"
  },
  {
   "id": "m336",
