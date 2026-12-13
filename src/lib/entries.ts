@@ -1,6 +1,7 @@
 import raw from '../data/entries.json';
 import museFeed from '../data/feed-muse.json';
 import researchFeed from '../data/feed-research.json';
+import vmFeed from '../data/feed-vm.json';
 import edition from '../data/edition.json';
 import { LINES, ALL_TAGS, REGIONS, ALL_DOC_TYPES, KINDS, type Kind, type LineId } from '../data/taxonomy';
 
@@ -52,7 +53,8 @@ function check(e: Entry): Entry {
 // 手寫條目（entries.json）加上 Muse 看板公開匯出（feed-muse.json，由 tools/import_hub_export.py 產生）。
 // 同一個原文網址出現兩次時，留有摘要的那筆；都有摘要就留 Muse 那筆（資料較新）。
 const ids = new Set<string>();
-const all = [...(museFeed as Entry[]), ...(researchFeed as Entry[]), ...(raw as Entry[])].map((e) => {
+// 順序決定同網址時誰留下：Muse 看板 → VM 日報公開事實 → 研究整理 → 手寫。
+const all = [...(museFeed as Entry[]), ...(vmFeed as Entry[]), ...(researchFeed as Entry[]), ...(raw as Entry[])].map((e) => {
   if (ids.has(e.id)) throw new Error(`重複 id：${e.id}`);
   ids.add(e.id);
   return check(e);
