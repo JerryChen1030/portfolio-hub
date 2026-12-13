@@ -15,6 +15,21 @@
   "url": "https://www.weforum.org/media/future-of-jobs-report-2027-89-million-net-new-jobs-2032"
  },
  {
+  "id": "m212",
+  "kind": "news",
+  "line": "intl",
+  "tags": [
+   "職業訓練與技能",
+   "勞動市場統計"
+  ],
+  "doc_type": "研究報告",
+  "date": "2026-12-13",
+  "source": "OECD",
+  "title": "OECD 12月15日線上發布地方就業報告",
+  "summary": "OECD將在12月15日線上發布《Global trade, local jobs》。貿易整合較深的地區就業成長較強，收益卻愈來愈不平均，報告主張以地方為本，把貿易、產業、技能與就業政策連起來，協助勞工轉換並強化區域經濟韌性。",
+  "url": "https://www.oecd.org/en/events/2026/12/launch-of-job-creation-and-local-economic-development-2026.html"
+ },
+ {
   "id": "m214",
   "kind": "news",
   "line": "gov",
@@ -2438,6 +2453,20 @@
   "url": "https://www.gov.uk/government/news/90000-young-people-furthest-from-work-to-be-given-guaranteed-job-no-matter-where-they-live"
  },
  {
+  "id": "m047",
+  "kind": "news",
+  "line": "aitech",
+  "tags": [
+   "AI 安全"
+  ],
+  "doc_type": "新聞",
+  "date": "2026-11-15",
+  "source": "ua.news",
+  "title": "中國於深圳APEC峰會前呼籲與美國AI合作",
+  "summary": "中國駐美大使謝鋒11月15日在《人民日報》撰文，呼籲包括美國在內的更多國家加入世界人工智慧合作組織（WAICO），共同推進人工智慧發展與治理；他表示中美作為科技與人工智慧領先國家，不必迴避競爭，也應合作。可公開閱讀來源為UA News同日轉述。",
+  "url": "https://ua.news/en/dovkolo-svitu/kitai-zaklikav-ssha-priiednatisia-do-organizatsiyi-waico-south-china-morning-post"
+ },
+ {
   "id": "m053",
   "kind": "news",
   "line": "gov",
@@ -2765,6 +2794,20 @@
   "title": "錄製音樂電影與現場表演薪資差異大且工時認定不均",
   "summary": "國際勞工組織2026年11月6日於日內瓦指出，新報告檢視錄製音樂、電影、電視、現場演唱會、劇場與藝術節的薪酬與工時。研究發現收入差異大，彩排、交通、準備與後製等必要時間未必被一致記錄或給付，報酬可包含薪資、聘用費以及權利金與後續使用收益。所分析國家的勞動市場資料顯示月收入中位數差異明顯，惟該組織提醒數據僅供參考，未必完整涵蓋多份工作與權利金。歐盟2022年文化就業女性總時薪平均較男性低13.5%，不規律排班與長工時亦影響職業安全衛生及工作與生活平衡。",
   "url": "https://www.ilo.org/resource/news/wide-variations-pay-and-uneven-recognition-working-hours-across-recorded"
+ },
+ {
+  "id": "m073",
+  "kind": "news",
+  "line": "intl",
+  "tags": [
+   "社會保障"
+  ],
+  "doc_type": "新聞",
+  "date": "2026-11-10",
+  "source": "ilo.org",
+  "title": "全球會議呼籲加速落實普惠社會保障",
+  "summary": "國際勞工組織（ILO）、世界銀行及弗里德里希·艾伯特基金會於2026年11月4日在日內瓦ILO總部共同舉辦「變動世界中的普惠社會保障」會議，各國政府、勞資組織與公民社會代表出席，強調將政治承諾轉化為具體社會保障政策的迫切性。ILO《2024–2026年世界社會保障報告》指出，全球僅52.4%人口受至少一項社會保障給付覆蓋，仍有38億人未受任何保障。與會者同時強調，氣候變遷、人口結構轉變與科技轉型加深了建立完善社保體系的必要性，而債務壓力與公共預算緊縮則制約各國投入能力。",
+  "url": "https://www.ilo.org/resource/news/global-conference-calls-renewed-action-universal-social-protection"
  },
  {
   "id": "m074",
@@ -3309,6 +3352,20 @@
   "url": "https://www.ablenews.co.kr/news/articleView.html?idxno=234126"
  },
  {
+  "id": "m110",
+  "kind": "news",
+  "line": "tw",
+  "tags": [
+   "跨國勞動力與移工"
+  ],
+  "doc_type": "新聞",
+  "date": "2026-11-03",
+  "source": "udn.com",
+  "title": "深圳AELM：主辦方致函我方遭指差別待遇，外交部表達嚴正抗議",
+  "summary": "聯合報11月2日報導，部分媒體報導中方來函不是正式邀請函、可能構成差別待遇；外交部對此表達嚴正抗議。",
+  "url": "https://udn.com/news/story/6656/9850731"
+ },
+ {
   "id": "m111",
   "kind": "news",
   "line": "tw",
@@ -3353,6 +3410,21 @@
   "title": "ILO理事會第358屆會議11/9–19舉行，11/16選舉新任秘書長",
   "summary": "會議在日內瓦舉行，11/16選任下一任秘書長，任期2027/10/1至2032/9/30。議程包括2027–32年非正式轉正式全球路線圖草案、平台經濟尊嚴勞動標準制定後續、ILO改革進度及2028–29年計畫預算初步提案。",
   "url": "https://www.ilo.org/resource/news/ilo-governing-body-hold-its-358th-session"
+ },
+ {
+  "id": "m317",
+  "kind": "report",
+  "line": "intl",
+  "tags": [
+   "職業訓練與技能",
+   "中高齡就業"
+  ],
+  "doc_type": "研究報告",
+  "date": "2026-11",
+  "source": "UNESCO",
+  "title": "UNESCO《大學推動終身學習以促進包容性社會》",
+  "summary": "UNESCO終身學習研究所彙整12國案例，探討大學如何推動包容社會的終身學習。報告兩大主軸為高齡學習與邊緣社區參與：前者含彈性學習安排、跨代學習與友善高齡政策，後者涵蓋性別不平等、難民融入、原住民族知識復興、衝突後復原與監獄學習。報告主張大學應超越教學與研究，成為社區錨點機構，運用其知識、設施與公信力回應地方需求。建議包括強化社區參與的制度支持、投資邊緣群體的終身學習機會，並建立大學與社區夥伴關係的影響評估機制，使包容不流於宣示。案例顯示，大學開放校園設施、與社區組織共創課程、承認非正式學習成果，都是把邊緣群體帶進學習體系的具體做法。報告提醒，經費與評鑑若只獎勵研究產出，社區參與容易被邊緣化，制度誘因須同步調整。",
+  "url": "https://www.uil.unesco.org/en/articles/universities-driving-lifelong-learning-inclusive-societies-practical-approaches-supporting-learning"
  },
  {
   "id": "m321",
@@ -4026,6 +4098,22 @@
   "summary": "海峽時報2026-10-18專題指出，依人力部7月首度公布之資料，2025年受僱身障居民僅約四分之一於同一雇主任職滿一年，新加坡全國雇主聯合會數據顯示一般員工約為85%至89%。身障者就業率由2018/2019年28.2%升至2024/2025年34.7%，惟目前尚無留任目標與追蹤指標，SG Enable表示將隨10月4日工作小組新措施實施持續監測。本則為媒體專題，屬單一來源。",
   "region": "新加坡",
   "url": "https://www.straitstimes.com/singapore/community/hiring-is-just-the-first-step-can-singapore-keep-workers-with-disabilities-in-their-jobs"
+ },
+ {
+  "id": "m155",
+  "kind": "news",
+  "line": "gov",
+  "tags": [
+   "職業訓練與技能",
+   "青年就業"
+  ],
+  "doc_type": "研究報告",
+  "date": "2026-10-28",
+  "source": "krivet.re.kr",
+  "title": "韓國職業能力研究院：人工智慧個人化生涯教育效益成本比估達3.2倍",
+  "summary": "韓國職業能力研究院10月16日發布報告，經31位專家三輪德菲法調查，提出人工智慧輔助的個人化生涯教育模式及8項政策建議，估算國家平臺投入810億韓元、為期36個月，效益成本比為3.2。主題偏中學生涯教育，與職訓業務關聯較間接。目前為該院新聞稿單一來源。",
+  "region": "韓國",
+  "url": "https://www.krivet.re.kr/kor/sub.do?menuSn=23&pstNo=NH0000000852"
  },
  {
   "id": "m156",
