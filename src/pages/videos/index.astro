@@ -1,0 +1,5 @@
+---
+import ListPage from '../../layouts/ListPage.astro';
+import { ofKind } from '../../lib/entries';
+---
+<ListPage title="影片" intro="精選演講與訪談，附一句話說明值得看的原因。" entries={ofKind('video')} />

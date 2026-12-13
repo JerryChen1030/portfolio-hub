@@ -1,27 +1,22 @@
 # Portfolio Hub
 
-彥睿的個人網站：閱讀筆記 × 作品集。Astro＋TypeScript 打造的靜態網站，建置時產生純 HTML／CSS 檔案，執行期不呼叫任何 AI API，沒有登入、CMS 或資料庫。
+**Jerry Chen｜Work & AI Notes**：勞動政策、國際組織動向與 AI 對工作的影響的策展網站。Astro＋TypeScript 靜態網站，建置時產生純 HTML／CSS，執行期不呼叫任何 AI API，沒有登入、CMS 或資料庫。
 
 ## 網站結構
 
 | 路由 | 內容 |
 |---|---|
-| `/` | 首頁：Hero、精選作品（≤3）、最近更新（6–9 則）、關於摘要 |
-| `/reading` | 閱讀筆記列表 |
-| `/notes` | 筆記／摘要列表（對應 `digest` collection） |
-| `/work` | 作品集列表 |
-| `/about` | 關於我 |
-| `/rss.xml` | RSS 訂閱（閱讀筆記＋筆記） |
+| `/` | 動態：本週主編短評、本週重點、每日動態（可依主題線、議題、地區、文件類型篩選） |
+| `/reports/` | 報告精讀：摘要卡與原文連結，不放完整譯文 |
+| `/papers/`、`/videos/`、`/tools/` | 論文、影片、工具 |
+| `/notes/` | 站主筆記 |
+| `/topics/` | 27 個議題，每個議題一頁 |
+| `/about/` | 網站說明、內容來源、作品 |
+| `/rss.xml` | RSS 訂閱 |
 
 ## 內容管理
 
-內容以 Markdown 檔案存放在 `src/content/`，透過 Astro Content Collections 驗證欄位（見 `src/content/config.ts`）。新增一篇文章＝新增一個 `.md` 檔，不需要任何後台或資料庫。
-
-- `src/content/reading/` — 閱讀筆記
-- `src/content/digest/` — 精選摘要（欄位對齊 Roger publication：`person`、`sourceUrl`、`sourceType`，可選 `description`／`readingMinutes`／`cover`；正文順序固定為「原文連結 → Takeaway → 我的 3 句摘要」）
-- `src/content/project/` — 作品集項目（`featured: true` 的項目會出現在首頁精選作品）
-
-任何項目加上 `private: true` 就不會出現在列表、首頁或 RSS 裡（但不做登入保護，仍是公開可存取的網址，不要用來放真正敏感的內容）。
+條目資料在 `src/data/entries.json`，分類在 `src/data/taxonomy.ts`，本週短評與重點在 `src/data/edition.json`。欄位與規則見 `AGENTS.md`。標示「（示例）」的條目是版面示意，不是真實消息。
 
 ## 本機開發
 

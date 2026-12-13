@@ -1,0 +1,5 @@
+---
+import ListPage from '../../layouts/ListPage.astro';
+import { ofKind } from '../../lib/entries';
+---
+<ListPage title="論文" intro="AI 技術論文與重要技術文章，附一句話說明對實務的意義。" entries={ofKind('paper')} />

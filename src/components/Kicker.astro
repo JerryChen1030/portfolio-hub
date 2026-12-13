@@ -1,0 +1,14 @@
+---
+import type { Entry } from '../lib/entries';
+import { LINE_NAME, TAG_SLUG } from '../data/taxonomy';
+
+// linkTags：條目本身不是整塊連結時，議題標籤可以連到主題頁。
+interface Props { entry: Entry; linkTags?: boolean }
+const { entry, linkTags = false } = Astro.props;
+---
+<div class="kicker">
+  <span class="line">{LINE_NAME[entry.line]}</span>
+  {entry.tags.map((t) => linkTags
+    ? <a class="tg" href={`/topics/${TAG_SLUG[t]}/`}># {t}</a>
+    : <span class="tg"># {t}</span>)}
+</div>

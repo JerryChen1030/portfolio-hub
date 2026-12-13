@@ -1,0 +1,13 @@
+---
+import ListPage from '../../layouts/ListPage.astro';
+import { ENTRIES } from '../../lib/entries';
+import { ALL_TAGS, TAG_GROUPS } from '../../data/taxonomy';
+
+export function getStaticPaths() {
+  return ALL_TAGS.map((t) => ({ params: { slug: t.slug }, props: { tag: t.name } }));
+}
+const { tag } = Astro.props;
+const group = TAG_GROUPS.find((g) => g.tags.some((t) => t.name === tag))?.name ?? '';
+const list = ENTRIES.filter((e) => e.tags.includes(tag));
+---
+<ListPage title={`# ${tag}`} intro={`${group}議題。這一頁彙整所有標上「${tag}」的動態、報告、論文、影片、工具與筆記，共 ${list.length} 則。`} entries={list} />

@@ -1,0 +1,5 @@
+---
+import ListPage from '../../layouts/ListPage.astro';
+import { ofKind } from '../../lib/entries';
+---
+<ListPage title="工具" intro="值得一試的 AI 工具與資料集，附一句話說明能解決什麼問題。" entries={ofKind('tool')} />

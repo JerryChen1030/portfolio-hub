@@ -1,72 +1,56 @@
 ---
-import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Hero from '../components/Hero.astro';
-import PostCard from '../components/PostCard.astro';
-import ProjectCard from '../components/ProjectCard.astro';
+import FilterRail from '../components/FilterRail.astro';
+import FeedList from '../components/FeedList.astro';
+import RightRail from '../components/RightRail.astro';
+import Kicker from '../components/Kicker.astro';
+import Cover from '../components/Cover.astro';
+import { EDITION, byId, ofKind, FEED_KINDS, dayLabel, shortDate, entryHref } from '../lib/entries';
 
-const projects = (await getCollection('project', ({ data }) => !data.private && data.featured))
-  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
-  .slice(0, 3);
-
-const readingEntries = await getCollection('reading', ({ data }) => !data.private);
-const digestEntries = await getCollection('digest', ({ data }) => !data.private);
-
-const recent = [
-  ...readingEntries.map((entry) => ({
-    href: `/reading/${entry.slug}`,
-    title: entry.data.title,
-    date: entry.data.date,
-    description: entry.data.description,
-    badge: '閱讀',
-  })),
-  ...digestEntries.map((entry) => ({
-    href: `/notes/${entry.slug}`,
-    title: entry.data.title,
-    date: entry.data.date,
-    description: entry.data.description,
-    badge: '筆記',
-  })),
-]
-  .sort((a, b) => b.date.valueOf() - a.date.valueOf())
-  .slice(0, 9);
+const feed = ofKind(...FEED_KINDS);
+const [lead, ...sides] = EDITION.picks.map(byId);
+const ed = EDITION.date;
+const weekStart = (() => { const d = new Date(ed + 'T00:00:00Z'); d.setUTCDate(d.getUTCDate() - 6); return d.toISOString().slice(0, 10); })();
+const todayN = feed.filter((e) => e.date === ed).length;
+const weekN = feed.filter((e) => e.date.length === 10 && e.date >= weekStart && e.date <= ed).length;
 ---
-
 <BaseLayout>
-  <Hero />
+  <div class="page">
+    <FilterRail entries={feed} />
+    <div class="col" id="main">
+      <section class="today" aria-label="本週主編短評">
+        <p class="date">{dayLabel(ed)}　本週主編短評</p>
+        <h1><span class="judge"><span class="seal" aria-label="站主判斷">評</span><span>{EDITION.headline}</span></span></h1>
+        <p class="more">{EDITION.more}</p>
+        <div class="stats"><div><b>{todayN}</b>今日新增</div><div><b>{weekN}</b>本週則數</div><div><b>{EDITION.picks.length}</b>本週重點</div></div>
+      </section>
 
-  {projects.length > 0 && (
-    <section>
-      <h2>精選作品</h2>
-      <div class="project-grid">
-        {projects.map((project) => (
-          <ProjectCard
-            href={`/work/${project.slug}`}
-            title={project.data.title}
-            description={project.data.description}
-          />
-        ))}
-      </div>
-    </section>
-  )}
+      <div class="sec"><h2>本週重點</h2><p>摘要說發生什麼，「為什麼重要」說影響，「評」是站主的看法。</p></div>
+      <a class={`lead ${lead.line}`} href={entryHref(lead)}>
+        <Cover entry={lead} w={1600} h={900} big />
+        <Kicker entry={lead} />
+        <span class="title">{lead.title}</span>
+        {lead.summary && <p class="sum">{lead.summary}</p>}
+        {lead.why && <p class="why"><b>為什麼重要</b>{lead.why}</p>}
+        {lead.judge && <p class="judge"><span class="seal" aria-label="站主判斷">評</span><span>{lead.judge}</span></p>}
+        <div class="pick-meta"><span>{lead.source}</span><span>{shortDate(lead.date)}</span></div>
+      </a>
+      {sides.map((p) => (
+        <a class={`side-pick ${p.line}`} href={entryHref(p)}>
+          <Cover entry={p} w={800} h={600} big />
+          <div>
+            <Kicker entry={p} />
+            <span class="title">{p.title}</span>
+            {p.why && <p class="why"><b>為什麼重要</b>{p.why}</p>}
+            {p.judge && <p class="judge"><span class="seal" aria-label="站主判斷">評</span><span>{p.judge}</span></p>}
+            <div class="pick-meta"><span>{p.source}</span><span>{shortDate(p.date)}</span></div>
+          </div>
+        </a>
+      ))}
 
-  <section>
-    <h2>最近更新</h2>
-    {recent.map((item) => <PostCard {...item} />)}
-  </section>
-
-  <section class="about-teaser">
-    <h2>關於</h2>
-    <p>寫閱讀筆記、記錄別人的好內容，也記錄自己在做的作品。<a href="/about">看完整自我介紹 →</a></p>
-  </section>
+      <div class="sec"><h2>每日動態</h2><p>最新在上。左側可以依主題線、議題、地區、文件類型篩選。</p></div>
+      <FeedList entries={feed} />
+    </div>
+    <RightRail />
+  </div>
 </BaseLayout>
-
-<style>
-  section { margin-top: 2.5rem; }
-  section h2 { font-size: 1.2rem; margin-bottom: 1rem; }
-  .project-grid {
-    display: grid;
-    gap: 1rem;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  }
-</style>

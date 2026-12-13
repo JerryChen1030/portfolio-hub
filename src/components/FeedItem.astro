@@ -1,0 +1,31 @@
+---
+import type { Entry } from '../lib/entries';
+import { entryHref } from '../lib/entries';
+import Kicker from './Kicker.astro';
+import Cover from './Cover.astro';
+
+interface Props { entry: Entry }
+const { entry: e } = Astro.props;
+const href = entryHref(e);
+const external = /^https:/.test(href);
+---
+<li class={`item ${e.line}`} id={e.id}
+  data-line={e.line} data-tags={e.tags.join('|')} data-region={e.region ?? ''} data-dt={e.doc_type} data-day={e.date}>
+  <div>
+    <Kicker entry={e} linkTags />
+    <a class="title" href={href} {...(external ? { rel: 'noopener' } : {})}>{e.title}</a>
+    {e.original_title && <p class="orig" lang="en">{e.original_title}</p>}
+    <p class="sum">{e.summary || '摘要整理中，可以先看原文。'}</p>
+    {e.why && <p class="why"><b>為什麼重要</b>{e.why}</p>}
+    {e.judge && <p class="judge"><span class="seal" aria-label="站主判斷">評</span><span>{e.judge}</span></p>}
+    <div class="meta">
+      <span>{e.source}</span>
+      {e.region && <span>{e.region}</span>}
+      <span>{e.doc_type}</span>
+      {e.note && <span>{e.note}</span>}
+      {e.url && <a href={e.url} rel="noopener">看原文</a>}
+      {e.note_slug && <a href={`/notes/${e.note_slug}/`}>讀全文</a>}
+    </div>
+  </div>
+  <Cover entry={e} w={300} h={200} />
+</li>

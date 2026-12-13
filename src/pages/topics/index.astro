@@ -1,0 +1,37 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import RightRail from '../../components/RightRail.astro';
+import { ENTRIES, countTags } from '../../lib/entries';
+import { TAG_GROUPS, LINES } from '../../data/taxonomy';
+
+const counts = countTags(ENTRIES);
+---
+<BaseLayout title="主題" description="27 個議題標籤，每個議題一頁，彙整該議題的動態、報告、論文與筆記。">
+  <div class="page two">
+    <div class="col" id="main">
+      <header class="page-head">
+        <h1>主題</h1>
+        <p>每個議題一頁，彙整動態、報告、論文與筆記。議題可以跨主題線，例如「AI 與就業法規」同時出現在各國政府與國際組織的條目。</p>
+      </header>
+      <section class="topic-group">
+        <h2>五條主題線</h2>
+        <ul class="topic-list">
+          {LINES.map((l) => (
+            <li class={l.id}><a href={`/?line=${l.id}`}><span><span class="kicker" style="display:inline;margin:0"><span class="line">●</span></span> {l.name}</span><span class="n">{ENTRIES.filter((e) => e.line === l.id).length}</span></a></li>
+          ))}
+        </ul>
+      </section>
+      {TAG_GROUPS.map((g) => (
+        <section class="topic-group">
+          <h2>{g.name}</h2>
+          <ul class="topic-list">
+            {g.tags.map((t) => { const n = counts.get(t.name) ?? 0; return (
+              <li><a href={`/topics/${t.slug}/`}><span class={n ? '' : 'zero'}>{t.name}</span><span class="n">{n}</span></a></li>
+            ); })}
+          </ul>
+        </section>
+      ))}
+    </div>
+    <RightRail />
+  </div>
+</BaseLayout>
