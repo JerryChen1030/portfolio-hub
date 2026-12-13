@@ -1,9 +1,9 @@
 ---
-title: "Portfolio Hub"
-date: 2026-09-06
-description: "個人閱讀筆記與作品集網站，Astro 靜態產出，無登入、無 CMS、無資料庫，執行時零 AI API。"
+title: "Jerry Chen｜Work & AI Notes"
+date: 2026-12-13
+description: "就是這個網站：勞動政策與 AI 的策展站。Astro 靜態產出，無登入、無資料庫，執行時不呼叫任何 AI API。"
 repoUrl: "https://github.com/JerryChen1030/portfolio-hub"
 featured: true
 ---
 
-用 Astro + TypeScript 打造的個人網站，收錄閱讀筆記、精選摘要與作品紀錄。全站在建置時產生純靜態檔案，可直接部署到 Cloudflare Pages 或 GitHub Pages，執行期不呼叫任何 AI API、不需登入或資料庫。
+用 Astro 打造的靜態網站。條目資料放在 repo 的 JSON 檔，建置時檢查分類與示例標示，產出純 HTML 與 CSS。

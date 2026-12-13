@@ -1,0 +1,45 @@
+---
+// 配圖：有正式圖片就用圖片並標出處；沒有就畫依主題色與來源名稱產生的示意圖。
+import type { Entry } from '../lib/entries';
+import { LINE_SHORT } from '../data/taxonomy';
+
+interface Props { entry: Entry; w: number; h: number; big?: boolean }
+const { entry, w, h, big = false } = Astro.props;
+
+function hash(s: string) { let x = 0; for (const c of s) x = (x * 31 + (c.codePointAt(0) ?? 0)) >>> 0; return x; }
+
+// 示例條目不放真實機構名稱，改用主題線簡稱。
+const label = entry.sample ? LINE_SHORT[entry.line] : (entry.source.split(/[、,（(]/)[0].trim().length <= 14 ? entry.source.split(/[、,（(]/)[0].trim() : LINE_SHORT[entry.line]);
+const k = hash(entry.title) % 3;
+const pat = `p${entry.id.replace(/[^a-z0-9]/gi, '')}${w}`;
+const fs = big ? h * 0.2 : Math.min(h * 0.26, (w * 0.86) / Math.max(label.length * 0.62, 1));
+---
+<span class={`cover ${entry.line}`} aria-hidden="true">
+  {entry.image ? (
+    <>
+      <img src={entry.image.src} alt="" loading="lazy" />
+      <span class="cap">{entry.image.credit}</span>
+    </>
+  ) : (
+    <>
+      <svg viewBox={`0 0 ${w} ${h}`} preserveAspectRatio="xMidYMid slice">
+        <defs><pattern id={pat} width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="currentColor" fill-opacity=".22" /></pattern></defs>
+        <rect width={w} height={h} fill={`url(#${pat})`} />
+        {k === 0 && (<>
+          <path d={`M0 0L${w} ${h}`} stroke="currentColor" stroke-opacity=".25" stroke-width={w / 7} />
+          <path d={`M${w * 0.35} 0L${w} ${h * 0.65}`} stroke="currentColor" stroke-opacity=".15" stroke-width={w / 12} />
+        </>)}
+        {k === 1 && (<>
+          <circle cx={w * 0.78} cy={h * 0.3} r={h * 0.42} fill="currentColor" fill-opacity=".22" />
+          <circle cx={w * 0.9} cy={h * 0.85} r={h * 0.25} fill="currentColor" fill-opacity=".14" />
+        </>)}
+        {k === 2 && (<>
+          <rect x={w * 0.55} y="0" width={w * 0.45} height={h} fill="currentColor" fill-opacity=".18" />
+          <rect x={w * 0.7} y={h * 0.2} width={w * 0.3} height={h * 0.6} fill="currentColor" fill-opacity=".16" />
+        </>)}
+        <text x={w * 0.07} y={h * 0.84} font-family="Noto Sans TC, sans-serif" font-weight="700" font-size={fs} fill="currentColor">{label}</text>
+      </svg>
+      {big && <span class="cap">配圖示意</span>}
+    </>
+  )}
+</span>

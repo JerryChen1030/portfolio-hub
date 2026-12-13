@@ -4,66 +4,72 @@
 
 ## Project Overview
 
-個人網站：閱讀筆記 × 作品集。Astro 5 + TypeScript，`output: 'static'`，建置時全部產成靜態檔案。**永續硬規則：執行時零 AI API；無登入／CMS／資料庫。** 內容一律是 repo 內的 Markdown 檔，透過 Astro Content Collections 做 schema 驗證。
+**Jerry Chen｜Work & AI Notes**：勞動政策、國際組織動向與 AI 對工作的影響的策展網站。Astro 5 + TypeScript，`output: 'static'`，建置時全部產成靜態檔案。**永續硬規則：執行時零 AI API；無登入／CMS／資料庫。**
+
+這是公開 repo：
+- 示例資料的標題一律以「（示例）」開頭、`sample: true`、不得連到真實網址，來源寫「示例來源」，不冒用真實機構名稱；建置時會檢查。
+- 不放完整譯文：報告只放摘要、為什麼重要與原文連結。
+- 不放個資、內部判讀或未公開資料。
 
 ## Directory Structure
 
 ```
-portfolio-hub/
-├── astro.config.mjs        # site 網址（部署前需改成正式網域）、output: 'static'
-├── tsconfig.json           # extends astro/tsconfigs/strict
-├── src/
-│   ├── site.config.ts      # 站名／tagline／topics／導覽列，唯一改站名的地方
-│   ├── content/
-│   │   ├── config.ts       # 三個 collection 的 zod schema：reading / digest / project
-│   │   ├── reading/*.md
-│   │   ├── digest/*.md
-│   │   └── project/*.md
-│   ├── layouts/
-│   │   └── BaseLayout.astro   # 共用 <head>／導覽／footer／RSS meta link
-│   ├── components/
-│   │   ├── Hero.astro         # 首頁 Hero，雙 CTA 寫死指向 /work、/reading
-│   │   ├── PostCard.astro     # reading／digest 列表用的卡片
-│   │   └── ProjectCard.astro  # project 列表用的卡片
-│   └── pages/
-│       ├── index.astro        # 首頁：Hero＋精選作品(≤3)＋最近更新(6–9)＋關於摘要
-│       ├── about.astro
-│       ├── reading/{index,[slug]}.astro
-│       ├── notes/{index,[slug]}.astro   # 路由是 /notes，但讀的是 digest collection
-│       ├── work/{index,[slug]}.astro    # 路由是 /work，讀的是 project collection
-│       └── rss.xml.js         # RSS：reading + digest，依 date 排序，排除 private
-└── README.md                # 含 Cloudflare Pages / GitHub Pages 部署步驟
+src/
+├── site.config.ts          # 站名、說明、導覽列（8 個分頁）
+├── data/
+│   ├── taxonomy.ts         # 5 條主題線、27 個議題標籤（含網址 slug）、地區、文件類型、條目種類
+│   ├── entries.json        # 所有條目（動態、報告、論文、影片、工具、筆記）
+│   └── edition.json        # 本週主編短評、本週重點（picks）、右欄本週推薦
+├── lib/entries.ts          # 讀取與建置時檢查 entries.json；日期格式、連結規則
+├── content/
+│   ├── note/*.md           # 站主長篇筆記，對應 entries.json 裡 note_slug 相同的條目
+│   └── project/*.md        # 作品，顯示在「關於」頁
+├── styles/global.css       # 定稿設計（大字版、午夜藍黑漸層、Cyberpunk 收斂版主題色）
+├── layouts/
+│   ├── BaseLayout.astro    # 報頭、導覽、亮暗切換、示例提示列、頁尾
+│   └── ListPage.astro      # 分頁共用：頁首＋左欄篩選＋清單＋右欄探索
+├── components/
+│   ├── FilterRail.astro    # 左欄篩選（主題線、議題、地區、文件類型）
+│   ├── FeedList.astro      # 依日期分組清單＋瀏覽器端組合篩選（網址參數 ?line=&tag=&region=&dt=）
+│   ├── FeedItem.astro      # 單則條目：摘要、為什麼重要、評、出處、看原文、配圖
+│   ├── Cover.astro         # 配圖；沒有圖片時畫主題色示意圖
+│   ├── Kicker.astro        # 主題線＋議題標籤
+│   └── RightRail.astro     # 右欄：本週推薦、熱門議題、影片、工具、報告新到、訂閱
+└── pages/
+    ├── index.astro         # 動態（首頁）：主編短評、本週重點、每日動態
+    ├── reports/ papers/ videos/ tools/ notes/   # 各分頁
+    ├── notes/[slug].astro  # 筆記全文
+    ├── topics/index.astro  # 27 個議題總覽
+    ├── topics/[slug].astro # 單一議題頁
+    ├── about.astro         # 網站說明、內容來源、配圖原則、作品
+    └── rss.xml.js          # RSS（全部條目）
 ```
 
 ## Data Model
 
-三個 collection 定義在 `src/content/config.ts`：
+`src/data/entries.json` 每則條目欄位：
 
-| Collection | 對應路由 | 關鍵欄位 |
+| 欄位 | 必填 | 說明 |
 |---|---|---|
-| `reading` | `/reading` | `title`, `date`, `author?`, `sourceUrl?`, `description?`, `cover?`, `private` |
-| `digest` | `/notes` | `title`, `date`, `person`, `sourceUrl`, `sourceType`(enum), `description?`, `readingMinutes?`, `cover?`, `private` |
-| `project` | `/work` | `title`, `date`, `description`, `url?`, `repoUrl?`, `cover?`, `featured`, `private` |
+| `id` | 是 | 唯一 |
+| `kind` | 是 | `news`、`report`、`paper`、`video`、`tool`、`note`，決定出現在哪個分頁；動態頁收前四種 |
+| `line` | 是 | `tw`、`gov`、`intl`、`aiwork`、`aitech` |
+| `tags` | 是 | 議題標籤（可多個），必須是 taxonomy.ts 裡的名稱 |
+| `region` | 否 | 只有 `line: gov` 能填 |
+| `doc_type` | 是 | 法規、政策計畫、統計數據、研究報告、新聞、論文、筆記、影片、工具 |
+| `date` | 是 | `YYYY-MM-DD`、`YYYY-MM` 或 `YYYY` |
+| `title`、`source` | 是 | |
+| `summary`、`why`、`judge` | 否 | 摘要、為什麼重要、站主判斷（「評」印記） |
+| `url` | 否 | 原文，必須 https |
+| `original_title`、`note`、`note_slug`、`image`、`sample` | 否 | |
 
-`private` 全部預設 `false`；三個 collection 的 index 頁、首頁「最近更新」、首頁「精選作品」、`rss.xml.js` 都用 `getCollection(name, ({ data }) => !data.private)` 過濾。**注意：`private: true` 只是不進列表／RSS，個別頁面（`[slug].astro`）仍會建置成靜態頁、網址仍可直接存取** —— 這是純靜態站在沒有登入機制下能做到的極限，不要拿來放真正敏感的內容。
-
-`digest` 正文（Markdown body，不是 frontmatter）固定順序：**原文連結 → Takeaway → 我的 3 句摘要**，見 `src/content/digest/roger-on-taste.md` 範例。
+分類值打錯、示例沒標示、示例連到真實網址、region 用在非 gov 條目，`astro build` 都會失敗（見 `src/lib/entries.ts`）。
 
 ## Common Tasks
 
-### 新增一篇閱讀筆記 / 筆記 / 作品
-直接在對應的 `src/content/{reading,digest,project}/` 底下新增一個 `.md` 檔，frontmatter 依 `src/content/config.ts` 的 schema 填。不用改任何程式碼，Astro 會自動產生列表項目與 `[slug]` 頁。
-
-### 改站名／tagline／topics／導覽列
-只改 `src/site.config.ts`，其他檔案都是讀這個檔案的值。
-
-### 新增一個 collection
-1. 在 `src/content/config.ts` 用 `defineCollection` 加 schema，並加進 `export const collections`。
-2. 在 `src/content/<name>/` 放至少一篇範例 `.md`。
-3. 依需要在 `src/pages/` 底下加對應的 `index.astro` / `[slug].astro`（可以照抄 `reading` 的兩個檔案改欄位）。
-
-### 部署前必做
-把 `astro.config.mjs` 的 `site: 'https://example.com'` 換成正式網址，否則 RSS 裡的絕對連結會是假的。
+- 新增條目：在 `entries.json` 加一筆；要寫長篇筆記，另在 `src/content/note/` 加 `.md` 並在條目填 `note_slug`。
+- 換本週短評與重點：改 `edition.json`。
+- 改分類：只改 `taxonomy.ts`。
 
 ## Verification
 
@@ -72,4 +78,4 @@ npm install
 npm run build   # 產出 dist/，這是唯一的驗收標準
 ```
 
-沒有測試框架、沒有 lint 設定——這是刻意的：站點內容全部是 Markdown＋少量 Astro 元件，`astro build` 本身的型別檢查（TypeScript strict + zod schema 驗證）就是主要的正確性防線。
+沒有測試框架、沒有 lint 設定：`astro build` 的型別檢查與 `entries.ts` 的建置時檢查就是主要的正確性防線。

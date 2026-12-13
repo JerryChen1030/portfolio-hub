@@ -1,21 +1,5 @@
 ---
-import { getCollection } from 'astro:content';
-import BaseLayout from '../../layouts/BaseLayout.astro';
-import PostCard from '../../components/PostCard.astro';
-
-const entries = (await getCollection('digest', ({ data }) => !data.private)).sort(
-  (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
-);
+import ListPage from '../../layouts/ListPage.astro';
+import { ofKind } from '../../lib/entries';
 ---
-
-<BaseLayout title="筆記" description="精選摘要與筆記列表">
-  <h1>筆記</h1>
-  {entries.map((entry) => (
-    <PostCard
-      href={`/notes/${entry.slug}`}
-      title={entry.data.title}
-      date={entry.data.date}
-      description={entry.data.description}
-    />
-  ))}
-</BaseLayout>
+<ListPage title="筆記" intro="站主的筆記與分析：把動態與報告串起來，寫成可以回頭查的整理。" entries={ofKind('note')} />

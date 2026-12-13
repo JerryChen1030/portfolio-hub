@@ -1,0 +1,99 @@
+import raw from '../data/entries.json';
+import edition from '../data/edition.json';
+import { LINES, ALL_TAGS, REGIONS, ALL_DOC_TYPES, KINDS, type Kind, type LineId } from '../data/taxonomy';
+
+export interface Entry {
+  id: string;
+  kind: Kind;
+  line: LineId;
+  tags: string[];
+  region?: string;
+  doc_type: string;
+  date: string; // YYYY-MM-DD、YYYY-MM 或 YYYY
+  title: string;
+  original_title?: string;
+  summary?: string;
+  why?: string;
+  judge?: string;
+  source: string;
+  url?: string;
+  note?: string;
+  note_slug?: string;
+  image?: { src: string; alt: string; credit: string };
+  sample?: boolean;
+}
+
+const lineIds = new Set(LINES.map((l) => l.id));
+const tagNames = new Set(ALL_TAGS.map((t) => t.name));
+const regions = new Set<string>(REGIONS);
+const docTypes = new Set<string>(ALL_DOC_TYPES);
+const kinds = new Set<string>(KINDS);
+
+// 建置時檢查：分類值打錯、示例沒標示、缺必要欄位，一律讓建置失敗。
+function check(e: Entry): Entry {
+  const bad = (msg: string) => { throw new Error(`entries.json ${e.id}: ${msg}`); };
+  if (!e.id || !e.title || !e.source || !e.date) bad('缺少 id、title、source 或 date');
+  if (!kinds.has(e.kind)) bad(`kind 不在清單：${e.kind}`);
+  if (!lineIds.has(e.line)) bad(`line 不在清單：${e.line}`);
+  if (!docTypes.has(e.doc_type)) bad(`doc_type 不在清單：${e.doc_type}`);
+  for (const t of e.tags) if (!tagNames.has(t)) bad(`議題標籤不在清單：${t}`);
+  if (e.region && !regions.has(e.region)) bad(`region 不在清單：${e.region}`);
+  if (e.region && e.line !== 'gov') bad('region 只用於 gov');
+  if (!/^\d{4}(-\d{2}(-\d{2})?)?$/.test(e.date)) bad(`date 格式錯誤：${e.date}`);
+  if (e.url && !/^https:\/\//.test(e.url)) bad('url 必須是 https');
+  // 公開 repo：示例資料必須在標題標明，避免被當成真實公告。
+  if (e.sample && !e.title.startsWith('（示例）')) bad('示例資料標題必須以「（示例）」開頭');
+  if (e.sample && e.url) bad('示例資料不得連到真實網址');
+  return e;
+}
+
+const ids = new Set<string>();
+export const ENTRIES: Entry[] = (raw as Entry[]).map((e) => {
+  if (ids.has(e.id)) throw new Error(`entries.json 重複 id：${e.id}`);
+  ids.add(e.id);
+  return check(e);
+}).sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
+
+export const EDITION = edition as {
+  date: string; sample: boolean; headline: string; more: string; picks: string[]; recommended: string[];
+};
+
+export const byId = (id: string) => {
+  const e = ENTRIES.find((x) => x.id === id);
+  if (!e) throw new Error(`edition.json 指到不存在的條目：${id}`);
+  return e;
+};
+
+export const ofKind = (...k: Kind[]) => ENTRIES.filter((e) => k.includes(e.kind));
+
+// 動態頁收新聞、報告、論文、筆記；影片與工具只在自己的分頁與右欄。
+export const FEED_KINDS: Kind[] = ['news', 'report', 'paper', 'note'];
+
+const WD = ['日', '一', '二', '三', '四', '五', '六'];
+export function dayLabel(date: string): string {
+  const p = date.split('-').map(Number);
+  if (p.length === 3) {
+    const wd = new Date(Date.UTC(p[0], p[1] - 1, p[2])).getUTCDay();
+    return `${p[1]} 月 ${p[2]} 日（${WD[wd]}）`;
+  }
+  if (p.length === 2) return `${p[0]} 年 ${p[1]} 月`;
+  return `${p[0]} 年`;
+}
+export function shortDate(date: string): string {
+  const p = date.split('-').map(Number);
+  if (p.length === 3) return `${p[1]} 月 ${p[2]} 日`;
+  if (p.length === 2) return `${p[0]} 年 ${p[1]} 月`;
+  return `${p[0]} 年`;
+}
+
+export function entryHref(e: Entry): string {
+  if (e.note_slug) return `/notes/${e.note_slug}/`;
+  if (e.url) return e.url;
+  return `/#${e.id}`;
+}
+
+export function countTags(list: Entry[]): Map<string, number> {
+  const m = new Map<string, number>();
+  for (const e of list) for (const t of e.tags) m.set(t, (m.get(t) ?? 0) + 1);
+  return m;
+}

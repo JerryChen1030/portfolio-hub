@@ -1,15 +1,50 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+import { LINES } from '../data/taxonomy';
 import { siteConfig } from '../site.config';
----
 
-<BaseLayout title="關於" description="關於我">
-  <h1>關於</h1>
-  <p>
-    我是{siteConfig.name}，這裡記錄我讀到的好內容、對它們的簡短想法，以及正在做的作品。
-  </p>
-  <p>關注的主題：</p>
-  <ul>
-    {siteConfig.topics.map((topic) => <li>{topic}</li>)}
-  </ul>
+const works = (await getCollection('project', ({ data }) => !data.private)).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+---
+<BaseLayout title="關於" description={`關於 ${siteConfig.title}：網站說明、內容來源與授權。`}>
+  <div class="page two">
+    <div class="col prose" id="main">
+      <header class="page-head">
+        <h1>關於本站</h1>
+        <p>{siteConfig.title} 追蹤勞動政策、國際組織動向，以及 AI 對工作的影響。每則條目用三層寫：摘要說發生了什麼，「為什麼重要」說影響，「評」是站主自己的看法。</p>
+      </header>
+
+      <h2>五條主題線</h2>
+      <ul>
+        {LINES.map((l) => <li><b>{l.name}</b>：{l.desc}</li>)}
+      </ul>
+      <p>主題線之下有 27 個議題標籤，每個標籤都有自己的<a href="/topics/">主題頁</a>。</p>
+
+      <h2>內容從哪裡來</h2>
+      <ul>
+        <li>每日動態：各國政府、國際組織與研究機構的公開發布，每則都附原文連結。</li>
+        <li>報告精讀：只放摘要、重點與原文連結，不放完整譯文；全文請看原發布機關的版本。</li>
+        <li>論文、影片、工具：站主挑選的公開資源。</li>
+        <li>筆記：站主自己的整理與分析。</li>
+      </ul>
+      <p>站上的摘要與評論是站主的整理，不代表任何機關的立場；引用數字前請以原文為準。</p>
+
+      <h2>配圖</h2>
+      <p>統計類條目用資料圖表；本週重點用編輯插圖；一般動態用開放授權的分享圖並標出處。都沒有的時候，用依主題線顏色產生的示意圖。</p>
+
+      <h2>作品</h2>
+      <ul class="works">
+        {works.map((w) => (
+          <li>
+            <span class="title">{w.data.title}</span>
+            <p>{w.data.description}</p>
+            <p>{w.data.url && <a href={w.data.url}>網站</a>}{w.data.url && w.data.repoUrl && '　'}{w.data.repoUrl && <a href={w.data.repoUrl}>原始碼</a>}</p>
+          </li>
+        ))}
+      </ul>
+
+      <h2>訂閱</h2>
+      <p>可以用 <a href="/rss.xml">RSS</a> 訂閱全站更新。</p>
+    </div>
+  </div>
 </BaseLayout>

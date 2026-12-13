@@ -1,0 +1,53 @@
+---
+// 右欄：探索。本站沒有瀏覽統計，所以「本週推薦」由站主挑選（edition.json 的 recommended）。
+import { ENTRIES, EDITION, byId, ofKind, entryHref, countTags, FEED_KINDS } from '../lib/entries';
+import { TAG_SLUG, ALL_TAGS } from '../data/taxonomy';
+import Cover from './Cover.astro';
+
+const recommended = EDITION.recommended.map(byId);
+const hot = [...countTags(ENTRIES.filter((e) => FEED_KINDS.includes(e.kind))).entries()].sort((a, b) => b[1] - a[1]).slice(0, 8);
+const videos = ofKind('video').slice(0, 2);
+const tools = ofKind('tool').slice(0, 2);
+const reports = ofKind('report').slice(0, 3);
+---
+<aside class="rrail" aria-label="探索">
+  <div class="rail-sec">
+    <h2 class="rail-h">本週推薦</h2>
+    <ol class="rlist num">
+      {recommended.map((e) => <li><a href={entryHref(e)}>{e.title}</a></li>)}
+    </ol>
+  </div>
+  <div class="rail-sec">
+    <h2 class="rail-h">熱門議題</h2>
+    <p class="rail-note">每個議題都有自己的主題頁。</p>
+    <div class="chips">
+      {hot.map(([t, n]) => <a class="chip" href={`/topics/${TAG_SLUG[t]}/`}># {t}<span class="n">{n}</span></a>)}
+    </div>
+    <a class="more-link" href="/topics/">看全部 {ALL_TAGS.length} 個主題</a>
+  </div>
+  {videos.length > 0 && (
+    <div class="rail-sec">
+      <h2 class="rail-h">影片精選</h2>
+      {videos.map((v) => <a class="media" href={entryHref(v)}><Cover entry={v} w={320} h={200} /><span>{v.title}<small>{v.note}</small></span></a>)}
+      <a class="more-link" href="/videos/">更多影片</a>
+    </div>
+  )}
+  {tools.length > 0 && (
+    <div class="rail-sec">
+      <h2 class="rail-h">工具精選</h2>
+      {tools.map((v) => <a class="media" href={entryHref(v)}><Cover entry={v} w={320} h={200} /><span>{v.title}<small>{v.note}</small></span></a>)}
+      <a class="more-link" href="/tools/">更多工具</a>
+    </div>
+  )}
+  <div class="rail-sec">
+    <h2 class="rail-h">報告精讀新到</h2>
+    <ul class="rlist">
+      {reports.map((e) => <li><a href={entryHref(e)}>{e.title}</a></li>)}
+    </ul>
+    <a class="more-link" href="/reports/">更多報告精讀</a>
+  </div>
+  <div class="rail-sec">
+    <h2 class="rail-h">訂閱</h2>
+    <a class="rss" href="/rss.xml">用 RSS 訂閱每日動態</a>
+  </div>
+</aside>

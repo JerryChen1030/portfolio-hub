@@ -1,0 +1,109 @@
+---
+// 依日期分組的條目清單；與 FilterRail 同頁時，由下方的程式做組合篩選。
+import type { Entry } from '../lib/entries';
+import { dayLabel } from '../lib/entries';
+import FeedItem from './FeedItem.astro';
+
+interface Props { entries: Entry[]; filterable?: boolean }
+const { entries, filterable = true } = Astro.props;
+const days: { date: string; items: Entry[] }[] = [];
+for (const e of entries) {
+  const last = days[days.length - 1];
+  if (last && last.date === e.date) last.items.push(e); else days.push({ date: e.date, items: [e] });
+}
+---
+{filterable && <div class="active" id="active" aria-live="polite"><span>共 {entries.length} 則</span></div>}
+<div class="feed" id="feed">
+  {days.map((d) => (
+    <section class="day-group" data-day={d.date}>
+      <h3 class="day">{dayLabel(d.date)}<small><span class="day-n">{d.items.length}</span> 則</small></h3>
+      <ol>{d.items.map((e) => <FeedItem entry={e} />)}</ol>
+    </section>
+  ))}
+  <p class="empty" id="emptyMsg" hidden>這個組合目前沒有條目，試著清除一個篩選。</p>
+  {entries.length === 0 && <p class="empty">這裡還沒有條目。</p>}
+</div>
+
+<script>
+  type K = 'line' | 'tag' | 'region' | 'dt';
+  const S: Record<K, string | null> = { line: null, tag: null, region: null, dt: null };
+  const LABELS: Record<string, string> = {};
+  const rail = document.getElementById('lrail');
+  const feed = document.getElementById('feed');
+  const active = document.getElementById('active');
+  if (rail && feed && active) {
+    rail.querySelectorAll<HTMLButtonElement>('.opt[data-k="line"]').forEach((b) => {
+      LABELS[b.dataset.v!] = b.childNodes[1]?.textContent?.trim() ?? b.dataset.v!;
+    });
+    const items = Array.from(feed.querySelectorAll<HTMLElement>('.item'));
+    const match = (el: HTMLElement, s: typeof S) =>
+      (!s.line || el.dataset.line === s.line) &&
+      (!s.tag || (el.dataset.tags ?? '').split('|').includes(s.tag)) &&
+      (!s.region || el.dataset.region === s.region) &&
+      (!s.dt || el.dataset.dt === s.dt);
+    const countWith = (k: K, v: string | null) => items.filter((el) => match(el, { ...S, [k]: v })).length;
+
+    const readUrl = () => {
+      const q = new URLSearchParams(location.search);
+      (['line', 'tag', 'region', 'dt'] as K[]).forEach((k) => { S[k] = q.get(k); });
+      if (S.line === 'all') S.line = null;
+    };
+    const writeUrl = () => {
+      const q = new URLSearchParams();
+      (['line', 'tag', 'region', 'dt'] as K[]).forEach((k) => { if (S[k]) q.set(k, S[k]!); });
+      const qs = q.toString();
+      history.replaceState(null, '', location.pathname + (qs ? '?' + qs : '') + location.hash);
+    };
+
+    const update = (animate: boolean) => {
+      if (S.line && S.line !== 'gov') S.region = null;
+      let shown = 0;
+      items.forEach((el) => { const ok = match(el, S); el.hidden = !ok; if (ok) shown++; });
+      feed.querySelectorAll<HTMLElement>('.day-group').forEach((g) => {
+        const n = g.querySelectorAll('.item:not([hidden])').length;
+        g.hidden = n === 0;
+        const nEl = g.querySelector('.day-n'); if (nEl) nEl.textContent = String(n);
+      });
+      document.getElementById('emptyMsg')!.hidden = shown !== 0 || items.length === 0;
+      rail.querySelectorAll<HTMLButtonElement>('button[data-k]').forEach((b) => {
+        const k = b.dataset.k as K, v = b.dataset.v!;
+        const isAll = k === 'line' && v === 'all';
+        const on = isAll ? !S.line : S[k] === v;
+        const c = countWith(k, isAll ? null : v);
+        b.setAttribute('aria-pressed', String(on));
+        const nEl = b.querySelector('.n'); if (nEl) nEl.textContent = String(c);
+        const regionOff = k === 'region' && !!S.line && S.line !== 'gov';
+        b.disabled = !on && (c === 0 || regionOff);
+        if (on && k === 'tag') { const d = b.closest('details'); if (d) d.open = true; }
+      });
+      const parts: string[] = [];
+      if (S.line) parts.push(LABELS[S.line] ?? S.line);
+      if (S.tag) parts.push('# ' + S.tag);
+      if (S.region) parts.push(S.region);
+      if (S.dt) parts.push(S.dt);
+      active.replaceChildren();
+      const total = document.createElement('span'); total.textContent = `共 ${shown} 則`; active.append(total);
+      parts.forEach((p) => { const s = document.createElement('span'); s.className = 'af'; s.textContent = p; active.append(s); });
+      if (parts.length) {
+        const c = document.createElement('button'); c.type = 'button'; c.textContent = '清除篩選';
+        c.addEventListener('click', () => { S.line = S.tag = S.region = S.dt = null; writeUrl(); update(true); });
+        active.append(c);
+      }
+      if (animate) { feed.classList.remove('fading'); void feed.offsetWidth; feed.classList.add('fading'); }
+    };
+
+    rail.addEventListener('click', (ev) => {
+      const b = (ev.target as HTMLElement).closest<HTMLButtonElement>('button[data-k]');
+      if (!b || b.disabled) return;
+      const k = b.dataset.k as K, v = b.dataset.v!;
+      if (k === 'line') S.line = v === 'all' ? null : v; else S[k] = S[k] === v ? null : v;
+      writeUrl(); update(true);
+    });
+    const toggle = document.getElementById('filterToggle');
+    toggle?.addEventListener('click', () => {
+      const open = rail.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', String(open));
+    });
+    readUrl(); update(false);
+  }
+</script>

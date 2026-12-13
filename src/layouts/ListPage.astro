@@ -1,0 +1,25 @@
+---
+// 報告精讀、論文、影片、工具、筆記、單一主題頁共用：頁首說明＋左欄篩選＋依日期分組清單＋右欄探索。
+import BaseLayout from './BaseLayout.astro';
+import FilterRail from '../components/FilterRail.astro';
+import FeedList from '../components/FeedList.astro';
+import RightRail from '../components/RightRail.astro';
+import type { Entry } from '../lib/entries';
+
+interface Props { title: string; intro: string; entries: Entry[] }
+const { title, intro, entries } = Astro.props;
+---
+<BaseLayout title={title} description={intro}>
+  <div class="page">
+    <FilterRail entries={entries} />
+    <div class="col" id="main">
+      <header class="page-head">
+        <h1>{title}</h1>
+        <p>{intro}</p>
+      </header>
+      <slot />
+      <FeedList entries={entries} />
+    </div>
+    <RightRail />
+  </div>
+</BaseLayout>

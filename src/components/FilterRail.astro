@@ -1,0 +1,60 @@
+---
+// 左欄：所有篩選集中在這裡。數字是建置時的初始值，瀏覽器端的篩選程式會依目前組合重算。
+import type { Entry } from '../lib/entries';
+import { LINES, TAG_GROUPS, REGIONS, ALL_DOC_TYPES } from '../data/taxonomy';
+
+interface Props { entries: Entry[] }
+const { entries } = Astro.props;
+const n = (f: (e: Entry) => boolean) => entries.filter(f).length;
+const dts = ALL_DOC_TYPES.filter((t) => entries.some((e) => e.doc_type === t));
+const showRegion = entries.some((e) => e.region);
+---
+<aside class="lrail" id="lrail" aria-label="篩選">
+  <button type="button" class="filter-toggle" id="filterToggle" aria-expanded="false" aria-controls="lrailInner">篩選條件</button>
+  <div class="lrail-inner" id="lrailInner">
+    <div class="rail-sec">
+      <h2 class="rail-h">主題線</h2>
+      <div>
+        <button type="button" class="opt" data-k="line" data-v="all" aria-pressed="true"><span class="dot"></span>全部<span class="n">{entries.length}</span></button>
+        {LINES.map((l) => { const c = n((e) => e.line === l.id); return (
+          <button type="button" class={`opt ${l.id}`} data-k="line" data-v={l.id} aria-pressed="false" disabled={c === 0}><span class="dot"></span>{l.name}<span class="n">{c}</span></button>
+        ); })}
+      </div>
+    </div>
+    <div class="rail-sec">
+      <h2 class="rail-h">議題標籤</h2>
+      <p class="rail-note">點一個標籤，只看這個議題。</p>
+      {TAG_GROUPS.map((g, gi) => (
+        <details class="tag-group" open={gi === 0}>
+          <summary>{g.name}（{g.tags.length}）</summary>
+          <div class="chips">
+            {g.tags.map((t) => { const c = n((e) => e.tags.includes(t.name)); return (
+              <button type="button" class="chip" data-k="tag" data-v={t.name} aria-pressed="false" disabled={c === 0}>{t.name}<span class="n">{c}</span></button>
+            ); })}
+          </div>
+        </details>
+      ))}
+    </div>
+    {showRegion && (
+      <div class="rail-sec">
+        <h2 class="rail-h">地區</h2>
+        <p class="rail-note">適用「各國政府政策與法規」。</p>
+        <div class="chips">
+          {REGIONS.map((r) => { const c = n((e) => e.region === r); return (
+            <button type="button" class="chip" data-k="region" data-v={r} aria-pressed="false" disabled={c === 0}>{r}<span class="n">{c}</span></button>
+          ); })}
+        </div>
+      </div>
+    )}
+    {dts.length > 1 && (
+      <div class="rail-sec">
+        <h2 class="rail-h">文件類型</h2>
+        <div class="chips">
+          {dts.map((t) => (
+            <button type="button" class="chip" data-k="dt" data-v={t} aria-pressed="false">{t}<span class="n">{n((e) => e.doc_type === t)}</span></button>
+          ))}
+        </div>
+      </div>
+    )}
+  </div>
+</aside>
