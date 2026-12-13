@@ -1,5 +1,6 @@
 import raw from '../data/entries.json';
 import museFeed from '../data/feed-muse.json';
+import researchFeed from '../data/feed-research.json';
 import edition from '../data/edition.json';
 import { LINES, ALL_TAGS, REGIONS, ALL_DOC_TYPES, KINDS, type Kind, type LineId } from '../data/taxonomy';
 
@@ -51,7 +52,7 @@ function check(e: Entry): Entry {
 // 手寫條目（entries.json）加上 Muse 看板公開匯出（feed-muse.json，由 tools/import_hub_export.py 產生）。
 // 同一個原文網址出現兩次時，留有摘要的那筆；都有摘要就留 Muse 那筆（資料較新）。
 const ids = new Set<string>();
-const all = [...(museFeed as Entry[]), ...(raw as Entry[])].map((e) => {
+const all = [...(museFeed as Entry[]), ...(researchFeed as Entry[]), ...(raw as Entry[])].map((e) => {
   if (ids.has(e.id)) throw new Error(`重複 id：${e.id}`);
   ids.add(e.id);
   return check(e);
@@ -79,8 +80,8 @@ export const byId = (id: string) => {
 
 export const ofKind = (...k: Kind[]) => ENTRIES.filter((e) => k.includes(e.kind));
 
-// 動態頁收新聞、報告、論文、筆記；影片與工具只在自己的分頁與右欄。
-export const FEED_KINDS: Kind[] = ['news', 'report', 'paper', 'note'];
+// 動態頁收新聞、報告、筆記；論文（數量大）、影片、工具只在自己的分頁、主題頁與右欄。
+export const FEED_KINDS: Kind[] = ['news', 'report', 'note'];
 
 const WD = ['日', '一', '二', '三', '四', '五', '六'];
 export function dayLabel(date: string): string {

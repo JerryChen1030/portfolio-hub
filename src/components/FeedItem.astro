@@ -7,9 +7,11 @@ import Cover from './Cover.astro';
 interface Props { entry: Entry }
 const { entry: e } = Astro.props;
 const href = entryHref(e);
-const external = /^https:/.test(href);
+const external = /^https?:/.test(href);
+// 論文與工具數量大、沒有正式配圖，不畫示意圖以減輕頁面。
+const showCover = e.kind !== 'paper' && e.kind !== 'tool';
 ---
-<li class={`item ${e.line}`} id={e.id}
+<li class={`item ${e.line}${showCover ? '' : ' nocover'}`} id={e.id}
   data-line={e.line} data-tags={e.tags.join('|')} data-region={e.region ?? ''} data-dt={e.doc_type} data-day={e.date}>
   <div>
     <Kicker entry={e} linkTags />
@@ -27,5 +29,5 @@ const external = /^https:/.test(href);
       {e.note_slug && <a href={`/notes/${e.note_slug}/`}>讀全文</a>}
     </div>
   </div>
-  <Cover entry={e} w={300} h={200} />
+  {showCover && <Cover entry={e} w={300} h={200} />}
 </li>
