@@ -42,7 +42,7 @@ const isCurrent = (href: string) => (href === '/' ? path === '/' : path.startsWi
           <button class="theme-btn" id="themeBtn" type="button">切換淺色</button>
         </div>
       </header>
-      {hasSample && <p class="sample-bar">網站建置中：標示「（示例）」的條目、短評與配圖都是示意，不是真實消息；「報告精讀」的原文連結為真實來源。</p>}
+      {hasSample && <p class="sample-bar">每則動態與報告整理自公開來源，並附原文連結，引用前請以原文為準。標示「（示例）」的短評與條目、以及配圖，都是版面示意。</p>}
       <slot />
       <footer class="site">
         {siteConfig.title}　<a href="/rss.xml">RSS 訂閱</a>　<a href="/about/">關於本站與內容來源</a>
