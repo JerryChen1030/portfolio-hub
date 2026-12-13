@@ -1,4 +1,5 @@
 import raw from '../data/entries.json';
+import museFeed from '../data/feed-muse.json';
 import edition from '../data/edition.json';
 import { LINES, ALL_TAGS, REGIONS, ALL_DOC_TYPES, KINDS, type Kind, type LineId } from '../data/taxonomy';
 
@@ -39,20 +40,32 @@ function check(e: Entry): Entry {
   for (const t of e.tags) if (!tagNames.has(t)) bad(`議題標籤不在清單：${t}`);
   if (e.region && !regions.has(e.region)) bad(`region 不在清單：${e.region}`);
   if (e.region && e.line !== 'gov') bad('region 只用於 gov');
-  if (!/^\d{4}(-\d{2}(-\d{2})?)?$/.test(e.date)) bad(`date 格式錯誤：${e.date}`);
-  if (e.url && !/^https:\/\//.test(e.url)) bad('url 必須是 https');
+  if (!/^\d{4}(-(0[1-9]|1[0-2])(-(0[1-9]|[12]\d|3[01]))?)?$/.test(e.date)) bad(`date 格式錯誤：${e.date}`);
+  if (e.url && !/^https?:\/\//.test(e.url)) bad('url 必須是 http 或 https');
   // 公開 repo：示例資料必須在標題標明，避免被當成真實公告。
   if (e.sample && !e.title.startsWith('（示例）')) bad('示例資料標題必須以「（示例）」開頭');
   if (e.sample && e.url) bad('示例資料不得連到真實網址');
   return e;
 }
 
+// 手寫條目（entries.json）加上 Muse 看板公開匯出（feed-muse.json，由 tools/import_hub_export.py 產生）。
+// 同一個原文網址出現兩次時，留有摘要的那筆；都有摘要就留 Muse 那筆（資料較新）。
 const ids = new Set<string>();
-export const ENTRIES: Entry[] = (raw as Entry[]).map((e) => {
-  if (ids.has(e.id)) throw new Error(`entries.json 重複 id：${e.id}`);
+const all = [...(museFeed as Entry[]), ...(raw as Entry[])].map((e) => {
+  if (ids.has(e.id)) throw new Error(`重複 id：${e.id}`);
   ids.add(e.id);
   return check(e);
-}).sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
+});
+const byUrl = new Map<string, Entry>();
+const merged: Entry[] = [];
+for (const e of all) {
+  if (!e.url) { merged.push(e); continue; }
+  const key = e.url.replace(/^https?:\/\//, '').replace(/\/$/, '');
+  const prev = byUrl.get(key);
+  if (!prev) { byUrl.set(key, e); merged.push(e); continue; }
+  if (!prev.summary && e.summary) { merged[merged.indexOf(prev)] = e; byUrl.set(key, e); }
+}
+export const ENTRIES: Entry[] = merged.sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
 
 export const EDITION = edition as {
   date: string; sample: boolean; headline: string; more: string; picks: string[]; recommended: string[];
