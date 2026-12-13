@@ -13,6 +13,10 @@ const ed = EDITION.date;
 const weekStart = (() => { const d = new Date(ed + 'T00:00:00Z'); d.setUTCDate(d.getUTCDate() - 6); return d.toISOString().slice(0, 10); })();
 const todayN = feed.filter((e) => e.date === ed).length;
 const weekN = feed.filter((e) => e.date.length === 10 && e.date >= weekStart && e.date <= ed).length;
+// 首頁精選：最新論文 5 篇、星數最高的工具 5 個（每日動態仍只放勞動政策新聞）。
+const latestPapers = ofKind('paper').slice(0, 5);
+const stars = (n?: string) => Number((n ?? '').match(/★([\d,]+)/)?.[1]?.replace(/,/g, '') ?? 0);
+const topTools = [...ofKind('tool')].sort((a, b) => stars(b.note) - stars(a.note)).slice(0, 5);
 ---
 <BaseLayout>
   <div class="page">
@@ -47,6 +51,23 @@ const weekN = feed.filter((e) => e.date.length === 10 && e.date >= weekStart && 
           </div>
         </a>
       ))}
+
+      <div class="picks2">
+        <section>
+          <div class="sec"><h2>最新論文</h2><p>AI 技術論文，附一句話簡介。</p></div>
+          <ul class="mini">
+            {latestPapers.map((e) => <li><a href={entryHref(e)} rel="noopener"><span class="title">{e.title}</span></a><small>{e.source}・{shortDate(e.date)}</small></li>)}
+          </ul>
+          <a class="more-link" href="/papers/">看全部 {ofKind('paper').length} 篇論文</a>
+        </section>
+        <section>
+          <div class="sec"><h2>精選工具</h2><p>站主收藏的 GitHub 專案，依星數排序。</p></div>
+          <ul class="mini">
+            {topTools.map((e) => <li><a href={entryHref(e)} rel="noopener"><span class="title">{e.title}</span></a><small>{e.note}</small></li>)}
+          </ul>
+          <a class="more-link" href="/tools/">看全部 {ofKind('tool').length} 個工具</a>
+        </section>
+      </div>
 
       <div class="sec"><h2>每日動態</h2><p>最新在上。左側可以依主題線、議題、地區、文件類型篩選。</p></div>
       <FeedList entries={feed} />

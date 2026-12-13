@@ -1,0 +1,337 @@
+{
+ "https://www.storm.mg/article/11189279": {
+  "line": "tw",
+  "tags": [
+   "青年就業",
+   "職業訓練與技能"
+  ],
+  "region": null,
+  "doc_type": "新聞"
+ },
+ "https://www.apec.org/press/news-releases/2026/1210_ISOM": {
+  "line": "intl",
+  "tags": [
+   "勞動市場統計"
+  ],
+  "region": null,
+  "doc_type": "新聞"
+ },
+ "https://www2.tdm.com.mo/zh-hant/news-detail/1250100?SpecialId=APEC2026": {
+  "line": "intl",
+  "tags": [
+   "勞動市場統計"
+  ],
+  "region": null,
+  "doc_type": "新聞"
+ },
+ "https://www.ablenews.co.kr/news/articleView.html?idxno=235238": {
+  "line": "gov",
+  "tags": [
+   "身心障礙就業"
+  ],
+  "region": "韓國",
+  "doc_type": "新聞"
+ },
+ "https://money.udn.com/money/story/5612/9931423": {
+  "line": "tw",
+  "tags": [
+   "身心障礙就業",
+   "就業服務"
+  ],
+  "region": null,
+  "doc_type": "政策計畫"
+ },
+ "https://tw.news.yahoo.com/%E5%8D%97%E5%B8%82%E5%8B%9E%E5%B7%A5%E5%B1%80%E5%A7%94%E8%A8%97%E8%A8%8A%E4%BA%9E%E9%96%8B%E8%BE%A6%E8%BA%AB%E9%9A%9C%E8%81%B7%E8%A8%93%E7%8F%AD%E7%B5%90%E8%A8%93-%E7%B5%90%E5%90%88ai%E6%8F%90%E5%8D%87%E5%AD%B8%E5%93%A1%E8%81%B7%E5%A0%B4%E7%AB%B6%E7%88%AD%E5%8A%9B-101736971.html": {
+  "line": "tw",
+  "tags": [
+   "身心障礙就業",
+   "職業訓練與技能"
+  ],
+  "region": null,
+  "doc_type": "新聞"
+ },
+ "https://news.pts.org.tw/article/834031": {
+  "line": "tw",
+  "tags": [
+   "職業安全衛生"
+  ],
+  "region": null,
+  "doc_type": "新聞"
+ },
+ "https://www.mol.gov.tw/1607/1632/1633/99996/": {
+  "line": "tw",
+  "tags": [
+   "職業安全衛生",
+   "勞動市場統計"
+  ],
+  "region": null,
+  "doc_type": "統計數據"
+ },
+ "https://www.ilo.org/resource/news/nepal-advances-national-priorities-decent-jobs-social-protection-and-care": {
+  "line": "intl",
+  "tags": [
+   "社會保障",
+   "就業服務"
+  ],
+  "region": null,
+  "doc_type": "新聞"
+ },
+ "https://ec.ltn.com.tw/article/breakingnews/5628360": {
+  "line": "tw",
+  "tags": [
+   "跨國勞動力與移工",
+   "社會保障"
+  ],
+  "region": null,
+  "doc_type": "新聞"
+ },
+ "https://udn.com/news/story/7314/9853285": {
+  "line": "tw",
+  "tags": [
+   "跨國勞動力與移工"
+  ],
+  "region": null,
+  "doc_type": "新聞"
+ },
+ "https://newtalk.tw/news/view/2026-11-02/1068733": {
+  "line": "tw",
+  "tags": [
+   "勞資關係"
+  ],
+  "region": null,
+  "doc_type": "新聞"
+ },
+ "https://newtalk.tw/news/view/2026-11-04/1069288": {
+  "line": "tw",
+  "tags": [
+   "跨國勞動力與移工",
+   "社會保障"
+  ],
+  "region": null,
+  "doc_type": "新聞"
+ },
+ "https://n.yam.com/Article/20261104504855": {
+  "line": "tw",
+  "tags": [
+   "跨國勞動力與移工",
+   "婦女就業"
+  ],
+  "region": null,
+  "doc_type": "新聞"
+ },
+ "https://www.ilo.org/resource/news/middle-east-crisis-could-reshape-jobs-across-asia-pacific-ilo-brief-says": {
+  "line": "intl",
+  "tags": [
+   "職務與技能需求",
+   "勞動市場統計"
+  ],
+  "region": null,
+  "doc_type": "研究報告"
+ },
+ "https://www.ilo.org/resource/news/global-conference-calls-renewed-action-universal-social-protection": {
+  "line": "intl",
+  "tags": [
+   "社會保障"
+  ],
+  "region": null,
+  "doc_type": "新聞"
+ },
+ "https://www.ilo.org/resource/news/ilo-global-conference-charts-priorities-next-15-years-decent-work-domestic": {
+  "line": "intl",
+  "tags": [
+   "勞動條件與工時",
+   "社會保障"
+  ],
+  "region": null,
+  "doc_type": "新聞"
+ },
+ "https://www.ilo.org/resource/news/ilo-governing-body-elect-director-general-16-november": {
+  "line": "intl",
+  "tags": [
+   "勞資關係"
+  ],
+  "region": null,
+  "doc_type": "新聞"
+ },
+ "https://tw.news.yahoo.com/%E5%98%89%E7%BE%A9%E6%9D%B1%E7%9F%B3%E7%85%99%E7%81%AB%E5%BB%A0%E7%88%86%E7%82%B8%E7%A7%BB%E5%B7%A5%E5%82%B7%E9%87%8D%E4%B8%8D%E6%B2%BB-6%E5%B9%B4%E7%B4%AF%E8%A8%884%E6%AC%A1%E4%BA%8B%E6%95%85-%E8%81%B7%E5%AE%89%E7%BD%B2%E4%BB%8B%E5%85%A5%E8%AA%BF%E6%9F%A5%E4%B8%AD-172700445.html": {
+  "line": "tw",
+  "tags": [
+   "職業安全衛生",
+   "跨國勞動力與移工"
+  ],
+  "region": null,
+  "doc_type": "新聞"
+ },
+ "https://www.info.gov.hk/gia/general/202611/13/P2026111300288.htm": {
+  "line": "gov",
+  "tags": [
+   "社會保障"
+  ],
+  "region": "其他",
+  "doc_type": "法規"
+ },
+ "https://www.cna.com.tw/news/aloc/202611160266.aspx": {
+  "line": "tw",
+  "tags": [
+   "職業安全衛生"
+  ],
+  "region": null,
+  "doc_type": "新聞"
+ },
+ "https://www.apec.org/press/news-releases/2026/1115_CSOM": {
+  "line": "intl",
+  "tags": [
+   "職業訓練與技能",
+   "AI 與就業法規"
+  ],
+  "region": null,
+  "doc_type": "新聞"
+ },
+ "https://udn.com/news/story/7269/9884487": {
+  "line": "tw",
+  "tags": [
+   "勞資關係",
+   "中高齡就業"
+  ],
+  "region": null,
+  "doc_type": "新聞"
+ },
+ "https://news.ltn.com.tw/news/Kaohsiung/breakingnews/5644041": {
+  "line": "tw",
+  "tags": [
+   "勞資關係",
+   "工作品質"
+  ],
+  "region": null,
+  "doc_type": "新聞"
+ },
+ "https://www.ilo.org/resource/news/ilo-calls-stronger-action-protect-workers-hazardous-chemicals": {
+  "line": "intl",
+  "tags": [
+   "職業安全衛生"
+  ],
+  "region": null,
+  "doc_type": "新聞"
+ },
+ "https://www.info.gov.hk/gia/general/202611/18/P2026111800285.htm": {
+  "line": "gov",
+  "tags": [
+   "職業安全衛生"
+  ],
+  "region": "其他",
+  "doc_type": "新聞"
+ },
+ "https://www.apec.org/press/news-releases/2026/1119_AELM_PR": {
+  "line": "intl",
+  "tags": [
+   "職業訓練與技能",
+   "就業服務"
+  ],
+  "region": null,
+  "doc_type": "新聞"
+ },
+ "https://www.ilo.org/resource/news/netherlands-ratifies-ilo-convention-violence-and-harassment-world-work": {
+  "line": "intl",
+  "tags": [
+   "職業安全衛生",
+   "工作品質"
+  ],
+  "region": null,
+  "doc_type": "新聞"
+ },
+ "https://www.knews.com.tw/news/818244A4EABB9798D8A5890459BE6B20": {
+  "line": "tw",
+  "tags": [
+   "職業安全衛生",
+   "跨國勞動力與移工"
+  ],
+  "region": null,
+  "doc_type": "新聞"
+ },
+ "https://www.ilo.org/resource/news/ilo-calls-continued-action-just-transition-following-cop31": {
+  "line": "intl",
+  "tags": [
+   "職業訓練與技能",
+   "社會保障",
+   "身心障礙就業"
+  ],
+  "region": null,
+  "doc_type": "新聞"
+ },
+ "https://www.ilo.org/resource/news/timor-leste-launches-decent-work-country-programme-2026%E2%80%932030-advance": {
+  "line": "intl",
+  "tags": [
+   "職業訓練與技能",
+   "就業服務"
+  ],
+  "region": null,
+  "doc_type": "政策計畫"
+ },
+ "https://www.ilo.org/resource/news/new-initiative-brazil-aims-prevent-labour-rights-violations-rural-supply": {
+  "line": "intl",
+  "tags": [
+   "勞資關係",
+   "勞動條件與工時"
+  ],
+  "region": null,
+  "doc_type": "新聞"
+ },
+ "https://www.ablenews.co.kr/news/articleView.html?idxno=234909": {
+  "line": "gov",
+  "tags": [
+   "身心障礙就業"
+  ],
+  "region": "韓國",
+  "doc_type": "新聞"
+ },
+ "https://n.yam.com/Article/20261126148949": {
+  "line": "tw",
+  "tags": [
+   "職業訓練與技能",
+   "就業服務"
+  ],
+  "region": null,
+  "doc_type": "新聞"
+ },
+ "https://www.cna.com.tw/news/asoc/202611300092.aspx": {
+  "line": "tw",
+  "tags": [
+   "職業安全衛生"
+  ],
+  "region": null,
+  "doc_type": "新聞"
+ },
+ "https://www.ablenews.co.kr/news/articleView.html?idxno=234988": {
+  "line": "gov",
+  "tags": [
+   "身心障礙就業"
+  ],
+  "region": "韓國",
+  "doc_type": "新聞"
+ },
+ "https://news.ltn.com.tw/news/life/breakingnews/5659814": {
+  "line": "tw",
+  "tags": [
+   "職業安全衛生"
+  ],
+  "region": null,
+  "doc_type": "新聞"
+ },
+ "https://newtalk.tw/news/view/2026-12-01/1074799": {
+  "line": "tw",
+  "tags": [
+   "職業安全衛生"
+  ],
+  "region": null,
+  "doc_type": "新聞"
+ },
+ "https://www.ablenews.co.kr/news/articleView.html?idxno=235023": {
+  "line": "gov",
+  "tags": [
+   "身心障礙就業",
+   "青年就業"
+  ],
+  "region": "韓國",
+  "doc_type": "新聞"
+ }
+}

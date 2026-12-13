@@ -124,6 +124,14 @@ details.tag-group .chips { padding-top: .45rem; }
 .item { display: grid; grid-template-columns: minmax(0, 1fr) 150px; gap: 1.25rem; padding-block: 1.6rem; border-bottom: 1px solid var(--line); scroll-margin-top: 1rem; }
 .item:last-child { border-bottom: 0; }
 .item.nocover { grid-template-columns: minmax(0, 1fr); }
+.picks2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 2.5rem; }
+.picks2 .sec { margin-top: 3rem; }
+.mini { list-style: none; margin: 0; padding: 0; }
+.mini li { padding: .7rem 0; border-bottom: 1px solid var(--line); line-height: 1.55; }
+.mini .title { font-size: 1.02rem; font-weight: 700; color: var(--fg-strong); }
+.mini a:hover .title { color: var(--link); }
+.mini small { display: block; margin-top: .2rem; font-size: .82rem; color: var(--muted); }
+@media (max-width: 700px) { .picks2 { grid-template-columns: minmax(0, 1fr); } }
 .item .cover { aspect-ratio: 3 / 2; align-self: start; margin-top: .3rem; }
 .item .title { display: block; font-size: 1.3rem; font-weight: 700; line-height: 1.55; color: var(--fg-strong); }
 .item .orig { margin: .2rem 0 0; font-size: .9rem; color: var(--muted); }
