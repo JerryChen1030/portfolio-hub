@@ -1,0 +1,38 @@
+// Content path guard: PRs from agent content branches (claude/duet-*, claude/muse-*)
+// may only change article files. Everything else (site structure, code, config) is
+// maintained in Claude Code on other branches.
+// Usage: node tools/content_path_guard.mjs <head-branch> <base-sha> <head-sha>
+import { execFileSync } from 'node:child_process';
+
+const [branch, base, head] = process.argv.slice(2);
+if (!branch || !base || !head) {
+  console.error('usage: content_path_guard.mjs <head-branch> <base-sha> <head-sha>');
+  process.exit(2);
+}
+
+const AGENT_PREFIXES = ['claude/duet-', 'claude/muse-'];
+if (!AGENT_PREFIXES.some((p) => branch.startsWith(p))) {
+  console.log(`not an agent content branch (${branch}); path guard skipped`);
+  process.exit(0);
+}
+
+const ALLOWED = [
+  /^src\/data\/entries\.json$/,
+  /^src\/data\/edition\.json$/,
+  /^src\/content\/note\/[^/]+\.md$/,
+  /^content\/inbox\/drafts\/[^/]+\.md$/,
+];
+
+const out = execFileSync('git', ['diff', '--name-only', '--no-renames', `${base}...${head}`], {
+  encoding: 'utf8',
+});
+const files = out.split('\n').map((s) => s.trim()).filter(Boolean);
+const blocked = files.filter((f) => !ALLOWED.some((re) => re.test(f)));
+
+console.log(`branch ${branch}: ${files.length} changed file(s)`);
+if (blocked.length) {
+  console.error('These files are outside the article paths. Ask for this change in Claude Code instead:');
+  for (const f of blocked) console.error(`  - ${f}`);
+  process.exit(1);
+}
+console.log('path guard: PASS');

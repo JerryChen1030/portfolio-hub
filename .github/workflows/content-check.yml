@@ -1,0 +1,37 @@
+name: content-check
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Content path guard (agent branches only)
+        env:
+          HEAD_REF: ${{ github.head_ref }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        # Run the guard as it exists on main, so a PR cannot weaken the guard it is checked by.
+        # Falls back to the PR's copy only until the guard first lands on main.
+        run: |
+          if git show "$BASE_SHA:tools/content_path_guard.mjs" > "$RUNNER_TEMP/guard.mjs" 2>/dev/null; then
+            node "$RUNNER_TEMP/guard.mjs" "$HEAD_REF" "$BASE_SHA" "$HEAD_SHA"
+          else
+            node tools/content_path_guard.mjs "$HEAD_REF" "$BASE_SHA" "$HEAD_SHA"
+          fi
+      - run: npm ci
+      - name: Build (validates entries.json fields, tags, dates and sample rules)
+        run: npm run build
