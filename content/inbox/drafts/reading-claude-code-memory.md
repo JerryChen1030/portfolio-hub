@@ -21,6 +21,6 @@ private: true
 
 ## 我會怎麼用
 
-- portfolio-hub 維持根目錄 `AGENTS.md` 為跨工具契約；Claude Code 側用 `@AGENTS.md` 或薄薄的 `CLAUDE.md` 橋接（以當下官方 memory 文件為準）。
+- portfolio-hub 維持根目錄 `AGENTS.md` 為跨工具契約；目前沒有 `CLAUDE.md`，Claude Code 會直接讀 `AGENTS.md`，不必另外橋接。日後若加 `CLAUDE.md`，要在裡面用 `@AGENTS.md` import，否則 Claude Code 只讀 `CLAUDE.md`。
 - 只把「永遠要遵守」的命令與邊界寫進常駐檔；把「偶發工作流」做成 skill／slash command。
 - 每次 PR 若修了 agent 的錯，順手把教訓寫回契約——對齊 compound engineering。
