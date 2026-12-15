@@ -16,7 +16,7 @@ private: true
 ## 三個重點
 
 1. **CLAUDE.md 是你寫的常駐 briefing**：專案根目錄或 `.claude/` 放建置／測試命令、架構約定、命名與工作流；開 session 就會載入。適合當「給 agent 的 onboarding」。
-2. **Auto memory 是模型寫給自己的筆記**：從你的纠正與偏好長出來，和 CLAUDE.md 互補；不要把兩者混成一團無法審查的黑盒。
+2. **Auto memory 是模型寫給自己的筆記**：從你的糾正與偏好長出來，和 CLAUDE.md 互補；不要把兩者混成一團無法審查的黑盒。
 3. **越短越被遵守**：官方與實務都偏向精短、可執行的規則；細節可拆到 skills、path-scoped rules 或巢狀說明，避免把整本 wiki 塞進每次 prompt。
 
 ## 我會怎麼用
