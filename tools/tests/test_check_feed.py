@@ -178,7 +178,7 @@ class AutoMuseFeedTest(unittest.TestCase):
             {"kind": "entry", "url": "https://example.org/future", "title": "f", "summary": "s",
              "date": "2026-12-20", "source": "ILO"},
         ]
-        out, unclassified, skipped = auto_muse_feed.build(export, current, TODAY)
+        out, unclassified, skipped, _ = auto_muse_feed.build(export, current, TODAY)
         self.assertEqual(len(out), 1)
         e = out[0]
         self.assertEqual((e["id"], e["line"], e["tags"], e["doc_type"], e["region"]),
@@ -195,16 +195,86 @@ class AutoMuseFeedTest(unittest.TestCase):
             {"kind": "report", "url": "https://example.org/a/1", "title": "r", "summary": "s",
              "published": "2026-12-01", "institution": "ILO"},
         ]
-        out, _, _ = auto_muse_feed.build(export, current, TODAY)
+        out, _, _, _ = auto_muse_feed.build(export, current, TODAY)
         self.assertEqual([(e["kind"], e["title"]) for e in out], [("report", "r")])
 
     def test_future_year_only_is_skipped(self):
         current = [item(1, id="m001", kind="report")]
         export = [{"kind": "report", "url": "https://example.org/a/1", "title": "r", "summary": "s",
                    "published": "2027", "institution": "WEF"}]
-        out, _, skipped = auto_muse_feed.build(export, current, TODAY)
+        out, _, skipped, _ = auto_muse_feed.build(export, current, TODAY)
         self.assertEqual(out, [])
         self.assertEqual(len(skipped), 1)
+
+
+class AutoMuseSelfClassifiedTest(unittest.TestCase):
+    """New urls that carry their own classification (owner choice 2026-12-16)."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.tax = auto_muse_feed.load_taxonomy()
+
+    def new(self, **kw):
+        x = {"kind": "entry", "url": "https://example.org/new", "title": "新條目", "summary": "s",
+             "date": "2026-12-12", "source": "ILO", "line": "intl", "tags": ["勞動市場統計"], "doc_type": "研究報告"}
+        x.update(kw)
+        return x
+
+    def run_one(self, x, current=None):
+        current = current if current is not None else [item(1, id="m010")]
+        return auto_muse_feed.build([x], current, TODAY, self.tax)
+
+    def test_valid_own_class_is_added_with_next_id(self):
+        out, unclassified, _, selfc = self.run_one(self.new())
+        self.assertEqual(unclassified, [])
+        new = [e for e in out if e["url"] == "https://example.org/new"]
+        self.assertEqual(len(new), 1)
+        self.assertEqual((new[0]["id"], new[0]["line"], new[0]["tags"], new[0]["doc_type"]),
+                         ("m011", "intl", ["勞動市場統計"], "研究報告"))
+        self.assertNotIn("region", new[0])
+        self.assertEqual([c["id"] for c in selfc], ["m011"])
+
+    def test_two_new_items_get_consecutive_ids(self):
+        a, b = self.new(), self.new(url="https://example.org/new2")
+        out, _, _, selfc = auto_muse_feed.build([a, b], [item(1, id="m010")], TODAY, self.tax)
+        self.assertEqual([c["id"] for c in selfc], ["m011", "m012"])
+
+    def test_gov_region_kept_and_validated(self):
+        out, unclassified, _, _ = self.run_one(self.new(line="gov", region="日本"))
+        self.assertEqual(unclassified, [])
+        self.assertEqual([e.get("region") for e in out if e["url"].endswith("/new")], ["日本"])
+        for bad in (self.new(line="gov", region="火星"), self.new(line="intl", region="日本")):
+            out, unclassified, _, selfc = self.run_one(bad)
+            self.assertEqual(len(unclassified), 1)
+            self.assertEqual(selfc, [])
+
+    def test_invalid_values_fall_back_to_unclassified(self):
+        bads = [
+            self.new(line="xx"),
+            self.new(doc_type="影片"),          # in ALL_DOC_TYPES but not a feed doc type
+            self.new(tags=["不存在的標籤"]),
+            self.new(tags=[]),
+            self.new(tags="勞動市場統計"),
+            self.new(tags=["勞動市場統計", "勞動市場統計"]),
+            self.new(tags=["勞動市場統計", "就業服務", "創業", "社會保障", "青年就業"]),
+            {k: v for k, v in self.new().items() if k != "line"},
+        ]
+        for x in bads:
+            out, unclassified, _, selfc = self.run_one(x)
+            self.assertEqual(len(unclassified), 1, x)
+            self.assertEqual(selfc, [], x)
+            self.assertFalse([e for e in out if e.get("url") == "https://example.org/new"], x)
+
+    def test_existing_url_keeps_site_class_over_export_class(self):
+        current = [item(1, id="m010", line="tw", tags=["a"], doc_type="政策計畫")]
+        x = self.new(url="https://example.org/a/1/", line="aitech", tags=["AI 代理"], doc_type="新聞")
+        out, _, _, selfc = auto_muse_feed.build([x], current, TODAY, self.tax)
+        self.assertEqual((out[0]["id"], out[0]["line"], out[0]["doc_type"]), ("m010", "tw", "政策計畫"))
+        self.assertEqual(selfc, [])
+
+    def test_without_taxonomy_new_urls_stay_unclassified(self):
+        out, unclassified, _, selfc = auto_muse_feed.build([self.new()], [item(1, id="m010")], TODAY)
+        self.assertEqual((len(unclassified), selfc), (1, []))
 
 
 if __name__ == "__main__":

@@ -68,6 +68,7 @@ jobs:
           if [ "$want" != "$got" ]; then echo "::error::Muse export sha256 mismatch ($got != $want)"; exit 1; fi
           python3 tools/auto_muse_feed.py "$EXP" --report "$RUNNER_TEMP/muse_report.json"
           n="$(python3 -c 'import json,sys; print(len(json.load(open(sys.argv[1], encoding="utf-8"))["unclassified"]))' "$RUNNER_TEMP/muse_report.json")"
+          sc="$(python3 -c 'import json,sys; print(len(json.load(open(sys.argv[1], encoding="utf-8")).get("self_classified", [])))' "$RUNNER_TEMP/muse_report.json")"
           if git diff --quiet -- src/data/feed-muse.json; then
             echo "feed-muse.json unchanged (unclassified $n); nothing to push"
             if [ "$n" != "0" ]; then
@@ -82,7 +83,7 @@ jobs:
           fi
           git switch -c "$B"
           git add src/data/feed-muse.json
-          git commit -q -m "feed(muse): hub export $D (W-0430)" -m "unclassified=$n"
+          git commit -q -m "feed(muse): hub export $D (W-0430)" -m "unclassified=$n" -m "self_classified=$sc (new urls with their own valid line/tags/doc_type)"
           git push origin "HEAD:refs/heads/$B"
           git switch -q main
           echo "branch=$B" >> "$GITHUB_OUTPUT"
