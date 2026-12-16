@@ -10,7 +10,8 @@
 # FEED_AUTOMERGE is "on":
 #   1. the branch changes exactly one file, src/data/feed-<source>.json
 #   2. the branch is auto/<source>-<today, Asia/Taipei, YYYYMMDD>
-#   3. the branch is based on the current tip of main (what was checked is what gets merged)
+#   3. the feed file did not change on main since the branch was made (what was checked is what gets merged;
+#      main may have moved in other files)
 #   4. no PR from this branch was merged before (one merge per source per day)
 #   5. no open PR from a non-auto branch changes the same file
 #   6. tools/check_feed.py passes (run from main against the branch's file)
@@ -47,8 +48,9 @@ fi
 if [ "$BRANCH" != "auto/$SRC-$TODAY" ]; then
   reasons+=("branch is not auto/$SRC-$TODAY")
 fi
-if [ "$(git merge-base origin/main "origin/$BRANCH")" != "$(git rev-parse origin/main)" ]; then
-  reasons+=("branch is not based on the current main (main moved after it was made)")
+mb="$(git merge-base origin/main "origin/$BRANCH")"
+if ! git diff --quiet "$mb" origin/main -- "$FILE"; then
+  reasons+=("$FILE changed on main after the branch was made; what was checked may differ from the merge result")
 fi
 merged="$(gh pr list --state merged --head "$BRANCH" --json number --jq 'length')"
 if [ "$merged" != "0" ]; then

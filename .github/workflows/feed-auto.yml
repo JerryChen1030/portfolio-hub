@@ -71,9 +71,9 @@ jobs:
           if git diff --quiet -- src/data/feed-muse.json; then
             echo "feed-muse.json unchanged (unclassified $n); nothing to push"
             if [ "$n" != "0" ]; then
-              T="feed(muse): $n unclassified item(s) $D"
-              if [ "$(gh issue list --state all --search "in:title \"$D\" feed(muse)" --json number --jq 'length')" = "0" ]; then
-                gh label create needs-owner --color B60205 --description "Automated PR that needs the owner" 2>/dev/null || true
+              T="muse unclassified $D"
+              gh label create needs-owner --color B60205 --description "Automated PR that needs the owner" 2>/dev/null || true
+              if [ "$(gh issue list --state all --label needs-owner --limit 100 --json title --jq "[.[] | select(.title == \"$T\")] | length")" = "0" ]; then
                 python3 -c 'import json,sys; [print("- " + u["date"] + " " + u["url"]) for u in json.load(open(sys.argv[1], encoding="utf-8"))["unclassified"]]' "$RUNNER_TEMP/muse_report.json" > "$RUNNER_TEMP/unclassified.md"
                 gh issue create --title "$T" --label needs-owner --body-file "$RUNNER_TEMP/unclassified.md"
               fi
