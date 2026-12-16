@@ -48,8 +48,10 @@ fi
 if [ "$BRANCH" != "auto/$SRC-$TODAY" ]; then
   reasons+=("branch is not auto/$SRC-$TODAY")
 fi
-mb="$(git merge-base origin/main "origin/$BRANCH")"
-if ! git diff --quiet "$mb" origin/main -- "$FILE"; then
+mb="$(git merge-base origin/main "origin/$BRANCH" || true)"
+if [ -z "$mb" ]; then
+  reasons+=("branch has no common history with main")
+elif ! git diff --quiet "$mb" origin/main -- "$FILE"; then
   reasons+=("$FILE changed on main after the branch was made; what was checked may differ from the merge result")
 fi
 merged="$(gh pr list --state merged --head "$BRANCH" --json number --jq 'length')"
