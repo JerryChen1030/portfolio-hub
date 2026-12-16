@@ -32,6 +32,8 @@ jobs:
           else
             node tools/content_path_guard.mjs "$HEAD_REF" "$BASE_SHA" "$HEAD_SHA"
           fi
+      - name: Feed tool tests (W-0430)
+        run: python3 -m unittest discover -s tools/tests -v
       - run: npm ci
       - name: Build (validates entries.json fields, tags, dates and sample rules)
         run: npm run build
