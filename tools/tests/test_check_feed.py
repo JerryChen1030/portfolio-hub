@@ -107,6 +107,66 @@ class CheckFeedTest(unittest.TestCase):
         self.assertEqual(check_feed.main(["src/data/entries.json"]), 2)
 
 
+class FeedExceptionsTest(unittest.TestCase):
+    PHONE_TEXT = "受理電話044-202-7296，期限內提出。"
+
+    def ex(self, i="t1", chk="phone", field="summary", text="044-202-7296"):
+        return {(i, chk, field, check_feed.match_hash(text))}
+
+    def run_with(self, head, exceptions, base=None):
+        r = check_feed.check(head, base or [], TODAY, exceptions)
+        return r, sorted({f["check"] for f in r["findings"]})
+
+    def test_exact_entry_excepts_the_finding(self):
+        r, c = self.run_with([item(1, summary=self.PHONE_TEXT)], self.ex())
+        self.assertEqual(c, [])
+        self.assertEqual([x["check"] for x in r["excepted"]], ["phone"])
+        self.assertEqual(r["unused_exceptions"], [])
+
+    def test_changed_text_wrong_id_or_field_is_flagged_again(self):
+        self.assertIn("phone", self.run_with([item(1, summary="受理電話044-202-7297")], self.ex())[1])
+        self.assertIn("phone", self.run_with([item(2, summary=self.PHONE_TEXT)], self.ex())[1])
+        self.assertIn("phone", self.run_with([item(1, title=self.PHONE_TEXT)], self.ex())[1])
+
+    def test_second_match_in_same_field_still_blocks(self):
+        two = self.PHONE_TEXT + "另洽 02-2345-6789。"
+        self.assertIn("phone", self.run_with([item(1, summary=two)], self.ex())[1])
+
+    def test_entry_does_not_cover_other_checks(self):
+        s = self.PHONE_TEXT + "聯絡 someone@example.gov.tw。"
+        self.assertEqual(self.run_with([item(1, summary=s)], self.ex())[1], ["email"])
+
+    def test_unused_entry_is_reported(self):
+        r, c = self.run_with([item(1)], self.ex())
+        self.assertEqual(c, [])
+        self.assertEqual(len(r["unused_exceptions"]), 1)
+
+    def test_load_rejects_malformed_files(self):
+        import json
+        import tempfile
+        good = {"id": "m1", "check": "phone", "field": "summary", "match_sha256_16": "0123456789abcdef",
+                "reason": "r", "approved": "owner"}
+        bad_rows = [dict(good, check="missing_url"), dict(good, match_sha256_16="XYZ"),
+                    dict(good, extra="x"), {k: v for k, v in good.items() if k != "approved"},
+                    dict(good, reason=" ")]
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d) / "feed_exceptions.json"
+            p.write_text(json.dumps({"exceptions": [good]}), encoding="utf-8")
+            self.assertEqual(len(check_feed.load_exceptions(p)), 1)
+            for row in bad_rows:
+                p.write_text(json.dumps({"exceptions": [row]}), encoding="utf-8")
+                with self.assertRaises(ValueError, msg=str(row)):
+                    check_feed.load_exceptions(p)
+            p.write_text("[]", encoding="utf-8")
+            with self.assertRaises(ValueError):
+                check_feed.load_exceptions(p)
+            self.assertEqual(check_feed.load_exceptions(Path(d) / "absent.json"), set())
+
+    def test_committed_exceptions_file_loads_and_covers_m250(self):
+        ex = check_feed.load_exceptions()
+        self.assertIn(("m250", "phone", "summary", check_feed.match_hash("044-202-7296")), ex)
+
+
 class AutoMuseFeedTest(unittest.TestCase):
     def test_keeps_classification_by_url_and_lists_new(self):
         current = [item(1, id="m010", line="tw", tags=["a"], doc_type="政策計畫", region="日本")]

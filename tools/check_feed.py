@@ -18,6 +18,13 @@ The content checks run on items that are new or changed in this PR, so an older 
 owner already merged does not block every later automated update; duplicate_url runs on the whole
 file. Older findings are still counted and printed as "baseline" for the owner to see.
 
+Owner-approved exceptions (tools/feed_exceptions.json, read from the checkout that runs this script,
+which is main inside the feed-auto gate; an automated branch cannot change it because the gate only
+merges branches that change one feed file): an email, phone, local_path or worknote finding is not
+counted when an entry names the same item id, check, field and the SHA-256 (first 16 hex) of the
+matched text. Any change to that text makes the finding come back. Excepted findings are listed as
+"excepted"; entries that matched nothing are listed as "unused_exceptions".
+
 Usage:
   python -I tools/check_feed.py <feed path> [--base-ref <git ref>] [--today YYYY-MM-DD] [--json <out>]
 
@@ -25,6 +32,7 @@ Exit code: 0 all checks pass, 1 a check failed, 2 the input could not be read.
 """
 import argparse
 import datetime as dt
+import hashlib
 import json
 import re
 import subprocess
@@ -63,6 +71,36 @@ WORKNOTE = re.compile(
     r"|未載|做了什麼|據標題|報導標題|來源品質|宜待|個人說法|僅見|已報過|評價|指控|未覓得|取得核對"
 )
 DATE = re.compile(r"^(\d{4})(?:-(\d{2})(?:-(\d{2}))?)?$")
+EXCEPTIONS_FILE = Path(__file__).resolve().parent / "feed_exceptions.json"
+EXCEPTABLE = ("email", "phone", "local_path", "worknote")
+EXCEPTION_KEYS = ("id", "check", "field", "match_sha256_16", "reason", "approved")
+
+
+def match_hash(text):
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()[:16]
+
+
+def load_exceptions(path=EXCEPTIONS_FILE):
+    """Owner-approved exceptions as a set of (id, check, field, hash). Missing file = none.
+    A malformed file raises ValueError (exit 2): never guess."""
+    path = Path(path)
+    if not path.exists():
+        return set()
+    data = json.loads(path.read_text(encoding="utf-8"))
+    rows = data.get("exceptions") if isinstance(data, dict) else None
+    if not isinstance(rows, list):
+        raise ValueError(f"{path.name}: expected an object with an 'exceptions' list")
+    out = set()
+    for n, r in enumerate(rows):
+        if not isinstance(r, dict) or set(r) != set(EXCEPTION_KEYS) \
+                or not all(isinstance(r[k], str) and r[k].strip() for k in EXCEPTION_KEYS):
+            raise ValueError(f"{path.name}: entry {n} needs exactly {', '.join(EXCEPTION_KEYS)} as non-empty strings")
+        if r["check"] not in EXCEPTABLE or r["field"] not in TEXT_FIELDS + ("url", "kind", "line", "doc_type", "date", "id"):
+            raise ValueError(f"{path.name}: entry {n} check or field not allowed")
+        if not re.fullmatch(r"[0-9a-f]{16}", r["match_sha256_16"]):
+            raise ValueError(f"{path.name}: entry {n} match_sha256_16 must be 16 lowercase hex")
+        out.add((r["id"], r["check"], r["field"], r["match_sha256_16"]))
+    return out
 
 
 def taipei_today():
@@ -143,21 +181,27 @@ def item_findings(e, today):
     for f in TEXT_FIELDS:
         v = str(e.get(f) or "")
         for name, rx in (("email", EMAIL), ("phone", PHONE), ("worknote", WORKNOTE)):
-            m = rx.search(v)
-            if m:
-                found.append((name, f"{f}: {v[max(0, m.start() - 20):m.end() + 10]}"))
+            ms = list(rx.finditer(v))
+            if ms:
+                m = ms[0]
+                found.append((name, f"{f}: {v[max(0, m.start() - 20):m.end() + 10]}",
+                              (f, frozenset(match_hash(x.group(0)) for x in ms))))
     for f, v in e.items():
         if isinstance(v, str):
-            m = LOCAL_PATH.search(v)
-            if m:
-                found.append(("local_path", f"{f}: {v[max(0, m.start() - 20):m.end() + 10]}"))
-    return found
+            ms = list(LOCAL_PATH.finditer(v))
+            if ms:
+                m = ms[0]
+                found.append(("local_path", f"{f}: {v[max(0, m.start() - 20):m.end() + 10]}",
+                              (f, frozenset(match_hash(x.group(0)) for x in ms))))
+    return [(t[0], t[1], t[2] if len(t) > 2 else None) for t in found]
 
 
-def check(head_items, base_items, today):
+def check(head_items, base_items, today, exceptions=frozenset()):
     base_by_id = {str(e.get("id")): e for e in base_items}
     head_ids = [str(e.get("id")) for e in head_items]
-    result = {"counts": {}, "findings": [], "baseline": [], "added": 0, "deleted": 0, "changed": 0}
+    result = {"counts": {}, "findings": [], "baseline": [], "excepted": [], "unused_exceptions": [],
+              "added": 0, "deleted": 0, "changed": 0}
+    used = set()
     if len(set(head_ids)) != len(head_ids) or any(i in ("", "None") for i in head_ids):
         result["findings"].append({"check": "bad_id", "id": "*", "detail": "ids missing or not unique"})
     added = [i for i in head_ids if i not in base_by_id]
@@ -171,9 +215,17 @@ def check(head_items, base_items, today):
             result["changed"] += 1
     for e in head_items:
         i = str(e.get("id"))
-        for name, detail in item_findings(e, today):
+        for name, detail, key in item_findings(e, today):
             rec = {"check": name, "id": i, "detail": detail}
+            if key:
+                # Excepted only when EVERY match of this check in this field has its own entry.
+                exs = {(i, name, key[0], h) for h in key[1]}
+                if exs <= exceptions:
+                    used |= exs
+                    result["excepted"].append(rec)
+                    continue
             (result["findings"] if i in touched else result["baseline"]).append(rec)
+    result["unused_exceptions"] = sorted("|".join(x) for x in set(exceptions) - used)
     seen = {}
     for e in head_items:
         u = norm_url(str(e.get("url") or ""))
@@ -209,15 +261,17 @@ def main(argv=None):
         base_text = git_show(a.base_ref, path) if a.base_ref else None
         base_items = load_items(base_text, "base") if base_text else []
         today = dt.date.fromisoformat(a.today) if a.today else taipei_today()
+        exceptions = load_exceptions()
     except (OSError, ValueError) as exc:
         print(f"check_feed: cannot read input: {exc}", file=sys.stderr)
         return 2
-    r = check(head_items, base_items, today)
+    r = check(head_items, base_items, today, exceptions)
     r.update({"file": path, "today": today.isoformat(), "items": len(head_items)})
     if a.json:
         Path(a.json).write_text(json.dumps(r, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"check_feed {path}: {r['status']}  items {len(head_items)}  added {r['added']}  "
-          f"deleted {r['deleted']}  changed {r['changed']}  baseline findings {len(r['baseline'])}")
+          f"deleted {r['deleted']}  changed {r['changed']}  baseline findings {len(r['baseline'])}  "
+          f"excepted {len(r['excepted'])}  unused exceptions {len(r['unused_exceptions'])}")
     # Only check names and ids go to the (public) log; details stay in the --json file.
     for rec in r["findings"]:
         print(f"  FAIL {rec['check']} [{rec['id']}]")
