@@ -43,6 +43,8 @@ PHONE = re.compile(
     r"(?<![\d.])\+\d{1,3}[\s-]?\(?\d{1,4}\)?[\s-]?\d{3,4}[\s-]?\d{3,4}(?!\d)"
     r"|(?<![\d.,])\(?0\d{1,2}\)?[\s-]\d{3,4}[\s-]?\d{4}(?![\d,])"
     r"|(?<!\d)09\d{2}-?\d{3}-?\d{3}(?!\d)"
+    r"|\(0\d{1,2}\)\d{6,8}(?!\d)"
+    r"|(?<![\d.,])0[2-8]\d{7,8}(?![\d,])"
     r"|(?:電話|傳真|手機|Tel\.?|TEL|Phone|Fax)\s*[:：]\s*[\d+(]"
 )
 LOCAL_PATH = re.compile(
@@ -67,14 +69,20 @@ def taipei_today():
     return (dt.datetime.now(dt.timezone.utc) + dt.timedelta(hours=8)).date()
 
 
+TRACKING = re.compile(r"^(utm_[a-z]+|fbclid|gclid|mc_cid|mc_eid|ref|ref_src|spm)$", re.I)
+
+
 def norm_url(url):
-    u = url.strip()
-    u = u.split("#", 1)[0]
-    m = re.match(r"^(https?)://([^/]+)(.*)$", u, re.I)
+    """Same article, same key: scheme, www., tracking parameters, trailing / and index pages ignored."""
+    u = url.strip().split("#", 1)[0]
+    m = re.match(r"^https?://([^/?]+)([^?]*)(?:\?(.*))?$", u, re.I)
     if not m:
         return u
-    rest = m.group(3).rstrip("/")
-    return f"{m.group(1).lower()}://{m.group(2).lower()}{rest}"
+    host = m.group(1).lower()
+    host = host[4:] if host.startswith("www.") else host
+    path = re.sub(r"/(index|default)\.(html?|php|aspx?)$", "", m.group(2), flags=re.I).rstrip("/")
+    params = sorted(p for p in (m.group(3) or "").split("&") if p and not TRACKING.match(p.split("=", 1)[0]))
+    return f"https://{host}{path}" + ("?" + "&".join(params) if params else "")
 
 
 def parse_date(s):
@@ -210,8 +218,9 @@ def main(argv=None):
         Path(a.json).write_text(json.dumps(r, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"check_feed {path}: {r['status']}  items {len(head_items)}  added {r['added']}  "
           f"deleted {r['deleted']}  changed {r['changed']}  baseline findings {len(r['baseline'])}")
+    # Only check names and ids go to the (public) log; details stay in the --json file.
     for rec in r["findings"]:
-        print(f"  FAIL {rec['check']} [{rec['id']}] {rec['detail']}")
+        print(f"  FAIL {rec['check']} [{rec['id']}]")
     return 1 if r["findings"] else 0
 
 

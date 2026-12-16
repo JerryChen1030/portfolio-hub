@@ -38,6 +38,14 @@ class CheckFeedTest(unittest.TestCase):
         _, c = checks([item(1, url="https://Example.org/a/1/"), item(2, url="https://example.org/a/1#x")])
         self.assertIn("duplicate_url", c)
 
+    def test_duplicate_url_variants(self):
+        a = check_feed.norm_url("https://www.example.org/news/1?utm_source=x&id=7")
+        for b in ("http://example.org/news/1?id=7", "https://example.org/news/1/?id=7&fbclid=z",
+                  "https://example.org/news/1/index.html?id=7", "https://EXAMPLE.org/news/1?id=7#top"):
+            self.assertEqual(a, check_feed.norm_url(b), b)
+        self.assertNotEqual(check_feed.norm_url("https://example.org/a?id=1"),
+                            check_feed.norm_url("https://example.org/a?id=2"))
+
     def test_missing_date_only_for_non_report(self):
         self.assertIn("missing_date", checks([item(1, date="")])[1])
         self.assertEqual(checks([item(1, date="", kind="report")])[1], [])
@@ -61,6 +69,9 @@ class CheckFeedTest(unittest.TestCase):
         self.assertIn("phone", checks([item(1, summary="請洽 +886 2 2345 6789")])[1])
         self.assertIn("phone", checks([item(1, summary="手機0912-345-678")])[1])
         self.assertIn("phone", checks([item(1, summary="受理電話044-202-7296")])[1])
+        self.assertIn("phone", checks([item(1, summary="請洽(02)23456789")])[1])
+        self.assertIn("phone", checks([item(1, summary="請洽 0223456789 詢問")])[1])
+        self.assertEqual(checks([item(1, summary="經費 12023456789 元，編號 2023456789。")])[1], [])
         clean = "2026-12-10 公布，1,500 多家雇主、2.17 億個工作、0.5%，年增 6.9%。"
         self.assertEqual(checks([item(1, summary=clean)])[1], [])
 
