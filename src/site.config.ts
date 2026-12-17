@@ -11,6 +11,7 @@ export const siteConfig = {
     { href: '/tools/', label: '工具' },
     { href: '/notes/', label: '筆記' },
     { href: '/topics/', label: '主題' },
+    { href: '/standards/', label: '勞動標準' },
     { href: '/about/', label: '關於' },
   ],
 };

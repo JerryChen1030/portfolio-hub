@@ -1,0 +1,121 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import data from '../../data/ilo_instruments.json';
+
+type Inst = { code: string; type: string; category: string; year: string; title: string; subject: string;
+  subcategory: string; status: string; note: string; url: string };
+const list = data.instruments as Inst[];
+
+const STATUS: Record<string, [string, string]> = {
+  'Up-to-date instrument': ['現行有效', 'up'],
+  'Instrument with interim status': ['過渡狀態', 'interim'],
+  'Instrument to be revised': ['待修訂', 'rev'],
+  'Request for information': ['請求資訊', 'other'],
+  'No conclusions': ['尚無結論', 'other'],
+  'Outdated instrument': ['已過時', 'out'],
+  'Replaced': ['已被取代', 'out'],
+  'Withdrawn': ['已撤回', 'gone'],
+  'Abrogated': ['已廢止', 'gone'],
+};
+const TYPE: Record<string, string> = { Convention: '公約', Recommendation: '建議書', Protocol: '議定書' };
+const CAT: Record<string, string> = { Fundamental: '基本', 'Governance (Priority)': '治理（優先）', Technical: '技術', Recommendation: '建議書', Protocol: '議定書' };
+const n = (t: string) => list.filter((i) => i.type === t).length;
+const upToDate = list.filter((i) => i.status === 'Up-to-date instrument').length;
+const subjects = [...new Set(list.map((i) => i.subject))].sort((a, b) => parseInt(a) - parseInt(b));
+const statuses = Object.keys(STATUS).filter((s) => list.some((i) => i.status === s));
+const isFund = (i: Inst) => i.category === 'Fundamental' || i.note.includes('Fundamental');
+---
+<BaseLayout title="國際勞動標準" description={`ILO 全部 ${list.length} 項編號文書（公約、建議書、議定書），可依類型、主題與現行狀態篩選，每列連回 NORMLEX 原頁。`} hasSample={false}>
+  <div class="page">
+    <div class="col" id="main">
+      <header class="page-head">
+        <h1>國際勞動標準</h1>
+        <p>國際勞工組織（ILO）全部編號文書：公約 {n('Convention')} 項、建議書 {n('Recommendation')} 項、議定書 {n('Protocol')} 項，其中現行有效 {upToDate} 項。依 NORMLEX「依主題與狀態列出的文書」整理，資料日期 {data.as_of}。名稱與分類保留英文原文，狀態譯為中文；每列連回 NORMLEX 原頁。</p>
+      </header>
+
+      <div class="ilo-controls" role="search">
+        <input id="ilo-q" type="search" placeholder="搜尋名稱、主題或編號，例如 C190、apprenticeship" aria-label="搜尋文書" />
+        <select id="ilo-type" aria-label="類型"><option value="">全部類型</option>{Object.entries(TYPE).map(([k, v]) => <option value={k}>{v}</option>)}</select>
+        <select id="ilo-subj" aria-label="主題"><option value="">全部主題</option>{subjects.map((s) => <option value={s}>{s}</option>)}</select>
+        <select id="ilo-status" aria-label="狀態"><option value="">全部狀態</option>{statuses.map((s) => <option value={s}>{STATUS[s][0]}</option>)}</select>
+        <span id="ilo-count" class="ilo-count" aria-live="polite">共 {list.length} 項</span>
+      </div>
+
+      <div class="ilo-scroll">
+        <table class="ilo-table">
+          <thead><tr><th>編號</th><th>年</th><th>名稱</th><th>主題</th><th>狀態</th></tr></thead>
+          <tbody>
+            {list.map((i) => (
+              <tr data-type={i.type} data-subj={i.subject} data-status={i.status}
+                  data-q={[i.code, i.title, i.subject, i.subcategory, i.year].join(' ').toLowerCase()}>
+                <td class="code">{i.code}</td>
+                <td class="yr">{i.year}</td>
+                <td><a href={i.url} rel="noopener">{i.title}</a>
+                  {isFund(i) && <span class="ilo-tag">基本</span>}
+                  {i.category === 'Governance (Priority)' && <span class="ilo-tag">治理</span>}
+                  <span class="ilo-sub">{TYPE[i.type] ?? i.type}・{CAT[i.category] ?? i.category}</span></td>
+                <td>{i.subject}{i.subcategory && <span class="ilo-sub">{i.subcategory}</span>}</td>
+                <td><span class={`ilo-st ${(STATUS[i.status] ?? ['', 'other'])[1]}`}>{(STATUS[i.status] ?? [i.status])[0]}</span></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="ilo-foot">C186 的位置為無編號的《2006 年海事勞工公約》（MLC, 2006）。基本文件 11 項（10 項基本公約加 2014 年強迫勞動議定書），治理（優先）公約 4 項（C081、C122、C129、C144）。最新為 C193《平台經濟尊嚴勞動公約》（2026）與 R209《工作環境生物危害建議書》（2025）。</p>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .ilo-controls { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; margin: 1rem 0; }
+  .ilo-controls input, .ilo-controls select { font: inherit; min-height: 44px; padding: .45rem .7rem; border-radius: 6px;
+    border: 1px solid color-mix(in srgb, currentColor 25%, transparent); background: transparent; color: inherit; }
+  .ilo-controls input { flex: 1 1 16rem; }
+  .ilo-controls select option { color: #111; }
+  .ilo-count { margin-left: auto; opacity: .75; font-size: .9rem; }
+  .ilo-scroll { overflow-x: auto; }
+  .ilo-table { width: 100%; border-collapse: collapse; font-size: .95rem; }
+  .ilo-table th { text-align: left; font-weight: 600; font-size: .82rem; opacity: .75; padding: .5rem; border-bottom: 2px solid currentColor; white-space: nowrap; }
+  .ilo-table td { padding: .55rem .5rem; vertical-align: top; border-bottom: 1px solid color-mix(in srgb, currentColor 15%, transparent); }
+  .ilo-table td.code, .ilo-table td.yr { white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .ilo-table td.code { font-weight: 600; }
+  .ilo-sub { display: block; font-size: .8rem; opacity: .7; }
+  .ilo-tag { font-size: .72rem; font-weight: 600; border: 1px solid currentColor; border-radius: 3px; padding: 0 .3rem; margin-left: .35rem; opacity: .85; }
+  .ilo-st { white-space: nowrap; font-size: .88rem; }
+  .ilo-st::before { content: ''; display: inline-block; width: .6rem; height: .6rem; border-radius: 2px; margin-right: .35rem; background: currentColor; opacity: .5; }
+  .ilo-st.up::before { background: #3b82f6; opacity: 1; }
+  .ilo-st.interim::before { background: #7aa7e0; opacity: 1; }
+  .ilo-st.rev::before { background: #e0a020; opacity: 1; }
+  .ilo-st.out::before { background: #8b93a3; opacity: 1; }
+  .ilo-st.gone::before { background: #8b93a3; opacity: .45; }
+  .ilo-st.other::before { background: #9a7fd0; opacity: 1; }
+  .ilo-foot { font-size: .88rem; opacity: .8; margin-top: 1rem; }
+  @media (max-width: 640px) {
+    .ilo-table thead { display: none; }
+    .ilo-table tr { display: grid; grid-template-columns: auto 1fr; gap: .2rem .6rem; padding: .6rem 0; border-bottom: 1px solid color-mix(in srgb, currentColor 15%, transparent); }
+    .ilo-table td { border: 0; padding: 0; }
+    .ilo-table td:nth-child(3), .ilo-table td:nth-child(4), .ilo-table td:nth-child(5) { grid-column: 1 / -1; }
+    .ilo-count { margin-left: 0; width: 100%; }
+  }
+</style>
+
+<script>
+  const q = document.getElementById('ilo-q') as HTMLInputElement;
+  const ty = document.getElementById('ilo-type') as HTMLSelectElement;
+  const su = document.getElementById('ilo-subj') as HTMLSelectElement;
+  const st = document.getElementById('ilo-status') as HTMLSelectElement;
+  const count = document.getElementById('ilo-count')!;
+  const rows = Array.from(document.querySelectorAll<HTMLTableRowElement>('.ilo-table tbody tr'));
+  const apply = () => {
+    const term = q.value.trim().toLowerCase();
+    let shown = 0;
+    for (const r of rows) {
+      const ok = (!ty.value || r.dataset.type === ty.value) && (!su.value || r.dataset.subj === su.value)
+        && (!st.value || r.dataset.status === st.value) && (!term || (r.dataset.q ?? '').includes(term));
+      r.hidden = !ok;
+      if (ok) shown++;
+    }
+    count.textContent = shown === rows.length ? `共 ${rows.length} 項` : `顯示 ${shown}／${rows.length} 項`;
+  };
+  [q, ty, su, st].forEach((el) => el.addEventListener(el === q ? 'input' : 'change', apply));
+</script>
