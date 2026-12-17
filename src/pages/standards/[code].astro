@@ -1,0 +1,83 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import data from '../../data/ilo_instruments.json';
+import { STATUS, TYPE, CAT, slugOf } from '../../lib/ilo';
+
+type Inst = { code: string; type: string; category: string; year: string; title: string; subject: string;
+  subcategory: string; status: string; note: string; url: string };
+
+export async function getStaticPaths() {
+  const entries = await getCollection('ilo');
+  const bySlug = new Map(entries.map((e) => [e.slug, e]));
+  return (data.instruments as Inst[]).map((inst) => ({
+    params: { code: slugOf(inst.code) },
+    props: { inst, entry: bySlug.get(slugOf(inst.code)) ?? null },
+  }));
+}
+
+const { inst, entry } = Astro.props;
+const rendered = entry ? await entry.render() : null;
+const Content = rendered?.Content;
+const fm = entry?.data;
+const [statusZh, statusKey] = STATUS[inst.status] ?? [inst.status, 'other'];
+const fetched = fm?.fetched_at ? fm.fetched_at.slice(0, 10) : data.as_of;
+const typeZh = TYPE[inst.type] ?? inst.type;
+const catZh = CAT[inst.category] ?? inst.category;
+---
+<BaseLayout title={`${inst.code} ${inst.title}`} description={`ILO ${typeZh} ${inst.code}：${inst.title}（${inst.year}）。${entry ? '條文全文為英文原文，' : ''}資料來源 ILO NORMLEX，以官方版本為準。`} hasSample={false}>
+  <div class="page">
+    <article class="col prose ilo-doc" id="main">
+      <p class="ilo-back"><a href="/standards/">← 國際勞動標準</a></p>
+      <header class="page-head">
+        <h1>{inst.title}</h1>
+        <dl class="ilo-meta">
+          <div><dt>編號</dt><dd>{inst.code}</dd></div>
+          <div><dt>類型</dt><dd>{typeZh}・{catZh}</dd></div>
+          <div><dt>年份</dt><dd>{inst.year}</dd></div>
+          <div><dt>主題</dt><dd>{inst.subject}{inst.subcategory && `／${inst.subcategory}`}</dd></div>
+          <div><dt>狀態</dt><dd><span class={`ilo-st ${statusKey}`}>{statusZh}</span></dd></div>
+          {fm?.adoption && <div><dt>通過</dt><dd>{fm.adoption}</dd></div>}
+          {fm?.entry_into_force && <div><dt>生效</dt><dd>{fm.entry_into_force}</dd></div>}
+          {fm?.key_notes && fm.key_notes.length > 0 && <div><dt>NORMLEX 註記</dt><dd>{fm.key_notes.join('；')}</dd></div>}
+        </dl>
+        <p class="ilo-source">資料來源：ILO NORMLEX（抓取時間 {fetched}），以官方版本為準。<a href={inst.url} rel="noopener">NORMLEX 原文頁</a></p>
+      </header>
+
+      {Content
+        ? <div class="ilo-body"><Content /></div>
+        : <p class="ilo-missing">全文暫缺，請見 <a href={inst.url} rel="noopener">NORMLEX 原文</a>。</p>}
+
+      <p class="ilo-end"><a href="/standards/">回國際勞動標準清單</a>・<a href={inst.url} rel="noopener">NORMLEX 原文</a></p>
+    </article>
+  </div>
+</BaseLayout>
+
+<style>
+  .ilo-back { font-size: .9rem; margin: 0 0 .5rem; }
+  .ilo-meta { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: .5rem 1.5rem; margin: 1rem 0; }
+  .ilo-meta div { display: flex; gap: .6rem; }
+  .ilo-meta dt { font-size: .82rem; opacity: .7; white-space: nowrap; min-width: 2.2rem; }
+  .ilo-meta dd { margin: 0; }
+  .ilo-source { font-size: .88rem; opacity: .85; }
+  .ilo-source a { margin-left: .5rem; }
+  .ilo-st { white-space: nowrap; }
+  .ilo-st::before { content: ''; display: inline-block; width: .6rem; height: .6rem; border-radius: 2px; margin-right: .35rem; background: currentColor; opacity: .5; }
+  .ilo-st.up::before { background: #3b82f6; opacity: 1; }
+  .ilo-st.interim::before { background: #7aa7e0; opacity: 1; }
+  .ilo-st.rev::before { background: #e0a020; opacity: 1; }
+  .ilo-st.out::before { background: #8b93a3; opacity: 1; }
+  .ilo-st.gone::before { background: #8b93a3; opacity: .45; }
+  .ilo-st.other::before { background: #9a7fd0; opacity: 1; }
+  .ilo-missing { margin: 2rem 0; padding: 1rem; border: 1px dashed currentColor; border-radius: 6px; }
+  .ilo-end { margin-top: 3rem; font-size: .9rem; }
+  .ilo-body { overflow-wrap: anywhere; }
+  .ilo-body :global(h2) { font-size: 1.4rem; }
+  .ilo-body :global(h3) { font-size: 1.15rem; margin-top: 1.8rem; }
+  .ilo-body :global(h4), .ilo-body :global(h5), .ilo-body :global(h6) { font-size: 1rem; margin: 1.4rem 0 .4rem; color: var(--fg-strong); }
+  .ilo-body :global(ol), .ilo-body :global(ul) { padding-left: 1.6rem; }
+  .ilo-body :global(li) { margin: .35rem 0; }
+  .ilo-body :global(table) { border-collapse: collapse; display: block; overflow-x: auto; max-width: 100%; margin: 1rem 0; font-size: .92rem; }
+  .ilo-body :global(th), .ilo-body :global(td) { border: 1px solid color-mix(in srgb, currentColor 25%, transparent); padding: .35rem .6rem; text-align: left; vertical-align: top; }
+  .ilo-body :global(hr) { border: 0; border-top: 1px solid color-mix(in srgb, currentColor 25%, transparent); margin: 1.5rem 0; }
+</style>

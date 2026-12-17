@@ -8,7 +8,7 @@
 
 這是公開 repo：
 - 示例資料的標題一律以「（示例）」開頭、`sample: true`、不得連到真實網址，來源寫「示例來源」，不冒用真實機構名稱；建置時會檢查。
-- 不放完整譯文：報告只放摘要、為什麼重要與原文連結。
+- 不放完整譯文：報告只放摘要、為什麼重要與原文連結。例外：ILO 文書英文原文全文（`/standards/<slug>/`），擁有者 2026-12-17 裁示屬公開資訊、可上站；只放原文，不放譯文。清理規則、重跑步驟見 `tools/ILO_FULLTEXT_NOTES.md`。
 - 不放個資、內部判讀或未公開資料。
 
 ## Directory Structure
@@ -21,9 +21,11 @@ src/
 │   ├── entries.json        # 所有條目（動態、報告、論文、影片、工具、筆記）
 │   └── edition.json        # 本週主編短評、本週重點（picks）、右欄本週推薦
 ├── lib/entries.ts          # 讀取與建置時檢查 entries.json；日期格式、連結規則
+├── lib/ilo.ts              # ILO 清單頁與文書頁共用的狀態／類型對照與網址規則
 ├── content/
 │   ├── note/*.md           # 站主長篇筆記，對應 entries.json 裡 note_slug 相同的條目
-│   └── project/*.md        # 作品，顯示在「關於」頁
+│   ├── project/*.md        # 作品，顯示在「關於」頁
+│   └── ilo/*.md            # ILO 文書英文原文全文（407 份，由 tools/ilo_clean.py 產生，勿手改）
 ├── styles/global.css       # 定稿設計（大字版、午夜藍黑漸層、Cyberpunk 收斂版主題色）
 ├── layouts/
 │   ├── BaseLayout.astro    # 報頭、導覽、亮暗切換、示例提示列、頁尾
@@ -41,8 +43,14 @@ src/
     ├── notes/[slug].astro  # 筆記全文
     ├── topics/index.astro  # 27 個議題總覽
     ├── topics/[slug].astro # 單一議題頁
+    ├── standards/[code].astro # ILO 文書全文頁（408 頁；C001 為缺文頁）
     ├── about.astro         # 網站說明、內容來源、配圖原則、作品
     └── rss.xml.js          # RSS（全部條目）
+tools/
+├── ilo_clean.py            # ILO 原始 Markdown → src/content/ilo/（驗 sha256、只清雜訊不改條文）
+├── ilo_fidelity.py         # 清理前後英文字母與數字序列逐份比對
+├── ilo_verify.py           # 驗收 dist/standards/（頁數、雜訊、標題層級、壞連結）
+└── ILO_FULLTEXT_NOTES.md   # 清理規則、例外清單、驗收結果與重跑步驟
 ```
 
 ## Data Model
@@ -70,6 +78,7 @@ src/
 - 新增條目：在 `entries.json` 加一筆；要寫長篇筆記，另在 `src/content/note/` 加 `.md` 並在條目填 `note_slug`。
 - 換本週短評與重點：改 `edition.json`。
 - 改分類：只改 `taxonomy.ts`。
+- 重產 ILO 文書全文：`tools/ilo_clean.py <來源資料夾>` 產生 `src/content/ilo/`，再依 `tools/ILO_FULLTEXT_NOTES.md` 的步驟跑 `tools/ilo_fidelity.py`、`npm run build`、`tools/ilo_verify.py dist`。
 
 ## Verification
 

@@ -25,4 +25,26 @@ const project = defineCollection({
   }),
 });
 
-export const collections = { note, project };
+// ILO 文書全文（/standards/[code]）。由 tools/ilo_clean.py 從 NORMLEX 抓回的 Markdown 清理後產生，
+// 條文逐字保留（英文原文），不放譯文。
+const ilo = defineCollection({
+  type: 'content',
+  schema: z.object({
+    code: z.string(),
+    type: z.string(),
+    category: z.string(),
+    year: z.string(),
+    title: z.string(),
+    subject: z.string(),
+    subcategory: z.string().default(''),
+    status: z.string(),
+    adoption: z.string().optional(),
+    entry_into_force: z.string().optional(),
+    key_notes: z.array(z.string()).optional(),
+    source: z.string(),
+    source_url: z.string().url(),
+    fetched_at: z.string(),
+  }),
+});
+
+export const collections = { note, project, ilo };
