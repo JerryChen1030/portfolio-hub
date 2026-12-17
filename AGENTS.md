@@ -18,7 +18,9 @@ src/
 ├── site.config.ts          # 站名、說明、導覽列（8 個分頁）
 ├── data/
 │   ├── taxonomy.ts         # 5 條主題線、27 個議題標籤（含網址 slug）、地區、文件類型、條目種類
-│   ├── entries.json        # 所有條目（動態、報告、論文、影片、工具、筆記）
+│   ├── entries.json        # 人工條目（動態、報告、論文、影片、工具、筆記）
+│   ├── feed-*.json         # 匯入線：muse、vm、weekly、apec、research（工具產生，建置時與 entries.json 合併、同網址去重）
+│   ├── ilo_instruments.json # ILO 文書清單
 │   └── edition.json        # 本週主編短評、本週重點（picks）、右欄本週推薦
 ├── lib/entries.ts          # 讀取與建置時檢查 entries.json；日期格式、連結規則
 ├── lib/ilo.ts              # ILO 清單頁與文書頁共用的狀態／類型對照與網址規則
@@ -87,4 +89,4 @@ npm install
 npm run build   # 產出 dist/，這是唯一的驗收標準
 ```
 
-沒有測試框架、沒有 lint 設定：`astro build` 的型別檢查與 `entries.ts` 的建置時檢查就是主要的正確性防線。
+網站本身沒有測試框架、沒有 lint 設定：`astro build` 的型別檢查與 `entries.ts` 的建置時檢查就是主要的正確性防線。匯入工具另有 `tools/tests`（`python3 -m unittest discover -s tools/tests`），CI（`.github/workflows/content-check.yml`）會跑它和 `npm run build`。

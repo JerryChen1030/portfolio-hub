@@ -33,19 +33,9 @@ npm run build
 
 輸出在 `dist/`，純靜態檔案，可直接部署到任何靜態主機。
 
-## 部署到 Cloudflare Pages
+## 部署（Cloudflare Workers 靜態資產）
 
-1. 到 Cloudflare Dashboard → Workers & Pages → 建立專案 → 連接這個 GitHub repo。
-2. Build command 填 `npm run build`，Build output directory 填 `dist`。
-3. 之後每次 push 到預設分支會自動重新建置部署。
-
-也可以用 CLI（`npx wrangler pages deploy dist`）手動部署已建置好的 `dist/` 目錄。
-
-## 部署到 GitHub Pages
-
-1. 本機或 CI 執行 `npm run build`，產生 `dist/`。
-2. 在 `astro.config.mjs` 把 `site` 換成正式網址（例如 `https://<user>.github.io/portfolio-hub`）；若不是部署在網域根目錄，另外加上 `base: '/portfolio-hub'`。
-3. 用 GitHub Actions（`withastro/action`）或手動把 `dist/` 內容推到 `gh-pages` 分支，並在 repo Settings → Pages 指定該分支為發布來源。
+網站以 Cloudflare Workers Builds 部署：`wrangler.jsonc` 把 `dist/` 設為 Workers 靜態資產。合併到 `main` 後由 Workers Builds 自動執行 `npm run build` 並部署；PR 上的「Workers Builds: portfolio-hub」檢查就是這條線的建置結果。不使用 Cloudflare Pages 或 GitHub Pages。
 
 ## 授權
 
