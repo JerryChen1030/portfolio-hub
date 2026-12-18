@@ -1,6 +1,6 @@
 ---
 import type { Entry } from '../lib/entries';
-import { entryHref } from '../lib/entries';
+import { entryHref, dateLabel } from '../lib/entries';
 import Kicker from './Kicker.astro';
 import Cover from './Cover.astro';
 
@@ -22,6 +22,7 @@ const showCover = e.kind !== 'paper' && e.kind !== 'tool';
     {e.judge && <p class="judge"><span class="seal" aria-label="站主判斷">評</span><span>{e.judge}</span></p>}
     <div class="meta">
       <span>{e.source}</span>
+      {e.dateKind === 'captured' && <span>{dateLabel(e.date, e.dateKind)}</span>}
       {e.region && <span>{e.region}</span>}
       <span>{e.doc_type}</span>
       {e.note && <span>{e.note}</span>}

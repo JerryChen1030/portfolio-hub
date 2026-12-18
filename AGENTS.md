@@ -84,6 +84,7 @@ content/inbox/drafts/       # 尚未上線的草稿（見 content/inbox/README.m
 | `region` | 否 | 只有 `line: gov` 能填 |
 | `doc_type` | 是 | 法規、政策計畫、統計數據、研究報告、新聞、論文、筆記、影片、工具 |
 | `date` | 是 | `YYYY-MM-DD`、`YYYY-MM` 或 `YYYY` |
+| `dateKind` | 否 | `published`（預設）或 `captured`；`captured` 表示 `date` 是收錄日（常設頁），顯示時標「收錄日」 |
 | `title`、`source` | 是 | |
 | `summary`、`why`、`judge` | 否 | 摘要、為什麼重要、站主判斷（「評」印記） |
 | `url` | 否 | 原文，必須 https |

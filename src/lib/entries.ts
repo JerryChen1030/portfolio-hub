@@ -7,6 +7,9 @@ import apecFeed from '../data/feed-apec.json';
 import edition from '../data/edition.json';
 import { LINES, ALL_TAGS, REGIONS, ALL_DOC_TYPES, KINDS, type Kind, type LineId } from '../data/taxonomy';
 
+export const DATE_KINDS = ['published', 'captured'] as const;
+export type DateKind = (typeof DATE_KINDS)[number];
+
 export interface Entry {
   id: string;
   kind: Kind;
@@ -15,6 +18,7 @@ export interface Entry {
   region?: string;
   doc_type: string;
   date: string; // YYYY-MM-DD、YYYY-MM 或 YYYY
+  dateKind?: DateKind; // 缺省 published；captured 表示 date 是收錄日（常設頁）
   title: string;
   original_title?: string;
   summary?: string;
@@ -45,6 +49,7 @@ function check(e: Entry): Entry {
   if (e.region && !regions.has(e.region)) bad(`region 不在清單：${e.region}`);
   if (e.region && e.line !== 'gov') bad('region 只用於 gov');
   if (!/^\d{4}(-(0[1-9]|1[0-2])(-(0[1-9]|[12]\d|3[01]))?)?$/.test(e.date)) bad(`date 格式錯誤：${e.date}`);
+  if (e.dateKind !== undefined && !(DATE_KINDS as readonly string[]).includes(e.dateKind)) bad(`dateKind 不在清單：${e.dateKind}`);
   if (e.url && !/^https?:\/\//.test(e.url)) bad('url 必須是 http 或 https');
   // 公開 repo：示例資料必須在標題標明，避免被當成真實公告。
   if (e.sample && !e.title.startsWith('（示例）')) bad('示例資料標題必須以「（示例）」開頭');
@@ -102,6 +107,11 @@ export function shortDate(date: string): string {
   if (p.length === 3) return `${p[1]} 月 ${p[2]} 日`;
   if (p.length === 2) return `${p[0]} 年 ${p[1]} 月`;
   return `${p[0]} 年`;
+}
+
+// 顯示用日期：dateKind 為 captured（常設頁）時加「收錄日」標籤，其餘與 shortDate 相同。
+export function dateLabel(date: string, kind?: DateKind): string {
+  return kind === 'captured' ? `收錄日 ${shortDate(date)}` : shortDate(date);
 }
 
 export function entryHref(e: Entry): string {
