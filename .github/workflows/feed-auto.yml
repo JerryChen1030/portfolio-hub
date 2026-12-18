@@ -1,0 +1,104 @@
+name: feed-auto
+
+# W-0430: automated updates of the two public feed files.
+# - muse: pull today's Muse hub export (private repo, read-only token), rebuild feed-muse.json,
+#   push auto/muse-<YYYYMMDD>.
+# - vm: the VM pushes auto/vm-<YYYYMMDD> with its deploy key; this workflow only gates it.
+# Both branches then go through tools/feed_gate.sh. Scheduled runs always use main's copy of this
+# file and of the gate, so a pushed branch cannot change the rules it is checked by.
+# Automatic merging needs the repo variable FEED_AUTOMERGE=on; until then every PR waits for the owner.
+
+on:
+  schedule:
+    - cron: '30 3 * * *'   # 11:30 Asia/Taipei, after Muse's 10:35 export
+    - cron: '30 6 * * *'   # 14:30 Asia/Taipei, second chance for a late push
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+concurrency:
+  group: feed-auto
+  cancel-in-progress: false
+
+jobs:
+  feed:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GH_TOKEN: ${{ github.token }}
+      FEED_AUTOMERGE: ${{ vars.FEED_AUTOMERGE }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Identity for automated commits
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+
+      - name: Muse - pull today's export and push auto/muse-<date>
+        id: muse
+        env:
+          MUSE_TOKEN: ${{ secrets.MUSE_EXPORT_READ_TOKEN }}
+        run: |
+          set -euo pipefail
+          D="$(TZ=Asia/Taipei date +%Y%m%d)"
+          B="auto/muse-$D"
+          if [ -z "${MUSE_TOKEN:-}" ]; then echo "MUSE_EXPORT_READ_TOKEN is not set; muse skipped"; exit 0; fi
+          if git ls-remote --exit-code --heads origin "$B" >/dev/null; then
+            echo "branch=$B" >> "$GITHUB_OUTPUT"; echo "$B already exists; gate only"; exit 0
+          fi
+          AUTH="$(printf 'x-access-token:%s' "$MUSE_TOKEN" | base64 -w0)"
+          echo "::add-mask::$AUTH"
+          git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $AUTH" clone -q --depth 1 \
+            -b muse/hub-export-daily https://github.com/JerryChen1030-agent-fleet/muse-claude-handover.git "$RUNNER_TEMP/muse"
+          EXP="$RUNNER_TEMP/muse/exports/hub-export-$D.json"
+          if [ ! -f "$EXP" ] || [ ! -f "$EXP.sha256" ]; then echo "no Muse export for $D yet"; exit 0; fi
+          want="$(awk '{print tolower($1)}' "$EXP.sha256")"
+          got="$(sha256sum "$EXP" | awk '{print tolower($1)}')"
+          if [ "$want" != "$got" ]; then echo "::error::Muse export sha256 mismatch ($got != $want)"; exit 1; fi
+          python3 tools/auto_muse_feed.py "$EXP" --report "$RUNNER_TEMP/muse_report.json"
+          n="$(python3 -c 'import json,sys; print(len(json.load(open(sys.argv[1], encoding="utf-8"))["unclassified"]))' "$RUNNER_TEMP/muse_report.json")"
+          sc="$(python3 -c 'import json,sys; print(len(json.load(open(sys.argv[1], encoding="utf-8")).get("self_classified", [])))' "$RUNNER_TEMP/muse_report.json")"
+          if git diff --quiet -- src/data/feed-muse.json; then
+            echo "feed-muse.json unchanged (unclassified $n); nothing to push"
+            if [ "$n" != "0" ]; then
+              T="muse unclassified $D"
+              gh label create needs-owner --color B60205 --description "Automated PR that needs the owner" 2>/dev/null || true
+              if [ "$(gh issue list --state all --label needs-owner --limit 100 --json title --jq "[.[] | select(.title == \"$T\")] | length")" = "0" ]; then
+                python3 -c 'import json,sys; [print("- " + u["date"] + " " + u["url"]) for u in json.load(open(sys.argv[1], encoding="utf-8"))["unclassified"]]' "$RUNNER_TEMP/muse_report.json" > "$RUNNER_TEMP/unclassified.md"
+                gh issue create --title "$T" --label needs-owner --body-file "$RUNNER_TEMP/unclassified.md"
+              fi
+            fi
+            exit 0
+          fi
+          git switch -c "$B"
+          git add src/data/feed-muse.json
+          git commit -q -m "feed(muse): hub export $D (W-0430)" -m "unclassified=$n" -m "self_classified=$sc (new urls with their own valid line/tags/doc_type)"
+          git push origin "HEAD:refs/heads/$B"
+          git switch -q main
+          echo "branch=$B" >> "$GITHUB_OUTPUT"
+
+      - name: Muse - gate
+        if: steps.muse.outputs.branch != ''
+        run: bash tools/feed_gate.sh muse "${{ steps.muse.outputs.branch }}"
+
+      - name: VM - gate auto/vm-<date> if the VM pushed it
+        if: always()
+        run: |
+          set -euo pipefail
+          B="auto/vm-$(TZ=Asia/Taipei date +%Y%m%d)"
+          if git ls-remote --exit-code --heads origin "$B" >/dev/null; then
+            bash tools/feed_gate.sh vm "$B"
+          else
+            echo "no $B today"
+          fi

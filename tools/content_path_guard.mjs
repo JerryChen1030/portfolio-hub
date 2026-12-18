@@ -11,17 +11,22 @@ if (!branch || !base || !head) {
 }
 
 const AGENT_PREFIXES = ['claude/duet-', 'claude/muse-'];
-if (!AGENT_PREFIXES.some((p) => branch.startsWith(p))) {
+// W-0430: automated feed branches may change only their own feed file.
+const AUTO_FEEDS = { 'auto/vm-': /^src\/data\/feed-vm\.json$/, 'auto/muse-': /^src\/data\/feed-muse\.json$/ };
+const autoPrefix = Object.keys(AUTO_FEEDS).find((p) => branch.startsWith(p));
+if (!autoPrefix && !AGENT_PREFIXES.some((p) => branch.startsWith(p))) {
   console.log(`not an agent content branch (${branch}); path guard skipped`);
   process.exit(0);
 }
 
-const ALLOWED = [
-  /^src\/data\/entries\.json$/,
-  /^src\/data\/edition\.json$/,
-  /^src\/content\/note\/[^/]+\.md$/,
-  /^content\/inbox\/drafts\/[^/]+\.md$/,
-];
+const ALLOWED = autoPrefix
+  ? [AUTO_FEEDS[autoPrefix]]
+  : [
+      /^src\/data\/entries\.json$/,
+      /^src\/data\/edition\.json$/,
+      /^src\/content\/note\/[^/]+\.md$/,
+      /^content\/inbox\/drafts\/[^/]+\.md$/,
+    ];
 
 const out = execFileSync('git', ['diff', '--name-only', '--no-renames', `${base}...${head}`], {
   encoding: 'utf8',
