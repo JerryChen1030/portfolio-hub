@@ -11,8 +11,10 @@ const feed = ofKind(...FEED_KINDS);
 const [lead, ...sides] = EDITION.picks.map(byId);
 const ed = EDITION.date;
 const weekStart = (() => { const d = new Date(ed + 'T00:00:00Z'); d.setUTCDate(d.getUTCDate() - 6); return d.toISOString().slice(0, 10); })();
-const todayN = feed.filter((e) => e.date === ed).length;
-const weekN = feed.filter((e) => e.date.length === 10 && e.date >= weekStart && e.date <= ed).length;
+// 收錄日（dateKind: captured）不代表當天有新消息：不計入今日、本週數字，條目仍留在列表（擁有者 2026-12-18）。
+const fresh = feed.filter((e) => e.dateKind !== 'captured');
+const todayN = fresh.filter((e) => e.date === ed).length;
+const weekN = fresh.filter((e) => e.date.length === 10 && e.date >= weekStart && e.date <= ed).length;
 // 首頁精選：最新論文 5 篇、星數最高的工具 5 個（每日動態仍只放勞動政策新聞）。
 const latestPapers = ofKind('paper').slice(0, 5);
 const stars = (n?: string) => Number((n ?? '').match(/★([\d,]+)/)?.[1]?.replace(/,/g, '') ?? 0);
