@@ -1,5 +1,5 @@
 ---
-import { getCollection } from 'astro:content';
+import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import data from '../../data/ilo_instruments.json';
 import { STATUS, TYPE, CAT, slugOf } from '../../lib/ilo';
@@ -9,7 +9,7 @@ type Inst = { code: string; type: string; category: string; year: string; title:
 
 export async function getStaticPaths() {
   const entries = await getCollection('ilo');
-  const bySlug = new Map(entries.map((e) => [e.slug, e]));
+  const bySlug = new Map(entries.map((e) => [e.id, e]));
   return (data.instruments as Inst[]).map((inst) => ({
     params: { code: slugOf(inst.code) },
     props: { inst, entry: bySlug.get(slugOf(inst.code)) ?? null },
@@ -17,7 +17,7 @@ export async function getStaticPaths() {
 }
 
 const { inst, entry } = Astro.props;
-const rendered = entry ? await entry.render() : null;
+const rendered = entry ? await render(entry) : null;
 const Content = rendered?.Content;
 const fm = entry?.data;
 const [statusZh, statusKey] = STATUS[inst.status] ?? [inst.status, 'other'];

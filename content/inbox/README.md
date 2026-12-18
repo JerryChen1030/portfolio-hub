@@ -13,7 +13,7 @@
 
 `SEED_AUTHORITIES.md` 與 `seed-authorities.yaml` 是網站改版前（reading／digest 結構時期）留下的選題清單，仍可當來源參考，但流程以本檔與 `CONTRIBUTING-CONTENT.md` 為準。
 
-現行內容 collection（定義見 `src/content/config.ts`）只有：
+現行內容 collection（定義見 `src/content.config.ts`）只有：
 
 - `src/content/note/*.md` → 路由 `/notes/<slug>`，檔名須與 `src/data/entries.json` 對應條目的 `note_slug` 相同；列表上的摘要、主題線與標籤寫在該條目
 - `src/content/project/*.md` → 顯示在 `/about/` 的作品區
