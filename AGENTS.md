@@ -52,8 +52,24 @@ tools/
 ├── ilo_clean.py            # ILO 原始 Markdown → src/content/ilo/（驗 sha256、只清雜訊不改條文）
 ├── ilo_fidelity.py         # 清理前後英文字母與數字序列逐份比對
 ├── ilo_verify.py           # 驗收 dist/standards/（頁數、雜訊、標題層級、壞連結）
-└── ILO_FULLTEXT_NOTES.md   # 清理規則、例外清單、驗收結果與重跑步驟
+├── ILO_FULLTEXT_NOTES.md   # 清理規則、例外清單、驗收結果與重跑步驟
+├── import_hub_export.py    # 手動匯入：Muse 匯出 + 分類檔 → feed-muse.json
+├── import_vm_brief.py      # 匯入：VM 每日日報的公開事實 → feed-vm.json
+├── import_weekly_report.py # 匯入：週報 xlsx 的公開事實 → feed-weekly.json
+├── import_apec_pubs.py     # 匯入：APEC HRDWG 公開出版品 → feed-apec.json
+├── import_research.py      # 匯入：GitHub 星號專案與 arXiv 追蹤 → feed-research.json
+├── auto_muse_feed.py       # feed-auto 排程用：以原文網址對應，重建 feed-muse.json
+├── check_feed.py           # 自動 feed PR 的內容檢查（例外清單 feed_exceptions.json）
+├── feed_gate.sh            # 自動 feed 分支的合併閘門（FEED_AUTOMERGE=on 才自動合併，否則等站主）
+├── content_path_guard.mjs  # 路徑守門：claude/duet-*、claude/muse-* 只能改文章檔；auto/* 只能改自己的 feed 檔
+└── tests/                  # feed 檢查與 Muse 自動匯入的測試（python3 -m unittest discover -s tools/tests）
+.github/workflows/
+├── content-check.yml       # PR 檢查：路徑守門、tools/tests、npm run build
+└── feed-auto.yml           # 每天兩次排程：拉 Muse 匯出推 auto/muse-<日期>，並對 auto/vm-<日期> 跑閘門
+content/inbox/drafts/       # 尚未上線的草稿（見 content/inbox/README.md）
 ```
+
+`feed-*.json` 由上面的工具與排程重建，不要手改；`feed-muse.json`、`feed-vm.json` 會被 `auto/muse-*`、`auto/vm-*` 分支的自動流程覆蓋。文章維護 agent 的可改範圍見 `CONTRIBUTING-CONTENT.md`。
 
 ## Data Model
 
@@ -77,7 +93,7 @@ tools/
 
 ## Common Tasks
 
-- 新增條目：在 `entries.json` 加一筆；要寫長篇筆記，另在 `src/content/note/` 加 `.md` 並在條目填 `note_slug`。
+- 新增條目：在 `entries.json` 加一筆（不要改 `feed-*.json`，那些是匯入線的產物）；要寫長篇筆記，另在 `src/content/note/` 加 `.md` 並在條目填 `note_slug`。
 - 換本週短評與重點：改 `edition.json`。
 - 改分類：只改 `taxonomy.ts`。
 - 重產 ILO 文書全文：`tools/ilo_clean.py <來源資料夾>` 產生 `src/content/ilo/`，再依 `tools/ILO_FULLTEXT_NOTES.md` 的步驟跑 `tools/ilo_fidelity.py`、`npm run build`、`tools/ilo_verify.py dist`。
@@ -89,4 +105,4 @@ npm install
 npm run build   # 產出 dist/，這是唯一的驗收標準
 ```
 
-網站本身沒有測試框架、沒有 lint 設定：`astro build` 的型別檢查與 `entries.ts` 的建置時檢查就是主要的正確性防線。匯入工具另有 `tools/tests`（`python3 -m unittest discover -s tools/tests`），CI（`.github/workflows/content-check.yml`）會跑它和 `npm run build`。
+網站本身沒有測試框架、沒有 lint 設定：`astro build` 的型別檢查與 `entries.ts` 的建置時檢查就是主要的正確性防線。`tools/tests` 另測 feed 檢查與 Muse 自動匯入（`python3 -m unittest discover -s tools/tests`），CI（`.github/workflows/content-check.yml`）會跑路徑守門、它和 `npm run build`。CI 不跑 gitleaks；`.gitleaks.toml` 只在 repo 根目錄執行 gitleaks 時被讀取。
