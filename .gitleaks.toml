@@ -12,5 +12,8 @@ useDefault = true
 # whole file even with condition = "AND", which would hide real secrets in it.
 [[allowlists]]
 description = "IOE public download links (TYPO3 dumpFile token)"
+# Only drop generic-api-key hits; a real token from any other rule on the same
+# line (github-pat, aws, slack...) is still reported.
+targetRules = ["generic-api-key"]
 regexTarget = "line"
 regexes = ['''https://www\.ioe-emp\.org/index\.php\?eID=dumpFile&f=[0-9]+&t=f&token=[0-9a-f]{40}''']
