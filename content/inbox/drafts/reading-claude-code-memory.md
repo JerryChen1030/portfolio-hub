@@ -7,7 +7,7 @@ description: "DRAFT｜官方 memory 文件：CLAUDE.md 與 auto memory 如何在
 private: true
 ---
 
-> **DRAFT（private: true）** — P0 starter。審核後改 `private: false` 並移到 `src/content/reading/`。
+> **DRAFT（private: true）**：P0 starter。審核後改 `private: false` 並移到 `src/content/reading/`。
 
 ## 為什麼讀這篇
 
@@ -23,4 +23,4 @@ private: true
 
 - portfolio-hub 維持根目錄 `AGENTS.md` 為跨工具契約；Claude Code 側用 `@AGENTS.md` 或薄薄的 `CLAUDE.md` 橋接（以當下官方 memory 文件為準）。
 - 只把「永遠要遵守」的命令與邊界寫進常駐檔；把「偶發工作流」做成 skill／slash command。
-- 每次 PR 若修了 agent 的錯，順手把教訓寫回契約——對齊 compound engineering。
+- 每次 PR 若修了 agent 的錯，順手把教訓寫回契約，對齊 compound engineering。

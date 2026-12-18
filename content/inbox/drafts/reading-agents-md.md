@@ -7,7 +7,7 @@ description: "DRAFT｜開放格式說明：專案契約如何跨 Codex、Cursor�
 private: true
 ---
 
-> **DRAFT（private: true）** — P0 starter。審核後改 `private: false` 並移到 `src/content/reading/`。
+> **DRAFT（private: true）**：P0 starter。審核後改 `private: false` 並移到 `src/content/reading/`。
 
 ## 為什麼讀這篇
 
