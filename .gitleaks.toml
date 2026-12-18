@@ -1,5 +1,8 @@
 title = "portfolio-hub gitleaks config"
 
+# Read automatically when gitleaks is run at the repo root.
+# No workflow in .github/workflows runs gitleaks, so CI does not scan for secrets.
+
 # Keep every default rule.
 [extend]
 useDefault = true

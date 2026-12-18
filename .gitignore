@@ -4,3 +4,12 @@ dist/
 npm-debug.log*
 .DS_Store
 __pycache__/
+.env
+.env.*
+.wrangler/
+.pytest_cache/
+*.xlsx
+hub-export-*.json
+*.bak
+*.tmp
+Thumbs.db
