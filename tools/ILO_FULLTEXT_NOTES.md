@@ -9,7 +9,7 @@
 | `tools/ilo_clean.py` | 讀來源資料夾（`manifest.csv` + 各 `.md`），驗 sha256，清理後輸出 `src/content/ilo/<slug>.md`（407 份） |
 | `tools/ilo_verify.py` | 驗收 `dist/standards/`：頁數、雜訊字樣、殘留 `**`、標題層級、雙重編號、站內壞連結、dist 大小 |
 | `tools/ilo_fidelity.py` | 條文逐字檢查：清理前後的英文字母序列、數字序列必須一致（數字檢查重用 `ilo_clean.fix_double_numbering` 先去掉來源的外層序號；僅 MLC-2006 列已知例外） |
-| `src/content/config.ts` | 新增 `ilo` content collection |
+| `src/content.config.ts` | 新增 `ilo` content collection（astro 7 起由 `src/content/config.ts` 移來） |
 | `src/lib/ilo.ts` | 清單頁與文書頁共用的狀態／類型對照表與網址規則 |
 | `src/pages/standards/[code].astro` | 408 個文書頁（C001 為缺文頁） |
 | `src/pages/standards/index.astro` | 名稱改連站內頁，另附小字「NORMLEX」原文連結 |

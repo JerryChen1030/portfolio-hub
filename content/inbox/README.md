@@ -17,7 +17,7 @@
 - `src/content/digest/*.md` → 路由 `/notes`
 - `src/content/project/*.md` → 路由 `/work`
 
-Schema 定義見 `src/content/config.ts`（frontmatter 用 camelCase）。
+Schema 定義見 `src/content.config.ts`（frontmatter 用 camelCase）。
 
 ---
 

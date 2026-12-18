@@ -1,5 +1,5 @@
 ---
-import { getCollection } from 'astro:content';
+import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import RightRail from '../../components/RightRail.astro';
 import Kicker from '../../components/Kicker.astro';
@@ -7,11 +7,11 @@ import { ENTRIES, shortDate } from '../../lib/entries';
 
 export async function getStaticPaths() {
   const notes = await getCollection('note');
-  return notes.map((n) => ({ params: { slug: n.slug }, props: { note: n } }));
+  return notes.map((n) => ({ params: { slug: n.id }, props: { note: n } }));
 }
 const { note } = Astro.props;
-const entry = ENTRIES.find((e) => e.note_slug === note.slug);
-const { Content } = await note.render();
+const entry = ENTRIES.find((e) => e.note_slug === note.id);
+const { Content } = await render(note);
 const iso = note.data.date.toISOString().slice(0, 10);
 ---
 <BaseLayout title={note.data.title} description={note.data.description}>

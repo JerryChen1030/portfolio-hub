@@ -1,8 +1,10 @@
-import { defineCollection, z } from 'astro:content';
+import { defineCollection } from 'astro:content';
+import { glob } from 'astro/loaders';
+import { z } from 'astro/zod';
 
 // 站主的長篇筆記（/notes/[slug]）。列表上的摘要、主題線與標籤寫在 src/data/entries.json 的對應條目（note_slug）。
 const note = defineCollection({
-  type: 'content',
+  loader: glob({ pattern: '**/*.md', base: './src/content/note' }),
   schema: z.object({
     title: z.string(),
     date: z.coerce.date(),
@@ -13,7 +15,7 @@ const note = defineCollection({
 
 // 作品，顯示在「關於」頁。
 const project = defineCollection({
-  type: 'content',
+  loader: glob({ pattern: '**/*.md', base: './src/content/project' }),
   schema: z.object({
     title: z.string(),
     date: z.coerce.date(),
@@ -28,7 +30,7 @@ const project = defineCollection({
 // ILO 文書全文（/standards/[code]）。由 tools/ilo_clean.py 從 NORMLEX 抓回的 Markdown 清理後產生，
 // 條文逐字保留（英文原文），不放譯文。
 const ilo = defineCollection({
-  type: 'content',
+  loader: glob({ pattern: '**/*.md', base: './src/content/ilo' }),
   schema: z.object({
     code: z.string(),
     type: z.string(),
