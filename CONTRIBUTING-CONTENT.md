@@ -18,6 +18,7 @@
 - 欄位定義見 `AGENTS.md` 的〈Data Model〉；`tags` 只能用 `src/data/taxonomy.ts` 裡已有的名稱。
 - `date` 寫 `YYYY-MM-DD`、`YYYY-MM` 或 `YYYY`。
 - 每則條目都要有原文連結。
+- `dateKind`（選填）：`published`（預設，`date` 是發布日）或 `captured`（`date` 是收錄日）。常設頁，也就是非新聞性、長期存在、沒有單一發布日的頁面（例如機構或制度介紹），`date` 其實是站上收錄或最後核對的日子，這時加 `"dateKind": "captured"`，網站會把日期標成「收錄日」，條目照常留在列表，但不計入首頁「今日新增」「本週則數」。有明確發布日的新聞、報告、論文、筆記不要加。筆記要兩處都寫：`src/content/note/*.md` 的 frontmatter 寫 `dateKind: captured`（筆記全文頁），`entries.json` 裡對應的條目也寫 `"dateKind": "captured"`（首頁與列表的卡片）；只寫一處，兩邊顯示會不一致。
 
 ## 內容規則
 

@@ -5,14 +5,16 @@ import FeedList from '../components/FeedList.astro';
 import RightRail from '../components/RightRail.astro';
 import Kicker from '../components/Kicker.astro';
 import Cover from '../components/Cover.astro';
-import { EDITION, byId, ofKind, FEED_KINDS, dayLabel, shortDate, entryHref } from '../lib/entries';
+import { EDITION, byId, ofKind, FEED_KINDS, dayLabel, dateLabel, entryHref } from '../lib/entries';
 
 const feed = ofKind(...FEED_KINDS);
 const [lead, ...sides] = EDITION.picks.map(byId);
 const ed = EDITION.date;
 const weekStart = (() => { const d = new Date(ed + 'T00:00:00Z'); d.setUTCDate(d.getUTCDate() - 6); return d.toISOString().slice(0, 10); })();
-const todayN = feed.filter((e) => e.date === ed).length;
-const weekN = feed.filter((e) => e.date.length === 10 && e.date >= weekStart && e.date <= ed).length;
+// 收錄日（dateKind: captured）不代表當天有新消息：不計入今日、本週數字，條目仍留在列表（擁有者 2026-12-18）。
+const fresh = feed.filter((e) => e.dateKind !== 'captured');
+const todayN = fresh.filter((e) => e.date === ed).length;
+const weekN = fresh.filter((e) => e.date.length === 10 && e.date >= weekStart && e.date <= ed).length;
 // 首頁精選：最新論文 5 篇、星數最高的工具 5 個（每日動態仍只放勞動政策新聞）。
 const latestPapers = ofKind('paper').slice(0, 5);
 const stars = (n?: string) => Number((n ?? '').match(/★([\d,]+)/)?.[1]?.replace(/,/g, '') ?? 0);
@@ -37,7 +39,7 @@ const topTools = [...ofKind('tool')].sort((a, b) => stars(b.note) - stars(a.note
         {lead.summary && <p class="sum">{lead.summary}</p>}
         {lead.why && <p class="why"><b>為什麼重要</b>{lead.why}</p>}
         {lead.judge && <p class="judge"><span class="seal" aria-label="站主判斷">評</span><span>{lead.judge}</span></p>}
-        <div class="pick-meta"><span>{lead.source}</span><span>{shortDate(lead.date)}</span></div>
+        <div class="pick-meta"><span>{lead.source}</span><span>{dateLabel(lead.date, lead.dateKind)}</span></div>
       </a>
       {sides.map((p) => (
         <a class={`side-pick ${p.line}`} href={entryHref(p)}>
@@ -47,7 +49,7 @@ const topTools = [...ofKind('tool')].sort((a, b) => stars(b.note) - stars(a.note
             <span class="title">{p.title}</span>
             {p.why && <p class="why"><b>為什麼重要</b>{p.why}</p>}
             {p.judge && <p class="judge"><span class="seal" aria-label="站主判斷">評</span><span>{p.judge}</span></p>}
-            <div class="pick-meta"><span>{p.source}</span><span>{shortDate(p.date)}</span></div>
+            <div class="pick-meta"><span>{p.source}</span><span>{dateLabel(p.date, p.dateKind)}</span></div>
           </div>
         </a>
       ))}
@@ -56,7 +58,7 @@ const topTools = [...ofKind('tool')].sort((a, b) => stars(b.note) - stars(a.note
         <section>
           <div class="sec"><h2>最新論文</h2><p>AI 技術論文，附一句話簡介。</p></div>
           <ul class="mini">
-            {latestPapers.map((e) => <li><a href={entryHref(e)} rel="noopener"><span class="title">{e.title}</span></a><small>{e.source}・{shortDate(e.date)}</small></li>)}
+            {latestPapers.map((e) => <li><a href={entryHref(e)} rel="noopener"><span class="title">{e.title}</span></a><small>{e.source}・{dateLabel(e.date, e.dateKind)}</small></li>)}
           </ul>
           <a class="more-link" href="/papers/">看全部 {ofKind('paper').length} 篇論文</a>
         </section>

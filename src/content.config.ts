@@ -8,6 +8,7 @@ const note = defineCollection({
   schema: z.object({
     title: z.string(),
     date: z.coerce.date(),
+    dateKind: z.enum(['published', 'captured']).default('published'),
     description: z.string(),
     sample: z.boolean().default(false),
   }),

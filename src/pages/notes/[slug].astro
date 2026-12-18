@@ -3,7 +3,7 @@ import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import RightRail from '../../components/RightRail.astro';
 import Kicker from '../../components/Kicker.astro';
-import { ENTRIES, shortDate } from '../../lib/entries';
+import { ENTRIES, dateLabel } from '../../lib/entries';
 
 export async function getStaticPaths() {
   const notes = await getCollection('note');
@@ -20,7 +20,7 @@ const iso = note.data.date.toISOString().slice(0, 10);
       <header class="page-head">
         {entry && <Kicker entry={entry} linkTags />}
         <h1>{note.data.title}</h1>
-        <p>{shortDate(iso)}　{note.data.description}</p>
+        <p>{dateLabel(iso, note.data.dateKind)}　{note.data.description}</p>
       </header>
       <Content />
       <p><a href="/notes/">回筆記列表</a></p>
