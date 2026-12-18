@@ -39,7 +39,7 @@
 
 欄位：`title`、`date`、`description`、`sample`（選填，預設 false）。
 
-注意：目前 `drafts/` 裡的 3 篇是改版前起稿的，frontmatter 仍是舊的 reading／digest 欄位（例如 `author`、`sourceUrl`、`private`），移進 `src/content/note/` 前要先轉成上述欄位，否則建置會失敗。
+注意：目前 `drafts/` 裡的 3 篇是改版前起稿的，frontmatter 仍是舊的 reading／digest 欄位（例如 `author`、`sourceUrl`、`private`），移進 `src/content/note/` 前要先轉成上述欄位。不轉不會建置失敗：多出的欄位會被靜默丟棄，而且 note collection 沒有 `private` 欄位，草稿裡的 `private: true` 不再生效，移進去的頁面會直接公開在 `/notes/<slug>/`。
 
 ### 3. 審核後進貨到 src/content/note
 
@@ -58,7 +58,7 @@ yaml 是選題索引，不是 CMS。
 
 ## 選題原則（對齊站點）
 
-- 主題：ai / product / investing / engineering / career / writing。本 SEED 偏 AI coding workflows、agent orchestration、prompt/template、AGENTS.md / skills。
+- 主題：站點範圍見 `AGENTS.md`（勞動政策、國際組織動向與 AI 對工作的影響）。本 SEED 偏 AI coding workflows、agent orchestration、prompt/template、AGENTS.md / skills。
 - 永續：只存 Markdown；讀者瀏覽時零 AI。
 - 語言：標題、description、why-keep、正文用繁體中文（台灣）；人名、產品名、URL 保留英文。
 - 品質：一篇有清楚 Takeaway 勝過十篇連結清單。

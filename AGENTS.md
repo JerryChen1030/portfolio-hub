@@ -62,7 +62,7 @@ tools/
 ├── check_feed.py           # 自動 feed PR 的內容檢查（例外清單 feed_exceptions.json）
 ├── feed_gate.sh            # 自動 feed 分支的合併閘門（FEED_AUTOMERGE=on 才自動合併，否則等站主）
 ├── content_path_guard.mjs  # 路徑守門：claude/duet-*、claude/muse-* 只能改文章檔；auto/* 只能改自己的 feed 檔
-└── tests/                  # 匯入工具測試（python3 -m unittest discover -s tools/tests）
+└── tests/                  # feed 檢查與 Muse 自動匯入的測試（python3 -m unittest discover -s tools/tests）
 .github/workflows/
 ├── content-check.yml       # PR 檢查：路徑守門、tools/tests、npm run build
 └── feed-auto.yml           # 每天兩次排程：拉 Muse 匯出推 auto/muse-<日期>，並對 auto/vm-<日期> 跑閘門
@@ -105,4 +105,4 @@ npm install
 npm run build   # 產出 dist/，這是唯一的驗收標準
 ```
 
-網站本身沒有測試框架、沒有 lint 設定：`astro build` 的型別檢查與 `entries.ts` 的建置時檢查就是主要的正確性防線。匯入工具另有 `tools/tests`（`python3 -m unittest discover -s tools/tests`），CI（`.github/workflows/content-check.yml`）會跑路徑守門、它和 `npm run build`。CI 不跑 gitleaks；`.gitleaks.toml` 只在本機或 pre-push 用 gitleaks 掃描時被讀取。
+網站本身沒有測試框架、沒有 lint 設定：`astro build` 的型別檢查與 `entries.ts` 的建置時檢查就是主要的正確性防線。`tools/tests` 另測 feed 檢查與 Muse 自動匯入（`python3 -m unittest discover -s tools/tests`），CI（`.github/workflows/content-check.yml`）會跑路徑守門、它和 `npm run build`。CI 不跑 gitleaks；`.gitleaks.toml` 只在本機或 pre-push 用 gitleaks 掃描時被讀取。

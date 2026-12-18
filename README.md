@@ -19,7 +19,7 @@
 
 條目資料在 `src/data/entries.json`，分類在 `src/data/taxonomy.ts`，本週短評與重點在 `src/data/edition.json`。欄位與規則見 `AGENTS.md`。標示「（示例）」的條目是版面示意，不是真實消息。
 
-`src/data/feed-muse.json`、`feed-vm.json`、`feed-weekly.json`、`feed-apec.json`、`feed-research.json` 是匯入線，由 `tools/` 的腳本產生，建置時與 `entries.json` 合併、同網址去重；不要手改。其中 muse 與 vm 由 `.github/workflows/feed-auto.yml` 排程更新（分支 `auto/muse-<日期>`、`auto/vm-<日期>`），手改會被覆蓋。文章維護的範圍見 `CONTRIBUTING-CONTENT.md`。
+`src/data/feed-muse.json`、`feed-vm.json`、`feed-weekly.json`、`feed-apec.json`、`feed-research.json` 是匯入線，由 `tools/` 的腳本產生，建置時與 `entries.json` 合併、同網址去重；不要手改。其中 muse 由 `.github/workflows/feed-auto.yml` 排程建分支 `auto/muse-<日期>` 更新；vm 由 VM 推 `auto/vm-<日期>`，該 workflow 只對它跑閘門。手改會被覆蓋。文章維護的範圍見 `CONTRIBUTING-CONTENT.md`。
 
 ## 本機開發
 
