@@ -105,4 +105,4 @@ npm install
 npm run build   # 產出 dist/，這是唯一的驗收標準
 ```
 
-網站本身沒有測試框架、沒有 lint 設定：`astro build` 的型別檢查與 `entries.ts` 的建置時檢查就是主要的正確性防線。`tools/tests` 另測 feed 檢查與 Muse 自動匯入（`python3 -m unittest discover -s tools/tests`），CI（`.github/workflows/content-check.yml`）會跑路徑守門、它和 `npm run build`。CI 不跑 gitleaks；`.gitleaks.toml` 只在本機或 pre-push 用 gitleaks 掃描時被讀取。
+網站本身沒有測試框架、沒有 lint 設定：`astro build` 的型別檢查與 `entries.ts` 的建置時檢查就是主要的正確性防線。`tools/tests` 另測 feed 檢查與 Muse 自動匯入（`python3 -m unittest discover -s tools/tests`），CI（`.github/workflows/content-check.yml`）會跑路徑守門、它和 `npm run build`。CI 不跑 gitleaks；`.gitleaks.toml` 只在 repo 根目錄執行 gitleaks 時被讀取。
