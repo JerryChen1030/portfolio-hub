@@ -1,0 +1,16 @@
+title = "portfolio-hub gitleaks config"
+
+# Keep every default rule.
+[extend]
+useDefault = true
+
+# The International Organisation of Employers site (TYPO3) puts a 40-hex file
+# checksum in its public download links (index.php?eID=dumpFile&...&token=...).
+# These links are public and the token is not a secret, but the generic-api-key
+# rule flags it. Allow only lines that contain that exact URL shape.
+# Do not add a `paths` entry here: in gitleaks 8.30 a matching path skips the
+# whole file even with condition = "AND", which would hide real secrets in it.
+[[allowlists]]
+description = "IOE public download links (TYPO3 dumpFile token)"
+regexTarget = "line"
+regexes = ['''https://www\.ioe-emp\.org/index\.php\?eID=dumpFile&f=[0-9]+&t=f&token=[0-9a-f]{40}''']
