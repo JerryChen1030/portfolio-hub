@@ -1,21 +1,17 @@
 """Rule-based line / tags / region / doc_type for one daily brief item (W-0430). No model, no network.
 
-classify(item) returns (classification, None), or (None, reason) when the item must wait for the site owner.
-It is used by the unattended import, so when in doubt it holds the item back.
+classify(item) returns (classification, None), or (None, reason) when the country or the topic cannot be told.
+Public news is summarised whatever it is about; no topic or person is held back (owner, 2026-12-22).
 """
 import re
 
-# Items a person should read before they go public: party politics, opinion pieces, private individuals.
-HOLD = [
-    ("政黨或政治人物", r"國民黨|民進黨|民眾黨|時代力量|黨團|立委|議員|卓榮泰|黃國昌|賴清德|選舉|參選|質詢"),
-    ("攻防或評論", r"投書|社論|轟|怒批|痛批|批評|說謊|抨擊|論戰|網友|酸|引學者質疑"),
-    ("個別當事人", r"\d+歲(?:男|女|婦|翁|嫗)|墜樓|輕生|吸毒|性侵|命案|咬傷|涉嫌|遭起訴|判刑"),
-]
 SOURCE_LINE = [
     (r"國際勞工組織|APEC秘書處|OECD|世界銀行|歐盟執委會|聯合國", ("intl", None)),
     (r"韓國", ("gov", "韓國")), (r"日本|厚生勞動省|NHK", ("gov", "日本")),
     (r"香港政府|澳門特別行政區政府", ("gov", "其他")),
 ]
+# names that hold a country name but are at home; muse_classify.py uses the same list
+NOT_A_COUNTRY = re.compile(r"韓國瑜|韓姓|中國(?:醫藥大學|信託|鋼鐵|石油|生產力中心|文化大學|時報|科技大學)|東協廣場")
 COUNTRY = [
     (r"韓國|首爾|釜山|京畿道", "韓國"), (r"日本|東京", "日本"), (r"新加坡", "新加坡"), (r"美國", "美國"), (r"英國", "英國"),
     (r"澳洲|紐西蘭", "澳紐"), (r"菲律賓|越南|印尼|泰國|馬來西亞|緬甸|柬埔寨|寮國", "東南亞"),
@@ -40,15 +36,13 @@ MAX_TAGS = 2
 def classify(item):
     title = str(item.get("title") or "")
     body = re.sub(r"^【[^】]*】", "", str(item.get("summary") or ""))
-    source, text = str(item.get("source_name") or ""), title + "\n" + body
-    for name, rx in HOLD:
-        if re.search(rx, text):
-            return None, name
+    source = str(item.get("source_name") or "")
     where = next((v for rx, v in SOURCE_LINE if re.search(rx, source)), None)
     if where is None and re.search(r"APEC|亞太經合|國際勞工組織|\bILO\b", title):
         where = ("intl", None)
     if where is None:
-        region = next((r for rx, r in COUNTRY if re.search(rx, title)), None)
+        named = NOT_A_COUNTRY.sub("＿", title)
+        region = next((r for rx, r in COUNTRY if re.search(rx, named)), None)
         if region and re.search(r"臺灣|台灣|勞動部|移工", title):
             return None, "分不出是國內還是外國"        # e.g. Indonesian worker accident in Chiayi
         where = ("gov", region) if region else ("tw", None) if item.get("line") == "sentiment" else None
