@@ -107,3 +107,31 @@ for (const e of entries) {
     readUrl(); update(false);
   }
 </script>
+
+<script>
+  // 摘要在清單裡只顯示兩行；真的被截斷的摘要加一個「展開摘要」按鈕，按了看全文（2026-12-22 站主同意）。
+  const feedEl = document.getElementById('feed');
+  if (feedEl) {
+    const mark = () => {
+      feedEl.querySelectorAll<HTMLElement>('.item .sum:not([data-checked])').forEach((p) => {
+        if (p.offsetParent === null) return; // 被篩選隱藏的條目，等顯示時再檢查
+        p.dataset.checked = '';
+        if (p.scrollHeight <= p.clientHeight + 1) return;
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'sum-more';
+        b.textContent = '展開摘要';
+        b.setAttribute('aria-expanded', 'false');
+        b.addEventListener('click', () => {
+          const open = p.classList.toggle('open');
+          b.textContent = open ? '收合摘要' : '展開摘要';
+          b.setAttribute('aria-expanded', String(open));
+        });
+        p.after(b);
+      });
+    };
+    mark();
+    document.getElementById('lrail')?.addEventListener('click', () => setTimeout(mark));
+    document.getElementById('active')?.addEventListener('click', () => setTimeout(mark));
+  }
+</script>
