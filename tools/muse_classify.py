@@ -16,7 +16,7 @@ INTL_NAME = re.compile(r"國際勞工(?!協會)|(?<![A-Z])(?:ILO|OECD|APEC|EU)(?
 TW_HOST = re.compile(r"\.tw$|(?:^|\.)(?:udn\.com|yam\.com|chinatimes\.com|ltn\.com\.tw|storm\.mg|ettoday\.net|setn\.com|"
                      r"mirrormedia\.mg|thenewslens\.com|cw\.com\.tw)$")
 TW_TITLE = re.compile(r"臺灣|台灣|勞動部|勞保|勞退|立法院|立院|行政院|全民健保|職安署|勞發署|身權法|就保法|勞工局|勞動局|社會局"
-                      r"|勞資爭議|(?:台|臺|新)北|桃園|(?:台|臺)中市|(?:台|臺)南|高雄|基隆|新竹|苗栗|彰化|(?<!越)南投|雲林|嘉義|屏東|宜蘭|花蓮|(?:台|臺)東|澎湖|金門|馬祖")
+                      r"|勞資爭議|(?:台|臺|新)北|桃園|(?:台|臺)中市|(?:台|臺)南|高雄|基隆|新竹|苗栗|彰化|(?<!越)南投(?!資)|雲林|嘉義|屏東|宜蘭|花蓮|(?:台|臺)東|澎湖|金門|馬祖")
 NOT_A_COUNTRY = re.compile(r"韓國瑜|韓姓|中國(?:醫藥大學|信託|鋼鐵|石油|生產力中心|文化大學|時報|科技大學)|東協廣場")
 COUNTRY = [
     ("韓國", r"韓國|南韓|(?:日|美|赴|在|中)韓|(?:^|[\s：:，、「（(])韓|首爾|釜山|京畿道|僱用勞動部"), ("日本", r"日本|厚勞省|厚生勞動省|東京"), ("新加坡", r"新加坡|星國|獅城"),
@@ -77,7 +77,8 @@ def line_of(item):
         if body and not home:
             return "intl", None
         if home or said in ("台灣", "臺灣"):
-            return (None, "分不出是國內還是外國") if country(said) else ("tw", None)     # "Ministry of Labor" abroad
+            abroad = said not in ("", "None", "國際", "台灣", "臺灣")                  # "Ministry of Labor" abroad
+            return (None, "分不出是國內還是外國") if abroad else ("tw", None)
         if country(said):
             return "gov", country(said)
         # a country named only in the summary may be a comparison, so it can hold an item but not place it

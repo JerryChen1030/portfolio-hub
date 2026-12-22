@@ -69,13 +69,25 @@ class Hold(unittest.TestCase):
                                ("高雄王姓作業員遭捲夾", ""),
                                ("高雄勞工局會同陳姓負責人勘查 職災現場勒令停工", ""),
                                ("藍白聯手通過勞退修正 綠營嗆提釋憲", ""),
-                               ("全產總批最低工資漲幅太低", "")):
+                               ("全產總批最低工資漲幅太低", ""),
+                               ("高雄 45 歲男子遭機台夾傷 職安署調查", ""),
+                               ("法院判雇主賠陳男300萬 職災補償爭議落幕", ""),
+                               ("桃園32歲作業員遭機台夾傷 勞檢處勒令停工", ""),
+                               ("高雄50多歲男子遭機台捲夾", ""),
+                               ("柯文哲談勞保改革 稱政府撥補不足", ""),
+                               ("工商團體嗆勞動部 最低工資審議形同虛設", ""),
+                               ("移工團體批勞動部放任仲介剝削", "")):
             self.assertTrue(hold_reason(title, summary), title)
+
+    def test_accidents_and_offices_are_held_only_at_home(self):
+        for title in ("外送員過勞猝死 平台超時派單", "市長談外送平台納管"):
+            self.assertTrue(hold_reason(title, "", True), title)
+            self.assertIsNone(hold_reason(title, "", False), title)
 
     def test_ordinary_policy_news_is_not_held(self):
         for title in ("新加坡2029年退休年齡升至65歲、再就業年齡升至70歲", "立法院三讀就保法修正，失業給付等待期縮短為7天",
                       "韓國總統批准最低工資調升", "育兒留停放寬至9歲前",
-                      "英國16至24歲女性未就業比率上升", "韓國執政黨提出退休年齡修正案", "新加坡55歲以上員工公積金費率調升",
+                      "英國16至24歲女性未就業比率上升", "英國 16 至 24 歲女性未就業比率上升", "允許男女同等請育嬰假", "韓國執政黨提出退休年齡修正案", "新加坡55歲以上員工公積金費率調升",
                       "歐洲議會批准平台工作指令", "工會批准團體協約", "藍白領移工人數公布", "百姓就業信心調查", "15歲至24歲男性失業率下降"):
             self.assertIsNone(hold_reason(title, ""), title)
 
@@ -101,7 +113,7 @@ class Build(unittest.TestCase):
         self.assertEqual(([e["url"] for e in out], [u["url"] for u in left]), (["https://example.org/a"], ["https://example.org/b"]))
 
     def test_advice_in_either_spelling_is_removed(self):
-        x = item("韓國調升2027年最低工資", summary="韓國公布2027年最低工資。臺灣可參考韓國作法。我國宜及早因應。韓國作法可供臺灣參考。值得我國借鏡。我國亦應檢討。我國可望明年上路。我國應屆畢業生人數減少。")
+        x = item("韓國調升2027年最低工資", summary="韓國公布2027年最低工資。臺灣可參考韓國作法。我國宜及早因應。韓國作法可供臺灣參考。值得我國借鏡。我國亦應檢討。我國應徵詢工會意見。臺灣政府也應檢討。我國可望明年上路。我國應屆畢業生人數減少。")
         self.assertEqual(self.one(x)[0][0]["summary"], "韓國公布2027年最低工資。我國可望明年上路。我國應屆畢業生人數減少。")
 
     def test_a_large_export_is_spread_over_days(self):

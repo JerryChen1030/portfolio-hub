@@ -8,22 +8,24 @@ import re
 # Items a person should read before they go public: party politics, opinion pieces, private individuals.
 HOLD = [
     ("政黨或政治人物", r"國民黨|民進黨|民眾黨|時代力量|黨團|立委|議員|卓榮泰|黃國昌|賴清德|選舉|參選|質詢"
-     r"|[藍綠白]委|[藍綠]營|藍白(?!領)|賴總統|賴政府|韓國瑜|蔣萬安|委員(?:批(?!准)|轟|質疑|痛)"),
-    ("攻防或評論", r"投書|社論|轟|怒批|痛批|批評|說謊|抨擊|論戰|網友|酸|引學者質疑|互嗆|砲轟|炮轟|黑箱|狠批|(?:勞團|工會|學者|議會|產總|工總|商總)批(?!准)"),
-    ("個別當事人", r"(?<!\d)(?<!\d[至到~～\-–－])(?<!歲[至到~～\-–－])\d+歲[\u4e00-\u9fff]?(?:男|女|婦|翁|嫗)|墜樓|輕生|吸毒|性侵|命案|咬傷|涉嫌|遭起訴|判刑"
-     r"|\d+歲(?:老[翁婦]|少年|少女|工人|移工|外勞|司機|[\u4e00-\u9fff]姓)|[\u4e00-\u9fff](?<![同貴百改冠從異外族])姓(?![名氏])"
-     r"|某[男女](?!性)|身亡|不治|罹難|遺體|送醫"),
+     r"|[藍綠白]委|[藍綠]營|藍白(?!領)|賴總統|賴政府|藍綠|柯文哲|朱立倫|鄭麗文|蕭美琴|侯友宜|盧秀燕|陳其邁|韓國瑜|蔣萬安|委員(?:批(?!准)|轟|質疑|痛)"),
+    ("攻防或評論", r"投書|社論|轟|怒批|痛批|批評|說謊|抨擊|論戰|網友|酸|引學者質疑|嗆|砲轟|炮轟|黑箱|狠批|(?:勞團|工會|學者|議會|產總|工總|商總|團體|民團|協會|雇主)批(?!准)"),
+    ("個別當事人", r"(?<!\d)(?<!\d[至到~～\-–－])(?<!歲[至到~～\-–－])\d+[多餘]?歲[\u4e00-\u9fff]?(?:男|女|婦|翁|嫗)|墜樓|輕生|吸毒|性侵|命案|咬傷|涉嫌|遭起訴|判刑"
+     r"|\d+[多餘]?歲(?:老[翁婦]|少年|少女|工人|移工|外勞|司機|作業員|技師|工程師|護理師|外送員|店員|[\u4e00-\u9fff]姓)|[\u4e00-\u9fff](?<![同貴百改冠從異外族])姓(?![名氏])"
+     r"|[某陳林黃張李王吳劉蔡楊許鄭謝洪郭邱曾廖賴徐周葉蘇莊呂][男女](?![性工生男女])|身亡|不治|罹難|遺體|送醫"),
 ]
-HOLD_TW = re.compile(r"總統|市長|縣長|議會|在野黨|執政黨|朝野")     # offices abroad are ordinary policy news; at home they are party news
+# offices abroad are ordinary policy news; at home they are party news, and an accident at home is about real people
+HOLD_TW = [("政黨或政治人物", re.compile(r"總統|市長|縣長|議會|在野黨|執政黨|朝野")),
+           ("個別當事人", re.compile(r"猝死|喪命|重傷|昏迷|家屬|夾斷|觸電|起訴|求償"))]
 
 
 def hold_reason(title, summary, domestic=False):
     """Why a person must read this item first, or None. The summary goes on the site too, so it is checked as well."""
-    text = f"{title}\n{summary}"
+    text = re.sub(r"[ \t\u00a0\u3000]+", "", f"{title}\n{summary}")      # "45 歲男子" is "45歲男子"
     for name, rx in HOLD:
         if re.search(rx, text):
             return name
-    return "政黨或政治人物" if domestic and HOLD_TW.search(text) else None
+    return next((name for name, rx in HOLD_TW if domestic and rx.search(text)), None)
 
 
 SOURCE_LINE = [

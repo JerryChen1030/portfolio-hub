@@ -158,7 +158,7 @@ def build(export, current, today, tax=None, classes=None, skip=(), refresh=False
                 c = own_class(guess, tax) if guess else None
                 by, reason = "rule", why or "分類不在網站清單內"
             if c and not by_hand:       # whoever gave the class: nobody reads the item before it is public
-                why = hold_reason(title, raw, c["line"] == "tw" or line_of(x)[0] == "tw")
+                why = hold_reason(title, raw, c["line"] == "tw" or line_of(x)[0] in ("tw", None))
                 bad = item_findings({"kind": x.get("kind"), "url": url, "date": date, "title": title, "summary": summary,
                                      "source": short_source(x.get("source") if x.get("kind") == "entry" else x.get("institution"))},
                                     today)
