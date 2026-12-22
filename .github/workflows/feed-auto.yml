@@ -91,7 +91,7 @@ jobs:
         if: steps.muse.outputs.branch != ''
         run: bash tools/feed_gate.sh muse "${{ steps.muse.outputs.branch }}"
 
-      # Items that were left out are listed once for the owner, date and link only (this repository is public).
+      # Items that were left out are listed once for the owner.
       # It runs after the push, and a failure here never stops the items that can go live.
       - name: Muse - list the items that were left out
         id: leftout

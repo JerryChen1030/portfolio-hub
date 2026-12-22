@@ -27,11 +27,10 @@ class ClassifyTest(unittest.TestCase):
         self.assertEqual(self.got("某國擴大社會保障", "國際勞工組織", "cross"), ("intl", None, ["社會保障"], "新聞"))
         self.assertEqual(self.got("首爾市通過身障就業條例", "韓國Ablenews", "wda"), ("gov", "韓國", ["身心障礙就業"], "法規"))
 
-    def test_items_for_a_person_are_held(self):
-        self.assertEqual(self.got("立委要求放寬移工規定"), "政黨或政治人物")
-        self.assertEqual(self.got("網友批移工政策"), "攻防或評論")
-        self.assertEqual(self.got("50歲男子工地墜落"), "個別當事人")
-        self.assertEqual(self.got("移工新制上路", summary="內文提到某黨團批評此案。" + LONG), "政黨或政治人物")
+    def test_no_topic_or_person_is_held(self):
+        """Owner, 2026-12-22: public news is summarised as it is."""
+        for title in ("立委要求放寬移工規定", "網友批移工政策", "50歲男子工地墜落 勒令停工"):
+            self.assertEqual(self.got(title)[0], "tw", title)
 
     def test_unsure_items_are_held(self):
         self.assertEqual(self.got("越南籍移工在臺灣受傷"), "分不出是國內還是外國")
@@ -60,8 +59,9 @@ class AutoImportTest(unittest.TestCase):
         self.assertEqual(len(self.run_one("符合", clear, True)[0]), 1)
         self.assertEqual(self.run_one("符合", clear, False)[0], [])
         self.assertEqual(self.run_one("部分不符", clear, True)[0], [])
-        out, _, held = self.run_one("符合", "立委要求放寬移工規定", True)
-        self.assertEqual((out, held[0]["why"]), ([], "政黨或政治人物"))
+        self.assertEqual(len(self.run_one("符合", "立委要求放寬移工規定", True)[0]), 1)
+        out, _, held = self.run_one("符合", "越南籍移工在臺灣受傷", True)
+        self.assertEqual((out, held[0]["why"]), ([], "分不出是國內還是外國"))
 
 
 if __name__ == "__main__":

@@ -8,7 +8,7 @@ or the topic cannot be told the item is held back.
 import re
 from urllib.parse import urlsplit
 
-from vm_classify import TAGS, hold_reason
+from vm_classify import TAGS
 
 INTL_HOST = re.compile(r"(?:^|\.)(?:ilo\.org|oecd\.org|apec\.org|asean\.org|worldbank\.org|un\.org|unesco\.org|unicef\.org|"
                        r"undp\.org|iom\.int|europa\.eu|coe\.int|imf\.org|adb\.org|worldskills\.org|weforum\.org|ituc-csi\.org)$")
@@ -124,9 +124,6 @@ def doc_type_of(item):
 def classify(item):
     text = str(item.get("title") or "")
     line, region = line_of(item)
-    why = hold_reason(text, item.get("summary") or "", line == "tw")
-    if why:
-        return None, why
     if line is None:
         return None, region
     if line != "tw" and AI.search(text) and (item.get("theme") == "AI與勞動" or re.search(r"演算法|腦部|解僱|平台工作", text)):

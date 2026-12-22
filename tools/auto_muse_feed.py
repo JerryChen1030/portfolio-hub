@@ -15,10 +15,11 @@ the original-article url instead:
     in muse_classify.py (backtest 2026-12-22 on the 187 site items the first version had not been
     tuned on: 137 classified, line and region right in 130); it is listed under "self_classified" with "by": "rule";
   - sentences of a new item that carry advice or working notes (check_feed.WORKNOTE) are removed;
+  - a starred GitHub project comes as kind "tool" with its own tags; one that is in feed-research.json already
+    is skipped (owner, 2026-12-22: Muse writes them, the site publishes them);
   - a url listed in tools/feed_skip.json was read and left out on purpose, and is not reported again;
-  - every new item, whoever classified it, is held back when title or summary is about party politics, a
-    dispute or a private person (vm_classify.hold_reason), or when check_feed finds something in it;
-  - an export item that is held back or that the rules cannot place is listed under "unclassified";
+  - a new item in which check_feed finds something (an address, a key, a working note) or that the rules
+    cannot place is left out and listed under "unclassified";
     the workflow opens one issue a day for those, the other items go live (owner choice 2026-12-22:
     the owner only sees items that fail a gate);
   - a site entry whose url is no longer in the export is dropped (counted as deleted; check_feed
@@ -47,13 +48,14 @@ from urllib.parse import quote
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from check_feed import WORKNOTE, item_findings, norm_url, taipei_today  # noqa: E402
 from import_hub_export import norm_date, short_source  # noqa: E402
-from muse_classify import classify as rule_class, line_of  # noqa: E402
-from vm_classify import hold_reason  # noqa: E402
+from muse_classify import classify as rule_class  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "src" / "data" / "feed-muse.json"
 TAXONOMY = ROOT / "src" / "data" / "taxonomy.ts"
 SKIP = ROOT / "tools" / "feed_skip.json"
+RESEARCH = ROOT / "src" / "data" / "feed-research.json"
+FAILED = "檢查未過："
 MAX_NEW = 50        # below check_feed.MAX_ADDED; the rest of a large export waits for the next day
 REGION_OF = {"澳洲": "澳紐", "紐西蘭": "澳紐", "加拿大": "其他", "印度": "其他", "中國": "其他"}
 REGION_OF.update(dict.fromkeys(("菲律賓", "越南", "印尼", "泰國", "馬來西亞", "柬埔寨", "緬甸", "寮國"), "東南亞"))
@@ -93,7 +95,12 @@ def load_taxonomy(path=TAXONOMY):
 def own_class(x, tax):
     """The export item's own classification when every value is valid, else None."""
     line, tags, doc_type, region = x.get("line"), x.get("tags"), x.get("doc_type"), x.get("region")
-    if line not in tax["lines"] or doc_type not in tax["doc_types"]:
+    if isinstance(tags, list):          # "AI代理" is the site's "AI 代理"
+        site = {t.replace(" ", ""): t for t in tax["tags"]}
+        tags = [site.get(g.replace(" ", ""), g) if isinstance(g, str) else g for g in tags]
+    if x.get("kind") == "tool":
+        line, doc_type = "aitech", "工具"
+    if line not in tax["lines"] or doc_type not in tax["doc_types"] | {"工具"} or (doc_type == "工具") != (x.get("kind") == "tool"):
         return None
     if not isinstance(tags, list) or not 1 <= len(tags) <= 4 or len(set(tags)) != len(tags):
         return None
@@ -108,9 +115,10 @@ def own_class(x, tax):
     return c
 
 
-def build(export, current, today, tax=None, classes=None, skip=(), refresh=False):
+def build(export, current, today, tax=None, classes=None, skip=(), refresh=False, known=()):
     classes = {norm_url(clean_url(u)): c for u, c in (classes or {}).items()}
     skip = {norm_url(clean_url(u)) for u in skip}
+    known = {norm_url(u).lower() for u in known}
     by_url = {}
     for e in current:
         if e.get("url"):
@@ -125,10 +133,14 @@ def build(export, current, today, tax=None, classes=None, skip=(), refresh=False
             skipped.append((x.get("title", ""), "沒有原文網址"))
             continue
         key = norm_url(url)
+        tool = x.get("kind") == "tool"
+        if tool and key.lower() in known:
+            skipped.append((url, "工具已在站上"))
+            continue
         if x.get("kind") == "entry" and key in report_urls:
             skipped.append((url, "與報告同網址，留報告"))
             continue
-        date = norm_date(x.get("date") if x.get("kind") == "entry" else x.get("published"))
+        date = norm_date(x.get("published") if x.get("kind") == "report" else x.get("date"))
         if not date:
             skipped.append((url, "沒有日期"))
             continue
@@ -150,20 +162,19 @@ def build(export, current, today, tax=None, classes=None, skip=(), refresh=False
         if old is None:
             summary = clean_summary(summary)
             by_hand = key in classes
-            raw, title = str(x.get("summary") or ""), str(x.get("title", "")).strip()
+            title = str(x.get("title", "")).strip()
             c = own_class({**x, **classes.get(key, {})}, tax) if tax and summary else None
             by, reason = "hand" if by_hand else "muse", "沒有分類" if summary else "沒有可用的摘要"
             if c is None and tax and summary:
-                guess, why = rule_class(x)
+                guess, why = (None, "工具沒有可用的標籤") if tool else rule_class(x)
                 c = own_class(guess, tax) if guess else None
                 by, reason = "rule", why or "分類不在網站清單內"
             if c and not by_hand:       # whoever gave the class: nobody reads the item before it is public
-                why = hold_reason(title, raw, c["line"] == "tw" or line_of(x)[0] in ("tw", None))
                 bad = item_findings({"kind": x.get("kind"), "url": url, "date": date, "title": title, "summary": summary,
-                                     "source": short_source(x.get("source") if x.get("kind") == "entry" else x.get("institution"))},
+                                     "source": short_source(x.get("institution") if x.get("kind") == "report" else x.get("source"))},
                                     today)
-                if why or bad:
-                    c, reason = None, why or "檢查未過：" + "、".join(sorted({b[0] for b in bad}))
+                if bad:
+                    c, reason = None, FAILED + "、".join(sorted({b[0] for b in bad}))
             if c is None:
                 unclassified.append({"url": url, "title": title, "date": date, "reason": reason})
                 continue
@@ -176,17 +187,19 @@ def build(export, current, today, tax=None, classes=None, skip=(), refresh=False
         used.add(key)
         e = {
             "id": old["id"],
-            "kind": "report" if x.get("kind") == "report" else "news",
+            "kind": {"report": "report", "tool": "tool"}.get(x.get("kind"), "news"),
             "line": old["line"],
             "tags": old["tags"],
             "doc_type": old["doc_type"],
             "date": date,
-            "source": short_source(x.get("source") if x.get("kind") == "entry" else x.get("institution")),
+            "source": "GitHub" if tool else short_source(x.get("institution") if x.get("kind") == "report" else x.get("source")),
             "title": str(x.get("title", "")).strip(),
             "summary": summary,
         }
         if old.get("region"):
             e["region"] = old["region"]
+        if tool:
+            e.update({k: str(x[k]).strip()[:120] for k in ("original_title", "note") if x.get(k)})
         e["url"] = url
         out.append(e)
     out.extend(e for e in current if not e.get("url"))
@@ -199,14 +212,16 @@ def build(export, current, today, tax=None, classes=None, skip=(), refresh=False
 def list_new(report, seen, limit=60000):
     """Markdown lines for the unclassified items that no earlier issue has listed.
 
-    The repository is public, so a line has only the date and the link: no title and no reason.
+    The repository is public, so the title of an item that failed a check (it may hold an address) is not shown.
     What does not fit in one issue is listed by the next run."""
     listed = {norm_url(u) for u in re.findall(r"https?://[^\s<>]+", seen)}
     lines, size = [], 0
     for u in report["unclassified"]:
         if norm_url(u["url"]) in listed:
             continue
-        line = f'- {u["date"]} {u["url"]}'
+        why = u.get("reason", "")
+        title = "" if why.startswith(FAILED) else " ".join(u["title"].replace("@", "＠").split()) + " "
+        line = f'- {u["date"]} {title}[{why}] {u["url"]}'
         size += len(line) + 1
         if size > limit:
             break
@@ -238,6 +253,7 @@ def main(argv=None):
         today = dt.date.fromisoformat(a.today) if a.today else taipei_today()
         classes = json.loads(Path(a.classes).read_text(encoding="utf-8")) if a.classes else {}
         skip = json.loads(SKIP.read_text(encoding="utf-8")) if SKIP.exists() else {}
+        known = [e["url"] for e in json.loads(RESEARCH.read_text(encoding="utf-8")) if e.get("kind") == "tool" and e.get("url")]
         if not isinstance(classes, dict) or not isinstance(skip, dict):
             raise ValueError("classes and skip must be JSON objects")
         if not isinstance(export, list) or not isinstance(current, list):
@@ -246,7 +262,7 @@ def main(argv=None):
         print(f"auto_muse_feed: cannot read input: {exc}", file=sys.stderr)
         return 2
     out, unclassified, skipped, self_classified = build(export, current, today, load_taxonomy(),
-                                                         classes, skip, a.refresh)
+                                                         classes, skip, a.refresh, known)
     OUT.write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
     rep = {"written": len(out), "unclassified": unclassified, "self_classified": self_classified,
            "skipped": len(skipped)}
