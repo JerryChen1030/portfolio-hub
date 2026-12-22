@@ -25,4 +25,4 @@ private: true
 
 1. 這和「vibe coding」不同：仍然要專業監督、可驗證的回饋迴路，以及不把未審核碼丟給同事的紀律。
 2. Guide 的形狀是活的章節（原則 → 與 agent 共事 → 測試／QA → 理解程式 → 註解式 prompts），適合當長期索引，而不是一次讀完的書。
-3. 對 Jerry 的實務意義：把 SEED 裡的官方 docs（CLAUDE.md、AGENTS.md、skills）當成「契約層」，把 Willison 的 patterns 當成「操作層」，兩者一起進 portfolio-hub 的 reading／digest。
+3. 對我的實務意義：把 SEED 裡的官方 docs（CLAUDE.md、AGENTS.md、skills）當成「契約層」，把 Willison 的 patterns 當成「操作層」，兩者一起進 portfolio-hub 的 reading／digest。
