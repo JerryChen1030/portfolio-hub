@@ -14,7 +14,7 @@ const statuses = Object.keys(STATUS).filter((s) => list.some((i) => i.status ===
 const isFund = (i: Inst) => i.category === 'Fundamental' || i.note.includes('Fundamental');
 ---
 <BaseLayout title="國際勞動標準" description={`ILO 全部 ${list.length} 項編號文書（公約、建議書、議定書），可依類型、主題與現行狀態篩選，每列連到站內全文頁與 NORMLEX 原頁。`} hasSample={false}>
-  <div class="page">
+  <div class="page wide">
     <div class="col" id="main">
       <header class="page-head">
         <h1>國際勞動標準</h1>
