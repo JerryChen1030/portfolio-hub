@@ -1,0 +1,15 @@
+---
+import ListPage from '../../layouts/ListPage.astro';
+import { ofKind, FEED_KINDS } from '../../lib/entries';
+import { monthKey, monthLabel } from '../../lib/month';
+
+export function getStaticPaths() {
+  const keys = new Set(ofKind(...FEED_KINDS).map((e) => monthKey(e.date)));
+  return [...keys].map((month) => ({ params: { month } }));
+}
+const { month } = Astro.params;
+const entries = ofKind(...FEED_KINDS).filter((e) => monthKey(e.date) === month);
+---
+<ListPage title={`${monthLabel(month!)}的動態`} intro="這個月份的每日動態，最新在上。回到動態月份可以看其他月份。" entries={entries}>
+  <p><a class="more-link" href="/archive/">回動態月份</a></p>
+</ListPage>

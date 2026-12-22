@@ -16,13 +16,19 @@ const fresh = feed.filter((e) => e.dateKind !== 'captured');
 const todayN = fresh.filter((e) => e.date === ed).length;
 const weekN = fresh.filter((e) => e.date.length === 10 && e.date >= weekStart && e.date <= ed).length;
 // 首頁精選：最新論文 5 篇、星數最高的工具 5 個（每日動態仍只放勞動政策新聞）。
+// 首頁只放最近 30 天的動態，減輕頁面；更早的動態依月份放在 /archive/（2026-12-22 站主同意）。
+const RECENT_DAYS = 30;
+const newest = feed.find((e) => e.date.length === 10)?.date ?? ed;
+const cutoff = (() => { const d = new Date(newest + 'T00:00:00Z'); d.setUTCDate(d.getUTCDate() - (RECENT_DAYS - 1)); return d.toISOString().slice(0, 10); })();
+const recent = feed.filter((e) => e.date >= cutoff);
+const older = feed.length - recent.length;
 const latestPapers = ofKind('paper').slice(0, 5);
 const stars = (n?: string) => Number((n ?? '').match(/★([\d,]+)/)?.[1]?.replace(/,/g, '') ?? 0);
 const topTools = [...ofKind('tool')].sort((a, b) => stars(b.note) - stars(a.note)).slice(0, 5);
 ---
 <BaseLayout>
   <div class="page">
-    <FilterRail entries={feed} />
+    <FilterRail entries={recent} />
     <div class="col" id="main">
       <section class="today" aria-label="本週主編短評">
         <p class="date">{dayLabel(ed)}　本週主編短評</p>
@@ -71,8 +77,9 @@ const topTools = [...ofKind('tool')].sort((a, b) => stars(b.note) - stars(a.note
         </section>
       </div>
 
-      <div class="sec"><h2>每日動態</h2><p>最新在上。左側可以依主題線、議題、地區、文件類型篩選。</p></div>
-      <FeedList entries={feed} />
+      <div class="sec"><h2>每日動態</h2><p>最近 {RECENT_DAYS} 天，最新在上。左側可以依主題線、議題、地區、文件類型篩選。</p></div>
+      <FeedList entries={recent} />
+      {older > 0 && <p><a class="more-link" href="/archive/">看更早的 {older} 則動態（依月份）</a></p>}
     </div>
     <RightRail />
   </div>

@@ -1,0 +1,39 @@
+---
+// 動態月份索引：首頁只放最近 30 天，更早的動態依月份分頁。
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { ofKind, FEED_KINDS } from '../../lib/entries';
+import { monthKey, monthLabel } from '../../lib/month';
+
+const counts = new Map<string, number>();
+for (const e of ofKind(...FEED_KINDS)) counts.set(monthKey(e.date), (counts.get(monthKey(e.date)) ?? 0) + 1);
+const years = new Map<string, [string, number][]>();
+for (const [k, n] of [...counts.entries()].sort((a, b) => (a[0] < b[0] ? 1 : -1))) {
+  const y = k.slice(0, 4);
+  if (!years.has(y)) years.set(y, []);
+  years.get(y)!.push([k, n]);
+}
+---
+<BaseLayout title="動態月份" description="依月份瀏覽全部每日動態。">
+  <div class="page two">
+    <div class="col" id="main">
+      <header class="page-head">
+        <h1>動態月份</h1>
+        <p>首頁只放最近 30 天的動態；全部動態依月份放在這裡。</p>
+      </header>
+      {[...years.entries()].map(([y, months]) => (
+        <section class="arc-year">
+          <h2 class="day">{y} 年</h2>
+          <ul class="arc-months">
+            {months.map(([k, n]) => <li><a href={`/archive/${k}/`}>{monthLabel(k)}</a><small>{n} 則</small></li>)}
+          </ul>
+        </section>
+      ))}
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .arc-months { list-style: none; margin: 1rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr)); gap: .5rem 1.5rem; }
+  .arc-months li { display: flex; justify-content: space-between; gap: .5rem; padding: .4rem 0; border-bottom: 1px solid var(--line); }
+  .arc-months small { color: var(--muted); }
+</style>
