@@ -178,7 +178,7 @@ class AutoMuseFeedTest(unittest.TestCase):
             {"kind": "entry", "url": "https://example.org/future", "title": "f", "summary": "s",
              "date": "2026-12-20", "source": "ILO"},
         ]
-        out, unclassified, skipped, _ = auto_muse_feed.build(export, current, TODAY)
+        out, unclassified, skipped, _ = auto_muse_feed.build(export, current, TODAY, refresh=True)
         self.assertEqual(len(out), 1)
         e = out[0]
         self.assertEqual((e["id"], e["line"], e["tags"], e["doc_type"], e["region"]),
@@ -195,7 +195,7 @@ class AutoMuseFeedTest(unittest.TestCase):
             {"kind": "report", "url": "https://example.org/a/1", "title": "r", "summary": "s",
              "published": "2026-12-01", "institution": "ILO"},
         ]
-        out, _, _, _ = auto_muse_feed.build(export, current, TODAY)
+        out, _, _, _ = auto_muse_feed.build(export, current, TODAY, refresh=True)
         self.assertEqual([(e["kind"], e["title"]) for e in out], [("report", "r")])
 
     def test_future_year_only_is_skipped(self):
@@ -243,10 +243,35 @@ class AutoMuseSelfClassifiedTest(unittest.TestCase):
         out, unclassified, _, _ = self.run_one(self.new(line="gov", region="日本"))
         self.assertEqual(unclassified, [])
         self.assertEqual([e.get("region") for e in out if e["url"].endswith("/new")], ["日本"])
-        for bad in (self.new(line="gov", region="火星"), self.new(line="intl", region="日本")):
-            out, unclassified, _, selfc = self.run_one(bad)
-            self.assertEqual(len(unclassified), 1)
-            self.assertEqual(selfc, [])
+        for line, region, want in (("gov", "菲律賓", "東南亞"), ("gov", "比利時", "歐盟成員國"), ("gov", "火星", None),
+                                   ("intl", "日本", None)):
+            out, unclassified, _, selfc = self.run_one(self.new(line=line, region=region))
+            self.assertEqual((unclassified, len(selfc)), ([], 1))
+            self.assertEqual([e.get("region") for e in out if e["url"].endswith("/new")], [want])
+
+    def test_existing_entry_is_left_as_it_is(self):
+        current = [item(1, id="m010", summary="站上讀過並清理過的摘要。")]
+        x = self.new(url="https://example.org/a/1", title="匯出標題", summary="風險低。匯出摘要。")
+        self.assertEqual(self.run_one(x, current)[0], current)
+
+    def test_advice_and_notes_are_cut_from_a_new_summary(self):
+        x = self.new(summary="韓國公布新制。台灣可比照先審後補。公告未載名額。明年上路；引用時以時程為限。來源：ILO")
+        out, _, _, _ = self.run_one(x)
+        self.assertEqual([e["summary"] for e in out if e["url"].endswith("/new")], ["韓國公布新制。明年上路。"])
+        out, unclassified, _, _ = self.run_one(self.new(summary="台灣可比照。"))
+        self.assertEqual(len(unclassified), 1)
+
+    def test_hand_made_class_and_skip_list(self):
+        x = {k: v for k, v in self.new().items() if k not in ("line", "tags", "doc_type")}
+        c = {"https://www.example.org/new/": {"line": "intl", "tags": ["就業服務"], "doc_type": "新聞"}}
+        out, unclassified, _, _ = auto_muse_feed.build([x], [], TODAY, self.tax, c)
+        self.assertEqual((len(out), unclassified), (1, []))
+        out, unclassified, skipped, _ = auto_muse_feed.build([x], [], TODAY, self.tax, c, [x["url"]])
+        self.assertEqual((out, unclassified, len(skipped)), ([], [], 1))
+
+    def test_advice_blocks_the_check(self):
+        self.assertIn("worknote", checks([item(1, summary="台灣可參考此作法。")])[1])
+        self.assertEqual(checks([item(1, summary="性別中立職務評價制度上路。")])[1], [])
 
     def test_invalid_values_fall_back_to_unclassified(self):
         bads = [
