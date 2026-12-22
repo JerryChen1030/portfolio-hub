@@ -54,7 +54,7 @@ tools/
 ├── ilo_verify.py           # 驗收 dist/standards/（頁數、雜訊、標題層級、壞連結）
 ├── ILO_FULLTEXT_NOTES.md   # 清理規則、例外清單、驗收結果與重跑步驟
 ├── import_hub_export.py    # 手動匯入：Muse 匯出 + 分類檔 → feed-muse.json
-├── import_vm_brief.py      # 匯入：VM 每日日報的公開事實 → feed-vm.json
+├── import_vm_brief.py      # 匯入：VM 每日日報的公開事實 → feed-vm.json（--auto：用 vm_classify.py 的規則分類，分不出來或要人看的不收）
 ├── import_weekly_report.py # 匯入：週報 xlsx 的公開事實 → feed-weekly.json
 ├── import_apec_pubs.py     # 匯入：APEC HRDWG 公開出版品 → feed-apec.json
 ├── import_research.py      # 匯入：GitHub 星號專案與 arXiv 追蹤 → feed-research.json
