@@ -8,7 +8,7 @@
 站上已有的條目原樣保留，不因某天的資料夾不在就消失。
 
 用法：
-    python -I tools/import_vm_brief.py <brief/out 資料夾> <classification.json> [--report <out.json>]
+    python -I tools/import_vm_brief.py <brief/out 資料夾> <classification.json> [--auto] [--report <out.json>]
 
 - brief/out/<YYYY-MM-DD>/ 需有 selection.json 與 gate_report.json。
 - classification.json：{"<原文網址>": {"line", "tags", "region", "doc_type"}}；沒有分類的條目不收（列在 stderr）。
@@ -22,6 +22,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from check_feed import item_findings, load_exceptions, norm_url, taipei_today  # noqa: E402
+from vm_classify import classify  # noqa: E402
 
 sys.stdout.reconfigure(encoding="utf-8")
 sys.stderr.reconfigure(encoding="utf-8")
@@ -64,7 +65,7 @@ def checked_items(sel):
             and d.get("verdict") == "符合" and d.get("kept") is True and str(d.get("idx")) not in noted}
 
 
-def build(out_dir, cls, current, today, skip=(), exceptions=frozenset()):
+def build(out_dir, cls, current, today, skip=(), exceptions=frozenset(), auto=None):
     skip = {norm_url(u) for u in skip}
     out, skipped, unclassified = list(current), [], []
     have = {norm_url(e["url"]) for e in current if e.get("url")}
@@ -85,10 +86,12 @@ def build(out_dir, cls, current, today, skip=(), exceptions=frozenset()):
             if str(it.get("id", "")).rsplit("#", 1)[-1] not in checked:
                 skipped.append((day.name, it.get("id"), "沒有核對通過"))
                 continue
-            c = cls.get(url)
+            c, why = cls.get(url), "沒有分類"
+            if not c and auto:
+                c, why = auto(it)
             if not c:
-                unclassified.append({"day": day.name, "url": url, "title": it.get("title")})
-                skipped.append((day.name, it.get("id"), "沒有分類"))
+                unclassified.append({"day": day.name, "url": url, "title": it.get("title"), "why": why})
+                skipped.append((day.name, it.get("id"), why))
                 continue
             summ = clean(it.get("summary") or "")
             if len(summ) < 40:
@@ -119,12 +122,13 @@ def main(argv=None):
     ap.add_argument("out_dir")
     ap.add_argument("classification")
     ap.add_argument("--report")
+    ap.add_argument("--auto", action="store_true", help="沒有分類的條目用 vm_classify.py 的規則分；分不出來或要人看的不收")
     a = ap.parse_args(argv)
     cls = json.loads(Path(a.classification).read_text(encoding="utf-8"))
     current = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else []
     out, skipped, unclassified = build(Path(a.out_dir), cls, current, taipei_today(),
                                        json.loads(SKIP.read_text(encoding="utf-8")) if SKIP.exists() else {},
-                                       load_exceptions())
+                                       load_exceptions(), classify if a.auto else None)
     OUT.write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
     if a.report:
         Path(a.report).write_text(json.dumps({"added": len(out) - len(current), "unclassified": unclassified},
