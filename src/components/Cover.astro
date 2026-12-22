@@ -12,7 +12,9 @@ function hash(s: string) { let x = 0; for (const c of s) x = (x * 31 + (c.codePo
 const label = entry.sample ? LINE_SHORT[entry.line] : (entry.source.split(/[、,（(]/)[0].trim().length <= 14 ? entry.source.split(/[、,（(]/)[0].trim() : LINE_SHORT[entry.line]);
 const k = hash(entry.title) % 3;
 const pat = `p${entry.id.replace(/[^a-z0-9]/gi, '')}${w}`;
-const fs = big ? h * 0.2 : Math.min(h * 0.26, (w * 0.86) / Math.max(label.length * 0.62, 1));
+// 估算字寬：中日韓與全形字約 1 個字高寬，其他字元約 0.62；大圖與小圖都依寬度縮字，避免長來源名被切掉。
+const units = [...label].reduce((n, c) => n + (/[\u2E80-\u9FFF\uAC00-\uD7AF\uF900-\uFAFF\uFF00-\uFFEF]/.test(c) ? 1 : 0.62), 0);
+const fs = Math.min(big ? h * 0.2 : h * 0.26, (w * 0.86) / Math.max(units, 1));
 ---
 <span class={`cover ${entry.line}`} aria-hidden="true">
   {entry.image ? (
