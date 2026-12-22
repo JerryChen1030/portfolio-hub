@@ -16,12 +16,12 @@ INTL_NAME = re.compile(r"國際勞工(?!協會)|(?<![A-Z])(?:ILO|OECD|APEC|EU)(?
 TW_HOST = re.compile(r"\.tw$|(?:^|\.)(?:udn\.com|yam\.com|chinatimes\.com|ltn\.com\.tw|storm\.mg|ettoday\.net|setn\.com|"
                      r"mirrormedia\.mg|thenewslens\.com|cw\.com\.tw)$")
 TW_TITLE = re.compile(r"臺灣|台灣|勞動部|勞保|勞退|立法院|立院|行政院|全民健保|職安署|勞發署|身權法|就保法|勞工局|勞動局|社會局"
-                      r"|勞資爭議|(?:台|臺|新)北|桃園|(?:台|臺)中市|(?:台|臺)南|高雄|基隆|新竹|苗栗|彰化|南投|雲林|嘉義|屏東|宜蘭|花蓮|(?:台|臺)東|澎湖|金門|馬祖")
-NOT_A_COUNTRY = re.compile(r"韓國瑜|韓姓|中國(?:醫藥大學|信託|鋼鐵|石油)|東協廣場")
+                      r"|勞資爭議|(?:台|臺|新)北|桃園|(?:台|臺)中市|(?:台|臺)南|高雄|基隆|新竹|苗栗|彰化|(?<!越)南投|雲林|嘉義|屏東|宜蘭|花蓮|(?:台|臺)東|澎湖|金門|馬祖")
+NOT_A_COUNTRY = re.compile(r"韓國瑜|韓姓|中國(?:醫藥大學|信託|鋼鐵|石油|生產力中心|文化大學|時報|科技大學)|東協廣場")
 COUNTRY = [
     ("韓國", r"韓國|南韓|(?:日|美|赴|在|中)韓|(?:^|[\s：:，、「（(])韓|首爾|釜山|京畿道|僱用勞動部"), ("日本", r"日本|厚勞省|厚生勞動省|東京"), ("新加坡", r"新加坡|星國|獅城"),
     ("英國", r"英國|蘇格蘭|威爾斯|北愛"), ("美國", r"美國|加州|紐約|德州|白宮"), ("澳紐", r"澳洲|紐西蘭|新南威爾斯|昆士蘭|維多利亞州"),
-    ("東南亞", r"菲律賓|越南|印尼|泰國|馬來西亞|大馬|緬甸|柬埔寨|寮國"),
+    ("東南亞", r"菲律賓|越南|印尼|泰國|馬來西亞|大馬(?!路|士革)|緬甸|柬埔寨|寮國"),
     ("歐盟成員國", r"德國|法國|荷蘭|比利時|瓦隆|西班牙|義大利|波蘭|瑞典|丹麥|芬蘭|愛爾蘭|奧地利|葡萄牙|希臘|捷克|匈牙利|立陶宛|愛沙尼亞"),
     ("其他", r"香港|澳門|中國|印度(?!尼)|加拿大|挪威|瑞士|烏克蘭|黎巴嫩|蒙古|南非|巴西|墨西哥|土耳其|沙烏地|孟加拉"),
 ]
@@ -77,12 +77,13 @@ def line_of(item):
         if body and not home:
             return "intl", None
         if home or said in ("台灣", "臺灣"):
-            return "tw", None
+            return (None, "分不出是國內還是外國") if country(said) else ("tw", None)     # "Ministry of Labor" abroad
+        if country(said):
+            return "gov", country(said)
+        # a country named only in the summary may be a comparison, so it can hold an item but not place it
         summary = str(item.get("summary") or "")
-        region = country(said) or country(summary)
-        if TW_TITLE.search(summary):
-            return ("tw", None) if not region else (None, "分不出是國內還是外國")
-        return ("gov", region) if region else (None, "分不出是國內還是外國")
+        ours = TW_TITLE.search(summary) and not country(summary)
+        return ("tw", None) if ours else (None, "分不出是國內還是外國")
     if named:
         return "gov", named
     if INTL_NAME.search(title):

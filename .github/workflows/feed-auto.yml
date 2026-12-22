@@ -71,6 +71,9 @@ jobs:
           n="$(python3 -c 'import json,sys; print(len(json.load(open(sys.argv[1], encoding="utf-8"))["unclassified"]))' "$RUNNER_TEMP/muse_report.json")"
           sc="$(python3 -c 'import json,sys; print(len(json.load(open(sys.argv[1], encoding="utf-8")).get("self_classified", [])))' "$RUNNER_TEMP/muse_report.json")"
           echo "unclassified=$n" >> "$GITHUB_OUTPUT"
+          if [ "$(gh pr list --state merged --head "$B" --json number --jq length)" != "0" ]; then
+            echo "$B was already merged today; what is new waits for tomorrow"; exit 0
+          fi
           if git diff --quiet -- src/data/feed-muse.json; then
             echo "feed-muse.json unchanged (unclassified $n); nothing to push"
             exit 0
@@ -89,6 +92,7 @@ jobs:
       # Items that were left out are listed once for the owner, date and link only (this repository is public).
       # It runs after the push, and a failure here never stops the items that can go live.
       - name: Muse - list the items that were left out
+        id: leftout
         if: always() && steps.muse.outputs.unclassified != '' && steps.muse.outputs.unclassified != '0'
         continue-on-error: true
         run: |
@@ -110,3 +114,11 @@ jobs:
           else
             echo "no $B today"
           fi
+
+      # The list is the only way the owner hears about held items, so a failure must turn the run red - but only here,
+      # after both feeds had their chance.
+      - name: Report a failed list
+        if: always() && steps.leftout.outcome == 'failure'
+        run: |
+          echo "::error::the list of left-out Muse items could not be written; see the step above"
+          exit 1

@@ -31,6 +31,7 @@ class Classify(unittest.TestCase):
         self.assertEqual(self.line(item("OECD調查澳洲職業訓練參與", "https://news.example/o")), ("intl", None))
         self.assertEqual(self.line(item("德國聯邦勞動部公布最低工資調整", "https://news.example/d")), ("gov", "歐盟成員國"))
         self.assertEqual(self.line(item("加州速食業最低工資調升至20美元", "https://udn.com/n/4", region="美國")), ("gov", "美國"))
+        self.assertEqual(self.line(item("台商擴大越南投資 當地最低工資調漲", "https://udn.com/n/14")), ("gov", "東南亞"))
         self.assertEqual(self.line(item("日韓擴大青年就業合作", "https://news.example/k")), ("gov", "韓國"))
         self.assertEqual(self.line(item("越南調升區域最低工資", "https://udn.com/n/2")), ("gov", "東南亞"))
         self.assertEqual(self.line(item("就業服務措施更新", "https://www.mom.gov.sg/x")), ("gov", "新加坡"))
@@ -43,6 +44,11 @@ class Classify(unittest.TestCase):
                   item("越南籍看護工工時過長 高雄勞工局開罰", "https://udn.com/n/5"),
                   item("中國醫藥大學附醫護理師加班爭議", "https://udn.com/n/6", summary="院方說明加班情形。"),
                   item("最低工資明年調升", "https://udn.com/n/7", summary="新的金額公布。"),    # home or abroad
+                  item("聯邦勞動部擬調高加班費門檻", "https://udn.com/n/9", region="美國"),
+                  item("勞動部公布11月就業報告 失業率升至4.6%", "https://udn.com/n/10", region="美國"),
+                  item("中高齡就業獎助加碼", "https://udn.com/n/11", summary="政府參考日本作法，加碼補助雇主。"),
+                  item("中國生產力中心開辦中高齡職訓班", "https://udn.com/n/12"),
+                  item("清潔隊員大馬路上中暑 高溫作業規定上路", "https://udn.com/n/13"),
                   item("韓國舉辦年度會議", summary="會議順利結束。")):              # no topic
             c, why = classify(x)
             self.assertIsNone(c, x["title"])
@@ -56,13 +62,21 @@ class Hold(unittest.TestCase):
                                ("藍委批勞動部最低工資審議黑箱", ""),
                                ("嘉義45歲王姓工人遭機台捲夾身亡 職安署勒令停工", ""),
                                ("韓國瑜主持協商 最低工資法修正案過關", ""),
-                               ("韓姓工人工安意外", "職安署調查中。")):
+                               ("韓姓工人工安意外", "職安署調查中。"),
+                               ("高雄超商店員遭到45歲男子攻擊 勞工局：屬職場暴力", ""),
+                               ("高雄工安意外-32歲女遭捲夾", ""),
+                               ("桃園52歲林男遭機台捲夾 勞檢處勒令停工", ""),
+                               ("高雄王姓作業員遭捲夾", ""),
+                               ("高雄勞工局會同陳姓負責人勘查 職災現場勒令停工", ""),
+                               ("藍白聯手通過勞退修正 綠營嗆提釋憲", ""),
+                               ("全產總批最低工資漲幅太低", "")):
             self.assertTrue(hold_reason(title, summary), title)
 
     def test_ordinary_policy_news_is_not_held(self):
         for title in ("新加坡2029年退休年齡升至65歲、再就業年齡升至70歲", "立法院三讀就保法修正，失業給付等待期縮短為7天",
                       "韓國總統批准最低工資調升", "育兒留停放寬至9歲前",
-                      "英國16至24歲女性未就業比率上升", "韓國執政黨提出退休年齡修正案", "新加坡55歲以上員工公積金費率調升"):
+                      "英國16至24歲女性未就業比率上升", "韓國執政黨提出退休年齡修正案", "新加坡55歲以上員工公積金費率調升",
+                      "歐洲議會批准平台工作指令", "工會批准團體協約", "藍白領移工人數公布", "百姓就業信心調查", "15歲至24歲男性失業率下降"):
             self.assertIsNone(hold_reason(title, ""), title)
 
 
@@ -87,8 +101,8 @@ class Build(unittest.TestCase):
         self.assertEqual(([e["url"] for e in out], [u["url"] for u in left]), (["https://example.org/a"], ["https://example.org/b"]))
 
     def test_advice_in_either_spelling_is_removed(self):
-        x = item("韓國調升2027年最低工資", summary="韓國公布2027年最低工資。臺灣可參考韓國作法。我國宜及早因應。我國應屆畢業生人數減少。")
-        self.assertEqual(self.one(x)[0][0]["summary"], "韓國公布2027年最低工資。我國應屆畢業生人數減少。")
+        x = item("韓國調升2027年最低工資", summary="韓國公布2027年最低工資。臺灣可參考韓國作法。我國宜及早因應。韓國作法可供臺灣參考。值得我國借鏡。我國亦應檢討。我國可望明年上路。我國應屆畢業生人數減少。")
+        self.assertEqual(self.one(x)[0][0]["summary"], "韓國公布2027年最低工資。我國可望明年上路。我國應屆畢業生人數減少。")
 
     def test_a_large_export_is_spread_over_days(self):
         many = [item("韓國調升2027年最低工資", f"https://example.org/{n}") for n in range(auto_muse_feed.MAX_NEW + 5)]
@@ -120,6 +134,7 @@ class Build(unittest.TestCase):
         self.assertEqual(lines, ["- 2026-12-20 https://example.org/1", "- 2026-12-21 https://example.org/2"])   # no title: public repo
         self.assertEqual(auto_muse_feed.list_new(report, "- 2026-12-20 https://example.org/1\n"), lines[1:])
         self.assertEqual(auto_muse_feed.list_new(report, "", limit=50), lines[:1])
+        self.assertEqual(auto_muse_feed.list_new(report, lines[0], limit=50), lines[1:])        # the next run lists the rest
 
 
 if __name__ == "__main__":

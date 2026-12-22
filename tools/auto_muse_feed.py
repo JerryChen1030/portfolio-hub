@@ -61,6 +61,11 @@ REGION_OF.update(dict.fromkeys(("德國", "法國", "比利時", "荷蘭", "義�
                                 "奧地利", "波蘭", "葡萄牙", "希臘", "捷克", "匈牙利"), "歐盟成員國"))
 
 
+def clean_url(url):
+    """The url with spaces and angle brackets encoded, so it is one word in the feed and in an issue."""
+    return re.sub(r"[\s<>]", lambda m: quote(m.group()), str(url or "").strip())
+
+
 def clean_summary(text):
     """Drop the sentences that carry advice, working notes or a trailing source line."""
     parts = re.split(r"(?<=[。；])", str(text or "").strip())
@@ -104,18 +109,18 @@ def own_class(x, tax):
 
 
 def build(export, current, today, tax=None, classes=None, skip=(), refresh=False):
-    classes = {norm_url(u): c for u, c in (classes or {}).items()}
-    skip = {norm_url(u) for u in skip}
+    classes = {norm_url(clean_url(u)): c for u, c in (classes or {}).items()}
+    skip = {norm_url(clean_url(u)) for u in skip}
     by_url = {}
     for e in current:
         if e.get("url"):
             by_url.setdefault(norm_url(e["url"]), e)
-    report_urls = {norm_url(x["url"]) for x in export if x.get("kind") == "report" and x.get("url")}
+    report_urls = {norm_url(clean_url(x["url"])) for x in export if x.get("kind") == "report" and x.get("url")}
     out, unclassified, skipped, used = [], [], [], set()
     self_classified = []
     next_id = 1 + max((int(e["id"][1:]) for e in current if re.match(r"^m\d+$", str(e.get("id", "")))), default=0)
     for x in export:
-        url = re.sub(r"[\s<>]", lambda m: quote(m.group()), str(x.get("url") or "").strip())
+        url = clean_url(x.get("url"))
         if not re.match(r"^https?://", url):
             skipped.append((x.get("title", ""), "沒有原文網址"))
             continue
@@ -155,13 +160,14 @@ def build(export, current, today, tax=None, classes=None, skip=(), refresh=False
             if c and not by_hand:       # whoever gave the class: nobody reads the item before it is public
                 why = hold_reason(title, raw, c["line"] == "tw" or line_of(x)[0] == "tw")
                 bad = item_findings({"kind": x.get("kind"), "url": url, "date": date, "title": title, "summary": summary,
-                                     "source": x.get("source") or x.get("institution")}, today)
+                                     "source": short_source(x.get("source") if x.get("kind") == "entry" else x.get("institution"))},
+                                    today)
                 if why or bad:
                     c, reason = None, why or "檢查未過：" + "、".join(sorted({b[0] for b in bad}))
             if c is None:
                 unclassified.append({"url": url, "title": title, "date": date, "reason": reason})
                 continue
-            if len(self_classified) >= MAX_NEW:
+            if len(self_classified) >= MAX_NEW and not by_hand:
                 skipped.append((url, "今天的新條目已達上限，下次再加"))
                 continue
             old = dict(c, id=f"m{next_id:03d}")
@@ -198,10 +204,13 @@ def list_new(report, seen, limit=60000):
     listed = {norm_url(u) for u in re.findall(r"https?://[^\s<>]+", seen)}
     lines, size = [], 0
     for u in report["unclassified"]:
+        if norm_url(u["url"]) in listed:
+            continue
         line = f'- {u["date"]} {u["url"]}'
         size += len(line) + 1
-        if norm_url(u["url"]) not in listed and size <= limit:
-            lines.append(line)
+        if size > limit:
+            break
+        lines.append(line)
     return lines
 
 
