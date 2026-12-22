@@ -44,7 +44,7 @@ from pathlib import Path
 ALLOWED_FILES = ("src/data/feed-vm.json", "src/data/feed-muse.json")
 MAX_ADDED = 60
 MAX_DELETED = 5
-TEXT_FIELDS = ("title", "summary", "source")
+TEXT_FIELDS = ("title", "summary", "source", "original_title", "note")
 
 EMAIL = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}")
 # Phone patterns need a leading + or 0, or a label, so dates (2026-12-10), years and counts

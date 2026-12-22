@@ -16,14 +16,15 @@ the original-article url instead:
     tuned on: 137 classified, line and region right in 130); it is listed under "self_classified" with "by": "rule";
   - sentences of a new item that carry advice or working notes (check_feed.WORKNOTE) are removed;
   - a starred GitHub project comes as kind "tool" with its own tags; one that is in feed-research.json already
-    is skipped (owner, 2026-12-22: Muse writes them, the site publishes them);
+    is skipped (owner, 2026-12-22: Muse writes them, the site publishes them). News takes the daily limit first;
   - a url listed in tools/feed_skip.json was read and left out on purpose, and is not reported again;
   - a new item in which check_feed finds something (an address, a key, a working note) or that the rules
     cannot place is left out and listed under "unclassified";
     the workflow opens one issue a day for those, the other items go live (owner choice 2026-12-22:
     the owner only sees items that fail a gate);
   - a site entry whose url is no longer in the export is dropped (counted as deleted; check_feed
-    stops the merge when more than 5 are deleted);
+    stops the merge when more than 5 are deleted). A starred project stays: a day on which the stars could
+    not be read must not empty the tools page;
   - site entries without a url are kept as they are (they cannot be matched).
 
 Filters are the same as import_hub_export.py: public fields only, report wins over an entry with
@@ -95,16 +96,19 @@ def load_taxonomy(path=TAXONOMY):
 def own_class(x, tax):
     """The export item's own classification when every value is valid, else None."""
     line, tags, doc_type, region = x.get("line"), x.get("tags"), x.get("doc_type"), x.get("region")
-    if isinstance(tags, list):          # "AI代理" is the site's "AI 代理"
-        site = {t.replace(" ", ""): t for t in tax["tags"]}
-        tags = [site.get(g.replace(" ", ""), g) if isinstance(g, str) else g for g in tags]
+    if isinstance(tags, list):
+        tags = [str(g) for g in tags]
+        if len(set(tags)) != len(tags):
+            return None
+        site = {t.replace(" ", ""): t for t in tax["tags"]}         # "AI代理" is the site's "AI 代理"
+        tags = list(dict.fromkeys(site.get(g.replace(" ", ""), g) for g in tags))
     if x.get("kind") == "tool":
         line, doc_type = "aitech", "工具"
     if line not in tax["lines"] or doc_type not in tax["doc_types"] | {"工具"} or (doc_type == "工具") != (x.get("kind") == "tool"):
         return None
-    if not isinstance(tags, list) or not 1 <= len(tags) <= 4 or len(set(tags)) != len(tags):
+    if not isinstance(tags, list) or not 1 <= len(tags) <= 4:
         return None
-    if not all(isinstance(g, str) and g in tax["tags"] for g in tags):
+    if not all(g in tax["tags"] for g in tags):
         return None
     region = REGION_OF.get(region, region) if line == "gov" else None
     if region not in tax["regions"]:
@@ -125,9 +129,10 @@ def build(export, current, today, tax=None, classes=None, skip=(), refresh=False
             by_url.setdefault(norm_url(e["url"]), e)
     report_urls = {norm_url(clean_url(x["url"])) for x in export if x.get("kind") == "report" and x.get("url")}
     out, unclassified, skipped, used = [], [], [], set()
+    tools = {k.lower(): k for k, e in by_url.items() if e.get("kind") == "tool"}
     self_classified = []
     next_id = 1 + max((int(e["id"][1:]) for e in current if re.match(r"^m\d+$", str(e.get("id", "")))), default=0)
-    for x in export:
+    for x in sorted(export, key=lambda x: x.get("kind") == "tool"):
         url = clean_url(x.get("url"))
         if not re.match(r"^https?://", url):
             skipped.append((x.get("title", ""), "沒有原文網址"))
@@ -137,6 +142,8 @@ def build(export, current, today, tax=None, classes=None, skip=(), refresh=False
         if tool and key.lower() in known:
             skipped.append((url, "工具已在站上"))
             continue
+        if tool:                            # GitHub names ignore case
+            key = tools.setdefault(key.lower(), key)
         if x.get("kind") == "entry" and key in report_urls:
             skipped.append((url, "與報告同網址，留報告"))
             continue
@@ -159,18 +166,21 @@ def build(export, current, today, tax=None, classes=None, skip=(), refresh=False
             skipped.append((url, "讀過後決定不放"))
             continue
         summary = str(x.get("summary") or "").strip()
+        title = str(x.get("title") or (x.get("original_title") if tool else "") or "").strip()
+        extra = {k: str(x[k]).strip()[:120] for k in ("original_title", "note") if x.get(k)} if tool else {}
         if old is None:
             summary = clean_summary(summary)
             by_hand = key in classes
-            title = str(x.get("title", "")).strip()
             c = own_class({**x, **classes.get(key, {})}, tax) if tax and summary else None
             by, reason = "hand" if by_hand else "muse", "沒有分類" if summary else "沒有可用的摘要"
             if c is None and tax and summary:
                 guess, why = (None, "工具沒有可用的標籤") if tool else rule_class(x)
                 c = own_class(guess, tax) if guess else None
                 by, reason = "rule", why or "分類不在網站清單內"
-            if c and not by_hand:       # whoever gave the class: nobody reads the item before it is public
-                bad = item_findings({"kind": x.get("kind"), "url": url, "date": date, "title": title, "summary": summary,
+            if not title:
+                c, reason = None, "沒有標題"
+            if not by_hand:     # with or without a class: nobody reads the item, or its line in the issue, before it is public
+                bad = item_findings({**extra, "kind": x.get("kind"), "url": url, "date": date, "title": title, "summary": summary,
                                      "source": short_source(x.get("institution") if x.get("kind") == "report" else x.get("source"))},
                                     today)
                 if bad:
@@ -193,16 +203,16 @@ def build(export, current, today, tax=None, classes=None, skip=(), refresh=False
             "doc_type": old["doc_type"],
             "date": date,
             "source": "GitHub" if tool else short_source(x.get("institution") if x.get("kind") == "report" else x.get("source")),
-            "title": str(x.get("title", "")).strip(),
+            "title": title,
             "summary": summary,
         }
         if old.get("region"):
             e["region"] = old["region"]
-        if tool:
-            e.update({k: str(x[k]).strip()[:120] for k in ("original_title", "note") if x.get(k)})
+        e.update(extra)
         e["url"] = url
         out.append(e)
-    out.extend(e for e in current if not e.get("url"))
+    out.extend(e for e in current if not e.get("url") or (e.get("kind") == "tool" and norm_url(e["url"]) not in used
+                                                          and norm_url(e["url"]).lower() not in known))
     place = {e["id"]: n for n, e in enumerate(current) if e.get("id")}   # keep the file order, so a diff shows the news
     out.sort(key=lambda e: place.get(e["id"], len(place)))
     out.sort(key=lambda e: e["date"], reverse=True)
@@ -214,7 +224,7 @@ def list_new(report, seen, limit=60000):
 
     The repository is public, so the title of an item that failed a check (it may hold an address) is not shown.
     What does not fit in one issue is listed by the next run."""
-    listed = {norm_url(u) for u in re.findall(r"https?://[^\s<>]+", seen)}
+    listed = {norm_url(u) for u in re.findall(r"(https?://[^\s<>]+)[ \t\r]*$", seen, re.M)}      # the last word; a title may hold a url too
     lines, size = [], 0
     for u in report["unclassified"]:
         if norm_url(u["url"]) in listed:

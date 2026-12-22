@@ -83,6 +83,40 @@ class Build(unittest.TestCase):
         self.assertEqual((out, left[0]["reason"]), ([], "工具沒有可用的標籤"))
         self.assertEqual(self.one(item("韓國調升最低工資", line="gov", tags=["勞動條件與工時"], doc_type="工具"))[3][0]["by"], "rule")
 
+    def test_the_text_of_a_starred_project_is_checked_too(self):
+        good = {"kind": "tool", "title": "demo", "original_title": "Owner/demo", "url": "https://github.com/Owner/demo",
+                "date": "2026-12-20", "summary": "把長文件切成段落並建立索引的工具。", "tags": ["AI 代理"], "note": "★1,200｜Python｜MIT"}
+        news = item("韓國調升2027年最低工資")
+        for note in ("★1,200｜a@example.org", "安裝到 /home/user/ 後執行", "★1,200｜本署業務單位可用"):
+            out, left, _, _ = auto_muse_feed.build([{**good, "note": note}, news], [], TODAY, self.tax)
+            self.assertEqual(([e["url"] for e in out], [u["url"] for u in left]), ([news["url"]], [good["url"]]), note)
+            self.assertTrue(left[0]["reason"].startswith(auto_muse_feed.FAILED), note)
+            self.assertNotIn("demo [", auto_muse_feed.list_new({"unclassified": left}, "")[0])
+        self.assertEqual(self.one({**good, "title": ""})[0][0]["title"], "Owner/demo")
+        self.assertEqual(self.one({**good, "title": "", "original_title": ""})[1][0]["reason"], "沒有標題")
+        self.assertEqual(self.one({**good, "tags": ["AI代理", "AI 代理"]})[0][0]["tags"], ["AI 代理"])
+        twice = [good, {**good, "url": "https://github.com/owner/demo"}]
+        self.assertEqual(len(auto_muse_feed.build(twice, [], TODAY, self.tax)[0]), 1)
+
+    def test_starred_projects_stay_and_come_after_the_news(self):
+        def star(n):
+            return {"kind": "tool", "title": f"p{n}", "url": f"https://github.com/o/p{n}", "date": "2026-12-20",
+                    "summary": "把長文件切成段落並建立索引的工具。", "tags": ["AI 代理"]}
+        news = item("韓國調升2027年最低工資")
+        site = auto_muse_feed.build([star(n) for n in range(7)], [], TODAY, self.tax)[0]
+        out = auto_muse_feed.build([news], site, TODAY, self.tax)[0]          # a day without any star in the export
+        self.assertEqual(len(out), 8)
+        self.assertEqual({e["id"] for e in site} - {e["id"] for e in out}, set())
+        self.assertEqual(len(auto_muse_feed.build([news], site, TODAY, self.tax, known=["https://github.com/o/P1"])[0]), 7)
+        many = [star(n) for n in range(auto_muse_feed.MAX_NEW + 5)] + [news]
+        out = auto_muse_feed.build(many, [], TODAY, self.tax)[0]
+        self.assertEqual((len(out), sum(e["kind"] == "news" for e in out)), (auto_muse_feed.MAX_NEW, 1))
+
+    def test_the_title_of_an_unplaced_item_is_checked_before_it_is_listed(self):
+        left = self.one(item("國家工資委員會公告 洽詢電話：02-1234-5678"))[1]
+        self.assertEqual(left[0]["reason"], "檢查未過：phone")
+        self.assertNotIn("1234", auto_muse_feed.list_new({"unclassified": left}, "")[0])
+
     def test_an_item_that_fails_a_check_does_not_stop_the_others(self):
         bad = item("韓國調升最低工資 專家：值得關注", "https://example.org/b")
         out, left, _, _ = auto_muse_feed.build([bad, item("韓國調升2027年最低工資")], [], TODAY, self.tax)
@@ -124,6 +158,7 @@ class Build(unittest.TestCase):
         self.assertEqual(auto_muse_feed.list_new(report, "")[0], "- 2026-12-20 [檢查未過：email] https://example.org/1")
         report["unclassified"][0].update(title="甲", reason="r")
         self.assertEqual(auto_muse_feed.list_new(report, "- 2026-12-20 https://example.org/1\n"), lines[1:])
+        self.assertEqual(auto_muse_feed.list_new(report, "- 2026-12-19 見 https://example.org/1 [r] https://example.org/9\r\n"), lines)
         self.assertEqual(auto_muse_feed.list_new(report, "", limit=50), lines[:1])
         self.assertEqual(auto_muse_feed.list_new(report, lines[0], limit=50), lines[1:])        # the next run lists the rest
 

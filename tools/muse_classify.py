@@ -8,7 +8,7 @@ or the topic cannot be told the item is held back.
 import re
 from urllib.parse import urlsplit
 
-from vm_classify import TAGS
+from vm_classify import NOT_A_COUNTRY, TAGS
 
 INTL_HOST = re.compile(r"(?:^|\.)(?:ilo\.org|oecd\.org|apec\.org|asean\.org|worldbank\.org|un\.org|unesco\.org|unicef\.org|"
                        r"undp\.org|iom\.int|europa\.eu|coe\.int|imf\.org|adb\.org|worldskills\.org|weforum\.org|ituc-csi\.org)$")
@@ -17,7 +17,6 @@ TW_HOST = re.compile(r"\.tw$|(?:^|\.)(?:udn\.com|yam\.com|chinatimes\.com|ltn\.c
                      r"mirrormedia\.mg|thenewslens\.com|cw\.com\.tw)$")
 TW_TITLE = re.compile(r"臺灣|台灣|勞動部|勞保|勞退|立法院|立院|行政院|全民健保|職安署|勞發署|身權法|就保法|勞工局|勞動局|社會局"
                       r"|勞資爭議|(?:台|臺|新)北|桃園|(?:台|臺)中市|(?:台|臺)南|高雄|基隆|新竹|苗栗|彰化|(?<!越)南投(?!資)|雲林|嘉義|屏東|宜蘭|花蓮|(?:台|臺)東|澎湖|金門|馬祖")
-NOT_A_COUNTRY = re.compile(r"韓國瑜|韓姓|中國(?:醫藥大學|信託|鋼鐵|石油|生產力中心|文化大學|時報|科技大學)|東協廣場")
 COUNTRY = [
     ("韓國", r"韓國|南韓|(?:日|美|赴|在|中)韓|(?:^|[\s：:，、「（(])韓|首爾|釜山|京畿道|僱用勞動部"), ("日本", r"日本|厚勞省|厚生勞動省|東京"), ("新加坡", r"新加坡|星國|獅城"),
     ("英國", r"英國|蘇格蘭|威爾斯|北愛"), ("美國", r"美國|加州|紐約|德州|白宮"), ("澳紐", r"澳洲|紐西蘭|新南威爾斯|昆士蘭|維多利亞州"),

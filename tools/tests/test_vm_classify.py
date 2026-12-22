@@ -32,6 +32,11 @@ class ClassifyTest(unittest.TestCase):
         for title in ("立委要求放寬移工規定", "網友批移工政策", "50歲男子工地墜落 勒令停工"):
             self.assertEqual(self.got(title)[0], "tw", title)
 
+    def test_a_name_that_holds_a_country_is_at_home(self):
+        for title in ("韓國瑜主持協商 最低工資法修正案過關", "中國醫藥大學附醫護理師加班爭議"):
+            self.assertEqual(self.got(title)[:2], ("tw", None), title)
+        self.assertEqual(self.got("韓國調升最低工資")[:2], ("gov", "韓國"))
+
     def test_unsure_items_are_held(self):
         self.assertEqual(self.got("越南籍移工在臺灣受傷"), "分不出是國內還是外國")
         self.assertEqual(self.got("某項會議下週舉行", "未知媒體", "cross"), "分不出主題線")
