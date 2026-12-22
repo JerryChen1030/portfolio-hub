@@ -70,15 +70,7 @@ jobs:
           python3 tools/auto_muse_feed.py "$EXP" --report "$RUNNER_TEMP/muse_report.json"
           n="$(python3 -c 'import json,sys; print(len(json.load(open(sys.argv[1], encoding="utf-8"))["unclassified"]))' "$RUNNER_TEMP/muse_report.json")"
           sc="$(python3 -c 'import json,sys; print(len(json.load(open(sys.argv[1], encoding="utf-8")).get("self_classified", [])))' "$RUNNER_TEMP/muse_report.json")"
-          # items the rules could not place: listed once in an issue for the owner; the rest still goes live
-          if [ "$n" != "0" ]; then
-            gh label create needs-owner --color B60205 --description "Automated PR that needs the owner" 2>/dev/null || true
-            gh issue list --state all --label needs-owner --limit 200 --json body --jq '.[].body' > "$RUNNER_TEMP/seen.txt"
-            python3 tools/auto_muse_feed.py --list-new "$RUNNER_TEMP/muse_report.json" --seen "$RUNNER_TEMP/seen.txt" > "$RUNNER_TEMP/unclassified.md"
-            if [ -s "$RUNNER_TEMP/unclassified.md" ]; then
-              gh issue create --title "muse unclassified $D" --label needs-owner --body-file "$RUNNER_TEMP/unclassified.md"
-            fi
-          fi
+          echo "unclassified=$n" >> "$GITHUB_OUTPUT"
           if git diff --quiet -- src/data/feed-muse.json; then
             echo "feed-muse.json unchanged (unclassified $n); nothing to push"
             exit 0
@@ -93,6 +85,20 @@ jobs:
       - name: Muse - gate
         if: steps.muse.outputs.branch != ''
         run: bash tools/feed_gate.sh muse "${{ steps.muse.outputs.branch }}"
+
+      # Items that were left out are listed once for the owner, date and link only (this repository is public).
+      # It runs after the push, and a failure here never stops the items that can go live.
+      - name: Muse - list the items that were left out
+        if: always() && steps.muse.outputs.unclassified != '' && steps.muse.outputs.unclassified != '0'
+        continue-on-error: true
+        run: |
+          set -euo pipefail
+          gh label create muse-unclassified --color FBCA04 --description "Muse items the import left out" 2>/dev/null || true
+          gh issue list --state all --label muse-unclassified --limit 1000 --json body --jq '.[].body' > "$RUNNER_TEMP/seen.txt"
+          python3 tools/auto_muse_feed.py --list-new "$RUNNER_TEMP/muse_report.json" --seen "$RUNNER_TEMP/seen.txt" > "$RUNNER_TEMP/unclassified.md"
+          if [ -s "$RUNNER_TEMP/unclassified.md" ]; then
+            gh issue create --title "Muse items to look at $(TZ=Asia/Taipei date +%Y%m%d)" --label muse-unclassified --body-file "$RUNNER_TEMP/unclassified.md"
+          fi
 
       - name: VM - gate auto/vm-<date> if the VM pushed it
         if: always()

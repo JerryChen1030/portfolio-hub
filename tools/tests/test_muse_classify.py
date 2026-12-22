@@ -7,6 +7,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import auto_muse_feed  # noqa: E402
 from muse_classify import classify  # noqa: E402
+from vm_classify import hold_reason  # noqa: E402
 
 TODAY = dt.date(2026, 12, 22)
 
@@ -26,7 +27,11 @@ class Classify(unittest.TestCase):
     def test_line_and_region(self):
         self.assertEqual(self.line(item("ILO 公布2027年最低工資調查", "https://www.ilo.org/x")), ("intl", None))
         self.assertEqual(self.line(item("韓國調升2027年最低工資")), ("gov", "韓國"))
-        self.assertEqual(self.line(item("最低工資明年調升", "https://udn.com/n/1")), ("tw", None))
+        self.assertEqual(self.line(item("最低工資明年調升", "https://udn.com/n/1", summary="勞動部公布新的最低工資。")), ("tw", None))
+        self.assertEqual(self.line(item("OECD調查澳洲職業訓練參與", "https://news.example/o")), ("intl", None))
+        self.assertEqual(self.line(item("德國聯邦勞動部公布最低工資調整", "https://news.example/d")), ("gov", "歐盟成員國"))
+        self.assertEqual(self.line(item("加州速食業最低工資調升至20美元", "https://udn.com/n/4", region="美國")), ("gov", "美國"))
+        self.assertEqual(self.line(item("日韓擴大青年就業合作", "https://news.example/k")), ("gov", "韓國"))
         self.assertEqual(self.line(item("越南調升區域最低工資", "https://udn.com/n/2")), ("gov", "東南亞"))
         self.assertEqual(self.line(item("就業服務措施更新", "https://www.mom.gov.sg/x")), ("gov", "新加坡"))
         self.assertEqual(self.line(item("歐盟草案禁演算法解僱", "https://news.example/x")), ("aiwork", None))
@@ -35,15 +40,64 @@ class Classify(unittest.TestCase):
         for x in (item("嘉義工廠爆炸 印尼移工不治", "https://news.ltn.com.tw/1"),   # Taiwan or Indonesia
                   item("國家工資委員會核定最低工資"),                               # no country anywhere
                   item("立委質詢最低工資", "https://udn.com/n/3"),                  # party politics
+                  item("越南籍看護工工時過長 高雄勞工局開罰", "https://udn.com/n/5"),
+                  item("中國醫藥大學附醫護理師加班爭議", "https://udn.com/n/6", summary="院方說明加班情形。"),
+                  item("最低工資明年調升", "https://udn.com/n/7", summary="新的金額公布。"),    # home or abroad
                   item("韓國舉辦年度會議", summary="會議順利結束。")):              # no topic
             c, why = classify(x)
             self.assertIsNone(c, x["title"])
             self.assertTrue(why)
 
 
+class Hold(unittest.TestCase):
+    def test_politics_and_private_people_are_held_in_title_or_summary(self):
+        for title, summary in (("勞動部預告最低工資法修正草案", "國民黨黨團批評修法討好財團。"),
+                               ("勞動部說明職災補償", "45歲男子墜樓。"),
+                               ("藍委批勞動部最低工資審議黑箱", ""),
+                               ("嘉義45歲王姓工人遭機台捲夾身亡 職安署勒令停工", ""),
+                               ("韓國瑜主持協商 最低工資法修正案過關", ""),
+                               ("韓姓工人工安意外", "職安署調查中。")):
+            self.assertTrue(hold_reason(title, summary), title)
+
+    def test_ordinary_policy_news_is_not_held(self):
+        for title in ("新加坡2029年退休年齡升至65歲、再就業年齡升至70歲", "立法院三讀就保法修正，失業給付等待期縮短為7天",
+                      "韓國總統批准最低工資調升", "育兒留停放寬至9歲前",
+                      "英國16至24歲女性未就業比率上升", "韓國執政黨提出退休年齡修正案", "新加坡55歲以上員工公積金費率調升"):
+            self.assertIsNone(hold_reason(title, ""), title)
+
+
 class Build(unittest.TestCase):
     def setUp(self):
         self.tax = auto_muse_feed.load_taxonomy()
+
+    def one(self, x, classes=None):
+        return auto_muse_feed.build([x], [], TODAY, self.tax, classes)
+
+    def test_own_class_does_not_skip_the_hold(self):
+        own = {"line": "tw", "tags": ["勞動條件與工時"], "doc_type": "新聞"}
+        x = item("立委質詢最低工資", "https://udn.com/n/8", **own)
+        out, left, _, _ = self.one(x)
+        self.assertEqual((out, len(left)), ([], 1))
+        out, left, _, selfc = self.one(x, {x["url"]: own})      # read and classified by hand
+        self.assertEqual((len(out), left, selfc[0]["by"]), (1, [], "hand"))
+
+    def test_an_item_that_fails_a_check_does_not_stop_the_others(self):
+        bad = item("韓國調升最低工資 專家：值得關注", "https://example.org/b")
+        out, left, _, _ = auto_muse_feed.build([bad, item("韓國調升2027年最低工資")], [], TODAY, self.tax)
+        self.assertEqual(([e["url"] for e in out], [u["url"] for u in left]), (["https://example.org/a"], ["https://example.org/b"]))
+
+    def test_advice_in_either_spelling_is_removed(self):
+        x = item("韓國調升2027年最低工資", summary="韓國公布2027年最低工資。臺灣可參考韓國作法。我國宜及早因應。我國應屆畢業生人數減少。")
+        self.assertEqual(self.one(x)[0][0]["summary"], "韓國公布2027年最低工資。我國應屆畢業生人數減少。")
+
+    def test_a_large_export_is_spread_over_days(self):
+        many = [item("韓國調升2027年最低工資", f"https://example.org/{n}") for n in range(auto_muse_feed.MAX_NEW + 5)]
+        out, left, skipped, _ = auto_muse_feed.build(many, [], TODAY, self.tax)
+        self.assertEqual((len(out), left, len(skipped)), (auto_muse_feed.MAX_NEW, [], 5))
+
+    def test_a_space_in_the_url_is_encoded(self):
+        out = self.one(item("韓國調升2027年最低工資", "https://example.org/a b.pdf"))[0]
+        self.assertEqual(out[0]["url"], "https://example.org/a%20b.pdf")
 
     def test_rule_class_goes_live_and_the_rest_is_listed(self):
         export = [item("韓國調升2027年最低工資", "https://example.org/1"), item("國家工資委員會核定最低工資", "https://example.org/2")]
@@ -62,9 +116,10 @@ class Build(unittest.TestCase):
     def test_an_item_is_listed_only_once(self):
         report = {"unclassified": [{"date": "2026-12-20", "title": "甲", "url": "https://example.org/1", "reason": "r"},
                                    {"date": "2026-12-21", "title": "乙", "url": "https://example.org/2", "reason": "r"}]}
-        self.assertEqual(len(auto_muse_feed.list_new(report, "")), 2)
-        lines = auto_muse_feed.list_new(report, "- 2026-12-20 甲 [r] https://example.org/1\n")
-        self.assertEqual(lines, ["- 2026-12-21 乙 [r] https://example.org/2"])
+        lines = auto_muse_feed.list_new(report, "")
+        self.assertEqual(lines, ["- 2026-12-20 https://example.org/1", "- 2026-12-21 https://example.org/2"])   # no title: public repo
+        self.assertEqual(auto_muse_feed.list_new(report, "- 2026-12-20 https://example.org/1\n"), lines[1:])
+        self.assertEqual(auto_muse_feed.list_new(report, "", limit=50), lines[:1])
 
 
 if __name__ == "__main__":

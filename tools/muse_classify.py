@@ -8,18 +8,20 @@ or the topic cannot be told the item is held back.
 import re
 from urllib.parse import urlsplit
 
-from vm_classify import HOLD, TAGS
+from vm_classify import TAGS, hold_reason
 
 INTL_HOST = re.compile(r"(?:^|\.)(?:ilo\.org|oecd\.org|apec\.org|asean\.org|worldbank\.org|un\.org|unesco\.org|unicef\.org|"
                        r"undp\.org|iom\.int|europa\.eu|coe\.int|imf\.org|adb\.org|worldskills\.org|weforum\.org|ituc-csi\.org)$")
-INTL_NAME = re.compile(r"國際勞工|\bILO\b|\bOECD\b|\bAPEC\b|世界銀行|歐盟|歐洲議會|\bEU\b|東協|ASEAN|聯合國|Cedefop|Eurofound|WorldSkills", re.I)
+INTL_NAME = re.compile(r"國際勞工(?!協會)|(?<![A-Z])(?:ILO|OECD|APEC|EU)(?![A-Z])|世界銀行|歐盟|歐洲議會|東協(?!廣場)|ASEAN|聯合國|Cedefop|Eurofound|WorldSkills", re.I)
 TW_HOST = re.compile(r"\.tw$|(?:^|\.)(?:udn\.com|yam\.com|chinatimes\.com|ltn\.com\.tw|storm\.mg|ettoday\.net|setn\.com|"
                      r"mirrormedia\.mg|thenewslens\.com|cw\.com\.tw)$")
-TW_TITLE = re.compile(r"臺灣|台灣|勞動部|勞保|勞退|立法院|立院|行政院|全民健保|職安署|勞發署|身權法|就保法")
+TW_TITLE = re.compile(r"臺灣|台灣|勞動部|勞保|勞退|立法院|立院|行政院|全民健保|職安署|勞發署|身權法|就保法|勞工局|勞動局|社會局"
+                      r"|勞資爭議|(?:台|臺|新)北|桃園|(?:台|臺)中市|(?:台|臺)南|高雄|基隆|新竹|苗栗|彰化|南投|雲林|嘉義|屏東|宜蘭|花蓮|(?:台|臺)東|澎湖|金門|馬祖")
+NOT_A_COUNTRY = re.compile(r"韓國瑜|韓姓|中國(?:醫藥大學|信託|鋼鐵|石油)|東協廣場")
 COUNTRY = [
-    ("韓國", r"韓國|南韓|韓|首爾|釜山|京畿道|僱用勞動部"), ("日本", r"日本|厚勞省|厚生勞動省|東京"), ("新加坡", r"新加坡|星國"),
-    ("英國", r"英國|蘇格蘭|威爾斯|北愛"), ("美國", r"美國|聯邦勞動部"), ("澳紐", r"澳洲|紐西蘭|新南威爾斯|昆士蘭|維多利亞州"),
-    ("東南亞", r"菲律賓|越南|印尼|泰國|馬來西亞|緬甸|柬埔寨|寮國"),
+    ("韓國", r"韓國|南韓|(?:日|美|赴|在|中)韓|(?:^|[\s：:，、「（(])韓|首爾|釜山|京畿道|僱用勞動部"), ("日本", r"日本|厚勞省|厚生勞動省|東京"), ("新加坡", r"新加坡|星國|獅城"),
+    ("英國", r"英國|蘇格蘭|威爾斯|北愛"), ("美國", r"美國|加州|紐約|德州|白宮"), ("澳紐", r"澳洲|紐西蘭|新南威爾斯|昆士蘭|維多利亞州"),
+    ("東南亞", r"菲律賓|越南|印尼|泰國|馬來西亞|大馬|緬甸|柬埔寨|寮國"),
     ("歐盟成員國", r"德國|法國|荷蘭|比利時|瓦隆|西班牙|義大利|波蘭|瑞典|丹麥|芬蘭|愛爾蘭|奧地利|葡萄牙|希臘|捷克|匈牙利|立陶宛|愛沙尼亞"),
     ("其他", r"香港|澳門|中國|印度(?!尼)|加拿大|挪威|瑞士|烏克蘭|黎巴嫩|蒙古|南非|巴西|墨西哥|土耳其|沙烏地|孟加拉"),
 ]
@@ -44,8 +46,16 @@ THEME_TAG = {"身障就業": "身心障礙就業", "身心障礙就業": "身心
 MAX_TAGS = 3
 
 
+def place(text):
+    """(position, region) of the country named first, or None."""
+    text = NOT_A_COUNTRY.sub(lambda m: "＿" * len(m.group()), text)
+    found = [(m.start(), region) for region, rx in COUNTRY for m in [re.search(rx, text)] if m]
+    return min(found) if found else None
+
+
 def country(text):
-    return next((region for region, rx in COUNTRY if re.search(rx, text)), None)
+    hit = place(text)
+    return hit[1] if hit else None
 
 
 def line_of(item):
@@ -56,13 +66,23 @@ def line_of(item):
     said = str(item.get("region") or "")
     if INTL_HOST.search(host) or INTL_NAME.search(source):
         return "intl", None
-    named = country(title)
+    hit, body = place(title), INTL_NAME.search(title)
+    named = hit[1] if hit and not (body and body.start() < hit[0]) else None      # "OECD ... Australia" is OECD news
     if TW_HOST.search(host) or said in ("台灣", "臺灣"):
-        if named and (TW_TITLE.search(title) or re.search(r"移工|外籍|外勞", title)):
+        home = TW_TITLE.search(title)
+        if hit and (home or re.search(r"移工|外籍|外勞|看護|籍", title)):
             return None, "分不出是國內還是外國"        # e.g. an Indonesian worker's accident in Chiayi
         if named:
             return "gov", named
-        return ("intl", None) if INTL_NAME.search(title) and not TW_TITLE.search(title) else ("tw", None)
+        if body and not home:
+            return "intl", None
+        if home or said in ("台灣", "臺灣"):
+            return "tw", None
+        summary = str(item.get("summary") or "")
+        region = country(said) or country(summary)
+        if TW_TITLE.search(summary):
+            return ("tw", None) if not region else (None, "分不出是國內還是外國")
+        return ("gov", region) if region else (None, "分不出是國內還是外國")
     if named:
         return "gov", named
     if INTL_NAME.search(title):
@@ -101,10 +121,10 @@ def doc_type_of(item):
 
 def classify(item):
     text = str(item.get("title") or "")
-    for name, rx in HOLD:
-        if re.search(rx, text):
-            return None, name
     line, region = line_of(item)
+    why = hold_reason(text, item.get("summary") or "", line == "tw")
+    if why:
+        return None, why
     if line is None:
         return None, region
     if line != "tw" and AI.search(text) and (item.get("theme") == "AI與勞動" or re.search(r"演算法|腦部|解僱|平台工作", text)):

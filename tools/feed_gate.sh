@@ -16,8 +16,9 @@
 #   5. no open PR from a non-auto branch changes the same file
 #   6. tools/check_feed.py passes (run from main against the branch's file)
 #   7. npm run build passes with main plus the branch's file
-#   8. the branch head commit has an "unclassified=N" line (muse; written by the workflow, which shows that it made
-#      the branch). Those N items were left out of the file and are listed in one issue; they do not stop the rest.
+#   8. the branch head commit has an "unclassified=N" line (muse; written by the workflow). Those N items
+#      were left out of the file and are listed in one issue; they do not stop the rest. The line is a format check,
+#      not proof of who made the branch: anyone who can push to this repository can write it.
 # Otherwise the PR stays open with the label needs-owner and one comment per head commit with the reasons.
 set -euo pipefail
 

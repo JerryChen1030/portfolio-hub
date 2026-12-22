@@ -7,10 +7,25 @@ import re
 
 # Items a person should read before they go public: party politics, opinion pieces, private individuals.
 HOLD = [
-    ("政黨或政治人物", r"國民黨|民進黨|民眾黨|時代力量|黨團|立委|議員|卓榮泰|黃國昌|賴清德|選舉|參選|質詢"),
-    ("攻防或評論", r"投書|社論|轟|怒批|痛批|批評|說謊|抨擊|論戰|網友|酸|引學者質疑"),
-    ("個別當事人", r"\d+歲(?:男|女|婦|翁|嫗)|墜樓|輕生|吸毒|性侵|命案|咬傷|涉嫌|遭起訴|判刑"),
+    ("政黨或政治人物", r"國民黨|民進黨|民眾黨|時代力量|黨團|立委|議員|卓榮泰|黃國昌|賴清德|選舉|參選|質詢"
+     r"|[藍綠白]委|韓國瑜|蔣萬安|委員(?:批|轟|質疑|痛)"),
+    ("攻防或評論", r"投書|社論|轟|怒批|痛批|批評|說謊|抨擊|論戰|網友|酸|引學者質疑|互嗆|砲轟|炮轟|黑箱|狠批|(?:勞團|工會|學者|議會)批"),
+    ("個別當事人", r"(?<![\d至到~～\-–－])\d+歲(?:男|女|婦|翁|嫗)|墜樓|輕生|吸毒|性侵|命案|咬傷|涉嫌|遭起訴|判刑"
+     r"|\d+歲(?:老[翁婦]|少年|少女|工人|移工|外勞|司機|[\u4e00-\u9fff]姓)|(?<![同貴百])[\u4e00-\u9fff]姓(?:工人|男|女|勞工|移工|外勞|雇主|負責人|員工|司機|外送員|業者|老闆|民眾|少年|少女|婦|翁)"
+     r"|某[男女](?!性)|身亡|不治|罹難|遺體"),
 ]
+HOLD_TW = re.compile(r"總統|市長|縣長|議會|在野黨|執政黨|朝野")     # offices abroad are ordinary policy news; at home they are party news
+
+
+def hold_reason(title, summary, domestic=False):
+    """Why a person must read this item first, or None. The summary goes on the site too, so it is checked as well."""
+    text = f"{title}\n{summary}"
+    for name, rx in HOLD:
+        if re.search(rx, text):
+            return name
+    return "政黨或政治人物" if domestic and HOLD_TW.search(text) else None
+
+
 SOURCE_LINE = [
     (r"國際勞工組織|APEC秘書處|OECD|世界銀行|歐盟執委會|聯合國", ("intl", None)),
     (r"韓國", ("gov", "韓國")), (r"日本|厚生勞動省|NHK", ("gov", "日本")),
@@ -41,9 +56,9 @@ def classify(item):
     title = str(item.get("title") or "")
     body = re.sub(r"^【[^】]*】", "", str(item.get("summary") or ""))
     source, text = str(item.get("source_name") or ""), title + "\n" + body
-    for name, rx in HOLD:
-        if re.search(rx, text):
-            return None, name
+    why = hold_reason(title, body, item.get("line") == "sentiment")
+    if why:
+        return None, why
     where = next((v for rx, v in SOURCE_LINE if re.search(rx, source)), None)
     if where is None and re.search(r"APEC|亞太經合|國際勞工組織|\bILO\b", title):
         where = ("intl", None)

@@ -12,11 +12,13 @@ the original-article url instead:
     country names are mapped to REGIONS, and one that does not fit is left out, not a reason to
     refuse the item. --classes <json> gives {url: {line, tags, doc_type, region}} made by hand;
   - an export item with a new url and no valid classification of its own is classified by the rules
-    in muse_classify.py (backtest 2026-12-22 on 187 items the rules had not seen: 149 classified,
-    line and region right in 141); it is listed under "self_classified" with "by": "rule";
+    in muse_classify.py (backtest 2026-12-22 on the 187 site items the first version had not been
+    tuned on: 137 classified, line and region right in 130); it is listed under "self_classified" with "by": "rule";
   - sentences of a new item that carry advice or working notes (check_feed.WORKNOTE) are removed;
   - a url listed in tools/feed_skip.json was read and left out on purpose, and is not reported again;
-  - an export item the rules cannot place is left out and listed under "unclassified" with the reason;
+  - every new item, whoever classified it, is held back when title or summary is about party politics, a
+    dispute or a private person (vm_classify.hold_reason), or when check_feed finds something in it;
+  - an export item that is held back or that the rules cannot place is listed under "unclassified";
     the workflow opens one issue a day for those, the other items go live (owner choice 2026-12-22:
     the owner only sees items that fail a gate);
   - a site entry whose url is no longer in the export is dropped (counted as deleted; check_feed
@@ -40,16 +42,19 @@ import json
 import re
 import sys
 from pathlib import Path
+from urllib.parse import quote
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from check_feed import WORKNOTE, norm_url, taipei_today  # noqa: E402
+from check_feed import WORKNOTE, item_findings, norm_url, taipei_today  # noqa: E402
 from import_hub_export import norm_date, short_source  # noqa: E402
-from muse_classify import classify as rule_class  # noqa: E402
+from muse_classify import classify as rule_class, line_of  # noqa: E402
+from vm_classify import hold_reason  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "src" / "data" / "feed-muse.json"
 TAXONOMY = ROOT / "src" / "data" / "taxonomy.ts"
 SKIP = ROOT / "tools" / "feed_skip.json"
+MAX_NEW = 50        # below check_feed.MAX_ADDED; the rest of a large export waits for the next day
 REGION_OF = {"澳洲": "澳紐", "紐西蘭": "澳紐", "加拿大": "其他", "印度": "其他", "中國": "其他"}
 REGION_OF.update(dict.fromkeys(("菲律賓", "越南", "印尼", "泰國", "馬來西亞", "柬埔寨", "緬甸", "寮國"), "東南亞"))
 REGION_OF.update(dict.fromkeys(("德國", "法國", "比利時", "荷蘭", "義大利", "西班牙", "愛爾蘭", "芬蘭", "瑞典", "丹麥",
@@ -110,7 +115,7 @@ def build(export, current, today, tax=None, classes=None, skip=(), refresh=False
     self_classified = []
     next_id = 1 + max((int(e["id"][1:]) for e in current if re.match(r"^m\d+$", str(e.get("id", "")))), default=0)
     for x in export:
-        url = str(x.get("url") or "").strip()
+        url = re.sub(r"[\s<>]", lambda m: quote(m.group()), str(x.get("url") or "").strip())
         if not re.match(r"^https?://", url):
             skipped.append((x.get("title", ""), "沒有原文網址"))
             continue
@@ -139,15 +144,25 @@ def build(export, current, today, tax=None, classes=None, skip=(), refresh=False
         summary = str(x.get("summary") or "").strip()
         if old is None:
             summary = clean_summary(summary)
+            by_hand = key in classes
+            raw, title = str(x.get("summary") or ""), str(x.get("title", "")).strip()
             c = own_class({**x, **classes.get(key, {})}, tax) if tax and summary else None
-            by, reason = "muse", "沒有分類" if summary else "沒有可用的摘要"
+            by, reason = "hand" if by_hand else "muse", "沒有分類" if summary else "沒有可用的摘要"
             if c is None and tax and summary:
                 guess, why = rule_class(x)
                 c = own_class(guess, tax) if guess else None
                 by, reason = "rule", why or "分類不在網站清單內"
+            if c and not by_hand:       # whoever gave the class: nobody reads the item before it is public
+                why = hold_reason(title, raw, c["line"] == "tw" or line_of(x)[0] == "tw")
+                bad = item_findings({"kind": x.get("kind"), "url": url, "date": date, "title": title, "summary": summary,
+                                     "source": x.get("source") or x.get("institution")}, today)
+                if why or bad:
+                    c, reason = None, why or "檢查未過：" + "、".join(sorted({b[0] for b in bad}))
             if c is None:
-                unclassified.append({"url": url, "title": str(x.get("title", "")).strip(), "date": date,
-                                     "reason": reason})
+                unclassified.append({"url": url, "title": title, "date": date, "reason": reason})
+                continue
+            if len(self_classified) >= MAX_NEW:
+                skipped.append((url, "今天的新條目已達上限，下次再加"))
                 continue
             old = dict(c, id=f"m{next_id:03d}")
             next_id += 1
@@ -175,11 +190,19 @@ def build(export, current, today, tax=None, classes=None, skip=(), refresh=False
     return out, unclassified, skipped, self_classified
 
 
-def list_new(report, seen):
-    """Markdown lines for the unclassified items that no earlier issue has listed."""
+def list_new(report, seen, limit=60000):
+    """Markdown lines for the unclassified items that no earlier issue has listed.
+
+    The repository is public, so a line has only the date and the link: no title and no reason.
+    What does not fit in one issue is listed by the next run."""
     listed = {norm_url(u) for u in re.findall(r"https?://[^\s<>]+", seen)}
-    return [f'- {u["date"]} {u["title"]} [{u.get("reason", "")}] {u["url"]}'
-            for u in report["unclassified"] if norm_url(u["url"]) not in listed]
+    lines, size = [], 0
+    for u in report["unclassified"]:
+        line = f'- {u["date"]} {u["url"]}'
+        size += len(line) + 1
+        if norm_url(u["url"]) not in listed and size <= limit:
+            lines.append(line)
+    return lines
 
 
 def main(argv=None):
