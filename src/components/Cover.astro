@@ -11,10 +11,11 @@ function hash(s: string) { let x = 0; for (const c of s) x = (x * 31 + (c.codePo
 // 示例條目不放真實機構名稱，改用主題線簡稱。
 const label = entry.sample ? LINE_SHORT[entry.line] : (entry.source.split(/[、,（(]/)[0].trim().length <= 14 ? entry.source.split(/[、,（(]/)[0].trim() : LINE_SHORT[entry.line]);
 const k = hash(entry.title) % 3;
-const pat = `p${entry.id.replace(/[^a-z0-9]/gi, '')}${w}`;
+// 點點底紋改由 CSS 畫（global.css .cover），不在每張圖各放一份 SVG pattern，減輕清單頁。間距與原本 14 單位相同。
+const dot = `${(1400 / w).toFixed(3)}% ${(1400 / h).toFixed(3)}%`;
 const fs = big ? h * 0.2 : Math.min(h * 0.26, (w * 0.86) / Math.max(label.length * 0.62, 1));
 ---
-<span class={`cover ${entry.line}`} aria-hidden="true">
+<span class={`cover ${entry.line}`} style={entry.image ? undefined : `--dot:${dot}`} aria-hidden="true">
   {entry.image ? (
     <>
       <img src={entry.image.src} alt="" loading="lazy" />
@@ -23,8 +24,6 @@ const fs = big ? h * 0.2 : Math.min(h * 0.26, (w * 0.86) / Math.max(label.length
   ) : (
     <>
       <svg viewBox={`0 0 ${w} ${h}`} preserveAspectRatio="xMidYMid slice">
-        <defs><pattern id={pat} width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="currentColor" fill-opacity=".22" /></pattern></defs>
-        <rect width={w} height={h} fill={`url(#${pat})`} />
         {k === 0 && (<>
           <path d={`M0 0L${w} ${h}`} stroke="currentColor" stroke-opacity=".25" stroke-width={w / 7} />
           <path d={`M${w * 0.35} 0L${w} ${h * 0.65}`} stroke="currentColor" stroke-opacity=".15" stroke-width={w / 12} />

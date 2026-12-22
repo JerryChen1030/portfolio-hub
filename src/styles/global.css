@@ -83,6 +83,7 @@ details.tag-group .chips { padding-top: .45rem; }
 
 /* 配圖：依主題色與來源名稱產生的示意圖 */
 .cover { display: block; position: relative; overflow: hidden; border-radius: 6px; background: var(--raise2); color: var(--tc); }
+.cover[style*='--dot'] { background-image: radial-gradient(circle, color-mix(in srgb, currentColor 22%, transparent) 11%, transparent 13%); background-size: var(--dot); }
 .cover svg { display: block; width: 100%; height: 100%; }
 .cover img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .cover .cap { position: absolute; right: .5rem; bottom: .35rem; font-size: .7rem; color: var(--muted); background: var(--bg); padding: 0 .4rem; border-radius: 3px; opacity: .85; }
