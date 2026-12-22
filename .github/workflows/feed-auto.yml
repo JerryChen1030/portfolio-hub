@@ -70,21 +70,22 @@ jobs:
           python3 tools/auto_muse_feed.py "$EXP" --report "$RUNNER_TEMP/muse_report.json"
           n="$(python3 -c 'import json,sys; print(len(json.load(open(sys.argv[1], encoding="utf-8"))["unclassified"]))' "$RUNNER_TEMP/muse_report.json")"
           sc="$(python3 -c 'import json,sys; print(len(json.load(open(sys.argv[1], encoding="utf-8")).get("self_classified", [])))' "$RUNNER_TEMP/muse_report.json")"
+          # items the rules could not place: listed once in an issue for the owner; the rest still goes live
+          if [ "$n" != "0" ]; then
+            gh label create needs-owner --color B60205 --description "Automated PR that needs the owner" 2>/dev/null || true
+            gh issue list --state all --label needs-owner --limit 200 --json body --jq '.[].body' > "$RUNNER_TEMP/seen.txt"
+            python3 tools/auto_muse_feed.py --list-new "$RUNNER_TEMP/muse_report.json" --seen "$RUNNER_TEMP/seen.txt" > "$RUNNER_TEMP/unclassified.md"
+            if [ -s "$RUNNER_TEMP/unclassified.md" ]; then
+              gh issue create --title "muse unclassified $D" --label needs-owner --body-file "$RUNNER_TEMP/unclassified.md"
+            fi
+          fi
           if git diff --quiet -- src/data/feed-muse.json; then
             echo "feed-muse.json unchanged (unclassified $n); nothing to push"
-            if [ "$n" != "0" ]; then
-              T="muse unclassified $D"
-              gh label create needs-owner --color B60205 --description "Automated PR that needs the owner" 2>/dev/null || true
-              if [ "$(gh issue list --state all --label needs-owner --limit 100 --json title --jq "[.[] | select(.title == \"$T\")] | length")" = "0" ]; then
-                python3 -c 'import json,sys; [print("- " + u["date"] + " " + u["url"]) for u in json.load(open(sys.argv[1], encoding="utf-8"))["unclassified"]]' "$RUNNER_TEMP/muse_report.json" > "$RUNNER_TEMP/unclassified.md"
-                gh issue create --title "$T" --label needs-owner --body-file "$RUNNER_TEMP/unclassified.md"
-              fi
-            fi
             exit 0
           fi
           git switch -c "$B"
           git add src/data/feed-muse.json
-          git commit -q -m "feed(muse): hub export $D (W-0430)" -m "unclassified=$n" -m "self_classified=$sc (new urls with their own valid line/tags/doc_type)"
+          git commit -q -m "feed(muse): hub export $D (W-0430)" -m "unclassified=$n" -m "self_classified=$sc (new urls classified by Muse or by tools/muse_classify.py)"
           git push origin "HEAD:refs/heads/$B"
           git switch -q main
           echo "branch=$B" >> "$GITHUB_OUTPUT"

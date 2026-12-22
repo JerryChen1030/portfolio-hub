@@ -11,10 +11,14 @@ the original-article url instead:
     src/data/taxonomy.ts; it is listed under "self_classified" in the report. A region is a detail:
     country names are mapped to REGIONS, and one that does not fit is left out, not a reason to
     refuse the item. --classes <json> gives {url: {line, tags, doc_type, region}} made by hand;
+  - an export item with a new url and no valid classification of its own is classified by the rules
+    in muse_classify.py (backtest 2026-12-22 on 187 items the rules had not seen: 149 classified,
+    line and region right in 141); it is listed under "self_classified" with "by": "rule";
   - sentences of a new item that carry advice or working notes (check_feed.WORKNOTE) are removed;
   - a url listed in tools/feed_skip.json was read and left out on purpose, and is not reported again;
-  - an export item with a new url and no valid classification is left out and listed under
-    "unclassified" for the owner (the PR is then marked needs-owner and not merged automatically);
+  - an export item the rules cannot place is left out and listed under "unclassified" with the reason;
+    the workflow opens one issue a day for those, the other items go live (owner choice 2026-12-22:
+    the owner only sees items that fail a gate);
   - a site entry whose url is no longer in the export is dropped (counted as deleted; check_feed
     stops the merge when more than 5 are deleted);
   - site entries without a url are kept as they are (they cannot be matched).
@@ -25,6 +29,8 @@ the same url, items without a usable date and items dated after --today are skip
 Usage:
   python -I tools/auto_muse_feed.py <hub-export.json> [--today YYYY-MM-DD] [--report <out.json>]
                                     [--classes <classes.json>] [--refresh]
+  python -I tools/auto_muse_feed.py --list-new <report.json> --seen <text file>
+      prints one markdown line for each unclassified item whose url is not in the text file yet
 
 Exit code: 0 written (see the report for unclassified items), 2 the input could not be read.
 """
@@ -38,6 +44,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from check_feed import WORKNOTE, norm_url, taipei_today  # noqa: E402
 from import_hub_export import norm_date, short_source  # noqa: E402
+from muse_classify import classify as rule_class  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "src" / "data" / "feed-muse.json"
@@ -133,12 +140,18 @@ def build(export, current, today, tax=None, classes=None, skip=(), refresh=False
         if old is None:
             summary = clean_summary(summary)
             c = own_class({**x, **classes.get(key, {})}, tax) if tax and summary else None
+            by, reason = "muse", "沒有分類" if summary else "沒有可用的摘要"
+            if c is None and tax and summary:
+                guess, why = rule_class(x)
+                c = own_class(guess, tax) if guess else None
+                by, reason = "rule", why or "分類不在網站清單內"
             if c is None:
-                unclassified.append({"url": url, "title": str(x.get("title", "")).strip(), "date": date})
+                unclassified.append({"url": url, "title": str(x.get("title", "")).strip(), "date": date,
+                                     "reason": reason})
                 continue
             old = dict(c, id=f"m{next_id:03d}")
             next_id += 1
-            self_classified.append({"id": old["id"], "url": url, "date": date, "line": c["line"]})
+            self_classified.append({"id": old["id"], "url": url, "date": date, "line": c["line"], "by": by})
         used.add(key)
         e = {
             "id": old["id"],
@@ -162,15 +175,31 @@ def build(export, current, today, tax=None, classes=None, skip=(), refresh=False
     return out, unclassified, skipped, self_classified
 
 
+def list_new(report, seen):
+    """Markdown lines for the unclassified items that no earlier issue has listed."""
+    listed = {norm_url(u) for u in re.findall(r"https?://[^\s<>]+", seen)}
+    return [f'- {u["date"]} {u["title"]} [{u.get("reason", "")}] {u["url"]}'
+            for u in report["unclassified"] if norm_url(u["url"]) not in listed]
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
-    ap.add_argument("export")
+    ap.add_argument("export", nargs="?")
+    ap.add_argument("--list-new", metavar="REPORT")
+    ap.add_argument("--seen")
     ap.add_argument("--today")
     ap.add_argument("--report")
     ap.add_argument("--classes")
     ap.add_argument("--refresh", action="store_true")
     a = ap.parse_args(argv)
     sys.stdout.reconfigure(encoding="utf-8")
+    if a.list_new:
+        report = json.loads(Path(a.list_new).read_text(encoding="utf-8"))
+        for line in list_new(report, Path(a.seen).read_text(encoding="utf-8") if a.seen else ""):
+            print(line)
+        return 0
+    if not a.export:
+        ap.error("an export file is needed")
     try:
         export = json.loads(Path(a.export).read_text(encoding="utf-8"))
         current = json.loads(OUT.read_text(encoding="utf-8"))
