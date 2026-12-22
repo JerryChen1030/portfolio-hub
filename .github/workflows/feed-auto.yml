@@ -53,7 +53,7 @@ jobs:
           set -euo pipefail
           D="$(TZ=Asia/Taipei date +%Y%m%d)"
           B="auto/muse-$D"
-          if [ -z "${MUSE_TOKEN:-}" ]; then echo "MUSE_EXPORT_READ_TOKEN is not set; muse skipped"; exit 0; fi
+          if [ -z "${MUSE_TOKEN:-}" ]; then echo "::warning::MUSE_EXPORT_READ_TOKEN is not set: the site gets no Muse updates"; exit 0; fi
           if git ls-remote --exit-code --heads origin "$B" >/dev/null; then
             echo "branch=$B" >> "$GITHUB_OUTPUT"; echo "$B already exists; gate only"; exit 0
           fi
@@ -61,8 +61,9 @@ jobs:
           echo "::add-mask::$AUTH"
           git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $AUTH" clone -q --depth 1 \
             -b muse/hub-export-daily https://github.com/JerryChen1030-agent-fleet/muse-claude-handover.git "$RUNNER_TEMP/muse"
-          EXP="$RUNNER_TEMP/muse/exports/hub-export-$D.json"
-          if [ ! -f "$EXP" ] || [ ! -f "$EXP.sha256" ]; then echo "no Muse export for $D yet"; exit 0; fi
+          EXP="$(ls "$RUNNER_TEMP"/muse/exports/hub-export-2*.json 2>/dev/null | sort | tail -1)"   # newest, not only today's
+          if [ -z "$EXP" ] || [ ! -f "$EXP.sha256" ]; then echo "::warning::no Muse export with a checksum"; exit 0; fi
+          echo "using $(basename "$EXP")"
           want="$(awk '{print tolower($1)}' "$EXP.sha256")"
           got="$(sha256sum "$EXP" | awk '{print tolower($1)}')"
           if [ "$want" != "$got" ]; then echo "::error::Muse export sha256 mismatch ($got != $want)"; exit 1; fi

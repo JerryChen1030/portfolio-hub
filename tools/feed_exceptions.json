@@ -1,13 +1,21 @@
 {
- "_comment": "Owner-approved exceptions for tools/check_feed.py (W-0430). Only the owner adds rows, through a normal PR; the feed-auto gate never merges a branch that touches this file. One row = one item id + check + field + SHA-256 (first 16 hex) of the matched text, so any change to that text is flagged again. Compute the hash with: python -I -c \"import hashlib,sys; print(hashlib.sha256(sys.argv[1].encode()).hexdigest()[:16])\" \"<matched text>\"",
- "exceptions": [
-  {
-   "id": "m250",
-   "check": "phone",
-   "field": "summary",
-   "match_sha256_16": "6b160a96c0a0aa85",
-   "reason": "Comment-submission phone printed by the Korean Ministry of Employment and Labor in its public NCS notice; public contact, kept by owner decision.",
-   "approved": "owner 2026-12-16"
-  }
- ]
+  "_comment": "Owner-approved exceptions for tools/check_feed.py (W-0430). Only the owner adds rows, through a normal PR; the feed-auto gate never merges a branch that touches this file. One row = one item id + check + field + SHA-256 (first 16 hex) of the matched text, so any change to that text is flagged again. Compute the hash with: python -I -c \"import hashlib,sys; print(hashlib.sha256(sys.argv[1].encode()).hexdigest()[:16])\" \"<matched text>\"",
+  "exceptions": [
+    {
+      "id": "m250",
+      "check": "phone",
+      "field": "summary",
+      "match_sha256_16": "6b160a96c0a0aa85",
+      "reason": "Comment-submission phone printed by the Korean Ministry of Employment and Labor in its public NCS notice; public contact, kept by owner decision.",
+      "approved": "owner 2026-12-16"
+    },
+    {
+      "id": "vm-2026-11-24-3",
+      "check": "worknote",
+      "field": "summary",
+      "match_sha256_16": "1b38f8293a67ddfd",
+      "reason": "公開新聞：就業中心職場霸凌申訴，『指控』是報導用語",
+      "approved": "擁有者 2026-12-22 選項卡「兩則都放」"
+    }
+  ]
 }

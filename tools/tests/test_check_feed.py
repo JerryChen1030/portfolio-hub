@@ -1,12 +1,15 @@
 """Tests for tools/check_feed.py and tools/auto_muse_feed.py (W-0430). Run: python -m unittest discover -s tools/tests"""
 import datetime as dt
+import json
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import auto_muse_feed  # noqa: E402
 import check_feed  # noqa: E402
+import import_vm_brief  # noqa: E402
 
 TODAY = dt.date(2026, 12, 16)
 
@@ -178,7 +181,7 @@ class AutoMuseFeedTest(unittest.TestCase):
             {"kind": "entry", "url": "https://example.org/future", "title": "f", "summary": "s",
              "date": "2026-12-20", "source": "ILO"},
         ]
-        out, unclassified, skipped, _ = auto_muse_feed.build(export, current, TODAY)
+        out, unclassified, skipped, _ = auto_muse_feed.build(export, current, TODAY, refresh=True)
         self.assertEqual(len(out), 1)
         e = out[0]
         self.assertEqual((e["id"], e["line"], e["tags"], e["doc_type"], e["region"]),
@@ -195,7 +198,7 @@ class AutoMuseFeedTest(unittest.TestCase):
             {"kind": "report", "url": "https://example.org/a/1", "title": "r", "summary": "s",
              "published": "2026-12-01", "institution": "ILO"},
         ]
-        out, _, _, _ = auto_muse_feed.build(export, current, TODAY)
+        out, _, _, _ = auto_muse_feed.build(export, current, TODAY, refresh=True)
         self.assertEqual([(e["kind"], e["title"]) for e in out], [("report", "r")])
 
     def test_future_year_only_is_skipped(self):
@@ -243,10 +246,35 @@ class AutoMuseSelfClassifiedTest(unittest.TestCase):
         out, unclassified, _, _ = self.run_one(self.new(line="gov", region="日本"))
         self.assertEqual(unclassified, [])
         self.assertEqual([e.get("region") for e in out if e["url"].endswith("/new")], ["日本"])
-        for bad in (self.new(line="gov", region="火星"), self.new(line="intl", region="日本")):
-            out, unclassified, _, selfc = self.run_one(bad)
-            self.assertEqual(len(unclassified), 1)
-            self.assertEqual(selfc, [])
+        for line, region, want in (("gov", "菲律賓", "東南亞"), ("gov", "比利時", "歐盟成員國"), ("gov", "火星", None),
+                                   ("intl", "日本", None)):
+            out, unclassified, _, selfc = self.run_one(self.new(line=line, region=region))
+            self.assertEqual((unclassified, len(selfc)), ([], 1))
+            self.assertEqual([e.get("region") for e in out if e["url"].endswith("/new")], [want])
+
+    def test_existing_entry_is_left_as_it_is(self):
+        current = [item(1, id="m010", summary="站上讀過並清理過的摘要。")]
+        x = self.new(url="https://example.org/a/1", title="匯出標題", summary="風險低。匯出摘要。")
+        self.assertEqual(self.run_one(x, current)[0], current)
+
+    def test_advice_and_notes_are_cut_from_a_new_summary(self):
+        x = self.new(summary="韓國公布新制。台灣可比照先審後補。公告未載名額。明年上路；引用時以時程為限。來源：ILO")
+        out, _, _, _ = self.run_one(x)
+        self.assertEqual([e["summary"] for e in out if e["url"].endswith("/new")], ["韓國公布新制。明年上路。"])
+        out, unclassified, _, _ = self.run_one(self.new(summary="台灣可比照。"))
+        self.assertEqual(len(unclassified), 1)
+
+    def test_hand_made_class_and_skip_list(self):
+        x = {k: v for k, v in self.new().items() if k not in ("line", "tags", "doc_type")}
+        c = {"https://www.example.org/new/": {"line": "intl", "tags": ["就業服務"], "doc_type": "新聞"}}
+        out, unclassified, _, _ = auto_muse_feed.build([x], [], TODAY, self.tax, c)
+        self.assertEqual((len(out), unclassified), (1, []))
+        out, unclassified, skipped, _ = auto_muse_feed.build([x], [], TODAY, self.tax, c, [x["url"]])
+        self.assertEqual((out, unclassified, len(skipped)), ([], [], 1))
+
+    def test_advice_blocks_the_check(self):
+        self.assertIn("worknote", checks([item(1, summary="台灣可參考此作法。")])[1])
+        self.assertEqual(checks([item(1, summary="性別中立職務評價制度上路。")])[1], [])
 
     def test_invalid_values_fall_back_to_unclassified(self):
         bads = [
@@ -275,6 +303,49 @@ class AutoMuseSelfClassifiedTest(unittest.TestCase):
     def test_without_taxonomy_new_urls_stay_unclassified(self):
         out, unclassified, _, selfc = auto_muse_feed.build([self.new()], [item(1, id="m010")], TODAY)
         self.assertEqual((len(unclassified), selfc), (1, []))
+
+
+class ImportVmBriefTest(unittest.TestCase):
+    """Only items whose fact check passed may reach the public site (2026-12-22)."""
+
+    def run_days(self, items, faith, gate="PASS", current=(), skip=()):
+        with tempfile.TemporaryDirectory() as t:
+            d = Path(t) / "2026-12-15"
+            d.mkdir()
+            (d / "gate_report.json").write_text(json.dumps({"overall": gate}), encoding="utf-8")
+            sel = {"selected": items}
+            if faith is not None:
+                sel["faith"] = faith
+            (d / "selection.json").write_text(json.dumps(sel), encoding="utf-8")
+            cls = {f"https://example.org/n/{i}": {"line": "intl", "tags": [], "doc_type": "新聞"} for i in range(9)}
+            return import_vm_brief.build(Path(t), cls, list(current), TODAY, skip)
+
+    def brief(self, i, extra=""):
+        return {"id": f"2026-12-15#{i}", "url": f"https://example.org/n/{i}", "title": f"標題{i}", "source_name": "ILO",
+                "summary": "【ILO 12月14日】國際勞工組織發布新的就業展望，說明各國青年就業情形與技能需求變化，並列出後續工作重點。" + extra}
+
+    def test_only_checked_items_are_taken(self):
+        items = [self.brief(i) for i in range(5)]
+        faith = {"details": [{"idx": 0, "verdict": "符合", "kept": True}, {"idx": 1, "verdict": "無法檢查", "kept": False},
+                             {"idx": 2, "verdict": "不符", "kept": False}, {"idx": 3, "verdict": "符合", "kept": True}],
+                 "annotated": {"3": "x"}}
+        out, _, _ = self.run_days(items, faith)
+        self.assertEqual([e["url"] for e in out], ["https://example.org/n/0"])
+        self.assertEqual(self.run_days(items, None)[0], [])
+        self.assertEqual(self.run_days(items, faith, gate="FAIL")[0], [])
+
+    def test_a_bad_item_goes_and_the_rest_stays(self):
+        items = [self.brief(0, "評級：P0。"), self.brief(1), self.brief(2, "聯絡 02-2345-6789。"), self.brief(3, "sk-or-v1-" + "a" * 30)]
+        faith = {"details": [{"idx": i, "verdict": "符合", "kept": True} for i in range(4)]}
+        out, skipped, _ = self.run_days(items, faith)
+        self.assertEqual([e["url"] for e in out], ["https://example.org/n/1"])
+        self.assertEqual(len(skipped), 3)
+
+    def test_site_entries_stay_and_skip_list_is_honoured(self):
+        faith = {"details": [{"idx": 0, "verdict": "符合", "kept": True}, {"idx": 1, "verdict": "符合", "kept": True}]}
+        old = item(1, id="vm-old", url="https://www.example.org/n/0/")
+        out, _, unclassified = self.run_days([self.brief(0), self.brief(1)], faith, current=[old], skip=["https://example.org/n/1"])
+        self.assertEqual((out, unclassified), ([old], []))
 
 
 if __name__ == "__main__":

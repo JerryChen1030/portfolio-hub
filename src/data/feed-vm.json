@@ -1,5 +1,35 @@
 [
  {
+  "id": "vm-2026-12-18-22",
+  "kind": "news",
+  "line": "gov",
+  "tags": [
+   "身心障礙就業"
+  ],
+  "doc_type": "法規",
+  "date": "2026-12-17",
+  "source": "韓國Ablenews",
+  "title": "首爾城東區議會制定重度身障者權利中心公共職缺條例",
+  "summary": "12月16日，韓國首爾城東區，城東區議會（성동구의회）本會議通過《首爾特別市城東區權利中心重度身障者客製化公共職缺支援條例》。此為首爾25個自治區中首部權利中心公共職缺獨立條例，優先支援未從事經濟活動或不適用最低工資之重度身障者。",
+  "url": "https://www.ablenews.co.kr/news/articleView.html?idxno=235346",
+  "region": "韓國"
+ },
+ {
+  "id": "vm-2026-12-18-5",
+  "kind": "news",
+  "line": "tw",
+  "tags": [
+   "身心障礙就業",
+   "就業服務"
+  ],
+  "doc_type": "政策計畫",
+  "date": "2026-12-17",
+  "source": "Yahoo奇摩新聞",
+  "title": "高屏澎東分署推動雇主支持身障員工就業試辦",
+  "summary": "屏東，勞動部勞動力發展署高屏澎東分署推動勞動部發布之「雇主支持身心障礙員工就業試辦作業要點」，協助企業建立職場支持制度。企業進用3名以上身心障礙員工即可申請，除有專業團隊輔導外，最高可申請新臺幣30萬元補助。",
+  "url": "https://tw.news.yahoo.com/%E5%8B%9E%E5%8B%95%E9%83%A8%E9%AB%98%E5%88%86%E7%BD%B2%E6%94%AF%E6%8C%81%E8%BA%AB%E9%9A%9C%E6%9C%8B%E5%8F%8B%E5%B0%B1%E6%A5%AD-%E5%8A%A9%E4%BC%81%E6%A5%AD%E6%89%93%E9%80%A0%E5%8F%8B%E5%96%84%E8%81%B7%E5%A0%B4-082047486.html"
+ },
+ {
   "id": "vm-2026-12-11-33",
   "kind": "news",
   "line": "gov",
@@ -18,14 +48,12 @@
   "id": "vm-2026-12-11-3",
   "kind": "news",
   "line": "intl",
-  "tags": [
-   "勞動市場統計"
-  ],
+  "tags": [],
   "doc_type": "新聞",
   "date": "2026-12-10",
   "source": "APEC秘書處",
-  "title": "越南公布APEC二零二七年主題與優先議題",
-  "summary": "12月10日，越南，越南公布APEC二零二七年主題與優先議題。越南將生產力成長置於APEC二零二七年議程的核心。該會議確認了生產力成長貿易與投資以及韌性動力與福祉三大優先事項。",
+  "title": "越南公布APEC 2027年主題與三大優先事項",
+  "summary": "越南2026年12月9日在歸仁舉行的APEC非正式資深官員會議上，公布2027年主辦年主題「共創韌性、創新與共享繁榮的新時代」與三大優先事項：生產力成長；貿易與投資；韌性、動能與福祉。越南把生產力成長放在議程核心，規劃協助企業採用新技術，並支持勞工取得所需技能。",
   "url": "https://www.apec.org/press/news-releases/2026/1210_ISOM"
  },
  {
@@ -147,6 +175,21 @@
   "url": "https://www.cna.com.tw/news/asoc/202611300092.aspx"
  },
  {
+  "id": "vm-2026-12-01-3",
+  "kind": "news",
+  "line": "gov",
+  "tags": [
+   "跨國勞動力與移工"
+  ],
+  "doc_type": "新聞",
+  "date": "2026-11-30",
+  "source": "Yahoo奇摩新聞",
+  "title": "菲律賓政府證實已鎖定30名遭騙赴俄移工位置",
+  "summary": "11月29日，菲律賓，總統府通訊辦公室次長卡斯特羅（Claire Castro）證實，政府已掌握約30名遭騙赴俄烏前線的菲律賓移工位置，並展開跨部會營救。",
+  "url": "https://tw.news.yahoo.com/%E6%9D%9C%E6%8B%9C%E5%A5%B3%E4%BB%B2%E4%BB%8B%E7%8B%A0%E8%B3%BA%E9%BB%91%E5%BF%83%E9%8C%A2-%E6%9C%88%E8%96%AA11%E8%90%AC%E6%B8%85%E6%BD%94%E5%B7%A5-%E8%AA%98%E5%90%8C%E8%83%9E%E4%B8%8A%E5%89%8D%E7%B7%9A%E7%95%B6%E7%A0%B2%E7%81%B0-30%E8%8F%B2%E7%A7%BB%E5%B7%A5%E6%8B%8D%E7%89%87%E5%93%AD%E5%96%8A%E6%95%91%E5%91%BD-024600682.html",
+  "region": "東南亞"
+ },
+ {
   "id": "vm-2026-11-27-42",
   "kind": "news",
   "line": "gov",
@@ -175,6 +218,20 @@
   "title": "中彰投分署推工作崗位訓練，已核定逾2,600個機會",
   "summary": "11月26日，臺灣彰化，勞動部勞動力發展署中彰投分署表示持續推動「勞工就業通計畫」，整合雇主僱用獎助、工作崗位訓練及職務再設計三大措施。其中「工作崗位訓練」已核定逾2,600個工作機會，採「先僱後訓」協助失業勞工培養職場技能。",
   "url": "https://n.yam.com/Article/20261126148949"
+ },
+ {
+  "id": "vm-2026-11-26-0",
+  "kind": "news",
+  "line": "intl",
+  "tags": [
+   "社會保障"
+  ],
+  "doc_type": "研究報告",
+  "date": "2026-11-26",
+  "source": "國際勞工組織",
+  "title": "菲律賓貧困改善的可持續性",
+  "summary": "菲律賓統計局報告顯示，菲律賓貧困人口比例從二零二三年十五點五成下降至二零二五年九點七成。國際勞工組織研究簡報探討了此進展的基礎。實行體面工作、足夠收入與社會保障是維持進展的關鍵。",
+  "url": "https://www.ilo.org/resource/article/can-philippines-make-its-poverty-gains-last"
  },
  {
   "id": "vm-2026-11-26-1",
@@ -223,6 +280,20 @@
   "url": "https://www.ilo.org/resource/news/new-initiative-brazil-aims-prevent-labour-rights-violations-rural-supply"
  },
  {
+  "id": "vm-2026-11-26-16",
+  "kind": "news",
+  "line": "tw",
+  "tags": [
+   "勞動條件與工時"
+  ],
+  "doc_type": "新聞",
+  "date": "2026-11-25",
+  "source": "中央社",
+  "title": "最高法院駁回謝宜容上訴 勞動部將予免職",
+  "summary": "11月25日，臺灣，最高法院駁回勞動部勞動力發展署北分署前分署長謝宜容上訴，維持二審有期徒刑4年6月、褫奪公權2年，全案定讞。勞動部表示，收受判決書後將自判決確定之日起予以免職。",
+  "url": "https://www.cna.com.tw/news/ahel/202611250267.aspx"
+ },
+ {
   "id": "vm-2026-11-24-4",
   "kind": "news",
   "line": "tw",
@@ -238,6 +309,20 @@
   "url": "https://www.knews.com.tw/news/818244A4EABB9798D8A5890459BE6B20"
  },
  {
+  "id": "vm-2026-11-24-3",
+  "kind": "news",
+  "line": "tw",
+  "tags": [
+   "勞動條件與工時"
+  ],
+  "doc_type": "新聞",
+  "date": "2026-11-23",
+  "source": "自由時報",
+  "title": "苗栗就業中心傳職場霸凌 勞發署桃竹苗分署啟動調查",
+  "summary": "勞動部勞動力發展署苗栗就業中心傳出職場霸凌申訴，多名員工指控遭某名督導不當對待長達半年，包括特休申請遭刁難、當著民眾面前辱罵等。",
+  "url": "https://news.ltn.com.tw/news/life/breakingnews/5650734"
+ },
+ {
   "id": "vm-2026-11-20-6",
   "kind": "news",
   "line": "intl",
@@ -251,6 +336,18 @@
   "title": "習近平主持APEC領袖會議呼籲深化區域整合",
   "summary": "11月19日，中國國家主席習近平（XiJinping）主持第33屆APEC領袖會議，21個經濟體與會。他呼籲深化區域經濟整合、推動自由貿易，並提出「投資於人、促進就業與職業技能發展」。",
   "url": "https://www.apec.org/press/news-releases/2026/1119_AELM_PR"
+ },
+ {
+  "id": "vm-2026-11-20-5",
+  "kind": "news",
+  "line": "intl",
+  "tags": [],
+  "doc_type": "新聞",
+  "date": "2026-11-20",
+  "source": "APEC秘書處",
+  "title": "APEC 21個經濟體部長發布聯合聲明",
+  "summary": "APEC21個經濟體部長於第37屆APEC部長級會議後發布聯合聲明。會議於11月3日舉行，聲明支持WTO規則，歡迎自由貿易區（FTAAP）議程聲明，並核可奧特亞羅瓦行動計畫五年檢視。",
+  "url": "https://www.apec.org/press/news-releases/2026/1120_AMM"
  },
  {
   "id": "vm-2026-11-20-0",
@@ -400,6 +497,18 @@
   "url": "https://www.ilo.org/resource/news/ilo-governing-body-elect-director-general-16-november"
  },
  {
+  "id": "vm-2026-11-12-6",
+  "kind": "news",
+  "line": "intl",
+  "tags": [],
+  "doc_type": "新聞",
+  "date": "2026-11-11",
+  "source": "無綫新聞",
+  "title": "深圳將辦第三十三次APEC領袖會議並疏導交通",
+  "summary": "11月11日，中國深圳，APEC新聞中心開始運作，第三十三次經濟領袖會議訂於11月18日至19日舉行。逾二十個成員經濟體領袖及國際組織將出席，會期全市捷運與公車半價。",
+  "url": "https://news.tvb.com/tc/1205827-Shenzhenhosts33rdAPECleadersmeetingwithmeasurestoeasetraffic"
+ },
+ {
   "id": "vm-2026-11-09-5",
   "kind": "news",
   "line": "intl",
@@ -544,5 +653,41 @@
   "title": "家事移工懷孕衍生照顧空窗 廖偉翔要求勞動部三個月內提出銜接方案",
   "summary": "立法委員廖偉翔於2026年11月4日在立法院衛生環境及社會福利委員會質詢勞動部長洪申翰，要求三個月內提出照顧空窗銜接方案、公開懷孕移工逐年統計，並提供家庭雇主性別平等工作法適用指引。",
   "url": "https://n.yam.com/Article/20261104504855"
+ },
+ {
+  "id": "vm-2026-11-04-6",
+  "kind": "news",
+  "line": "intl",
+  "tags": [],
+  "doc_type": "新聞",
+  "date": "2026-11-04",
+  "source": "APEC秘書處",
+  "title": "APEC領袖週前推進貿易與人工智慧合作",
+  "summary": "APEC秘書處執行長Eduardo Pedrosa在新加坡媒體簡報表示，各經濟體於中國深圳APEC經濟領袖週前，正推進貿易、人工智慧與經濟韌性合作。",
+  "url": "https://www.apec.org/press/news-releases/2026/apec-advances-trade--ai-cooperation-ahead-of-leaders--week"
+ },
+ {
+  "id": "vm-2026-11-05-13",
+  "kind": "news",
+  "line": "intl",
+  "tags": [],
+  "doc_type": "新聞",
+  "date": "2026-11-04",
+  "source": "APEC秘書處",
+  "title": "亞太經合部長呼籲強化區域開放與互聯互通",
+  "summary": "亞太經濟合作發布新聞指出，各經濟體外交與貿易部長於週二以視訊召開第37屆部長會議，檢視中國2026年主辦年進展，並為11月19日於深圳舉行的經濟領袖會議作準備。",
+  "url": "https://www.apec.org/press/news-releases/2026/1104_AMM"
+ },
+ {
+  "id": "vm-2026-11-05-14",
+  "kind": "news",
+  "line": "intl",
+  "tags": [],
+  "doc_type": "新聞",
+  "date": "2026-11-04",
+  "source": "越通社 VietnamPlus",
+  "title": "越南在亞太經合部長會議提出合作主張並前瞻2027年主辦",
+  "summary": "越南通訊社報導，第37屆亞太經濟合作部長會議於11月3日線上舉行，21個成員經濟體聚焦亞太共同體與經濟整合，並討論深圳經濟領袖會議籌備。",
+  "url": "https://en.vietnamplus.vn/vietnam-advances-cooperation-initiatives-ahead-of-apec-2027-post354789.vnp"
  }
 ]

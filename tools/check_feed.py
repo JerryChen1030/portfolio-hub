@@ -12,6 +12,8 @@ against the same file on the base commit:
   phone            phone number pattern in title, summary or source
   local_path       local or server path pattern in any text field
   worknote         internal working-note wording in title, summary or source
+  secret           key or token shape in title, summary or source (no exception possible)
+  national_id      national ID shape in title, summary or source (no exception possible)
   added > 60, deleted > 5   (one PR is one source and one day)
 
 The content checks run on items that are new or changed in this PR, so an older item that the
@@ -68,10 +70,17 @@ WORKNOTE = re.compile(
     r"待補|待確認|待查|待核|仍待|輿情|風險[：:【\s]*[低中高]|[低中高]風險[。；]|部方|單一媒體|單一來源"
     r"|週掃|晨掃|收錄|官方原文|本則|本件|來源為|本署|業務單位|業務相關|重要性|需留意|須留意|值得關注"
     r"|對我國|啟示|本地驗證|分開判讀|應分清|未見新增|底本|其餘內容|核心結論|為準|投資依據|參考性資訊"
-    r"|未載|做了什麼|據標題|報導標題|來源品質|宜待|個人說法|僅見|已報過|評價|指控|未覓得|取得核對"
+    r"|未載|做了什麼|據標題|報導標題|來源品質|宜待|個人說法|僅見|已報過|(?<!職務)評價|指控|未覓得|取得核對"
+    # Advice to Taiwan is a judgement, not a public fact of the source (2026-12-22).
+    r"|台灣(?:可|應|宜|若|的關鍵)|可比照|可借鏡|對台灣|(?:可)?供我國|複製前須|引用時以|引用須|收錄日"
+    r"|評級[：:為]|優先級|判讀[：:]|研判[：:]|選稿|分司[：:承]|建議關注|幕僚日報|擁有者裁決|擁有者核可"
 )
 DATE = re.compile(r"^(\d{4})(?:-(\d{2})(?:-(\d{2}))?)?$")
 EXCEPTIONS_FILE = Path(__file__).resolve().parent / "feed_exceptions.json"
+# Shapes that must never be on the public site, whatever the source says about them.
+SECRET = re.compile(r"(?<![A-Za-z0-9])(?:sk-|AKIA|ASIA|ghp_|gho_|github_pat_|xox[abpr]-|AIza|nvapi-|fc-)[A-Za-z0-9_\-]{12,}"
+                    r"|-----BEGIN [A-Z ]*PRIVATE KEY")
+NATIONAL_ID = re.compile(r"(?<![A-Za-z0-9])[A-Z][1289]\d{8}(?!\d)")
 EXCEPTABLE = ("email", "phone", "local_path", "worknote")
 EXCEPTION_KEYS = ("id", "check", "field", "match_sha256_16", "reason", "approved")
 
@@ -180,7 +189,8 @@ def item_findings(e, today):
             found.append(("future_date", date))
     for f in TEXT_FIELDS:
         v = str(e.get(f) or "")
-        for name, rx in (("email", EMAIL), ("phone", PHONE), ("worknote", WORKNOTE)):
+        for name, rx in (("email", EMAIL), ("phone", PHONE), ("worknote", WORKNOTE), ("secret", SECRET),
+                         ("national_id", NATIONAL_ID)):
             ms = list(rx.finditer(v))
             if ms:
                 m = ms[0]

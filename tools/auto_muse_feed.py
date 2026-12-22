@@ -4,12 +4,15 @@ The manual importer (import_hub_export.py) needs a classification file keyed by 
 (m001, m002, ...), made on the PC. The scheduled workflow has no such file, so this tool keys on
 the original-article url instead:
 
-  - an export item whose url is already on the site keeps that entry's id, line, tags, doc_type
-    and region; title, summary, source and date are refreshed from the export;
+  - an export item whose url is already on the site leaves that entry as it is: the site text was
+    read and cleaned by hand (PR #27), the export text was not. --refresh takes the export text again;
   - an export item with a new url that carries its own line, tags and doc_type (Muse writes them,
     owner choice 2026-12-16) is added with the next free id when every value is in
-    src/data/taxonomy.ts (region only for line gov, and only from REGIONS); it is listed under
-    "self_classified" in the report;
+    src/data/taxonomy.ts; it is listed under "self_classified" in the report. A region is a detail:
+    country names are mapped to REGIONS, and one that does not fit is left out, not a reason to
+    refuse the item. --classes <json> gives {url: {line, tags, doc_type, region}} made by hand;
+  - sentences of a new item that carry advice or working notes (check_feed.WORKNOTE) are removed;
+  - a url listed in tools/feed_skip.json was read and left out on purpose, and is not reported again;
   - an export item with a new url and no valid classification is left out and listed under
     "unclassified" for the owner (the PR is then marked needs-owner and not merged automatically);
   - a site entry whose url is no longer in the export is dropped (counted as deleted; check_feed
@@ -21,6 +24,7 @@ the same url, items without a usable date and items dated after --today are skip
 
 Usage:
   python -I tools/auto_muse_feed.py <hub-export.json> [--today YYYY-MM-DD] [--report <out.json>]
+                                    [--classes <classes.json>] [--refresh]
 
 Exit code: 0 written (see the report for unclassified items), 2 the input could not be read.
 """
@@ -32,12 +36,25 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from check_feed import norm_url, taipei_today  # noqa: E402
+from check_feed import WORKNOTE, norm_url, taipei_today  # noqa: E402
 from import_hub_export import norm_date, short_source  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "src" / "data" / "feed-muse.json"
 TAXONOMY = ROOT / "src" / "data" / "taxonomy.ts"
+SKIP = ROOT / "tools" / "feed_skip.json"
+REGION_OF = {"澳洲": "澳紐", "紐西蘭": "澳紐", "加拿大": "其他", "印度": "其他", "中國": "其他"}
+REGION_OF.update(dict.fromkeys(("菲律賓", "越南", "印尼", "泰國", "馬來西亞", "柬埔寨", "緬甸", "寮國"), "東南亞"))
+REGION_OF.update(dict.fromkeys(("德國", "法國", "比利時", "荷蘭", "義大利", "西班牙", "愛爾蘭", "芬蘭", "瑞典", "丹麥",
+                                "奧地利", "波蘭", "葡萄牙", "希臘", "捷克", "匈牙利"), "歐盟成員國"))
+
+
+def clean_summary(text):
+    """Drop the sentences that carry advice, working notes or a trailing source line."""
+    parts = re.split(r"(?<=[。；])", str(text or "").strip())
+    kept = [s for s in parts if s.strip() and not WORKNOTE.search(s) and not re.match(r"\s*來源[：:]", s)]
+    out = "".join(kept).strip()
+    return out[:-1] + "。" if out.endswith("；") else out
 
 
 def load_taxonomy(path=TAXONOMY):
@@ -65,16 +82,18 @@ def own_class(x, tax):
         return None
     if not all(isinstance(g, str) and g in tax["tags"] for g in tags):
         return None
-    if region not in (None, ""):
-        if line != "gov" or region not in tax["regions"]:
-            return None
+    region = REGION_OF.get(region, region) if line == "gov" else None
+    if region not in tax["regions"]:
+        region = None
     c = {"line": line, "tags": list(tags), "doc_type": doc_type}
     if region:
         c["region"] = region
     return c
 
 
-def build(export, current, today, tax=None):
+def build(export, current, today, tax=None, classes=None, skip=(), refresh=False):
+    classes = {norm_url(u): c for u, c in (classes or {}).items()}
+    skip = {norm_url(u) for u in skip}
     by_url = {}
     for e in current:
         if e.get("url"):
@@ -103,8 +122,17 @@ def build(export, current, today, tax=None):
             skipped.append((url, "匯出內重複網址"))
             continue
         old = by_url.get(key)
+        if old is not None and not refresh:
+            used.add(key)
+            out.append(old)
+            continue
+        if old is None and key in skip:
+            skipped.append((url, "讀過後決定不放"))
+            continue
+        summary = str(x.get("summary") or "").strip()
         if old is None:
-            c = own_class(x, tax) if tax else None
+            summary = clean_summary(summary)
+            c = own_class({**x, **classes.get(key, {})}, tax) if tax and summary else None
             if c is None:
                 unclassified.append({"url": url, "title": str(x.get("title", "")).strip(), "date": date})
                 continue
@@ -121,13 +149,15 @@ def build(export, current, today, tax=None):
             "date": date,
             "source": short_source(x.get("source") if x.get("kind") == "entry" else x.get("institution")),
             "title": str(x.get("title", "")).strip(),
-            "summary": str(x.get("summary") or "").strip(),
+            "summary": summary,
         }
         if old.get("region"):
             e["region"] = old["region"]
         e["url"] = url
         out.append(e)
     out.extend(e for e in current if not e.get("url"))
+    place = {e["id"]: n for n, e in enumerate(current) if e.get("id")}   # keep the file order, so a diff shows the news
+    out.sort(key=lambda e: place.get(e["id"], len(place)))
     out.sort(key=lambda e: e["date"], reverse=True)
     return out, unclassified, skipped, self_classified
 
@@ -137,18 +167,25 @@ def main(argv=None):
     ap.add_argument("export")
     ap.add_argument("--today")
     ap.add_argument("--report")
+    ap.add_argument("--classes")
+    ap.add_argument("--refresh", action="store_true")
     a = ap.parse_args(argv)
     sys.stdout.reconfigure(encoding="utf-8")
     try:
         export = json.loads(Path(a.export).read_text(encoding="utf-8"))
         current = json.loads(OUT.read_text(encoding="utf-8"))
         today = dt.date.fromisoformat(a.today) if a.today else taipei_today()
+        classes = json.loads(Path(a.classes).read_text(encoding="utf-8")) if a.classes else {}
+        skip = json.loads(SKIP.read_text(encoding="utf-8")) if SKIP.exists() else {}
+        if not isinstance(classes, dict) or not isinstance(skip, dict):
+            raise ValueError("classes and skip must be JSON objects")
         if not isinstance(export, list) or not isinstance(current, list):
             raise ValueError("expected JSON lists")
     except (OSError, ValueError) as exc:
         print(f"auto_muse_feed: cannot read input: {exc}", file=sys.stderr)
         return 2
-    out, unclassified, skipped, self_classified = build(export, current, today, load_taxonomy())
+    out, unclassified, skipped, self_classified = build(export, current, today, load_taxonomy(),
+                                                         classes, skip, a.refresh)
     OUT.write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
     rep = {"written": len(out), "unclassified": unclassified, "self_classified": self_classified,
            "skipped": len(skipped)}
