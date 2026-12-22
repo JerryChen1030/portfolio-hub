@@ -60,6 +60,7 @@ const isFund = (i: Inst) => i.category === 'Fundamental' || i.note.includes('Fun
   .ilo-controls input, .ilo-controls select { font: inherit; min-height: 44px; padding: .45rem .7rem; border-radius: 6px;
     border: 1px solid color-mix(in srgb, currentColor 25%, transparent); background: transparent; color: inherit; }
   .ilo-controls input { flex: 1 1 16rem; }
+  .ilo-controls select { max-width: 100%; min-width: 0; text-overflow: ellipsis; }
   .ilo-controls select option { color: #111; }
   .ilo-count { margin-left: auto; opacity: .75; font-size: .9rem; }
   .ilo-scroll { overflow-x: auto; }
