@@ -136,6 +136,8 @@ details.tag-group .chips { padding-top: .45rem; }
 .mini small { display: block; margin-top: .2rem; font-size: .82rem; color: var(--muted); }
 @media (max-width: 700px) { .picks2 { grid-template-columns: minmax(0, 1fr); } }
 .item .cover { aspect-ratio: 3 / 2; align-self: start; margin-top: .3rem; }
+/* 清單裡很長、不含空白的名稱（例如 GitHub 專案名 Semiconductor_Manufacturing_Introduction）在手機上會撐寬整頁，允許在任何位置斷行。 */
+.item, .mini li, .media { overflow-wrap: anywhere; }
 .item .title { display: block; font-size: 1.3rem; font-weight: 700; line-height: 1.55; color: var(--fg-strong); }
 .item .orig { margin: .2rem 0 0; font-size: .9rem; color: var(--muted); }
 .item .sum { margin: .5rem 0 0; color: var(--soft); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
