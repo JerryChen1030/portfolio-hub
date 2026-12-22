@@ -49,6 +49,9 @@ nav a[aria-current="page"] { color: var(--fg-strong); font-weight: 700; box-shad
 /* 三欄 */
 .page { display: grid; grid-template-columns: 250px minmax(0, 760px) 300px; justify-content: center; gap: 3rem; align-items: start; }
 .page.two { grid-template-columns: minmax(0, 760px) 300px; }
+/* 單欄頁：勞動標準清單需要放五欄表格用 wide；條文全文用 solo 維持好讀的行寬。 */
+.page.wide { grid-template-columns: minmax(0, 1100px); }
+.page.solo { grid-template-columns: minmax(0, 760px); }
 .lrail, .rrail { padding-top: 2.5rem; }
 .lrail { position: sticky; top: 0; max-height: 100vh; overflow-y: auto; padding-bottom: 2rem; scrollbar-width: thin; }
 .rail-h { margin: 0 0 .6rem; font-size: .95rem; font-weight: 700; color: var(--fg-strong); }
@@ -191,7 +194,7 @@ footer.site a { color: var(--link); }
   .page.two .rrail { grid-column: 1; }
 }
 @media (max-width: 960px) {
-  .page, .page.two { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .page, .page.two, .page.wide, .page.solo { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .lrail { position: static; max-height: none; overflow: visible; padding-top: 1rem; padding-bottom: 0; }
   .lrail-inner { display: none; }
   .lrail.open .lrail-inner { display: block; padding-top: 1rem; }

@@ -26,7 +26,7 @@ const typeZh = TYPE[inst.type] ?? inst.type;
 const catZh = CAT[inst.category] ?? inst.category;
 ---
 <BaseLayout title={`${inst.code} ${inst.title}`} description={`ILO ${typeZh} ${inst.code}：${inst.title}（${inst.year}）。${entry ? '條文全文為英文原文，' : ''}資料來源 ILO NORMLEX，以官方版本為準。`} hasSample={false}>
-  <div class="page">
+  <div class="page solo">
     <article class="col prose ilo-doc" id="main">
       <p class="ilo-back"><a href="/standards/">← 國際勞動標準</a></p>
       <header class="page-head">
