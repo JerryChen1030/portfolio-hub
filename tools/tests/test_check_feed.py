@@ -1,12 +1,15 @@
 """Tests for tools/check_feed.py and tools/auto_muse_feed.py (W-0430). Run: python -m unittest discover -s tools/tests"""
 import datetime as dt
+import json
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import auto_muse_feed  # noqa: E402
 import check_feed  # noqa: E402
+import import_vm_brief  # noqa: E402
 
 TODAY = dt.date(2026, 12, 16)
 
@@ -300,6 +303,49 @@ class AutoMuseSelfClassifiedTest(unittest.TestCase):
     def test_without_taxonomy_new_urls_stay_unclassified(self):
         out, unclassified, _, selfc = auto_muse_feed.build([self.new()], [item(1, id="m010")], TODAY)
         self.assertEqual((len(unclassified), selfc), (1, []))
+
+
+class ImportVmBriefTest(unittest.TestCase):
+    """Only items whose fact check passed may reach the public site (2026-12-22)."""
+
+    def run_days(self, items, faith, gate="PASS", current=(), skip=()):
+        with tempfile.TemporaryDirectory() as t:
+            d = Path(t) / "2026-12-15"
+            d.mkdir()
+            (d / "gate_report.json").write_text(json.dumps({"overall": gate}), encoding="utf-8")
+            sel = {"selected": items}
+            if faith is not None:
+                sel["faith"] = faith
+            (d / "selection.json").write_text(json.dumps(sel), encoding="utf-8")
+            cls = {f"https://example.org/n/{i}": {"line": "intl", "tags": [], "doc_type": "新聞"} for i in range(9)}
+            return import_vm_brief.build(Path(t), cls, list(current), TODAY, skip)
+
+    def brief(self, i, extra=""):
+        return {"id": f"2026-12-15#{i}", "url": f"https://example.org/n/{i}", "title": f"標題{i}", "source_name": "ILO",
+                "summary": "【ILO 12月14日】國際勞工組織發布新的就業展望，說明各國青年就業情形與技能需求變化，並列出後續工作重點。" + extra}
+
+    def test_only_checked_items_are_taken(self):
+        items = [self.brief(i) for i in range(5)]
+        faith = {"details": [{"idx": 0, "verdict": "符合", "kept": True}, {"idx": 1, "verdict": "無法檢查", "kept": False},
+                             {"idx": 2, "verdict": "不符", "kept": False}, {"idx": 3, "verdict": "符合", "kept": True}],
+                 "annotated": {"3": "x"}}
+        out, _, _ = self.run_days(items, faith)
+        self.assertEqual([e["url"] for e in out], ["https://example.org/n/0"])
+        self.assertEqual(self.run_days(items, None)[0], [])
+        self.assertEqual(self.run_days(items, faith, gate="FAIL")[0], [])
+
+    def test_a_bad_item_goes_and_the_rest_stays(self):
+        items = [self.brief(0, "評級：P0。"), self.brief(1), self.brief(2, "聯絡 02-2345-6789。"), self.brief(3, "sk-or-v1-" + "a" * 30)]
+        faith = {"details": [{"idx": i, "verdict": "符合", "kept": True} for i in range(4)]}
+        out, skipped, _ = self.run_days(items, faith)
+        self.assertEqual([e["url"] for e in out], ["https://example.org/n/1"])
+        self.assertEqual(len(skipped), 3)
+
+    def test_site_entries_stay_and_skip_list_is_honoured(self):
+        faith = {"details": [{"idx": 0, "verdict": "符合", "kept": True}, {"idx": 1, "verdict": "符合", "kept": True}]}
+        old = item(1, id="vm-old", url="https://www.example.org/n/0/")
+        out, _, unclassified = self.run_days([self.brief(0), self.brief(1)], faith, current=[old], skip=["https://example.org/n/1"])
+        self.assertEqual((out, unclassified), ([old], []))
 
 
 if __name__ == "__main__":

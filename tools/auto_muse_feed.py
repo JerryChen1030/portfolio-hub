@@ -12,7 +12,7 @@ the original-article url instead:
     country names are mapped to REGIONS, and one that does not fit is left out, not a reason to
     refuse the item. --classes <json> gives {url: {line, tags, doc_type, region}} made by hand;
   - sentences of a new item that carry advice or working notes (check_feed.WORKNOTE) are removed;
-  - a url listed in tools/muse_skip.json was read and left out on purpose, and is not reported again;
+  - a url listed in tools/feed_skip.json was read and left out on purpose, and is not reported again;
   - an export item with a new url and no valid classification is left out and listed under
     "unclassified" for the owner (the PR is then marked needs-owner and not merged automatically);
   - a site entry whose url is no longer in the export is dropped (counted as deleted; check_feed
@@ -42,7 +42,7 @@ from import_hub_export import norm_date, short_source  # noqa: E402
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "src" / "data" / "feed-muse.json"
 TAXONOMY = ROOT / "src" / "data" / "taxonomy.ts"
-SKIP = ROOT / "tools" / "muse_skip.json"
+SKIP = ROOT / "tools" / "feed_skip.json"
 REGION_OF = {"澳洲": "澳紐", "紐西蘭": "澳紐", "加拿大": "其他", "印度": "其他", "中國": "其他"}
 REGION_OF.update(dict.fromkeys(("菲律賓", "越南", "印尼", "泰國", "馬來西亞", "柬埔寨", "緬甸", "寮國"), "東南亞"))
 REGION_OF.update(dict.fromkeys(("德國", "法國", "比利時", "荷蘭", "義大利", "西班牙", "愛爾蘭", "芬蘭", "瑞典", "丹麥",
