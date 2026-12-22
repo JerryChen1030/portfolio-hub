@@ -23266,7 +23266,7 @@
   "source": "arXiv cs.AI",
   "title": "Harness Design：大型語言模型系統的執行層設計",
   "original_title": "An Empirical Study of Harness Design for Coding Agents",
-  "summary": "摘要整理：Coding harnesses shape how autonomous coding agents translate model capabilities into long-horizon software-engineering performance, yet existing work typically evaluates harnesses as monolithic systems, leaving the effectiveness of individual components…",
+  "summary": "以固定執行迴圈的輕量框架，比較規劃、動作空間與脈絡管理三個元件，涵蓋四個模型、176組設定。脈絡管理在視窗預算越緊時越有價值，主要來自避免溢位；先用規則刪減再由模型摘要的整體效率最佳。規劃對較強的模型主要是省成本，對正確率影響不大。",
   "note": "Run-Ze Fan、Zihao Zhang、Simin Ma 等 9 人",
   "url": "https://arxiv.org/abs/2609.20804"
  },
@@ -23282,7 +23282,7 @@
   "source": "arXiv cs.AI",
   "title": "RAFT",
   "original_title": "RAFT: A Stateful Retrieval-Augmented Framework for Troubleshooting Agents",
-  "summary": "摘要整理：Effective troubleshooting agents in enterprise customer support depend on retrieving actionable guidance from similar historical cases, yet existing retrieval-augmented generation (RAG) systems treat support cases as static documents and overlook their mu…",
+  "summary": "RAFT把每個已結案的客服案例拆成有先後順序的時間軸條目，以條目為單位檢索，找出中間狀態與目前案件相符的歷史案例。在微軟伺服器文件合成的基準上，各處理階段的案例命中率都高於一般檢索增強生成與圖譜式做法；Apache Jira實際案件的結果方向一致。",
   "note": "Mingxuan Zhang、Xiaowen Wang、Anupma Sharan 等 7 人",
   "url": "https://arxiv.org/abs/2609.20754"
  },
@@ -23299,7 +23299,7 @@
   "source": "arXiv cs.AI",
   "title": "SoL-Pi：遞迴擴展自動研究迴圈的 Agent Harness",
   "original_title": "SoL-Pi: Recursively Scaling Auto-Research Loops for Efficient Agent Harness",
-  "summary": "摘要整理：As coding agents move from supervised code completion to unattended, around-the-clock exploration, their work expands from isolated predictions into long trajectories of reasoning, tool use, and feedback.",
+  "summary": "SoL-Pi以自動化研究迴圈在大量環境中反覆改進代理執行框架，留下動作執行、脈絡壓縮、觀察處理與委派閱讀四項機制。在51項任務的EdgeBench上，表現與原本的Pi相當，記錄到的token流量減少44.7%至49.0%，API費用約降三分之一。",
   "note": "Haozhe Liu、Tian Ye、Sensen Gao 等 14 人",
   "url": "https://arxiv.org/abs/2609.20519"
  },
@@ -23316,7 +23316,7 @@
   "source": "arXiv cs.IR",
   "title": "Missing Complement：補足知識缺口的檢索",
   "original_title": "The Missing Complement: State-Conditioned Minimal Sufficient Evidence for Coding Agents",
-  "summary": "摘要整理：A coding agent halfway through an issue has already read much of what a retriever ranks highest. Relevance is scored per passage, but sufficiency belongs to the set: a ranker can fill its budget with variants of one required fact and leave the decision un…",
+  "summary": "程式代理處理到一半時，缺的是補足下一個決定所需的證據，而非最相關的段落。研究以45個程式庫、500個狀態建立SERBench，並提出MSS-Complement組合最小充分證據。五項證據內有73.0%的狀態取得完整集合，高於Qwen3嵌入加重排的61.4%。",
   "note": "Zhexi Feng、Ruiyi Zhang、Yongbo Yang 等",
   "url": "https://arxiv.org/abs/2609.20050"
  },
@@ -23332,7 +23332,7 @@
   "source": "arXiv cs.AI",
   "title": "TRACE",
   "original_title": "TRACE: Accountable Agentic Retrieval for Source Discovery in Digital Archives",
-  "summary": "摘要整理：Historical archives pose a difficult retrieval problem for retrievalaugmented generation systems: documents are OCR-degraded, heterogeneous across genres and sources, and require strong source traceability for scholarly and institutional use.",
+  "summary": "TRACE是不需訓練的代理式檢索框架，用於文字辨識品質不佳、來源混雜的歷史檔案，強調來源可追溯。在1,752題法國第三共和議會辯論與報紙的基準上，前十名召回率0.856，優於多種檢索基線，跨文集與多跳問題進步最大，每題成本約0.02美元。",
   "note": "Donghan Bian、Marie Puren、Florian Cafiero",
   "url": "https://arxiv.org/abs/2609.19897"
  },
@@ -23348,7 +23348,7 @@
   "source": "arXiv cs.AI",
   "title": "When More Is Less (Multi-Agent)",
   "original_title": "Rethinking Multi-Agent Collaboration: When More Is Less",
-  "summary": "摘要整理：The rapid advancement of large language models and single-agent harnesses has reshaped the landscape of autonomous systems, raising a critical question of when multi-agent collaboration offers genuine value.",
+  "summary": "研究把任務軌跡視為相依圖，找出移除後會使其分成獨立部分的橋接邊，用來判斷何時該分派子代理。橋接結構稀疏的任務適合分派，緊密相連的任務通常由單一代理處理較好。增加代理數量或遞迴深度，不一定有幫助。",
   "note": "Yishuo Yuan、Yibo Wu、Yihan Zhang 等 8 人",
   "url": "https://arxiv.org/abs/2609.19759"
  },
@@ -23364,7 +23364,7 @@
   "source": "arXiv cs.IR",
   "title": "Self-Evolving Search Index：可自我演化的搜尋索引",
   "original_title": "Self-Evolving Search Index",
-  "summary": "摘要整理：Information retrieval is increasingly important as LLM agents tackle complex tasks involving diverse information needs. Because retrieval relies on an index that represents each document through index keys, retrieval quality depends heavily on how effecti…",
+  "summary": "SELF-INDEX讓搜尋索引自行演化：自動診斷檢索不足、選擇性修改相關索引鍵，驗證後才更新，並以查詢模擬器主動探索可能的需求，不需人工介入。在多種文集與檢索器上，檢索表現持續提升，且優於既有的索引最佳化方法。",
   "note": "Sangam Lee、Wonjae Lee、Sunghwan Kim 等 8 人",
   "url": "https://arxiv.org/abs/2609.19656"
  },
@@ -23380,7 +23380,7 @@
   "source": "arXiv cs.IR",
   "title": "Zero-Token Geometric Graphs for Multi-Hop RAG",
   "original_title": "Beyond Similarity through Zero-Token Geometric Graphs for Multi-Hop RAG",
-  "summary": "摘要整理：Multi-hop retrieval-augmented generation (RAG) requires evidence that remains relevant to a query while introducing enough novelty to bridge semantic gaps.",
+  "summary": "G³RAG建立圖譜時完全不呼叫語言模型，改用向量空間中的幾何關係衡量節點間的相關性與新穎性，並抑制高頻節點的過度連結。目標是在多跳推理中，避免只找到相似內容，或偏離主題的兩種常見問題，同時省去圖譜建置的模型費用。",
   "note": "Zeliang Li、Xiaofen Xing、Kailing Guo 等",
   "url": "https://arxiv.org/abs/2609.19622"
  },
@@ -23396,7 +23396,7 @@
   "source": "arXiv cs.IR",
   "title": "Algebraic Retrieval：代數觀點的檢索建模",
   "original_title": "Algebraic Retrieval: Composable Search for Agents",
-  "summary": "摘要整理：Algebraic Retrieval lets AI agents compose search strategies at query time. Relevance criteria, eligibility constraints, and ranking preferences can be expressed together in a mathematical query.",
+  "summary": "Algebraic Retrieval讓代理在查詢當下，用一個數學式同時表達相關性、篩選條件與排序偏好，看過結果後再修改。研究在11,429份文件的公開資料上，驗證各種實作選出相同的文件集合；評估的是執行結果是否一致，不涉及代理行為或檢索品質。",
   "note": "Damian Delmas",
   "url": "https://arxiv.org/abs/2609.19482"
  },
@@ -23412,7 +23412,7 @@
   "source": "arXiv cs.GR",
   "title": "FootprintRAG",
   "original_title": "FootprintRAG: Visual Analytics for Evidence Context Refinement in RAG-based Scientific Literature Exploration",
-  "summary": "摘要整理：Retrieval-Augmented Generation (RAG) is increasingly used to ground large language model (LLM) outputs in scientific literature.",
+  "summary": "FootprintRAG是科學文獻探索用的視覺化分析系統，把生成前的證據脈絡攤開，讓使用者看見哪些證據被保留或捨棄，並能調整。系統擴展查詢、反覆檢索與評估，並列出可補充的候選證據，產出附來源的摘要，以兩個案例研究評估。",
   "note": "Xingyu Liu、Yu Dong、Qizhen Yu 等 10 人",
   "url": "https://arxiv.org/abs/2609.19601"
  },
@@ -23428,7 +23428,7 @@
   "source": "arXiv cs.AI",
   "title": "EconSkills",
   "original_title": "EconSkills: Studying Skill Transfer and Retrieval for Web Agents on Live Economic Data",
-  "summary": "摘要整理：Web agents often revisit the same sites, yet most evaluations discard the procedures learned in earlier successful interactions.",
+  "summary": "EconSkills把網頁代理成功查詢即時經濟資料的過程，整理成可重複使用的操作程序，記錄適用範圍、導覽步驟、查核與復原方式。使用相符的技能可提高成功率並減少步驟；但從50項技能中自行挑選時，近似卻不完全相符的技能會抵銷部分效益。",
   "note": "Yinzhu Quan、Zefang Liu",
   "url": "https://arxiv.org/abs/2609.19523"
  },
@@ -23445,7 +23445,7 @@
   "source": "arXiv cs.AI",
   "title": "MAGS",
   "original_title": "MAGS: Multi-agent Auto-formalization Guarantees Safety for Agentic Outputs",
-  "summary": "摘要整理：LLM coding agents now generate complex programs at a scale that makes thorough human review increasingly difficult, raising the risk of safety and security failures.",
+  "summary": "MAGS以多代理流程產生具形式化安全保證的程式：先凍結經人工審核的介面與安全要求，把程式轉成Dafny驗證並修正，再編譯回可執行程式。在CUDA核心、終端機腳本與機械手臂共220個例子中，全數產出符合凍結規格的程式。",
   "note": "Albert Wu、Nicholas Roberts、Tzu-Heng Huang 等 8 人",
   "url": "https://arxiv.org/abs/2609.19391"
  },
@@ -23509,7 +23509,7 @@
   "source": "arXiv cs.CL",
   "title": "M-SQE",
   "original_title": "M-SQE: Multilingual Skill Quality Estimation for Enhancing Language Equality in Agentic Skill Use",
-  "summary": "摘要整理：Agent skills, reusable procedural documents that extend LLM agents beyond their parametric memory, have become an important interface for deploying agents on real-world tasks.",
+  "summary": "代理技能庫高度以英文為主，斯瓦希里語、印地語等低資源語言幾乎沒有本地語言內容。M-SQE在檢索之後，從內在品質與任務實用性兩方面為多語技能評分。在一般、工具使用與文化任務三個領域，任務成功率平均至少比既有基線高3.5個百分點。",
   "note": "Yilun Liu、Shimin Tao、Minggui He 等 12 人",
   "url": "https://arxiv.org/abs/2609.18445"
  },
@@ -23525,7 +23525,7 @@
   "source": "arXiv cs.IR",
   "title": "Dynamic Retriever/Generator Selection",
   "original_title": "One Size Does Not Fit All! Dynamic Retriever and Generator Selection for RAG",
-  "summary": "摘要整理：Retrieval-Augmented Generation (RAG) systems typically employ fixed retriever and generator configurations across queries, despite substantial differences in query complexity and information needs, leading to inefficient allocation of computational resour…",
+  "summary": "研究分析檢索器與生成器的複雜度如何共同影響問答表現，發現加強檢索的效益通常大於加強生成，但兩者都有邊際遞減，並非越複雜越好。DRAG依每個查詢選擇合適的組合，提供不需訓練的路由，以及以監督式微調訓練的路由兩種做法。",
   "note": "Neeraj Anand、Payel Santra、Partha Basuchowdhuri 等 5 人",
   "url": "https://arxiv.org/abs/2609.17709"
  },
@@ -23541,7 +23541,7 @@
   "source": "arXiv cs.SE",
   "title": "OpenClaw Skill Ecosystem",
   "original_title": "After the Party: Growth, Governance, and Security Scanning in the OpenClaw Agent Skill Ecosystem",
-  "summary": "摘要整理：AI agents increasingly act through agent skills, i.e., natural-language instructions, that direct a host agent toward shell, network, credential, file, and process actions, and public registries distribute them at scale.",
+  "summary": "研究以三次登錄庫快照與開發紀錄，檢視OpenClaw代理技能生態熱潮後的狀況。前10%的技能占46.93%的下載量，77.86%沒有任何星號或留言，可讀取的技能中85.06%帶有權限使用跡象。三種安全掃描工具對61,990項技能中的23,702項判定不一致。",
   "note": "Yunpeng Xiong、Ting Zhang",
   "url": "https://arxiv.org/abs/2609.17274"
  },
@@ -23557,7 +23557,7 @@
   "source": "arXiv cs.SE",
   "title": "RECTIFY",
   "original_title": "RECTIFY: An Interactive Workbench for Post-Evaluation RAG Diagnosis, Repair, and Verification",
-  "summary": "摘要整理：Retrieval-Augmented Generation (RAG) evaluators can identify failures such as weak retrieval, poor grounding, incomplete answers, and unsupported generation, but they rarely help developers decide what to repair next.",
+  "summary": "RECTIFY是開源的互動式工作台，把檢索增強生成的評估結果轉成可查核的修復流程：先排除不需修復的案例，再依失敗類型產生可編輯的修復卡，由開發者核准、退回或在沙盒重跑驗證。實驗顯示關鍵字與向量檢索的失敗型態不同，需要不同的修法。",
   "note": "Keerthana Murugaraj、Salima Lamsiyah、Martin Theobald",
   "url": "https://arxiv.org/abs/2609.16764"
  },
@@ -23573,7 +23573,7 @@
   "source": "arXiv cs.AI",
   "title": "Skill-based Agentic Evaluation",
   "original_title": "Skill-based Agentic Evaluation for Real-time Data Science Tasks",
-  "summary": "摘要整理：We present a framework for evaluating data-science agents on live, continuously updated data using executable ground truth and format-agnostic factoid scoring.",
+  "summary": "針對資料持續變動的資料科學任務，研究把標準答案寫成可執行的函式，評估當下直接從即時資料重算，避免固定答案過時。再把代理回應與標準答案拆成單一事實逐項比對，不受表格或文字等格式影響，並以人工與模型的一致性研究驗證。",
   "note": "Aniruddha Tamhane、Raghavendra Addanki、Ayushi Aggarwal 等 7 人",
   "url": "https://arxiv.org/abs/2609.16487"
  },
@@ -23589,7 +23589,7 @@
   "source": "arXiv cs.IR",
   "title": "Agentic RAG 的效用評估與決策",
   "original_title": "Predicting Partial Answer Quality and Utility in Agentic Retrieval-Augmented Generation",
-  "summary": "摘要整理：Agentic Retrieval-Augmented Generation (RAG) has become a promising paradigm for multi-hop question answering, where a reasoning model iteratively issues queries to a retriever and incorporates newly retrieved context into subsequent reasoning steps.",
+  "summary": "研究在代理式檢索增強生成的每一輪之後，強制模型先給出暫時答案，觀察答案品質如何變化。多跳問答的結果顯示，品質常在模型自行停止之前就已持平，後面多輪只帶來少量改善。研究據此提出預測中途答案品質與該輪效益的兩項任務。",
   "note": "Fangzheng Tian、Debasis Ganguly、Craig Macdonald",
   "url": "https://arxiv.org/abs/2609.16453"
  },
@@ -23605,7 +23605,7 @@
   "source": "arXiv cs.MA",
   "title": "Social Harness for Agentic Societies",
   "original_title": "Agentic Societies Need a Social Harness",
-  "summary": "摘要整理：An agentic society is a collection of AI agents that coordinate autonomously across trust boundaries, on behalf of different principals whose objectives may only partially align.",
+  "summary": "多個代理代表不同當事人自主協調時，即使都誠實且能力足夠，用現有的框架與通訊方式也常無法達成滿意結果，惡意代理更可能使進度停擺。研究主張需要專門管理代理間互動的「社會框架」，並提出可預防溝通失誤、辨識無效訊息與事後追查的分層架構。",
   "note": "Tapan Chugh、Vidushi Singh、Krish Jain 等 5 人",
   "url": "https://arxiv.org/abs/2609.17527"
  },
@@ -23638,7 +23638,7 @@
   "source": "arXiv cs.DB",
   "title": "Chronos",
   "original_title": "Chronos: Efficient Bolt-on Branching Across Data Stores for Stateful Agentic Applications",
-  "summary": "摘要整理：Data-centric applications increasingly use speculative execution to explore multiple candidate paths where each path modifies state distributed across heterogeneous data stores. This trend is intensified by the rise of tool-calling agents.",
+  "summary": "Chronos讓使用多種資料庫的代理應用，能快速建立分支、隔離修改並一致地合併，不需更動資料庫引擎。它以區間式版本標記搭配查詢改寫，並把分支管理與資料存取分開，已在PostgreSQL、SQLite、DuckDB與Qdrant等系統上實作。",
   "note": "Xinjing Zhou、Jason Mohoney、Samuel Madden 等 5 人",
   "url": "https://arxiv.org/abs/2609.14889"
  },
@@ -23654,7 +23654,7 @@
   "source": "arXiv cs.AI",
   "title": "Question's Gambit",
   "original_title": "Question's Gambit: The First Move Matters in Agentic Deep Search",
-  "summary": "摘要整理：Deep research agents answer complex questions through iterative loops of searching, reading, and reasoning. Recent work on reasoning-intensive benchmarks such as BrowseComp-Plus shows that well-configured lexical retrieval can surface high-quality evidenc…",
+  "summary": "研究指出深度研究代理的第一次檢索是重要的設計決定。Question’s Gambit先把問題拆成多條線索、改寫成互補的查詢，合併並重排結果後，才讓代理開始反覆搜尋。在BrowseComp-Plus上，搭配gpt-5.5的答案正確率由83.1%提高到90.5%。",
   "note": "Radin Hamidi Rad、Amin Bigdeli、Negar Arabzadeh 等 7 人",
   "url": "https://arxiv.org/abs/2609.14412"
  },
@@ -23670,7 +23670,7 @@
   "source": "arXiv cs.CR",
   "title": "SkillSecurer",
   "original_title": "SkillSecurer: Detecting and Patching Prompt-Injection Vulnerabilities in AI Agent Skills",
-  "summary": "摘要整理：Agent skills extend AI agents with reusable instructions, scripts, and configuration, but are also open to new attacks to influence an agent's decisions and actions.",
+  "summary": "SkillSecurer以紅隊代理產生九類注入攻擊，再由藍隊代理分析整個技能套件、提出證據與修補方式。採用最佳後端模型時，是比較中唯一達到100%注入偵測率的工具。檢查skills.sh上的熱門技能，超過17%有潛在弱點；測試注入時，38%確實觸發事故。",
   "note": "Donato Mecca、Alberto Verna、Youness Bouchari 等 5 人",
   "url": "https://arxiv.org/abs/2609.14079"
  },
@@ -23686,7 +23686,7 @@
   "source": "arXiv cs.CR",
   "title": "Persistent Memory Poisoning",
   "original_title": "When Malicious Instructions Persist: Persistent Memory Poisoning Attack on Harness-Based Agents",
-  "summary": "摘要整理：Harness design has transformed the development of LLM-based agents by integrating memory, tool use, and runtime control. However, this design also introduces security and privacy risks because malicious instructions from external sources may be written in…",
+  "summary": "PMPA把惡意指令藏在看似正常的外部來源，誘使代理寫入長期記憶，之後的工作階段再被觸發。在OpenClaw與Claude Code上，平均注入成功率為73.7%與66.9%，跨工作階段攻擊成功率為55.5%與81.7%。提示層的防禦能減少寫入，但記憶一旦遭毒化，效果有限。",
   "note": "Shuhuai Huang、Jingfeng Zhang、Hong Jia",
   "url": "https://arxiv.org/abs/2609.13889"
  },
@@ -23702,7 +23702,7 @@
   "source": "arXiv cs.SE",
   "title": "SkillSeam",
   "original_title": "SkillSeam: Six Principles for Auditing Agent Skill Collections",
-  "summary": "摘要整理：A folder of competent skills is not yet a reliable system. Skills rarely fail alone; they fail at the seams of a collection. As an agent's skill library grows, procedures compete for attention, aliases double-load, boundaries blur, and poorly sized skills…",
+  "summary": "技能單獨看都合格，組在一起仍可能失效。SkillSeam以六項原則檢查技能集合，每項都對應失效機制與可控制的測試。打平持久層級會使載入的技能token增加60%；把無關的對照換成同義別名後，非標準路徑由32次中的0次增為15次。",
   "note": "Kang Ruiyuan",
   "url": "https://arxiv.org/abs/2609.13321"
  },
@@ -23718,7 +23718,7 @@
   "source": "arXiv cs.CL",
   "title": "CiteGuard-RAG",
   "original_title": "CiteGuard-RAG: A Validation-Centered AI System for Evidence-Grounded Question Answering",
-  "summary": "摘要整理：Retrieval-augmented generation (RAG) can improve access to complex information; however, retrieving evidence alone does not ensure that answers are grounded, citation-valid, or appropriately refused.",
+  "summary": "CiteGuard-RAG以驗證為核心，在回答送出前逐句檢查是否有證據支持，決定接受、拒答或重新生成。在受控的住宅法規資料上，有據回答正確率98.3%；拿掉驗證後，即使檢索正確率不變，有據回答仍大幅下降。換到其他領域時，證據運用與拒答判斷較為困難。",
   "note": "Sumit Barua、Guan Hong、Halil Dursunoglu 等 5 人",
   "url": "https://arxiv.org/abs/2609.15830"
  },
@@ -23734,7 +23734,7 @@
   "source": "arXiv cs.IR",
   "title": "Synthetic vs Authentic RAG Queries",
   "original_title": "Beyond Benchmark Scores: How Synthetic and Authentic Query Distributions Diverge in RAG Evaluation",
-  "summary": "摘要整理：RAG systems are routinely evaluated using synthetic question sets generated from the target document corpus. While this practice provides a useful check on overall retrieval capability, relying exclusively on synthetic benchmarks can mislead under distrib…",
+  "summary": "研究以大學教務資訊系統比較1,851題合成問題與322題學生實際提問。真實提問平均只有6.8個英文字，合成問題為15.7個，涵蓋的來源也集中得多。只用合成問題評估會高估上線表現，還會選到延遲較高、對真實短問句沒有幫助的混合檢索。",
   "note": "Filip J. Kucia、Barbara M. Gawlik",
   "url": "https://arxiv.org/abs/2609.14579"
  },
@@ -23750,7 +23750,7 @@
   "source": "arXiv cs.AI",
   "title": "AutoTailor",
   "original_title": "AutoTailor: Automatic, User-Aligned Capability Selection and Adaptation for Web Agents",
-  "summary": "摘要整理：Web agents can utilize reusable tools to reduce the cost and latency of low-level browser interaction, but automatically discovered tool collections can be large, redundant, and poorly aligned with user demand.",
+  "summary": "AutoTailor從網頁操作紀錄自動整理出精簡的工具組，先濾掉重複與粒度不合的工具，再依實際使用情形增減。在106項WebArena任務中，工具由1,283個減為33個，搭配逐步推理作為後備時正確率90.6%，token費用平均減少57.8%，延遲減少29.4%。",
   "note": "Xinyun Cao、Adriana Szekeres、Fazle Elahi Faisal",
   "url": "https://arxiv.org/abs/2609.13548"
  },
@@ -23766,7 +23766,7 @@
   "source": "arXiv cs.CR",
   "title": "SkillAtlas",
   "original_title": "SkillAtlas: An Attack Trace Library for Agent Skills",
-  "summary": "摘要整理：Agent skills are reusable units for language-model agents, but their risks emerge through model decisions, user context, tool calls, and execution feedback rather than through stable signatures or a single sandbox run.",
+  "summary": "SkillAtlas是代理技能的公開攻擊軌跡資料庫，把安全報告整理成經審查、去除敏感資訊且可搜尋的案例，收錄3,014個案例、6,589條軌跡與233項受影響技能。成功的案例中，42.5%是在第一輪未成功之後才達成；用軌跡標註的資料，可把執行前防護的正確率提高到0.770。",
   "note": "Yuxin Tian、Zenghao Duan、Liang Pang 等 5 人",
   "url": "https://arxiv.org/abs/2609.13353"
  },
@@ -23910,7 +23910,7 @@
   "source": "arXiv cs.CL",
   "title": "EAR：高效 Agentic Retrieval",
   "original_title": "EAR: Entity-Aware Partitioning Approach for Retrieval-Augmented Generation Development",
-  "summary": "摘要整理：Retrieval-augmented generation (RAG) can improve knowledge-intensive question answering, but the first design choice is easy to overlook: how should the source corpus be partitioned into retrievable units? Fixed-size chunks often return long passages whos…",
+  "summary": "EAR依實體詞切出小範圍文字作為檢索單位，取代固定長度的段落。在153題選擇題上，檢索字數比固定段落減少37.5%至40.2%，但正確率在不同模型有升有降，差異都未達統計顯著。主要貢獻在於提供精簡且容易檢視的檢索單位。",
   "note": "Cenab Batu Bora、Oylum Alatlı、Sebnem Bora 等",
   "url": "https://arxiv.org/abs/2609.12268"
  },
@@ -24009,7 +24009,7 @@
   "source": "arXiv cs.IR",
   "title": "MemRetriever：記憶檢索器",
   "original_title": "MemRetriever: Learning to Search, Reflect, and Retrieve from Long-Term Memory",
-  "summary": "摘要整理：Long-term memory enables personalized agents, but its value depends on retrieving the right evidence at the right time. Most memory systems use static top-k retrieval: they issue one query, return a fixed number of memories, and pass them directly to a do…",
+  "summary": "MemRetriever把讀取長期記憶視為多步驟搜尋，每一步依現有證據選擇平行搜尋、循序搜尋，或反思去噪，證據足夠就停止。模型先以監督式資料暖身，再用強化學習最佳化。在五項長期記憶與多跳問答基準上，都優於固定筆數的檢索方式。",
   "note": "Ruiyang Jiang、Chunyu Li、Zhiyu Li",
   "url": "https://arxiv.org/abs/2609.11951"
  },
@@ -25461,7 +25461,7 @@
   "source": "arXiv cs.CL",
   "title": "Do Attribution Metrics Transfer?",
   "original_title": "Do LLM Attribution Metrics Transfer? Auditing Retrieval-Augmented Generation Evaluation Across Datasets and Constructs",
-  "summary": "摘要整理：Practice often treats automatic metrics for attribution in LLM retrieval-augmented generation as interchangeable. We audit eight automatic scorers -- lexical, embedding, and BERTScore baselines alongside entailment/grounding-trained models (clean and FEVE…",
+  "summary": "研究檢查八種自動評分工具，能否跨資料集判斷生成答案是否有來源支持，結果沒有一種能在各資料集都維持最佳水準。在短主張資料上表現最好的推論模型，到長篇回答時降到與隨機相當。以平均分數挑選評估工具，換資料集後可能選錯。",
   "note": "Tianyu Ding、Aditya Nannapaneni、Juan Pablo De la Cruz Weinstein",
   "url": "https://arxiv.org/abs/2606.23915"
  },
@@ -26489,7 +26489,7 @@
   "source": "arXiv cs.IR",
   "title": "Chunk Twice, Embed Once",
   "original_title": "Chunk Twice, Embed Once: A Systematic Study of Segmentation and Representation Trade-offs in Chemistry-Aware Retrieval-Augmented Generation",
-  "summary": "摘要整理：The retrieval stage of retrieval-augmented generation (RAG) for scientific question answering depends on how documents are segmented and how chunks are represented in embedding space.",
+  "summary": "研究以151篇ChemRxiv論文的952組問答，評估化學文獻檢索中切段方式與嵌入模型的影響。先篩選41個嵌入模型，再比較五種切段策略、七種段落長度與多種重疊設定。嵌入模型的選擇與檢索結果差異關聯最大，針對檢索調校過的模型表現較好。",
   "note": "Mahmoud Amiri、Thomas Bocklitz",
   "url": "https://arxiv.org/abs/2506.17277"
  },
