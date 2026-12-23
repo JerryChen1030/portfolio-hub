@@ -65,6 +65,7 @@ tools/
 └── tests/                  # feed 檢查與 Muse 自動匯入的測試（python3 -m unittest discover -s tools/tests）
 .github/workflows/
 ├── content-check.yml       # PR 檢查：路徑守門、tools/tests、npm run build
+├── article-auto.yml        # 文章 PR：只改四類文章檔、content-check 通過、沒有金鑰與個資樣式就自動合併（tools/article_gate.sh）
 └── feed-auto.yml           # 每天兩次排程：拉 Muse 匯出推 auto/muse-<日期>，並對 auto/vm-<日期> 跑閘門
 content/inbox/drafts/       # 尚未上線的草稿（見 content/inbox/README.md）
 ```

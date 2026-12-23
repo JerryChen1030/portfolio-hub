@@ -65,12 +65,13 @@ LOCAL_PATH = re.compile(
     r"|OneDrive"
     r"|WDA_KNOWLEDGE_ROOT|WDA_WORKFILES_ROOT"
 )
-# Working-note wording that must not reach the public site (same list as the 12/14 scan_final).
+# Working-note wording that must not reach the public site. 2026-12-23: words that ordinary news also uses
+# (still pending, accuse, rating, importance, ...) were removed; they held back correct items.
 WORKNOTE = re.compile(
-    r"待補|待確認|待查|待核|仍待|輿情|風險[：:【\s]*[低中高]|[低中高]風險[。；]|部方|單一媒體|單一來源"
-    r"|週掃|晨掃|收錄|官方原文|本則|本件|來源為|本署|業務單位|業務相關|重要性|需留意|須留意|值得關注"
-    r"|對我國|啟示|本地驗證|分開判讀|應分清|未見新增|底本|其餘內容|核心結論|為準|投資依據|參考性資訊"
-    r"|未載|做了什麼|據標題|報導標題|來源品質|宜待|個人說法|僅見|已報過|(?<!職務)評價|指控|未覓得|取得核對"
+    r"待補|待確認|待查|待核|風險[：:【\s]*[低中高]|部方|單一媒體|單一來源"
+    r"|週掃|晨掃|官方原文|本則|本件|來源為|本署|業務單位|業務相關|需留意|須留意|值得關注"
+    r"|對我國|啟示|本地驗證|分開判讀|應分清|未見新增|底本|其餘內容|核心結論|投資依據|參考性資訊"
+    r"|未載|做了什麼|據標題|報導標題|來源品質|宜待|僅見|已報過|未覓得|取得核對"
     # Advice to Taiwan is a judgement, not a public fact of the source (2026-12-22).
     r"|(?:[台臺]灣|我國)(?:政府|亦|也){0,2}(?:可(?!支配|望)|應(?!屆|用|徵(?:人|者|工)|聘(?:人|者))|宜(?!蘭)|若)|[台臺]灣的關鍵|建議我國|可比照|可借鏡|[台臺]灣參考|[台臺]灣借鏡|我國借鏡|對[台臺]灣|(?:可)?供我國|複製前須|引用時以|引用須|收錄日"
     r"|評級[：:為]|優先級|判讀[：:]|研判[：:]|選稿|分司[：:承]|建議關注|幕僚日報|擁有者裁決|擁有者核可"
