@@ -1,0 +1,33 @@
+name: article-auto
+
+# Merges a pull request that changes only article files once content-check passed (owner, 2026-12-23).
+# Runs main's copy of this file and of the gate; nothing from the pull request is executed here.
+on:
+  workflow_run:
+    workflows: [content-check]
+    types: [completed]
+  schedule:
+    - cron: '45 6 * * *'   # 14:45 Asia/Taipei, second chance
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+  checks: read
+
+concurrency:
+  group: article-auto
+  cancel-in-progress: false
+
+jobs:
+  merge:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - run: bash tools/article_gate.sh
