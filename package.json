@@ -18,6 +18,7 @@
     "typescript": "^5.6.0"
   },
   "overrides": {
-    "css-what": "^8.1.0"
+    "css-what": "^8.1.0",
+    "domutils": "^4.1.2"
   }
 }
