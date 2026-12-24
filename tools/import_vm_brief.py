@@ -7,6 +7,10 @@
 這裡只收複核判「符合」的條目；帶內部用語、判讀、個資、金鑰的條目只剔除那一則（規則在 check_feed.py）。
 站上已有的條目原樣保留，不因某天的資料夾不在就消失。
 
+2026-12-24 起（擁有者 2026-12-23 裁決 DR-20261001-987「核對通過的全部上站」）：沒入選日報的，只要每則核對的結果是
+「兩位都過」、而且摘要在核對之後沒改過，也收（帶內部用語的那一句剪掉）。資料在 <brief/out 的上兩層>/full_list/<日>/item_check.json 與
+workspace/fiveline/drafts/<日>/items.json；沒有這兩個檔就和以前一樣。
+
 用法：
     python -I tools/import_vm_brief.py <brief/out 資料夾> <classification.json> [--auto] [--report <out.json>]
 
@@ -15,14 +19,18 @@
 - 摘要清掉日報模板的佔位字（「M月D日」「地點未載」「日期未載」「（發布）」與開頭的【來源 日期】）；清完少於 40 字的不收。
 """
 import argparse
+import hashlib
 import json
 import re
 import sys
 from pathlib import Path
+from urllib.parse import urlsplit
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from check_feed import item_findings, load_exceptions, norm_url, taipei_today  # noqa: E402
-from vm_classify import classify  # noqa: E402
+from check_feed import MAX_ADDED, item_findings, load_exceptions, norm_url, taipei_today  # noqa: E402
+from auto_muse_feed import clean_summary  # noqa: E402
+import muse_classify  # noqa: E402
+import vm_classify  # noqa: E402
 
 sys.stdout.reconfigure(encoding="utf-8")
 sys.stderr.reconfigure(encoding="utf-8")
@@ -37,11 +45,17 @@ def clean(summary):
     s = re.sub(r"^【[^】]{1,40}】", "", s)            # 開頭【來源 日期】
     s = s.replace("（發布）", "")
     s = re.sub(r"M月D日，?", "", s)
-    s = re.sub(r"(地點|日期)未載[，。]?", "", s)
+    s = re.sub(r"(地點|日期|時間)未載[，、；。]?|官方原文待補[。；]?", "", s)
     s = re.sub(r"^主體", "", s)
     s = re.sub(r"^[，、\s]+", "", s)
     s = re.sub(r"，{2,}", "，", s)
     return EMAIL.sub("", s).strip()
+
+
+def classify(it):
+    """先用日報的規則，分不出來再用 Muse 那套（看網址與更多關鍵字）；都分不出來才留給站主。"""
+    c, why = vm_classify.classify(it)
+    return (c, why) if c else muse_classify.classify({**it, "source": it.get("source_name"), "theme": it.get("topic")})
 
 
 def article_date(summary, brief_date):
@@ -65,6 +79,28 @@ def checked_items(sel):
             and d.get("verdict") == "符合" and d.get("kept") is True and str(d.get("idx")) not in noted}
 
 
+def url_key(u):
+    """每則核對用的網址鍵，和主機的 full_list.key 相同（那邊改了這裡要跟著改）。"""
+    p = urlsplit(u.strip())
+    q = "&".join(sorted(x for x in p.query.split("&") if x and not re.match(r"utm_|fbclid|gclid", x)))
+    return re.sub(r"^www\.", "", p.netloc.lower()) + p.path.rstrip("/") + ("?" + q if q else "") + ("#" + p.fragment if p.fragment else "")
+
+
+def both_passed(root, day):
+    """這一天沒入選日報、但兩位核對都過的條目。檔不在、讀不懂、日期不對：一則都不收，日報入選的照舊。"""
+    try:
+        chk = json.loads((root / "full_list" / day / "item_check.json").read_text(encoding="utf-8"))
+        drafts = json.loads((root / "workspace" / "fiveline" / "drafts" / day / "items.json").read_text(encoding="utf-8"))
+        ok = {(r["k"], r["h"]) for r in chk["items"] if r.get("state") == "兩位都過"} if chk["day"] == day else set()
+        return [{**it, "id": day + "-c" + hashlib.sha256(url_key(it["url"]).encode()).hexdigest()[:8]} for it in drafts
+                if it.get("url") and (url_key(it["url"]), hashlib.sha256(str(it.get("summary") or "").encode("utf-8", "replace")).hexdigest()[:16]) in ok]
+    except FileNotFoundError:
+        return []
+    except (ValueError, KeyError, TypeError, AttributeError) as e:
+        print(f"  {day} 每則核對的檔讀不懂（{type(e).__name__}），只收日報入選的", file=sys.stderr)
+        return []
+
+
 def build(out_dir, cls, current, today, skip=(), exceptions=frozenset(), auto=None):
     skip = {norm_url(u) for u in skip}
     out, skipped, unclassified = list(current), [], []
@@ -79,11 +115,15 @@ def build(out_dir, cls, current, today, skip=(), exceptions=frozenset(), auto=No
             continue
         sel = json.loads(sel_p.read_text(encoding="utf-8"))
         checked = checked_items(sel)
-        for it in sel.get("selected", []):
+        faith = sel.get("faith") if isinstance(sel.get("faith"), dict) else {}
+        wrong = {str(d.get("idx")) for d in faith.get("details") or [] if isinstance(d, dict) and d.get("verdict") in ("不符", "部分不符")}
+        no = {url_key(str(it.get("url") or "")) for it in sel.get("selected", []) if str(it.get("id", "")).rsplit("#", 1)[-1] in wrong}
+        more = [it for it in both_passed(out_dir.resolve().parents[1], day.name) if url_key(it["url"]) not in no]   # 日報核對說不符的，不從這裡進
+        for it in sel.get("selected", []) + more:
             url = (it.get("url") or "").strip()
             if not url or norm_url(url) in have or norm_url(url) in skip:
                 continue
-            if str(it.get("id", "")).rsplit("#", 1)[-1] not in checked:
+            if it not in more and str(it.get("id", "")).rsplit("#", 1)[-1] not in checked:
                 skipped.append((day.name, it.get("id"), "沒有核對通過"))
                 continue
             c, why = cls.get(url), "沒有分類"
@@ -94,13 +134,14 @@ def build(out_dir, cls, current, today, skip=(), exceptions=frozenset(), auto=No
                 skipped.append((day.name, it.get("id"), why))
                 continue
             summ = clean(it.get("summary") or "")
+            summ = clean_summary(summ) if it in more else summ      # 沒入選日報的：帶內部用語的那一句剪掉，其餘照收
             if len(summ) < 40:
                 skipped.append((day.name, it.get("id"), f"摘要清理後只剩 {len(summ)} 字"))
                 continue
             e = {
                 "id": "vm-" + re.sub(r"[^0-9a-z]+", "-", str(it.get("id", "")).lower()).strip("-"),
                 "kind": "news", "line": c["line"], "tags": c["tags"], "doc_type": c["doc_type"],
-                "date": article_date(it.get("summary") or "", day.name),
+                "date": next((d for d in (it.get("source_date"), it.get("date")) if re.fullmatch(r"\d{4}-\d\d-\d\d", str(d))), None) or article_date(it.get("summary") or "", day.name),
                 "source": str(it.get("source_name") or "").strip() or "來源未標",
                 "title": str(it.get("title") or "").strip(), "summary": summ, "url": url,
             }
@@ -110,6 +151,9 @@ def build(out_dir, cls, current, today, skip=(), exceptions=frozenset(), auto=No
                           if not (key and {(e["id"], name, key[0], h) for h in key[1]} <= exceptions)})
             if bad:
                 skipped.append((day.name, it.get("id"), "檢查不過：" + "、".join(bad)))
+                continue
+            if len(out) - len(current) >= MAX_ADDED:      # 一次超過上限整批會被擋；剩的下次再收
+                skipped.append((day.name, it.get("id"), "這次已達上限，下次再收"))
                 continue
             have.add(norm_url(url))
             out.append(e)
