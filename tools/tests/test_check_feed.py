@@ -399,10 +399,10 @@ class BothPassedTest(unittest.TestCase):
 
     def test_what_the_brief_dropped_does_not_come_back(self):
         left = [{"id": f"{self.DAY}#{i}", "url": f"https://example.org/c/{i}", "title": "t", "reason": r} for i, r in enumerate(
-            ("個資或機密：phone", "禁用詞：待補", "忠實度複核剔除：第一位不符；第二位不符", "同類則數已滿", "x"))]
-        out, skipped, _ = self.run_day([self.draft(i) for i in range(5)], ["兩位都過"] * 5, not_selected=left, faith={"hard_dropped": {"4": "部分不符"}})
-        self.assertEqual([e["url"].split("/c/")[1][0] for e in out], ["3"])
-        self.assertEqual(len(skipped), 4)
+            ("個資或機密：phone", "禁用詞：待補", "忠實度複核剔除：第一位不符；第二位不符", "同類則數已滿", "x", "禁用詞：ChatGPT", "內容命中 SECRET_RE"))]
+        out, skipped, _ = self.run_day([self.draft(i) for i in range(7)], ["兩位都過"] * 7, not_selected=left, faith={"hard_dropped": {"4": "部分不符"}})
+        self.assertEqual([e["url"].split("/c/")[1][0] for e in out], ["3", "5"])
+        self.assertEqual(len(skipped), 5)
 
     def test_one_broken_record_costs_only_itself(self):
         bad = [self.draft(1, title=None), self.draft(2, url=5), self.draft(3, url="https://[bad/a"), self.draft(4, summary="")]

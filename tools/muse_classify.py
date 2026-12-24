@@ -111,7 +111,7 @@ def doc_type_of(item):
     title = str(item.get("title") or "")
     if item.get("kind") == "report" or item.get("type") == "政策報告" or re.search(r"研究簡報|白皮書|研究報告|論文", title):
         return "研究報告"
-    if re.search(r"條例|修法|修正案|法案|草案|法院|判決|三讀|議定|指令|費率|入法|法定", title):
+    if re.search(r"條例|修法|修正案|法案|草案|(?<!立)法院|判決|三讀|議定|指令|費率|入法|法定", title):
         return "法規"
     if re.search(r"統計|調查顯示|實態調查|失業率|就業率|成長率|經濟活動", title):
         return "統計數據"

@@ -109,13 +109,13 @@ def both_passed(root, day):
 
 
 def refused(sel):
-    """日報自己說不能發的網址：核對判不符，或因個資、機密、禁用詞剔除。"""
+    """日報自己說不能發的網址：核對判不符，或因個資、機密、內部用語剔除。只是提到 AI 產品名的（日報自己的禁用詞）照收。"""
     faith = sel.get("faith") if isinstance(sel.get("faith"), dict) else {}
     wrong = {str(d.get("idx")) for d in faith.get("details") or [] if isinstance(d, dict) and d.get("verdict") in ("不符", "部分不符")}
     wrong |= {k for k, why in (faith.get("hard_dropped") or {}).items() if "不符" in str(why)}
     return {url_key(str(it.get("url") or "")) for it in sel.get("selected", []) + (sel.get("not_selected") or [])
             if str(it.get("id", "")).rsplit("#", 1)[-1] in wrong
-            or ("summary" not in it and re.search(r"個資|機密|禁用詞|忠實度.*不符", str(it.get("reason"))))}
+            or ("summary" not in it and re.search(r"個資|機密|內容命中|忠實度.*不符|禁用詞：(?:待補|風險等級|輿情風險|官方原文|P\d)", str(it.get("reason"))))}
 
 
 def build(out_dir, cls, current, today, skip=(), exceptions=frozenset(), auto=None):
@@ -151,7 +151,8 @@ def build(out_dir, cls, current, today, skip=(), exceptions=frozenset(), auto=No
         if not c and auto:
             c, why = auto(it)
         if not c:
-            unclassified.append({"day": day.name, "url": url, "title": it.get("title"), "why": why})
+            if url not in [u["url"] for u in unclassified]:
+                unclassified.append({"day": day.name, "url": url, "title": it.get("title"), "why": why})
             skipped.append((day.name, it.get("id"), why))
             continue
         summ = clean(it.get("summary") or "")
