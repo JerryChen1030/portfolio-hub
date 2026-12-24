@@ -9,7 +9,7 @@
 
 2026-12-24 起（擁有者 2026-12-23 裁決 DR-20261001-987「核對通過的全部上站」）：沒入選日報的，只要每則核對的結果是
 「兩位都過」、而且摘要在核對之後沒改過，也收（帶內部用語的那一句剪掉）。資料在 <brief/out 的上兩層>/full_list/<日>/item_check.json 與
-workspace/fiveline/drafts/<日>/items.json；少一個就只收日報入選的。日報自己判不符、或因個資與禁用詞剔除的，不從這裡進。
+workspace/fiveline/drafts/<日>/items.json（放假日在 weekend/fiveline/drafts）；少一個就只收日報入選的。日報自己判不符、或因個資與禁用詞剔除的，不從這裡進。
 發布檢查沒過的那一天整天不收，這一條不變。
 
 用法：
@@ -95,7 +95,8 @@ def both_passed(root, day):
     """這一天沒入選日報、但兩位核對都過的條目。檔不在、讀不懂、日期不對：一則都不收，日報入選的照舊。"""
     try:
         chk = json.loads((root / "full_list" / day / "item_check.json").read_text(encoding="utf-8"))
-        drafts = json.loads((root / "workspace" / "fiveline" / "drafts" / day / "items.json").read_text(encoding="utf-8"))
+        work, off = (root / p / "fiveline" / "drafts" / day / "items.json" for p in ("workspace", "weekend"))      # 放假日的稿放在另一處
+        drafts = json.loads((off if off.exists() and not work.exists() else work).read_text(encoding="utf-8"))
         ok = {(r.get("k"), r.get("h")) for r in chk["items"] if isinstance(r, dict) and r.get("state") == "兩位都過"} if chk["day"] == day else set()
         good = [it for it in drafts if isinstance(it, dict) and all(isinstance(it.get(k), str) and it[k].strip() for k in ("url", "title", "summary"))
                 and url_key(it["url"]) != it["url"].strip()]      # 網址解析不了的不收

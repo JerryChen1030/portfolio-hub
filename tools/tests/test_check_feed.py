@@ -358,10 +358,10 @@ class BothPassedTest(unittest.TestCase):
         return {"line": "cross", "title": f"國際勞工組織發布青年就業展望{i}", "summary": self.SUM, "url": f"https://www.example.org/c/{i}/?utm_source=x",
                 "source_name": "國際勞工組織", "source_date": "2026-12-14", "topic": "青年就業", **k}
 
-    def run_day(self, drafts, states, check=None, selected=(), faith=None, day_in_file=None, current=(), not_selected=()):
+    def run_day(self, drafts, states, check=None, selected=(), faith=None, day_in_file=None, current=(), not_selected=(), place="workspace"):
         with tempfile.TemporaryDirectory() as t:
             root = Path(t)
-            out, full, dr = root / "brief" / "out" / self.DAY, root / "full_list" / self.DAY, root / "workspace" / "fiveline" / "drafts" / self.DAY
+            out, full, dr = root / "brief" / "out" / self.DAY, root / "full_list" / self.DAY, root / place / "fiveline" / "drafts" / self.DAY
             for p in (out, full, dr):
                 p.mkdir(parents=True)
             (out / "gate_report.json").write_text('{"overall": "PASS"}', encoding="utf-8")
@@ -376,6 +376,9 @@ class BothPassedTest(unittest.TestCase):
         out, _, _ = self.run_day([self.draft(i) for i in range(4)], ["兩位都過", "可疑", "只有一位核過", "沒核到"])
         self.assertEqual([(e["title"][-1], e["line"], e["tags"], e["date"]) for e in out], [("0", "intl", ["青年就業"], "2026-12-14")])
         self.assertEqual(checks(out)[1], [])
+
+    def test_day_off_drafts_are_found(self):
+        self.assertEqual(len(self.run_day([self.draft(0)], ["兩位都過"], place="weekend")[0]), 1)
 
     def test_summary_changed_after_the_check(self):
         d = self.draft(0)
