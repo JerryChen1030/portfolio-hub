@@ -36,6 +36,10 @@ class Classify(unittest.TestCase):
         self.assertEqual(self.line(item("就業服務措施更新", "https://www.mom.gov.sg/x")), ("gov", "新加坡"))
         self.assertEqual(self.line(item("歐盟草案禁演算法解僱", "https://news.example/x")), ("aiwork", None))
 
+    def test_disaster_and_rest_interval_get_a_tag(self):
+        self.assertEqual(classify(item("韓國發布2026重大災害事故白皮書", "https://moel.go.kr/x"))[0]["tags"], ["職業安全衛生"])
+        self.assertEqual(classify(item("日本擬把勤務間隔改為措施義務", "https://news.example/j"))[0]["tags"], ["勞動條件與工時"])
+
     def test_unclear_items_wait_for_the_owner(self):
         for x in (item("嘉義工廠爆炸 印尼移工不治", "https://news.ltn.com.tw/1"),   # Taiwan or Indonesia
                   item("國家工資委員會核定最低工資"),                               # no country anywhere
