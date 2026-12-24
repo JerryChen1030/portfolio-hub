@@ -358,16 +358,16 @@ class BothPassedTest(unittest.TestCase):
         return {"line": "cross", "title": f"國際勞工組織發布青年就業展望{i}", "summary": self.SUM, "url": f"https://www.example.org/c/{i}/?utm_source=x",
                 "source_name": "國際勞工組織", "source_date": "2026-12-14", "topic": "青年就業", **k}
 
-    def run_day(self, drafts, states, check=None, selected=(), faith=None, day_in_file=None, current=()):
+    def run_day(self, drafts, states, check=None, selected=(), faith=None, day_in_file=None, current=(), not_selected=()):
         with tempfile.TemporaryDirectory() as t:
             root = Path(t)
             out, full, dr = root / "brief" / "out" / self.DAY, root / "full_list" / self.DAY, root / "workspace" / "fiveline" / "drafts" / self.DAY
             for p in (out, full, dr):
                 p.mkdir(parents=True)
             (out / "gate_report.json").write_text('{"overall": "PASS"}', encoding="utf-8")
-            (out / "selection.json").write_text(json.dumps({"selected": list(selected), "faith": faith}), encoding="utf-8")
+            (out / "selection.json").write_text(json.dumps({"selected": list(selected), "not_selected": list(not_selected), "faith": faith}), encoding="utf-8")
             (dr / "items.json").write_text(json.dumps(drafts), encoding="utf-8")
-            rows = [{"k": f"example.org/c/{i}", "h": hashlib.sha256(d["summary"].encode()).hexdigest()[:16], "state": s} for i, (d, s) in enumerate(zip(drafts, states))]
+            rows = [{"k": import_vm_brief.url_key(str(d["url"])), "h": hashlib.sha256(d["summary"].encode()).hexdigest()[:16], "state": s} for d, s in zip(drafts, states)]
             if check != "missing":
                 (full / "item_check.json").write_text(check or json.dumps({"day": day_in_file or self.DAY, "items": rows}), encoding="utf-8")
             return import_vm_brief.build(root / "brief" / "out", {}, list(current), TODAY, auto=import_vm_brief.classify)
@@ -396,6 +396,34 @@ class BothPassedTest(unittest.TestCase):
         faith = {"details": [{"idx": 0, "verdict": "符合", "kept": True}, {"idx": 1, "verdict": "不符", "kept": False}, {"idx": 2, "verdict": "無法檢查", "kept": False}]}
         out, _, _ = self.run_day([self.draft(i) for i in range(3)], ["兩位都過"] * 3, selected=sel, faith=faith)
         self.assertEqual(sorted(e["url"].split("/c/")[1][0] for e in out), ["0", "2"])
+
+    def test_what_the_brief_dropped_does_not_come_back(self):
+        left = [{"id": f"{self.DAY}#{i}", "url": f"https://example.org/c/{i}", "title": "t", "reason": r} for i, r in enumerate(
+            ("個資或機密：phone", "禁用詞：待補", "忠實度複核剔除：第一位不符；第二位不符", "同類則數已滿", "x"))]
+        out, skipped, _ = self.run_day([self.draft(i) for i in range(5)], ["兩位都過"] * 5, not_selected=left, faith={"hard_dropped": {"4": "部分不符"}})
+        self.assertEqual([e["url"].split("/c/")[1][0] for e in out], ["3"])
+        self.assertEqual(len(skipped), 4)
+
+    def test_one_broken_record_costs_only_itself(self):
+        bad = [self.draft(1, title=None), self.draft(2, url=5), self.draft(3, url="https://[bad/a"), self.draft(4, summary="")]
+        self.assertEqual([e["title"][-1] for e in self.run_day([self.draft(0), *bad], ["兩位都過"] * 5)[0]], ["0"])
+
+    def test_same_page_twice_in_a_day(self):
+        twin = self.draft(0, url="https://example.org/c/0?utm_source_platform=x")
+        out, _, _ = self.run_day([self.draft(0), twin], ["兩位都過"] * 2)
+        self.assertEqual(checks(out)[1], [])
+
+    def test_the_brief_goes_first_when_there_are_too_many(self):
+        sel = [{"id": f"{self.DAY}#0", "url": "https://example.org/b/0", "title": "國際勞工組織談青年就業", "summary": self.SUM, "source_name": "ILO"}]
+        n = check_feed.MAX_ADDED
+        out, _, _ = self.run_day([self.draft(i) for i in range(n)], ["兩位都過"] * n, selected=sel, faith={"details": [{"idx": 0, "verdict": "符合", "kept": True}]})
+        self.assertIn("https://example.org/b/0", [e["url"] for e in out])
+        self.assertEqual(len(out), n)
+
+    def test_judgement_sentence_is_cut(self):
+        for s in ("這項做法可作為我國推動定額進用的參考。", "輿情風險等級為中。", "供臺灣政策參考。", "與勞發署就業服務業務直接相關。"):
+            self.assertEqual([e["summary"] for e in self.run_day([self.draft(0, summary=self.SUM + s)], ["兩位都過"])[0]], [self.SUM], s)
+        self.assertEqual(import_vm_brief.clean("會議時間未載明於公告。"), "會議時間未載明於公告。")
 
     def test_never_more_than_the_gate_allows(self):
         out, skipped, _ = self.run_day([self.draft(i) for i in range(check_feed.MAX_ADDED + 5)], ["兩位都過"] * (check_feed.MAX_ADDED + 5))
