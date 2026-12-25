@@ -3,6 +3,7 @@ import copy
 import datetime as dt
 import itertools
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -139,7 +140,7 @@ class Withdrawn(unittest.TestCase):
         gone = C.withdrawn("HEAD", cwd=self.repo)
         again = {**self.b}
         other_link_same_event = {**self.b, "u": "https://elsewhere.org/77", "d": "2026-12-11"}
-        different = {**self.b, "u": "https://elsewhere.org/78", "t": "越南與日本社會保險年金互通", "a": ["Viet Nam", "Japan", "Korea"]}
+        different = {**self.b, "u": "https://elsewhere.org/78", "t": "越南與日本社會保險年金互通", "a": ["Viet Nam", "Japan", "Korea"], "d": "2026-12-20"}
         self.assertTrue(C.blocked(again, gone)); self.assertTrue(C.blocked(other_link_same_event, gone)); self.assertEqual(C.blocked(different, gone), "")
         self.assertTrue(C.blocked(self.a, [], [self.a["u"]])); self.assertEqual(C.blocked(self.a, [], ["https://x.org/"]), "")
 
@@ -164,14 +165,14 @@ class Withdrawn(unittest.TestCase):
         closed = self.repo / "closed.json"
         src.write_text(json.dumps([self.b, {**NEW, "u": "https://skipped.org/5", "t": "越南與寮國簽署勞動與有功人員合作備忘錄", "a": ["Viet Nam", "Lao PDR"]},
                                    {**NEW, "u": "https://closed.org/6", "t": "越南與泰國簽署勞工保護合作備忘錄", "a": ["Viet Nam", "Thailand"]},
-                                   {**NEW, "u": "https://fresh.org/7", "t": "越南與紐西蘭簽署季節工作合作備忘錄", "a": ["Viet Nam", "New Zealand"]}], ensure_ascii=False), encoding="utf-8")
+                                   {**NEW, "u": "https://www.mom.gov.sg/n/7", "t": "越南與紐西蘭簽署季節工作合作備忘錄", "a": ["Viet Nam", "New Zealand"]}], ensure_ascii=False), encoding="utf-8")
         closed.write_text(json.dumps(["https://closed.org/6"]), encoding="utf-8")
         p = subprocess.run([sys.executable, "-I", "tools/import_events.py", str(src), "--skip", str(closed), "--base-ref", "HEAD", "--today", "2026-12-25"], cwd=self.repo, capture_output=True)
         self.assertEqual(p.returncode, 0, p.stderr)
         r = json.loads(p.stdout.decode("utf-8").strip().splitlines()[-1])
         self.assertEqual((r["added"], len(r["refused"])), (1, 3))
         added = json.loads((self.repo / C.FILE).read_text(encoding="utf-8"))["events"]
-        self.assertEqual(sorted(v["u"] for v in added), [self.a["u"], "https://fresh.org/7"])
+        self.assertEqual(sorted(v["u"] for v in added), [self.a["u"], "https://www.mom.gov.sg/n/7"])
         for bad in (["--base-ref", "no-such-ref"], ["--skip", str(self.repo / "missing.json")]):          # an unreadable history or skip file stops everything
             p = subprocess.run([sys.executable, "-I", "tools/import_events.py", str(src), "--base-ref", "HEAD", "--today", "2026-12-25"] + bad[:2], cwd=self.repo, capture_output=True)
             self.assertEqual(p.returncode, 2, bad)
@@ -235,6 +236,126 @@ class SameEvent(unittest.TestCase):
         self.assertEqual(I.merge(f, [{**NEW, "d": "2026-12-22"}], TODAY, 20)["added"], 1)
         again = {**NEW, "d": "2026-12-23"}                                   # same link, other day: the page is already on the list, so it is not added again
         self.assertEqual(I.merge(f, [again], TODAY, 20)["same"], 1)
+
+
+class NormUrl(unittest.TestCase):
+    def test_what_is_ignored_and_what_is_not(self):
+        n = C.norm_url
+        base = n("https://a.gov/x?id=1")
+        for u in ("https://A.GOV/x?id=1", "https://a.gov/x/?id=1", "https://a.gov/x?id=1#top", "https://a.gov/x?id=1&utm_source=n&UTM_medium=m", "https://a.gov/x?id=1&lang=en", "https://a.gov/x?lang=zh&id=1", " https://a.gov/x?id=1 "):
+            self.assertEqual(n(u), base, u)
+        for u in ("https://a.gov/x?id=2", "https://a.gov/y?id=1", "http://a.gov/x?id=1", "https://b.gov/x?id=1", "https://a.gov/x?id=1&page=2"):
+            self.assertNotEqual(n(u), base, u)
+        self.assertEqual((n(None), n(3), n("")), ("", "", ""))
+
+    def test_a_link_with_a_bad_port_or_brackets_does_not_raise(self):
+        for u in ("https://[::1", "https://a.gov:99999999/x", "https://a.gov:x/"):
+            self.assertIsInstance(C.norm_url(u), str)
+
+
+class History(unittest.TestCase):
+    """Second review, minors 3, 4, 5: a shallow clone fails closed, a merge cannot hide a removal, links are compared after norm_url."""
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory(); self.root = Path(self.tmp.name)
+    def tearDown(self): self.tmp.cleanup()
+    def repo(self, name):
+        d = self.root / name; (d / "src/data").mkdir(parents=True); git(d, "init", "-q", "-b", "main"); return d
+    @staticmethod
+    def ev(n): return {**NEW, "u": "https://a.gov/" + n, "t": "越南與日本簽署技能培育合作備忘錄" + n, "a": ["Viet Nam", "Japan"]}
+    def put(self, d, names):
+        (d / C.FILE).write_text(json.dumps({**BASE, "events": [self.ev(n) for n in names]}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n"); git(d, "add", "-A")
+    def commit(self, d, names, msg): self.put(d, names); git(d, "commit", "-q", "-m", msg)
+
+    def test_a_shallow_clone_raises_instead_of_seeing_nothing(self):
+        a = self.repo("a"); self.commit(a, "A", "1"); self.commit(a, ["A", "X"], "2"); self.commit(a, "A", "3")
+        self.assertEqual([v["u"] for v in C.withdrawn("HEAD", cwd=a)], ["https://a.gov/X"])
+        git(self.root, "clone", "-q", "--depth", "1", "file:///" + a.as_posix(), "sh")
+        with self.assertRaises(ValueError) as cm: C.withdrawn("HEAD", cwd=self.root / "sh")
+        self.assertIn("shallow", str(cm.exception))
+
+    def test_a_merge_that_kept_the_owners_version_does_not_hide_the_item_the_bot_added(self):
+        b = self.repo("b"); self.commit(b, "A", "1")
+        git(b, "checkout", "-q", "-b", "side"); self.commit(b, ["A", "B"], "side adds B")
+        git(b, "checkout", "-q", "main"); self.commit(b, ["A", "X"], "bot adds X")
+        subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@example.org", "merge", "-q", "--no-ff", "side", "-X", "theirs", "-m", "merge"], cwd=b, capture_output=True)
+        self.put(b, ["A", "B"]); git(b, "commit", "-q", "--allow-empty", "-m", "merge: keep the owner's version")           # the merge may already be committed; this makes sure one more commit sits on top
+        self.assertEqual([v["u"] for v in C.withdrawn("HEAD", cwd=b)], ["https://a.gov/X"])
+
+    def test_variants_of_a_taken_down_item_do_not_come_back(self):
+        a = self.repo("v"); self.commit(a, ["A", "X"], "1"); self.commit(a, "A", "2")
+        gone = C.withdrawn("HEAD", cwd=a); x = self.ev("X")
+        self.assertEqual(len(gone), 1)
+        T = dt.date(2026, 12, 25)
+        for lab, kw in (("slash", dict(u=x["u"] + "/")), ("parameters", dict(u=x["u"] + "?utm_source=a&lang=en")), ("upper-case host", dict(u="https://A.GOV/X")),
+                        ("another title", dict(u=x["u"] + "?x", t="韓越勞動部長擴大派遣移工名額")), ("another date", dict(u=x["u"] + "?x", d="2026-12-16")),
+                        ("another kind, same day, same side", dict(u="https://a.gov/other", k=0, st="已舉行", t="越日部長會談勞務合作")), ("one more party, same day", dict(u="https://a.gov/other2", a=["Viet Nam", "Japan", "ILO"], t="與完全不同的標題的文字"))):
+            with self.subTest(lab):
+                self.assertTrue(C.blocked({**x, **kw}, gone), lab)
+        self.assertEqual(C.blocked({**x, "u": "https://a.gov/fresh", "d": "2026-12-20", "t": "完全不同的主題在這裡面"}, gone), "")            # another day, another title: it is a new event
+        self.assertEqual(C.blocked({**x, "u": "https://a.gov/fresh", "a": ["Korea", "Thailand"], "t": "完全不同的主題在這裡面"}, gone), "")      # same day, no party in common
+        self.assertTrue(C.blocked({**x, "u": "https://a.gov/s/"}, (), ["https://a.gov/s"])); self.assertTrue(C.blocked({**x, "u": "https://a.gov/s?utm_x=1"}, (), ["https://A.gov/s/"]))
+
+    def test_an_item_whose_link_only_differs_by_a_slash_is_not_taken_down(self):
+        a = self.repo("w"); self.commit(a, ["A", "X"], "1")
+        (a / C.FILE).write_text(json.dumps({**BASE, "events": [self.ev("A"), {**self.ev("X"), "u": "https://a.gov/X/"}]}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n"); git(a, "add", "-A"); git(a, "commit", "-q", "-m", "2")
+        self.assertEqual(C.withdrawn("HEAD", cwd=a), [])
+
+    def test_duplicates_and_merge_use_norm_url(self):
+        h = head(NEW, {**NEW, "u": NEW["u"].upper(), "t": "另一個夠長的標題在這裡"}); self.assertTrue(any("duplicate" in x for x in C.check(h, BASE, TODAY)[0]))
+        f = copy.deepcopy(BASE); I.merge(f, [NEW], TODAY, 20)
+        self.assertEqual(I.merge(f, [{**NEW, "u": NEW["u"] + "/?utm_source=x", "d": "2026-12-23"}], TODAY, 20)["same"], 1)
+
+
+class Gate(unittest.TestCase):
+    """The gate as the workflow runs it (check_events.py main), and the rules added in the second review."""
+    SITE_OK = "https://www.mom.gov.sg/news/1"
+
+    def test_link_host_must_be_a_source_site_for_new_items(self):
+        ok = {**NEW, "u": self.SITE_OK}
+        self.assertEqual(C.item_problem(ok, {}, TODAY, C.SOURCE_SITES), "")
+        for u in ("https://evil-example.com/x", "https://mom.gov.sg.evil.com/", "https://bit.ly/abc", "https://xn--mgbh0fb.com/", "https://localhost.localdomain/x", "https://www.moel.go.kr.evil.org/a"):
+            with self.subTest(u):
+                self.assertIn("source sites", C.item_problem({**ok, "u": u}, {}, TODAY, C.SOURCE_SITES))
+        self.assertEqual(C.item_problem({**NEW, "u": "https://english.moel.go.kr/a?idx=1"}, {}, TODAY, C.SOURCE_SITES), "")        # a sub-domain of a listed site
+        self.assertEqual(C.item_problem({**NEW, "u": "https://example.org/x"}, {}, TODAY), "")                                      # no list given: no check (the helper functions stay general)
+
+    def test_person_names_and_wording_are_caught_by_the_gate_too(self):
+        for s in ("韓國總統李在明與越南總理會談，同意擴大勞務合作。", "李在明總統與越南方面會談，同意擴大勞務合作。", "金永勳部長與越方簽署派遣勞工合作備忘錄。", "勞動部長 Kim Young-hoon 與越方簽署派遣勞工備忘錄。",
+                  "兩國部長（金永勳、范氏清茶）簽署派遣勞工備忘錄。"):
+            with self.subTest(s):
+                self.assertIn("person", C.item_problem({**NEW, "s": s}, {}, TODAY))
+        for w in ("中國 台灣", "中國的台灣", "中國臺北", "中國・台灣", "中國" + chr(0xad) + "台灣", "台灣（中國）", "台灣當局", "中國" + chr(0x2060) + "台灣"):
+            with self.subTest(repr(w)):
+                self.assertTrue(C.item_problem({**NEW, "s": "兩國勞動部長簽署派遣勞工合作備忘錄，涉及" + w + "勞工。"}, {}, TODAY), w)
+        for w in ("中國、台灣、日本", "中國與臺灣", "中華臺北"):
+            self.assertEqual(C.item_problem({**NEW, "s": "兩國勞動部長簽署派遣勞工合作備忘錄，涉及" + w + "勞工。"}, {}, TODAY), "", w)
+        for ch in (chr(0xad), chr(0x2028), chr(0x2060)):
+            self.assertTrue(C.item_problem({**NEW, "t": "越南與韓國簽署勞工" + ch + "派遣合作備忘錄"}, {}, TODAY), hex(ord(ch)))
+
+    def test_the_158_published_items_pass_the_text_rules(self):
+        for v in json.loads((I.ROOT / C.FILE).read_text(encoding="utf-8"))["events"]:
+            self.assertIsNone(C.TITLED.search(v["t"] + "\n" + v["s"]), v["t"]); self.assertIsNone(C.SIMPLIFIED.search(v["t"] + v["s"]), v["t"])
+
+    def run_main(self, events, today="2026-12-25", **env):
+        tmp = tempfile.TemporaryDirectory(); self.addCleanup(tmp.cleanup); repo = Path(tmp.name)
+        shutil.copytree(Path(C.__file__).parent, repo / "tools", ignore=shutil.ignore_patterns("__pycache__", "tests")); (repo / "src/data").mkdir(parents=True)
+        git(repo, "init", "-q", "-b", "main"); (repo / C.FILE).write_text(json.dumps(BASE, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n"); git(repo, "add", "-A"); git(repo, "commit", "-q", "-m", "base")
+        (repo / "head.json").write_text(json.dumps({**BASE, "events": events + BASE["events"]}, ensure_ascii=True, indent=1), encoding="utf-8")
+        return subprocess.run([sys.executable, "-I", "tools/check_events.py", "head.json", "--base-ref", "HEAD", "--today", today], cwd=repo, capture_output=True, env={**os.environ, **env})
+
+    def test_main_passes_a_source_site_item_and_refuses_the_rest_with_ascii_output(self):
+        p = self.run_main([{**NEW, "u": self.SITE_OK}]); self.assertEqual(p.returncode, 0, p.stdout + p.stderr)
+        p = self.run_main([{**NEW, "u": "https://evil-example.com/x"}]); self.assertEqual(p.returncode, 1); self.assertIn(b"source sites", p.stdout)
+        bad = {**NEW, "u": "https://www.mom.gov.sg/" + chr(0x111) + "i" + chr(0xd800), "t": "越南與韓國簽署" + chr(0xd83d) + "勞工派遣合作備忘錄"}
+        p = self.run_main([bad], PYTHONIOENCODING="ascii"); self.assertEqual(p.returncode, 1, p.stderr); p.stdout.decode("ascii")             # no crash on a narrow console, nothing but ASCII out
+
+    def test_import_prints_ascii_even_for_links_a_narrow_console_cannot_show(self):
+        tmp = tempfile.TemporaryDirectory(); self.addCleanup(tmp.cleanup); repo = Path(tmp.name)
+        shutil.copytree(Path(C.__file__).parent, repo / "tools", ignore=shutil.ignore_patterns("__pycache__", "tests")); (repo / "src/data").mkdir(parents=True)
+        git(repo, "init", "-q", "-b", "main"); (repo / C.FILE).write_text(json.dumps(BASE, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n"); git(repo, "add", "-A"); git(repo, "commit", "-q", "-m", "base")
+        (repo / "in.json").write_text(json.dumps([{**NEW, "u": "https://www.mom.gov.sg/" + chr(0x111) + "i" + chr(0x1ec1) + "u ñ"}, {**NEW, "u": "https://www.mom.gov.sg/\ud800 x"}, {**NEW, "u": self.SITE_OK}], ensure_ascii=True), encoding="utf-8")
+        p = subprocess.run([sys.executable, "-I", "tools/import_events.py", "in.json", "--base-ref", "HEAD", "--today", "2026-12-25"], cwd=repo, capture_output=True, env={**os.environ, "PYTHONIOENCODING": "ascii"})
+        self.assertEqual(p.returncode, 0, p.stderr); r = json.loads(p.stdout.decode("ascii").strip().splitlines()[-1]); self.assertEqual((r["added"], len(r["refused"])), (1, 2))
 
 
 if __name__ == "__main__":
