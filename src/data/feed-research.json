@@ -1,5 +1,488 @@
 [
  {
+  "id": "gh-microsoft-freehand",
+  "kind": "tool",
+  "line": "aitech",
+  "tags": [
+   "AI 代理"
+  ],
+  "doc_type": "工具",
+  "date": "2026-12-25",
+  "source": "GitHub",
+  "title": "FreeHand",
+  "original_title": "microsoft/FreeHand",
+  "summary": "代理框架，只給模型一個 bash 工具與約 200 字的執行環境說明，並由模型自行管理上下文，附上下文、成本與時間的計量。宣稱在五項基準測試中成績最高且成本最低。",
+  "note": "★14,564｜Python｜MIT",
+  "url": "https://github.com/microsoft/FreeHand"
+ },
+ {
+  "id": "gh-vllm-project-vllm",
+  "kind": "tool",
+  "line": "aitech",
+  "tags": [
+   "開源模型",
+   "AI 基礎設施"
+  ],
+  "doc_type": "工具",
+  "date": "2026-12-25",
+  "source": "GitHub",
+  "title": "vLLM",
+  "original_title": "vllm-project/vllm",
+  "summary": "LLM 推論與服務引擎，以 PagedAttention 管理記憶體，支援連續批次、量化、推測解碼與多種平行化，提供 OpenAI 相容 API，並支援多種 GPU、CPU 與外掛硬體。",
+  "note": "★99,546｜Python｜Apache-2.0",
+  "url": "https://github.com/vllm-project/vllm"
+ },
+ {
+  "id": "gh-bittersecurity-decepticon",
+  "kind": "tool",
+  "line": "aitech",
+  "tags": [
+   "AI 安全"
+  ],
+  "doc_type": "工具",
+  "date": "2026-12-25",
+  "source": "GitHub",
+  "title": "Decepticon",
+  "original_title": "BitterSecurity/Decepticon",
+  "summary": "自主式紅隊駭客代理，以 Docker Compose 啟動 LiteLLM、Neo4j、LangGraph 等服務與終端機 CLI，用 onboard 精靈設定供應商。路線圖含改寫為 Rust，桌面與行動應用尚未釋出。",
+  "note": "★23,659｜Python｜Apache-2.0",
+  "url": "https://github.com/BitterSecurity/Decepticon"
+ },
+ {
+  "id": "gh-diygod-rsshub",
+  "kind": "tool",
+  "line": "aitech",
+  "tags": [
+   "AI 工程實務"
+  ],
+  "doc_type": "工具",
+  "date": "2026-12-25",
+  "source": "GitHub",
+  "title": "RSSHub",
+  "original_title": "DIYgod/RSSHub",
+  "summary": "開源 RSS 產生器，把原本沒有提供 RSS 的網站與社群平台內容轉成訂閱源，可自行部署。宣稱有五千多個全球實例，並有瀏覽器擴充、手機版等周邊專案；授權為 AGPL-3.0。",
+  "note": "★47,792｜TypeScript｜AGPL-3.0",
+  "url": "https://github.com/DIYgod/RSSHub"
+ },
+ {
+  "id": "gh-walidboulanouar-freefall",
+  "kind": "tool",
+  "line": "aitech",
+  "tags": [
+   "AI 代理"
+  ],
+  "doc_type": "工具",
+  "date": "2026-12-25",
+  "source": "GitHub",
+  "title": "freefall",
+  "original_title": "walidboulanouar/freefall",
+  "summary": "語音加螢幕的桌面代理程式，宣稱可搭配任何模型（OpenAI、Anthropic、Gemini、OpenRouter 或本機模型）；串流畫面與語音、邊聽邊動作，Mac 為主，Windows 與 Linux 為預覽版。",
+  "note": "★42,867｜Python｜MIT",
+  "url": "https://github.com/walidboulanouar/freefall"
+ },
+ {
+  "id": "gh-dataease-sqlbot",
+  "kind": "tool",
+  "line": "aitech",
+  "tags": [
+   "AI 工程實務"
+  ],
+  "doc_type": "工具",
+  "date": "2026-12-25",
+  "source": "GitHub",
+  "title": "SQLBot",
+  "original_title": "dataease/SQLBot",
+  "summary": "以大型語言模型與 RAG 為基礎的對話式資料分析系統（Text-to-SQL），設定模型與資料來源後可用自然語言查詢並產生圖表；支援工作區隔離、資料權限與 MCP，以 Docker 部署，授權為 GPLv3 加附加限制。",
+  "note": "★7,370｜JavaScript｜NOASSERTION",
+  "url": "https://github.com/dataease/SQLBot"
+ },
+ {
+  "id": "gh-labring-fastgpt",
+  "kind": "tool",
+  "line": "aitech",
+  "tags": [
+   "AI 代理"
+  ],
+  "doc_type": "工具",
+  "date": "2026-12-25",
+  "source": "GitHub",
+  "title": "FastGPT",
+  "original_title": "labring/FastGPT",
+  "summary": "AI 代理建構平台，提供資料處理、RAG 檢索與模型呼叫，並可用視覺化 Flow 編排工作流程，以 Docker 啟動。授權為自訂條款，允許作為後台服務商用，但不允許提供 SaaS 服務。",
+  "note": "★30,233｜TypeScript｜NOASSERTION",
+  "url": "https://github.com/labring/FastGPT"
+ },
+ {
+  "id": "gh-meta-muse-gadget-sdk",
+  "kind": "tool",
+  "line": "aitech",
+  "tags": [
+   "AI 工程實務"
+  ],
+  "doc_type": "工具",
+  "date": "2026-12-25",
+  "source": "GitHub",
+  "title": "muse-gadget-sdk",
+  "original_title": "meta/muse-gadget-sdk",
+  "summary": "開源 SDK 與韌體，讓人用 ESP32、Raspberry Pi／Linux、Zephyr、Beken 等開發板自製 Muse 裝置，連接螢幕與感測器；配對需 SDK 權杖，ESP32 也可用網頁燒錄器裝預建韌體。",
+  "note": "★3,442｜C｜Apache-2.0",
+  "url": "https://github.com/meta/muse-gadget-sdk"
+ },
+ {
+  "id": "gh-openbot-hub-openbot",
+  "kind": "tool",
+  "line": "aitech",
+  "tags": [
+   "AI 代理"
+  ],
+  "doc_type": "工具",
+  "date": "2026-12-25",
+  "source": "GitHub",
+  "title": "openbot",
+  "original_title": "openbot-hub/openbot",
+  "summary": "本機優先的桌面工作區，把 Codex、Claude Code、Gemini、Grok 等多個 AI 代理放在一起；每個代理有獨立工作階段與工作區，支援訊息佇列、代理間訊息與選用 MCP 伺服器，預設為完整存取權限。",
+  "note": "★19,273｜TypeScript｜NOASSERTION",
+  "url": "https://github.com/openbot-hub/openbot"
+ },
+ {
+  "id": "gh-sudhendra-pretrain-index",
+  "kind": "tool",
+  "line": "aitech",
+  "tags": [
+   "AI 工程實務"
+  ],
+  "doc_type": "工具",
+  "date": "2026-12-24",
+  "source": "GitHub",
+  "title": "pretrain-index",
+  "original_title": "Sudhendra/pretrain-index",
+  "summary": "以 Markdown 為主的預訓練技術知識庫與輕量圖譜，整理數百項技術規格、關聯與來源，提供 REST API 文件與遠端 MCP 伺服器。宣稱收錄千餘筆經驗證的來源。",
+  "note": "★1,799｜TypeScript｜NOASSERTION",
+  "url": "https://github.com/Sudhendra/pretrain-index"
+ },
+ {
+  "id": "gh-anthropics-claude-code-action",
+  "kind": "tool",
+  "line": "aitech",
+  "tags": [
+   "AI 代理",
+   "AI 工程實務"
+  ],
+  "doc_type": "工具",
+  "date": "2026-12-24",
+  "source": "GitHub",
+  "title": "claude-code-action",
+  "original_title": "anthropics/claude-code-action",
+  "summary": "GitHub Action，可在 PR 與 issue 中回應 @claude、審查程式碼並實作修改。支援 Anthropic API、Bedrock、Vertex AI、Foundry 驗證，可輸出結構化 JSON。",
+  "note": "★10,427｜TypeScript｜MIT",
+  "url": "https://github.com/anthropics/claude-code-action"
+ },
+ {
+  "id": "gh-jaxxchen003-muse-use-cases",
+  "kind": "tool",
+  "line": "aitech",
+  "tags": [
+   "AI 工程實務"
+  ],
+  "doc_type": "工具",
+  "date": "2026-12-24",
+  "source": "GitHub",
+  "title": "muse-use-cases",
+  "original_title": "jaxxchen003/muse-use-cases",
+  "summary": "收集 Meta Muse 個人 AI 代理在社群平台上的使用者分享案例，分為省錢、出行、購物、效率、創作、開發與生意等類別，標示原帖核驗狀態。宣稱每日自動更新、收錄千餘案例。",
+  "note": "★254｜Apache-2.0",
+  "url": "https://github.com/jaxxchen003/muse-use-cases"
+ },
+ {
+  "id": "gh-elementalsouls-claude-bughunter",
+  "kind": "tool",
+  "line": "aitech",
+  "tags": [
+   "AI 安全"
+  ],
+  "doc_type": "工具",
+  "date": "2026-12-24",
+  "source": "GitHub",
+  "title": "Claude-BugHunter",
+  "original_title": "elementalsouls/Claude-BugHunter",
+  "summary": "Claude Code 技能組合，宣稱含 88 個技能、17 個斜線指令與 681 筆已公開漏洞報告模式，涵蓋漏洞賞金與紅隊工作。可裝成外掛或複製安裝，附 Burp MCP 整合。",
+  "note": "★40,783｜Python｜MIT",
+  "url": "https://github.com/elementalsouls/Claude-BugHunter"
+ },
+ {
+  "id": "gh-trustgraph-ai-trustgraph",
+  "kind": "tool",
+  "line": "aitech",
+  "tags": [
+   "檢索與知識管理"
+  ],
+  "doc_type": "工具",
+  "date": "2026-12-24",
+  "source": "GitHub",
+  "title": "trustgraph",
+  "original_title": "trustgraph-ai/trustgraph",
+  "summary": "以本體論為核心的開源 AI 基礎架構，宣稱把文件匯入、GraphRAG、代理編排、政策控管與 React 介面整合成一套堆疊，可部署於雲端、內部機房或本機，並搭配任何 LLM。",
+  "note": "★3,635｜Python｜Apache-2.0",
+  "url": "https://github.com/trustgraph-ai/trustgraph"
+ },
+ {
+  "id": "gh-duckmartians-g-labs-studio",
+  "kind": "tool",
+  "line": "aitech",
+  "tags": [
+   "模型與評測"
+  ],
+  "doc_type": "工具",
+  "date": "2026-12-24",
+  "source": "GitHub",
+  "title": "G-Labs-Studio",
+  "original_title": "duckmartians/G-Labs-Studio",
+  "summary": "桌面應用，用自己的帳號批次產生 AI 圖片與影片，支援 Google Flow、GPT Image、Dreamina、Grok 等；有佇列、節點式工作流程、MCP 伺服器與 REST API，需登入並分級付費。",
+  "note": "★39",
+  "url": "https://github.com/duckmartians/G-Labs-Studio"
+ },
+ {
+  "id": "gh-yelle233-moonbeam",
+  "kind": "tool",
+  "line": "aitech",
+  "tags": [
+   "檢索與知識管理"
+  ],
+  "doc_type": "工具",
+  "date": "2026-12-24",
+  "source": "GitHub",
+  "title": "MoonBeam",
+  "original_title": "yelle233/MoonBeam",
+  "summary": "AI 精讀工作區（含 Android），支援 PDF、Markdown、DOCX、EPUB、CBZ 漫畫；可選取文字翻譯、解釋、記筆記與追問，框選公式讓視覺模型辨識，資料存本機 SQLite，可自備金鑰或接本機模型。",
+  "note": "★37｜TypeScript｜MIT",
+  "url": "https://github.com/yelle233/MoonBeam"
+ },
+ {
+  "id": "gh-google-gemini-gemini-api-cli",
+  "kind": "tool",
+  "line": "aitech",
+  "tags": [
+   "AI 基礎設施"
+  ],
+  "doc_type": "工具",
+  "date": "2026-12-23",
+  "source": "GitHub",
+  "title": "gemini-api-cli",
+  "original_title": "google-gemini/gemini-api-cli",
+  "summary": "Go 單一執行檔，無狀態，讓終端機、腳本與程式代理以指令呼叫 Gemini API，涵蓋文字、圖片、影片、音樂、語音、檔案分析與託管代理。檔案寫入磁碟只印路徑，支援 --dry-run；標示為實驗性。",
+  "note": "★5,715｜Go｜Apache-2.0",
+  "url": "https://github.com/google-gemini/gemini-api-cli"
+ },
+ {
+  "id": "gh-microsoft-ontology-playground",
+  "kind": "tool",
+  "line": "aitech",
+  "tags": [
+   "AI 工程實務"
+  ],
+  "doc_type": "工具",
+  "date": "2026-12-23",
+  "source": "GitHub",
+  "title": "Ontology-Playground",
+  "original_title": "microsoft/Ontology-Playground",
+  "summary": "免費開源的純靜態網頁應用，用來學習本體論與 Microsoft Fabric IQ；可瀏覽預建本體目錄、用視覺化編輯器設計本體、匯出 RDF/XML 並分享互動圖，不需後端。",
+  "note": "★3,207｜TypeScript｜MIT",
+  "url": "https://github.com/microsoft/Ontology-Playground"
+ },
+ {
+  "id": "gh-aws-context-ontology-accelerator",
+  "kind": "tool",
+  "line": "aitech",
+  "tags": [
+   "檢索與知識管理"
+  ],
+  "doc_type": "工具",
+  "date": "2026-12-23",
+  "source": "GitHub",
+  "title": "context-ontology-accelerator",
+  "original_title": "aws/context-ontology-accelerator",
+  "summary": "開源語意情境層，結合知識圖譜、形式本體與規則系統，依掃描、建模、服務三階段運作；可用 SPARQL 聯合查詢，並透過 MCP 把情境提供給 AI 代理，以命名空間與角色控管存取。",
+  "note": "★1,535｜Python｜Apache-2.0",
+  "url": "https://github.com/aws/context-ontology-accelerator"
+ },
+ {
+  "id": "gh-nvidia-auto-ontology-eval",
+  "kind": "tool",
+  "line": "aitech",
+  "tags": [
+   "模型與評測"
+  ],
+  "doc_type": "工具",
+  "date": "2026-12-23",
+  "source": "GitHub",
+  "title": "auto-ontology-eval",
+  "original_title": "NVIDIA/auto-ontology-eval",
+  "summary": "文字轉 SQL 的評測工具組，以同一模型比較只給資料庫結構與使用 Auto-Ontology 本體兩種做法，用確定性驗證器執行 SQL 並比對結果，支援 BIRD、BEAVER 等資料集。",
+  "note": "★269｜Python｜Apache-2.0",
+  "url": "https://github.com/NVIDIA/auto-ontology-eval"
+ },
+ {
+  "id": "gh-bohr109-cs329z-learning-notes",
+  "kind": "tool",
+  "line": "aitech",
+  "tags": [
+   "AI 工程實務"
+  ],
+  "doc_type": "工具",
+  "date": "2026-12-23",
+  "source": "GitHub",
+  "title": "cs329z-learning-notes",
+  "original_title": "bohr109/cs329z-learning-notes",
+  "summary": "非官方社群的 Stanford CS 329Z（AI 代理課程）學習維基，宣稱含 17 篇課程導讀與 60 多則實務筆記，說明如何建置、測試與除錯代理，並附學習路線與 AI 輔助學習提示。",
+  "note": "★889｜JavaScript｜CC-BY-4.0",
+  "url": "https://github.com/bohr109/cs329z-learning-notes"
+ },
+ {
+  "id": "gh-knowifylab-understand-anything",
+  "kind": "tool",
+  "line": "aitech",
+  "tags": [
+   "AI 工程實務"
+  ],
+  "doc_type": "工具",
+  "date": "2026-12-23",
+  "source": "GitHub",
+  "title": "Understand-Anything",
+  "original_title": "KnowifyLab/Understand-Anything",
+  "summary": "Claude Code 外掛，以多代理流程分析程式碼庫、知識庫或文件，建立含檔案、函式、類別與相依關係的知識圖譜，並提供可搜尋的互動式儀表板、導覽與差異影響分析，支援多種代理工具。",
+  "note": "★97,583｜TypeScript｜MIT",
+  "url": "https://github.com/KnowifyLab/Understand-Anything"
+ },
+ {
+  "id": "gh-hoper-j-ai-guide-and-demos-zh-cn",
+  "kind": "tool",
+  "line": "aitech",
+  "tags": [
+   "AI 工程實務"
+  ],
+  "doc_type": "工具",
+  "date": "2026-12-22",
+  "source": "GitHub",
+  "title": "AI-Guide-and-Demos-zh_CN",
+  "original_title": "Hoper-J/AI-Guide-and-Demos-zh_CN",
+  "summary": "簡體中文的 AI/LLM 入門教學，從 API 呼叫到本機模型部署與微調，附 Kaggle、Colab 版程式與程式練習區，並收錄生成式 AI 課程作業的中文鏡像。",
+  "note": "★4,899｜Python｜MIT",
+  "url": "https://github.com/Hoper-J/AI-Guide-and-Demos-zh_CN"
+ },
+ {
+  "id": "gh-run-llama-llama-index",
+  "kind": "tool",
+  "line": "aitech",
+  "tags": [
+   "檢索與知識管理"
+  ],
+  "doc_type": "工具",
+  "date": "2026-12-22",
+  "source": "GitHub",
+  "title": "llama_index",
+  "original_title": "run-llama/llama_index",
+  "summary": "開源 Python 框架，用於建構代理與 RAG 應用；分為核心套件與超過 300 個整合套件，可自選 LLM、嵌入與向量資料庫。官方說明目前重心轉向 LlamaParse 文件解析平台。",
+  "note": "★53,377｜Python｜MIT",
+  "url": "https://github.com/run-llama/llama_index"
+ },
+ {
+  "id": "gh-nvidia-autofa",
+  "kind": "tool",
+  "line": "aitech",
+  "tags": [
+   "模型與評測"
+  ],
+  "doc_type": "工具",
+  "date": "2026-12-21",
+  "source": "GitHub",
+  "title": "AutoFA",
+  "original_title": "NVIDIA/AutoFA",
+  "summary": "分析評估紀錄中代理失敗原因的研究預覽工具組，可讀 NeMo Gym、Harbor 等資料夾。結合由下而上的失敗探索（產生偵測程式）與由上而下的分類，另有預檢與成本比較，可由 Claude Code 或 Codex 驅動。",
+  "note": "★1,022｜Python｜NOASSERTION",
+  "url": "https://github.com/NVIDIA/AutoFA"
+ },
+ {
+  "id": "gh-keygraphhq-shannon",
+  "kind": "tool",
+  "line": "aitech",
+  "tags": [
+   "AI 安全"
+  ],
+  "doc_type": "工具",
+  "date": "2026-12-21",
+  "source": "GitHub",
+  "title": "shannon",
+  "original_title": "KeygraphHQ/shannon",
+  "summary": "針對網頁應用與 API 的自主 AI 滲透測試工具，分析原始碼找出攻擊路徑，再以瀏覽器自動化與命令列工具實際執行攻擊，宣稱只有成功利用的漏洞才列入報告；以 npx 啟動，在本機執行。",
+  "note": "★55,203｜TypeScript｜AGPL-3.0",
+  "url": "https://github.com/KeygraphHQ/shannon"
+ },
+ {
+  "id": "gh-brianlee0113-hire-your-mck",
+  "kind": "tool",
+  "line": "aitech",
+  "tags": [
+   "AI 工程實務"
+  ],
+  "doc_type": "工具",
+  "date": "2026-12-20",
+  "source": "GitHub",
+  "title": "hire-your-mck",
+  "original_title": "brianlee0113/hire-your-mck",
+  "summary": "Claude 技能外掛，把研究資料或決策問題整理成顧問風格簡報：每頁有行動標題、可編輯的 PowerPoint 圖表，另附逐頁記錄資料來源的 Excel 活頁簿；聲明與麥肯錫公司無關。",
+  "note": "★2,186｜Python｜MIT",
+  "url": "https://github.com/brianlee0113/hire-your-mck"
+ },
+ {
+  "id": "gh-xbsheng-stanford-cs329z",
+  "kind": "tool",
+  "line": "aitech",
+  "tags": [
+   "AI 工程實務"
+  ],
+  "doc_type": "工具",
+  "date": "2026-12-19",
+  "source": "GitHub",
+  "title": "stanford-cs329z",
+  "original_title": "xbsheng/stanford-cs329z",
+  "summary": "史丹佛 CS329Z 代理工程課程的簡體中文講義站，以 VitePress 建置，整理十講，含詳細講義與五分鐘速讀卡，涵蓋 RAG、工具使用、記憶、多代理與優化。說明載明內容由 AI 輔助整理。",
+  "note": "★29｜JavaScript",
+  "url": "https://github.com/xbsheng/stanford-cs329z"
+ },
+ {
+  "id": "gh-jonnyhlkw-muse-xkit",
+  "kind": "tool",
+  "line": "aitech",
+  "tags": [
+   "AI 代理",
+   "AI 工程實務"
+  ],
+  "doc_type": "工具",
+  "date": "2026-12-18",
+  "source": "GitHub",
+  "title": "muse-xkit",
+  "original_title": "Jonnyhlkw/muse-xkit",
+  "summary": "免 API 金鑰、免登入的 X 唯讀工具組，僅用 Python 標準函式庫；提供讀貼文、評論、時間軸、搜尋、趨勢榜與熱榜等十五條命令，每項能力以多通道備援鏈取得資料，另有 MCP 形態。",
+  "note": "★673｜Python｜MIT",
+  "url": "https://github.com/Jonnyhlkw/muse-xkit"
+ },
+ {
+  "id": "gh-anthropics-rattle",
+  "kind": "tool",
+  "line": "aitech",
+  "tags": [
+   "AI 工程實務"
+  ],
+  "doc_type": "工具",
+  "date": "2026-12-17",
+  "source": "GitHub",
+  "title": "rattle",
+  "original_title": "anthropics/rattle",
+  "summary": "類 Rust 的依賴型別程式語言研究預覽，以 requires/ensures 合約搭配證明助理，目標是驗證到可執行檔位元組。宣稱追求快速編譯與接近 LLVM O3 的二進位；說明載明未維護、未經安全稽核。",
+  "note": "★33,015｜Rust｜Apache-2.0",
+  "url": "https://github.com/anthropics/rattle"
+ },
+ {
   "id": "gh-hindsightai-hindsight",
   "kind": "tool",
   "line": "aitech",
@@ -2064,6 +2547,22 @@
   "summary": "EdgeTal是在Android裝置上完整實作的代理式RAG系統，以量化Gemma-2B在地端做語意檢索與候選人履歷分析，履歷不需上傳雲端。評估顯示裝置端管線在實用性上可行，兼顧GDPR與CCPA下的個資保護。雖以招募為場景，但裝置端RAG的架構具一般性。",
   "note": "Madusanka Premaratne Rathnayake Mudiyanselage、Hasanthi Lakmali Thellapura Arachchilage、Dimuthma Umashani Kandamulla Arachchilage 等",
   "url": "https://arxiv.org/abs/2612.08013"
+ },
+ {
+  "id": "gh-paulklayvc-skills",
+  "kind": "tool",
+  "line": "aitech",
+  "tags": [
+   "AI 工程實務"
+  ],
+  "doc_type": "工具",
+  "date": "2026-12-08",
+  "source": "GitHub",
+  "title": "skills",
+  "original_title": "paulklayvc/skills",
+  "summary": "一組 Agent 技能，涵蓋募資引薦、創投條款審閱、決策者接觸、低成本成長、求職與研究方法等工作流程，可搭配 Claude Code、Codex 等支援技能的代理使用；條款審閱聲明不構成法律建議。",
+  "note": "★109｜Python｜MIT",
+  "url": "https://github.com/paulklayvc/skills"
  },
  {
   "id": "gh-nousresearch-atropos",
@@ -5503,6 +6002,22 @@
   "url": "https://arxiv.org/abs/2611.33174"
  },
  {
+  "id": "gh-datawhalechina-easy-vecdb",
+  "kind": "tool",
+  "line": "aitech",
+  "tags": [
+   "AI 工程實務"
+  ],
+  "doc_type": "工具",
+  "date": "2026-11-26",
+  "source": "GitHub",
+  "title": "easy-vecdb",
+  "original_title": "datawhalechina/easy-vecdb",
+  "summary": "向量資料庫從原理到實作的開源教學，涵蓋嵌入與搜尋演算法、ANN 索引，以及 Annoy、Faiss、Milvus 教學，並含 RAG、推薦召回與代理等專案案例，可線上閱讀。",
+  "note": "★442｜Jupyter Notebook｜Apache-2.0",
+  "url": "https://github.com/datawhalechina/easy-vecdb"
+ },
+ {
   "id": "arxiv-2611-33098",
   "kind": "paper",
   "line": "aitech",
@@ -6726,6 +7241,22 @@
   "summary": "以提示讓 agent 整理資料雖快，卻損害可重現性與可驗證性。Scrub Data 以資料溯源圖追蹤並版本化所有資料集更新，要求每次更新都是自包含的可執行步驟，任何版本的資料集都能從原始資料重建。",
   "note": "Justin Kay、Shir Bar、Sara Beery",
   "url": "https://arxiv.org/abs/2611.28003"
+ },
+ {
+  "id": "gh-datawhalechina-deepagents-in-action",
+  "kind": "tool",
+  "line": "aitech",
+  "tags": [
+   "AI 工程實務"
+  ],
+  "doc_type": "工具",
+  "date": "2026-11-24",
+  "source": "GitHub",
+  "title": "deepagents-in-action",
+  "original_title": "datawhalechina/deepagents-in-action",
+  "summary": "以 LangChain 與 LangGraph 為基礎的 Deep Agents 中文開源課程，宣稱含 17 章圖文與實驗模板，涵蓋任務規劃、虛擬檔案系統、子代理協作、技能、長期記憶與人機協作等主題。",
+  "note": "★3,121｜Jupyter Notebook",
+  "url": "https://github.com/datawhalechina/deepagents-in-action"
  },
  {
   "id": "arxiv-2611-27860",
@@ -15081,6 +15612,22 @@
   "url": "https://arxiv.org/abs/2611.08516"
  },
  {
+  "id": "gh-nearai-ironclaw",
+  "kind": "tool",
+  "line": "aitech",
+  "tags": [
+   "AI 代理"
+  ],
+  "doc_type": "工具",
+  "date": "2026-11-09",
+  "source": "GitHub",
+  "title": "ironclaw",
+  "original_title": "nearai/ironclaw",
+  "summary": "以 Rust 撰寫的個人 AI 助理代理作業系統，強調隱私與安全：WASM 沙盒執行不受信任工具、憑證不暴露、提示注入防禦與端點允許清單。支援 Telegram、Slack、網頁介面、排程、MCP 與混合搜尋記憶。",
+  "note": "★12,727｜Rust｜Apache-2.0",
+  "url": "https://github.com/nearai/ironclaw"
+ },
+ {
   "id": "gh-panniantong-agent-reach",
   "kind": "tool",
   "line": "aitech",
@@ -16560,6 +17107,22 @@
   "url": "https://github.com/humanlayer/skills"
  },
  {
+  "id": "gh-limenlp-grepmem",
+  "kind": "tool",
+  "line": "aitech",
+  "tags": [
+   "檢索與知識管理"
+  ],
+  "doc_type": "工具",
+  "date": "2026-11-01",
+  "source": "GitHub",
+  "title": "GrepMem",
+  "original_title": "limenlp/GrepMem",
+  "summary": "長期任務 LLM 代理的記憶方法：壓縮工作上下文，同時以只增不減的日誌保留原始訊息，再用 grep_history 取回細節，不需嵌入模型或向量資料庫。作者報告平均優於對照策略。",
+  "note": "★13｜Python｜MIT",
+  "url": "https://github.com/limenlp/GrepMem"
+ },
+ {
   "id": "gh-521xueweihan-hellogithub",
   "kind": "tool",
   "line": "aitech",
@@ -18007,6 +18570,22 @@
   "summary": "本文針對 AI Agent 連接外部系統的兩種主流正規範式——直接執行 Shell 命令的 CLI 與結構化 JSON-RPC 的 MCP——進行跨 14 個評估維度的深度對比。分析指出 CLI 在單用戶本機工作流中具備卓越效率，而 MCP 則在細粒度存取控制、憑證隔離、結構化審計與多租戶治理上具備不可替代的安全性。文章進一步提出漸進式揭露技術，能消除 MCP 上下文 Token 膨脹問題，並推薦在生產環境落地混合架構。",
   "note": "Arun Malik、Nitish Talasu、Bradley Klemick 等",
   "url": "https://arxiv.org/abs/2610.30157"
+ },
+ {
+  "id": "gh-pymc-labs-semantic-similarity-rating",
+  "kind": "tool",
+  "line": "aitech",
+  "tags": [
+   "AI 工程實務"
+  ],
+  "doc_type": "工具",
+  "date": "2026-10-23",
+  "source": "GitHub",
+  "title": "semantic-similarity-rating",
+  "original_title": "pymc-labs/semantic-similarity-rating",
+  "summary": "Python 套件，將 LLM 文字回應與各李克特量表參考語句比較餘弦相似度，轉成機率分布而非單一評分，提供 ResponseRater 類別，可調溫度縮放與平滑參數，用於模擬消費者問卷。",
+  "note": "★282｜Python｜Apache-2.0",
+  "url": "https://github.com/pymc-labs/semantic-similarity-rating"
  },
  {
   "id": "gh-datawhalechina-easy-vibe",
@@ -25722,6 +26301,23 @@
   "url": "https://github.com/appcypher/awesome-mcp-servers"
  },
  {
+  "id": "gh-geeeekexplorer-nano-vllm",
+  "kind": "tool",
+  "line": "aitech",
+  "tags": [
+   "開源模型",
+   "AI 基礎設施"
+  ],
+  "doc_type": "工具",
+  "date": "2026-04-26",
+  "source": "GitHub",
+  "title": "nano-vllm",
+  "original_title": "GeeeekExplorer/nano-vllm",
+  "summary": "以約 1,200 行 Python 從零實作的輕量 vLLM，含前綴快取、張量平行、Torch 編譯與 CUDA graph，介面仿照 vLLM。宣稱離線推論速度相當，說明檔的單機測試中吞吐量略高。",
+  "note": "★16,950｜Python｜MIT",
+  "url": "https://github.com/GeeeekExplorer/nano-vllm"
+ },
+ {
   "id": "gh-handsonllm-hands-on-large-language-models",
   "kind": "tool",
   "line": "aitech",
@@ -26866,6 +27462,22 @@
   "url": "https://github.com/dzyim/ilya-sutskever-recommended-reading"
  },
  {
+  "id": "gh-datawhalechina-hands-on-data-analysis",
+  "kind": "tool",
+  "line": "aitech",
+  "tags": [
+   "AI 工程實務"
+  ],
+  "doc_type": "工具",
+  "date": "2024-05-29",
+  "source": "GitHub",
+  "title": "hands-on-data-analysis",
+  "original_title": "datawhalechina/hands-on-data-analysis",
+  "summary": "簡體中文的資料分析實作課程，以專案為主線，用 Jupyter 筆記本分三單元：資料載入與探索、清洗與重構、建模與評估，使用 pandas 與 sklearn，並附練習與參考答案。",
+  "note": "★1,581｜Jupyter Notebook",
+  "url": "https://github.com/datawhalechina/hands-on-data-analysis"
+ },
+ {
   "id": "gh-yongzhuo-llm-sft",
   "kind": "tool",
   "line": "aitech",
@@ -26880,6 +27492,22 @@
   "summary": "中文大模型微調工具集，支援 ChatGLM、LLaMA、Bloom、Baichuan 等 2023 年世代的模型，整合 LoRA、QLoRA、DeepSpeed 與訓練介面，作者並分享了實務踩坑心得，例如 LoRA 微調 ChatGLM 在垂直領域資料上超過特定訓練量反而會讓效能下降。",
   "note": "★218｜Python｜Apache-2.0",
   "url": "https://github.com/yongzhuo/LLM-SFT"
+ },
+ {
+  "id": "gh-amusi-deep-learning-interview-book",
+  "kind": "tool",
+  "line": "aitech",
+  "tags": [
+   "AI 工程實務"
+  ],
+  "doc_type": "工具",
+  "date": "2024-04-24",
+  "source": "GitHub",
+  "title": "Deep-Learning-Interview-Book",
+  "original_title": "amusi/Deep-Learning-Interview-Book",
+  "summary": "簡體中文的深度學習面試資料整理，分類涵蓋數學、機器學習、深度學習、電腦視覺、自然語言處理、SLAM、推薦演算法、資料結構與程式語言，並含求職與面試經驗。說明檔另附付費社群資訊。",
+  "note": "★8,976",
+  "url": "https://github.com/amusi/Deep-Learning-Interview-Book"
  },
  {
   "id": "gh-sailorhero-awesome-math-zh",
