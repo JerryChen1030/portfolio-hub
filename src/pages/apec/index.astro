@@ -3,9 +3,12 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import '../../styles/apec.css';
 import cosponsor from '../../data/apec-cosponsor.json';
 import events from '../../data/feed-events.json';
-import { checkEvents } from '../../lib/apec';
+import mou from '../../data/apec-mou.json';
+import { checkEvents, checkPacts } from '../../lib/apec';
 
-checkEvents(events, cosponsor.e.map((x) => String(x[1])));
+const economies = cosponsor.e.map((x) => String(x[1]));
+checkEvents(events, economies);
+checkPacts(mou, [...economies, ...Object.keys(events.names)]);
 ---
 <BaseLayout title="APEC HRDWG 會前總覽" description="APEC 人力資源發展工作小組 21 個經濟體的提案、聯署、會談、協議與法規異動，全部整理自公開資料並附原始連結。" hasSample={false}>
   <div class="page wide">
@@ -30,6 +33,15 @@ checkEvents(events, cosponsor.e.map((x) => String(x[1])));
  <div class="net"><div id="ring"></div><div class="lists" id="lists"></div></div>
 </section>
 <section id="evsec"></section>
+<section id="mou">
+ <div class="head"><div><h2>誰和誰簽了勞務備忘錄</h2><p class="sub">政府之間的勞工派遣、技能訓練、移工保護與社會保險協議，含歷次續約與已失效的。<span id="mou-n"></span>。</p></div></div>
+ <div class="mou2">
+  <div><p class="sub">直欄是接收方，橫列是派遣方，數字是份數。點數字只看那一組。只有一份的接收方列在清單裡。</p>
+   <div class="scroll" tabindex="0" role="region" aria-label="派遣方與接收方對照表"><table class="mx" id="mou-mx"></table></div><div id="mou-more"></div></div>
+  <div><div class="seg" id="mou-seg" role="group" aria-label="篩選備忘錄"></div><h3 id="mou-c" aria-live="polite"></h3><div id="mou-list"></div></div>
+ </div>
+ <details><summary>還沒查到的</summary><ul id="mou-gap"></ul><p class="sub">「現行」指頁面寫明仍在效期內，或主管機關的清單現在還列著。頁面沒寫的一律標「現況未載明」。</p></details>
+</section>
 <section>
  <div class="head"><div><h2>誰提案、誰聯署</h2><p class="sub">橫列是提案方，直欄是聯署方，格子裡是案數，顏色越深越多。<span id="none"></span></p></div></div>
  <div class="scroll" tabindex="0" role="region" aria-label="提案方與聯署方對照表"><table class="mx" id="mx"></table></div>
