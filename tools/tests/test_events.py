@@ -358,5 +358,36 @@ class Gate(unittest.TestCase):
         self.assertEqual(p.returncode, 0, p.stderr); r = json.loads(p.stdout.decode("ascii").strip().splitlines()[-1]); self.assertEqual((r["added"], len(r["refused"])), (1, 2))
 
 
+class ThirdReviewText(unittest.TestCase):
+    """The gate's own copy of the shared rules (third review, minors 3 and 8): heads of state and government, more China-Taiwan wording, more words that are not names."""
+    LEADERS = ("川普總統簽署行政命令", "習近平主席簽署", "普丁總統宣布", "石破茂首相宣布", "李在明總統與越南方面會談", "小馬可仕總統簽署法案", "馬可仕簽署法案", "普拉伯沃總統簽署", "安華總理會見", "黃循財總理宣布", "阿努廷總理出席",
+               "蘇林總書記訪問", "范明政總理簽署", "艾班尼斯總理表示", "拉克森總理表示", "卡尼總理簽署", "薛恩鮑姆總統宣布", "川普與習近平會面")
+    PLAIN = ("紐西蘭職場關係與安全部長提出修法", "南方事務部長", "全球部長會議", "安全部長", "許可部長核准", "白宮主席", "任命部長", "部長赴河內簽署", "部長前往首爾簽署", "部長正式簽署備忘錄", "部長透過視訊簽署", "部長首次會談，",
+             "部長再度會談，", "部長兩度會談，", "部長重點說明移工政策", "部長親自主持", "部長獲授權簽署", "部長最終簽署", "李強調兩國合作，", "越南與日本簽署勞務合作備忘錄")
+
+    def test_heads_of_state_and_government_are_refused_in_the_text(self):
+        for s in self.LEADERS:
+            with self.subTest(s):
+                self.assertTrue(C.TITLED.search(s), s)
+                self.assertIn("person", C.item_problem({**NEW, "s": "兩國勞動部長簽署派遣勞工合作備忘錄，" + s + "。"}, {}, TODAY))
+
+    def test_words_that_are_not_names_pass(self):
+        for s in self.PLAIN:
+            with self.subTest(s):
+                self.assertIsNone(C.TITLED.search(s), s)
+
+    def test_more_china_taiwan_wording(self):
+        for w in ("中國大陸台灣", "中國大陸的台灣", "中國所屬台灣", "中國所屬臺灣", "台灣, 中國", "台灣，中國", "臺灣，中國大陸", "中國" + chr(0xad) + "大陸台灣"):
+            with self.subTest(w):
+                self.assertTrue(C.item_problem({**NEW, "s": "兩國勞動部長簽署派遣勞工合作備忘錄，涉及" + w + "勞工。"}, {}, TODAY), w)
+        for w in ("中國大陸與台灣", "中國大陸、台灣", "台灣，中國、日本", "臺灣，中國與日本", "台灣，中國大陸與日本", "台灣，中國和韓國", "中國北部", "中國大陸及臺灣同胞"):
+            with self.subTest(w):
+                self.assertEqual(C.item_problem({**NEW, "s": "兩國勞動部長簽署派遣勞工合作備忘錄，涉及" + w + "勞工。"}, {}, TODAY), "", w)
+
+    def test_the_158_published_items_have_no_leader_name(self):
+        for v in json.loads((I.ROOT / C.FILE).read_text(encoding="utf-8"))["events"]:
+            self.assertIsNone(C.LEADER_RX.search(v["t"] + v["s"]), v["t"])
+
+
 if __name__ == "__main__":
     unittest.main()
