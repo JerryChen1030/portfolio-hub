@@ -2,7 +2,7 @@
 # Merge gate for one automated feed branch (W-0430). Runs from a checkout of main, inside the
 # feed-auto workflow; the gate's own code always comes from main, never from the branch.
 #
-# Usage: tools/feed_gate.sh <vm|muse> <branch>
+# Usage: tools/feed_gate.sh <vm|muse|events> <branch>
 #
 # Stops quietly when a PR from the branch was closed without merging (the owner said no), or was
 # merged and the branch has no newer commit.
@@ -14,7 +14,7 @@
 #      main may have moved in other files)
 #   4. no PR from this branch was merged before (one merge per source per day)
 #   5. no open PR from a non-auto branch changes the same file
-#   6. tools/check_feed.py passes (run from main against the branch's file)
+#   6. tools/check_feed.py passes (events: tools/check_events.py; both run from main against the branch's file)
 #   7. npm run build passes with main plus the branch's file
 #   8. the branch head commit has an "unclassified=N" line (muse; written by the workflow). Those N items
 #      were left out of the file and are listed in one issue; they do not stop the rest. The line is a format check,
@@ -22,9 +22,10 @@
 # Otherwise the PR stays open with the label needs-owner and one comment per head commit with the reasons.
 set -euo pipefail
 
-SRC="${1:?source vm|muse}"
+SRC="${1:?source vm|muse|events}"
 BRANCH="${2:?branch}"
-case "$SRC" in vm|muse) ;; *) echo "feed_gate: unknown source $SRC" >&2; exit 2 ;; esac
+CHECK=tools/check_feed.py
+case "$SRC" in vm|muse) ;; events) CHECK=tools/check_events.py ;; *) echo "feed_gate: unknown source $SRC" >&2; exit 2 ;; esac
 FILE="src/data/feed-$SRC.json"
 TODAY="$(TZ=Asia/Taipei date +%Y%m%d)"
 reasons=()
@@ -68,8 +69,8 @@ fi
 
 if [ "$changed" = "$FILE" ]; then
   git show "origin/$BRANCH:$FILE" > "$FILE"
-  if ! python3 tools/check_feed.py "$FILE" --base-ref origin/main; then
-    reasons+=("check_feed failed (check names and ids are in the workflow log)")
+  if ! python3 "$CHECK" "$FILE" --base-ref origin/main; then
+    reasons+=("$(basename "$CHECK" .py) failed (check names and ids are in the workflow log)")
   fi
   if ! npm run build > "$RUNNER_TEMP/build_$SRC.txt" 2>&1; then
     tail -40 "$RUNNER_TEMP/build_$SRC.txt"
@@ -89,7 +90,7 @@ fi
 pr="$(gh pr list --state open --head "$BRANCH" --json number --jq '.[0].number // empty')"
 if [ -z "$pr" ]; then
   if ! gh pr create --base main --head "$BRANCH" --title "feed($SRC): $TODAY" \
-      --body "Automated $FILE update (W-0430). Merged by the feed-auto workflow only when every gate in tools/feed_gate.sh passes."; then
+      --body "Automated $FILE update (W-0430, W-0460). Merged by the feed-auto workflow only when every gate in tools/feed_gate.sh passes."; then
     echo "::error::gh pr create failed; check Settings > Actions > General > 'Allow GitHub Actions to create and approve pull requests'"
     exit 1
   fi

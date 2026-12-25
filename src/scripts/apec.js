@@ -43,7 +43,7 @@ document.querySelectorAll("[data-y]").forEach(b=>b.onclick=()=>period(+b.dataset
 const EV=D.ev.events,evOf=i=>EV.filter(v=>v.a.includes(D.e[i][1])&&+v.d.slice(0,4)>=P0),zn=n=>{const k=D.e.findIndex(e=>e[1]===n);return k<0?(D.ev.names[n]||mouNames[n]||n):nm(k)};
 const drawMou=mou({$,el,add,go,zn,sel:()=>D.e[sel][1],tw:D.e[D.tw][1]});
 function events(){const i=sel,en=D.e[i][1],L=evOf(i),B=$("evsec"),hd=add(el("div","head"),el("div")),gap=D.ev.gaps[en];
- add(hd.firstChild,el("h2","",`${nm(i)}的會談、協議與政策`),el("p","sub",`勞動與技能領域共 ${L.length} 筆，2016 年起，部長級以上會談與重大修法為主；越南 2025 年 7 月起另收副部長級。`),...(gap?[el("p","sub","缺口："+gap)]:[]));
+ add(hd.firstChild,el("h2","",`${nm(i)}的會談、協議與政策`),el("p","sub",`勞動與技能領域共 ${L.length} 筆，2016 年起，部長級以上會談與重大修法為主；2025 年 7 月起的越南與自動整理的事件另收副部長級。`),...(gap?[el("p","sub","缺口："+gap)]:[]));
  if(!L.length){B.replaceChildren(hd,el("p","","這段期間沒有收錄。"));return}
  const y0=Math.max(2016,P0),t0=y0*12,t1=2026*12+11,ps=d=>{const[y,m,q]=d.split("-").map(Number);return((y*12+m-1-t0)+((q||15)-1)/31)/(t1-t0+1)*100},N=["會談","協議","法規與政策"],tl=el("div");
  N.forEach((n,k)=>{const tr=el("div","trk"),q=L.filter(v=>v.k===k),put=[];q.forEach(v=>{const x=ps(v.d),h=put.filter(p=>Math.abs(p-x)<1.7).length;put.push(x);const a=el("a",v.st==="草案審議"?"open":"");go(a,v.u);a.style.left=x+"%";a.style.bottom=4+Math.min(h,3)*13+"px";a.title=`${v.d} ${v.t}`;a.setAttribute("aria-label",a.title);tr.append(a)});tl.append(add(el("div","lane"),el("span","",`${n} ${q.length}`),tr))});

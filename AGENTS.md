@@ -62,6 +62,9 @@ tools/
 ├── import_weekly_report.py # 匯入：週報 xlsx 的公開事實 → feed-weekly.json
 ├── import_apec_pubs.py     # 匯入：APEC HRDWG 公開出版品 → feed-apec.json
 ├── import_research.py      # 匯入：GitHub 星號專案與 arXiv 追蹤 → feed-research.json
+├── import_events.py        # 匯入：主機每天找到的事件 → feed-events.json（只加不改；W-0460-03）
+├── check_events.py         # 自動更新 feed-events.json 的檢查：只准新增、欄位與日期、連結、簡體字、個資樣式、擁有者撤下過的不准回來
+├── events_skip.json        # 擁有者不要的事件網址（手動維護，[{"u": 網址, "reason": 文字}]）；import_events.py 與 check_events.py 都讀
 ├── auto_muse_feed.py       # feed-auto 排程用：以原文網址對應，重建 feed-muse.json
 ├── check_feed.py           # 自動 feed PR 的內容檢查（例外清單 feed_exceptions.json）
 ├── feed_gate.sh            # 自動 feed 分支的合併閘門（FEED_AUTOMERGE=on 才自動合併，否則等站主）
@@ -70,7 +73,7 @@ tools/
 .github/workflows/
 ├── content-check.yml       # PR 檢查：路徑守門、tools/tests、npm run build
 ├── article-auto.yml        # 文章 PR：只改四類文章檔、content-check 通過、沒有金鑰與個資樣式就自動合併（tools/article_gate.sh）
-└── feed-auto.yml           # 每天兩次排程：拉 Muse 匯出推 auto/muse-<日期>，並對 auto/vm-<日期> 跑閘門
+└── feed-auto.yml           # 每天兩次排程：拉 Muse 匯出推 auto/muse-<日期>，並對 auto/vm-<日期>、auto/events-<日期> 跑閘門
 content/inbox/drafts/       # 尚未上線的草稿（見 content/inbox/README.md）
 ```
 

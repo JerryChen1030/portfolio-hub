@@ -12,7 +12,8 @@ if (!branch || !base || !head) {
 
 const AGENT_PREFIXES = ['claude/duet-', 'claude/muse-'];
 // W-0430: automated feed branches may change only their own feed file.
-const AUTO_FEEDS = { 'auto/vm-': /^src\/data\/feed-vm\.json$/, 'auto/muse-': /^src\/data\/feed-muse\.json$/ };
+const AUTO_FEEDS = { 'auto/vm-': /^src\/data\/feed-vm\.json$/, 'auto/muse-': /^src\/data\/feed-muse\.json$/,
+  'auto/events-': /^src\/data\/feed-events\.json$/ };   // W-0460-03: the /apec/ page
 const autoPrefix = Object.keys(AUTO_FEEDS).find((p) => branch.startsWith(p));
 if (!autoPrefix && !AGENT_PREFIXES.some((p) => branch.startsWith(p))) {
   console.log(`not an agent content branch (${branch}); path guard skipped`);
