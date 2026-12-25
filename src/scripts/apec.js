@@ -2,6 +2,7 @@
 import cosponsor from '../data/apec-cosponsor.json';
 import events_ from '../data/feed-events.json';
 import { mou, mouNames } from './apec-mou.js';
+import { graph } from './apec-graph.js';
 const D={...cosponsor,ev:events_},YN=Math.max(2026,...events_.events.map(v=>+v.d.slice(0,4)),+new Date().toLocaleDateString("en-CA",{timeZone:"Asia/Taipei"}).slice(0,4)),YC=Math.max(2026,...cosponsor.c.map(c=>c.y));
 const go=(a,u)=>{if(u.startsWith('https://'))a.href=u};
 const $=i=>document.getElementById(i),el=(t,c,x)=>{const n=document.createElement(t);if(c)n.className=c;if(x!=null)n.textContent=x;return n},add=(p,...k)=>(p.append(...k),p);
@@ -43,6 +44,7 @@ document.querySelectorAll("[data-y]").forEach(b=>b.onclick=()=>period(+b.dataset
 const EV=D.ev.events,evOf=i=>EV.filter(v=>v.a.includes(D.e[i][1])&&+v.d.slice(0,4)>=P0),zn=n=>{const k=D.e.findIndex(e=>e[1]===n);return k<0?(D.ev.names[n]||mouNames[n]||n):nm(k)};
 const drawMou=mou({$,el,add,go,zn,sel:()=>D.e[sel][1],tw:D.e[D.tw][1]});
 const TP=D.ev.themes;
+graph({$,el,add,go,zn,ev:EV,eco:D.e.map(e=>e[1]),themes:D.ev.themes});
 function events(){const i=sel,en=D.e[i][1],L0=wide?EV.filter(v=>+v.d.slice(0,4)>=P0):evOf(i),has=(v,t)=>(v.tp||[]).includes(t),L=thm?L0.filter(v=>has(v,thm)):L0,B=$("evsec"),hd=add(el("div","head"),el("div")),gap=wide?"":D.ev.gaps[en];
  const btn=(x,on,f,c)=>{const b=el("button",c||"",x);b.type="button";b.setAttribute("aria-pressed",on);b.onclick=f;return b},seg=el("div","seg"),chips=el("div","chips");
  seg.setAttribute("role","group");seg.setAttribute("aria-label","範圍");chips.setAttribute("role","group");chips.setAttribute("aria-label","主題");
