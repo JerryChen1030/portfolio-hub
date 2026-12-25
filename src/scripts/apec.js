@@ -2,7 +2,7 @@
 import cosponsor from '../data/apec-cosponsor.json';
 import events_ from '../data/feed-events.json';
 import { mou, mouNames } from './apec-mou.js';
-const D={...cosponsor,ev:events_};
+const D={...cosponsor,ev:events_},YN=Math.max(2026,...events_.events.map(v=>+v.d.slice(0,4)),+new Date().toLocaleDateString("en-CA",{timeZone:"Asia/Taipei"}).slice(0,4)),YC=Math.max(2026,...cosponsor.c.map(c=>c.y));
 const go=(a,u)=>{if(u.startsWith('https://'))a.href=u};
 const $=i=>document.getElementById(i),el=(t,c,x)=>{const n=document.createElement(t);if(c)n.className=c;if(x!=null)n.textContent=x;return n},add=(p,...k)=>(p.append(...k),p);
 const ST=["概念文件未核定","概念文件已核定","執行中","已完成","已撤案"],ALL=D.c;let P0=2022,Y=[];const PL={2022:"近五年",2017:"近十年",2006:"2006 年起"};
@@ -38,16 +38,16 @@ function panel(){const i=sel,c=co(i),p=pr(i),L=el("div","left"),hd=el("div"),sel
  const ax=el("div","axis");X.forEach(x=>ax.append(el("span","n",x)));add($("hist"),add(el("div"),ax,el("p","sub","橫軸是每案的聯署經濟體數，直條是案數")))}
 ours5.forEach(c=>{const t=el("div");t.append(link(c,c.z));const w=el("p","sub","聯署："+c.c.map(k=>D.e[k][0]).join("、"));t.append(w);const s=el("span","st"+(c.s===0?" no":""),`${ST[c.s]}${c.self?"・自籌":""}`);$("our").append(add(el("li"),el("span","n",c.y),t,s))});
 const nm=i=>D.e[i][0];
-function period(y){P0=y;D.c=ALL.filter(c=>c.y>=y);Y=[];for(let k=y;k<=2026;k++)Y.push(k);ours=D.c.filter(c=>c.p.includes(D.tw));max=Math.max(...D.e.map((_,i)=>co(i).length));M=D.e.map((_,p)=>D.e.map((_,q)=>D.c.filter(c=>c.p.includes(p)&&c.c.includes(q)).length));NP=D.e.map((_,i)=>pr(i).length);document.querySelectorAll("[data-y]").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.y===y));grid();pick(sel)}
+function period(y){P0=y;D.c=ALL.filter(c=>c.y>=y);Y=[];for(let k=y;k<=YC;k++)Y.push(k);ours=D.c.filter(c=>c.p.includes(D.tw));max=Math.max(...D.e.map((_,i)=>co(i).length));M=D.e.map((_,p)=>D.e.map((_,q)=>D.c.filter(c=>c.p.includes(p)&&c.c.includes(q)).length));NP=D.e.map((_,i)=>pr(i).length);document.querySelectorAll("[data-y]").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.y===y));grid();pick(sel)}
 document.querySelectorAll("[data-y]").forEach(b=>b.onclick=()=>period(+b.dataset.y));
 const EV=D.ev.events,evOf=i=>EV.filter(v=>v.a.includes(D.e[i][1])&&+v.d.slice(0,4)>=P0),zn=n=>{const k=D.e.findIndex(e=>e[1]===n);return k<0?(D.ev.names[n]||mouNames[n]||n):nm(k)};
 const drawMou=mou({$,el,add,go,zn,sel:()=>D.e[sel][1],tw:D.e[D.tw][1]});
 function events(){const i=sel,en=D.e[i][1],L=evOf(i),B=$("evsec"),hd=add(el("div","head"),el("div")),gap=D.ev.gaps[en];
- add(hd.firstChild,el("h2","",`${nm(i)}的會談、協議與政策`),el("p","sub",`勞動與技能領域共 ${L.length} 筆，2016 年起，部長級以上會談與重大修法為主；越南 2025 年 7 月起另收副部長級。`),...(gap?[el("p","sub","缺口："+gap)]:[]));
+ add(hd.firstChild,el("h2","",`${nm(i)}的會談、協議與政策`),el("p","sub",`勞動與技能領域共 ${L.length} 筆，2016 年起，部長級以上會談與重大修法為主；2025 年 7 月起的越南與自動整理的事件另收副部長級。`),...(gap?[el("p","sub","缺口："+gap)]:[]));
  if(!L.length){B.replaceChildren(hd,el("p","","這段期間沒有收錄。"));return}
- const y0=Math.max(2016,P0),t0=y0*12,t1=2026*12+11,ps=d=>{const[y,m,q]=d.split("-").map(Number);return((y*12+m-1-t0)+((q||15)-1)/31)/(t1-t0+1)*100},N=["會談","協議","法規與政策"],tl=el("div");
+ const y0=Math.max(2016,P0),t0=y0*12,t1=YN*12+11,ps=d=>{const[y,m,q]=d.split("-").map(Number);return((y*12+m-1-t0)+((q||15)-1)/31)/(t1-t0+1)*100},N=["會談","協議","法規與政策"],tl=el("div");
  N.forEach((n,k)=>{const tr=el("div","trk"),q=L.filter(v=>v.k===k),put=[];q.forEach(v=>{const x=ps(v.d),h=put.filter(p=>Math.abs(p-x)<1.7).length;put.push(x);const a=el("a",v.st==="草案審議"?"open":"");go(a,v.u);a.style.left=x+"%";a.style.bottom=4+Math.min(h,3)*13+"px";a.title=`${v.d} ${v.t}`;a.setAttribute("aria-label",a.title);tr.append(a)});tl.append(add(el("div","lane"),el("span","",`${n} ${q.length}`),tr))});
- const tk=el("div","tick");for(let y=y0;y<=2026;y+=y0<2020?2:1){const s=el("span","n",y);s.style.left=ps(y+"-01-01")+"%";tk.append(s)}tl.append(add(el("div","lane"),el("span"),tk),el("p","sub","實心：已舉行、簽署、通過或生效。空心：草案。點圓點看原始網頁。"));
+ const tk=el("div","tick");for(let y=y0;y<=YN;y+=y0<2020?2:1){const s=el("span","n",y);s.style.left=ps(y+"-01-01")+"%";tk.append(s)}tl.append(add(el("div","lane"),el("span"),tk),el("p","sub","實心：已舉行、簽署、通過或生效。空心：草案。點圓點看原始網頁。"));
  const g=el("div","evs");N.forEach((n,k)=>{const q=L.filter(v=>v.k===k),b=el("div"),u=el("ul","cases");q.forEach((v,x)=>{const w=el("p"),a=el("a","",v.t);go(a,v.u);w.append(a);const o=v.a.filter(z=>z!==en).map(zn).join("、"),li=add(el("li"),el("p","sub n",v.d.replaceAll("-","/")),w,el("p","",v.s),el("p","sub",[o,v.lv,v.st,"來源："+v.src,v.auto?"自動整理":""].filter(Boolean).join("・")));li.hidden=x>=LIM;u.append(li)});add(b,el("h3","",n),q.length?u:el("p","sub","沒有收錄"));
   if(q.length>LIM){const m=el("button","more-btn",`再看 ${q.length-LIM} 筆`);m.type="button";m.onclick=()=>{u.querySelectorAll("li").forEach(l=>l.hidden=false);m.remove()};b.append(m)}g.append(b)});
  B.replaceChildren(hd,tl,g)}

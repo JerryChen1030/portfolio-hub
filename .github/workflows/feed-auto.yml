@@ -1,10 +1,11 @@
 name: feed-auto
 
-# W-0430: automated updates of the two public feed files.
+# W-0430: automated updates of the public feed files.
 # - muse: pull today's Muse hub export (private repo, read-only token), rebuild feed-muse.json,
 #   push auto/muse-<YYYYMMDD>.
 # - vm: the VM pushes auto/vm-<YYYYMMDD> with its deploy key; this workflow only gates it.
-# Both branches then go through tools/feed_gate.sh. Scheduled runs always use main's copy of this
+# - events: the owner's PC pushes auto/events-<YYYYMMDD> with what the VM found for the /apec/ page (W-0460-03); gated here.
+# All of them then go through tools/feed_gate.sh. Scheduled runs always use main's copy of this
 # file and of the gate, so a pushed branch cannot change the rules it is checked by.
 # Automatic merging needs the repo variable FEED_AUTOMERGE=on; until then every PR waits for the owner.
 
@@ -113,6 +114,17 @@ jobs:
           B="auto/vm-$(TZ=Asia/Taipei date +%Y%m%d)"
           if git ls-remote --exit-code --heads origin "$B" >/dev/null; then
             bash tools/feed_gate.sh vm "$B"
+          else
+            echo "no $B today"
+          fi
+
+      - name: Events - gate auto/events-<date> if it was pushed
+        if: always()
+        run: |
+          set -euo pipefail
+          B="auto/events-$(TZ=Asia/Taipei date +%Y%m%d)"
+          if git ls-remote --exit-code --heads origin "$B" >/dev/null; then
+            bash tools/feed_gate.sh events "$B"
           else
             echo "no $B today"
           fi
