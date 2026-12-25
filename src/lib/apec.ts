@@ -18,3 +18,27 @@ export function checkEvents(feed: Feed, economies: string[]): void {
     seen.add(key);
   }
 }
+
+// 建置時檢查 apec-mou.json（勞務備忘錄，人工核對後更新）：名稱、日期、連結、重複。
+interface Pacts { checked: string; names: Record<string, string>; gaps: string[][]; pacts: { r: string; s: string; p: string; st: string; t: string; e: string[][]; x?: string }[] }
+const PACT_STATES = ['現行', '現況未載明', '已簽、尚未生效', '洽商中', '已屆滿、洽簽新約', '已失效'];
+
+export function checkPacts(data: Pacts, names: string[]): void {
+  const known = new Set([...names, ...Object.keys(data.names)]);
+  const day = /^(19|20)\d\d(-(0[1-9]|1[0-2])(-(0[1-9]|[12]\d|3[01]))?)?$/;
+  const seen = new Set<string>();
+  for (const p of data.pacts) {
+    const key = `${p.r}|${p.s}|${p.p}`;
+    const bad = (m: string) => { throw new Error(`apec-mou.json ${key}: ${m}`); };
+    if (seen.has(key)) bad('重複');
+    seen.add(key);
+    if (!known.has(p.r) || !known.has(p.s) || p.r === p.s) bad('名稱不在清單');
+    if (!p.t || !PACT_STATES.includes(p.st)) bad('缺少說明或現況不在清單');
+    if (p.x && !day.test(p.x)) bad('到期日格式錯誤');
+    if (!p.e.length) bad('沒有任何時間點');
+    for (const [d, t, u, k] of p.e) {
+      if (!day.test(d) || !t || !k) bad(`時間點格式錯誤：${d}`);
+      if (!/^https:\/\//.test(u)) bad('連結必須是 https');
+    }
+  }
+}

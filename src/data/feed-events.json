@@ -804,6 +804,20 @@
    "u": "https://www.kun.uz/en/news/2025/04/30/russia-commits-to-ensuring-rights-of-uzbek-migrants-in-a-new-agreement"
   },
   {
+   "d": "2025-04-23",
+   "k": 1,
+   "t": "泰國與柬埔寨簽署勞動合作備忘錄與僱用協議",
+   "s": "兩國總理見證，涵蓋合法聘僱程序、行前訓練、健檢與保險、期滿返國，並擴及漁業與季節農業。",
+   "a": [
+    "Thailand",
+    "Cambodia"
+   ],
+   "lv": "部長級",
+   "st": "已簽署",
+   "src": "官方",
+   "u": "https://www.mol.go.th/en/news/labour-minister-joins-pms-delegation-to-cambodia-to-sign-labour-mou-and-agreement-on-fair-employment-systems-and-protecting-workers-rights-in-both-countries"
+  },
+  {
    "d": "2025-04-01",
    "k": 2,
    "t": "汶萊最低工資第二階段擴及六大行業",
@@ -815,6 +829,19 @@
    "st": "已生效",
    "src": "媒體",
    "u": "https://www.thestar.com.my/aseanplus/aseanplus-news/2025/02/19/brunei039s-second-phase-of-minimum-wage-policy-covers-more-industries-from-april-2025"
+  },
+  {
+   "d": "2025-03-26",
+   "k": 2,
+   "t": "智利公布第21.735號年金改革法",
+   "s": "3月20日頒布、26日公布，建立混合制年金與社會保險；受僱者自公布後第五個月起納入社會保險。",
+   "a": [
+    "Chile"
+   ],
+   "lv": "國會",
+   "st": "已頒布",
+   "src": "官方",
+   "u": "https://www.bcn.cl/leychile/navegar?idNorma=1212060"
   },
   {
    "d": "2025-03",
@@ -1177,6 +1204,19 @@
    "u": "https://www.legislation.gov.au/C2023A00120/latest/text"
   },
   {
+   "d": "2023-12-14",
+   "k": 2,
+   "t": "紐西蘭國會三讀通過廢止公平薪資協議",
+   "s": "當時還沒有任何公平薪資協議談成，政府稱不影響現有勞動條件。",
+   "a": [
+    "New Zealand"
+   ],
+   "lv": "國會",
+   "st": "已通過",
+   "src": "官方",
+   "u": "https://www.beehive.govt.nz/release/milestone-reached-repeal-fair-pay-agreements-legislation"
+  },
+  {
    "d": "2023-12-13",
    "k": 1,
    "t": "智利與歐盟簽署進階框架協定及過渡貿易協定",
@@ -1404,6 +1444,19 @@
    "st": "已簽署",
    "src": "官媒",
    "u": "https://en.vietnamplus.vn/vietnam-laos-sign-cooperation-agreement-on-human-resources-development-post245464.vnp"
+  },
+  {
+   "d": "2022-10-26",
+   "k": 2,
+   "t": "紐西蘭國會三讀通過公平薪資協議法案",
+   "s": "讓勞資雙方依行業或職業協商最低僱用條件。",
+   "a": [
+    "New Zealand"
+   ],
+   "lv": "國會",
+   "st": "已通過",
+   "src": "官方",
+   "u": "https://www.beehive.govt.nz/release/historic-day-everyday-workers-fair-pay-agreements-bill-passes-third-reading"
   },
   {
    "d": "2022-10-16",
@@ -1841,6 +1894,20 @@
    "u": "https://trumpwhitehouse.archives.gov/briefings-statements/bill-announcement-93"
   },
   {
+   "d": "2020-02-04",
+   "k": 1,
+   "t": "日本與泰國簽署特定技能合作備忘錄",
+   "s": "日方四個部會與泰國勞工部簽署，建立派遣與接收的資訊合作架構。",
+   "a": [
+    "Japan",
+    "Thailand"
+   ],
+   "lv": "政府",
+   "st": "已簽署",
+   "src": "官方",
+   "u": "https://www.mofa.go.jp/press/release/press4e_002770.html"
+  },
+  {
    "d": "2020-01-29",
    "k": 2,
    "t": "美國簽署《美墨加協定施行法》",
@@ -1897,8 +1964,8 @@
   {
    "d": "2019-07-01",
    "k": 1,
-   "t": "越南與日本簽署特定技能勞工合作備忘錄",
-   "s": "越南勞動部與日本法務、外務、厚生勞動省及警察廳簽署合作備忘錄，作為日本接收越南特定技能勞工的依據。",
+   "t": "越南與日本交換特定技能合作備忘錄",
+   "s": "兩國 2019 年 5 月 16 日、20 日分別簽署，7 月 1 日正式交換，規範越南勞工以特定技能赴日。",
    "a": [
     "Viet Nam",
     "Japan"
@@ -1907,6 +1974,20 @@
    "st": "已簽署",
    "src": "官媒",
    "u": "https://en.vietnamplus.vn/vietnam-japan-agree-on-employing-specific-skilled-workers-post155335.vnp"
+  },
+  {
+   "d": "2019-06-25",
+   "k": 1,
+   "t": "日本與印尼簽署特定技能合作備忘錄",
+   "s": "日本駐印尼大使與印尼勞工部長在雅加達簽署，重點是排除不當仲介。",
+   "a": [
+    "Japan",
+    "Indonesia"
+   ],
+   "lv": "部長級",
+   "st": "已簽署",
+   "src": "官方",
+   "u": "https://www.mofa.go.jp/press/release/press4e_002489.html"
   },
   {
    "d": "2019-06-14",
@@ -1934,6 +2015,34 @@
    "st": "已頒布",
    "src": "官方",
    "u": "https://sidof.segob.gob.mx/notas/5559130"
+  },
+  {
+   "d": "2019-03-19",
+   "k": 1,
+   "t": "日本與菲律賓簽署特定技能合作備忘錄",
+   "s": "日方四個部會與菲律賓勞動就業部在東京簽署，是這個制度的第一份合作備忘錄。",
+   "a": [
+    "Japan",
+    "Philippines"
+   ],
+   "lv": "部長級",
+   "st": "已簽署",
+   "src": "官方",
+   "u": "https://www.mofa.go.jp/press/release/press4e_002381.html"
+  },
+  {
+   "d": "2019-02-21",
+   "k": 0,
+   "t": "泰國與寮國勞工部長會議在曼谷舉行",
+   "s": "兩國 2016 年簽勞動合作備忘錄後的第一次部長會議，檢討兩年成果並訂 2019 到 2022 年計畫。",
+   "a": [
+    "Thailand",
+    "Lao PDR"
+   ],
+   "lv": "部長級",
+   "st": "已舉行",
+   "src": "官方",
+   "u": "https://www.mol.go.th/en/news/thailand-laos-collaborate-on-improvement-of-workers-quality-of-life"
   },
   {
    "d": "2019-02-07",
@@ -2193,26 +2302,26 @@
   }
  ],
  "gaps": {
-  "Korea": "部長級雙邊會談與各年僱用許可制備忘錄，沒有找到可開啟的官方頁。",
-  "Japan": "外務省與法規翻譯網打不開，2019 年起的特定技能備忘錄與部長會談收得不全。",
+  "Korea": "部長級雙邊會談沒有找到可開啟的官方頁。僱用許可制備忘錄另見下方。",
+  "Japan": "部長級會談收得不全。勞務備忘錄另見下方「誰和誰簽了勞務備忘錄」。",
   "China": "人社部與全國人大網站沒有開到；雙邊勞務協議與部長會談很少。",
   "Indonesia": "多數法規官網打不開；2020 年就業創造法原法、2017 年移工保護法未收。",
   "Philippines": "移工部與參議院網站打不開；2016～2017、2024～2026 年偏少。",
   "Malaysia": "人力資源部相關網站連不上；2016～2020 年偏少。",
-  "Thailand": "勞工部官網與柬埔寨、寮國、緬甸備忘錄的簽署頁未取得；國內修法偏少。",
+  "Thailand": "國內修法偏少。與柬埔寨、寮國、緬甸的備忘錄另見下方。",
   "Singapore": "2016～2020 年沒有找到可開啟的來源；雙邊部長協議未查到。",
   "Brunei Darussalam": "官方公開的資料少；2016～2021 年沒有查到。",
   "Australia": "外交貿易部、公平工作署等網站打不開；2022～2025 年修法收得不全。",
-  "New Zealand": "法規網與政府新聞稿網打不開；公平薪資協議廢止等未收。",
+  "New Zealand": "法規網打不開，修法收得不全。",
   "Papua New Guinea": "沒有找到可開啟的政府或勞工部網站，國內勞動立法未查到。",
   "United States": "沒有查到可開啟的部長級雙邊會談紀錄；自由貿易協定勞動專章未逐一收。",
   "Canada": "沒有查到部長級會談與對外雙邊勞務協議的官方頁。",
   "Mexico": "2016～2017 年與部長級會談未查到。",
-  "Chile": "部長級會談未查到；法律公布頁多半讀不到文字。",
+  "Chile": "部長級會談未查到；修法收得不全。",
   "Peru": "國會網站打不開，2019 年以前與部長會談沒有資料，筆數很少。",
   "Russia": "勞動部與勞動監察局網站打不開，勞動法修正未查到，多為媒體來源。",
   "Hong Kong, China": "2018～2019、2023 年的部長級會談與協議未查到。",
-  "Chinese Taipei": "2019、2020、2022、2023 年的部長級會談與協議未查到；與越南、泰國的勞務協議未收。",
+  "Chinese Taipei": "2019、2020、2022、2023 年的部長級會談未查到；勞務協議另見下方，與越南、泰國的只查到年份。",
   "Viet Nam": "2025 年 6 月以前的部長級會談紀錄未查到；自由貿易協定勞動專章未收。"
  }
 }

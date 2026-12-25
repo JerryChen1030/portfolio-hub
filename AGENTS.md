@@ -23,6 +23,7 @@ src/
 │   ├── ilo_instruments.json # ILO 文書清單
 │   ├── apec-cosponsor.json # APEC 專案資料庫的 HRDWG 提案與聯署（2006 年起，公開清單，不含聯絡人）
 │   ├── feed-events.json    # /apec/ 的會談、協議、法規事件；建置時由 src/lib/apec.ts 檢查，不進動態頁
+│   ├── apec-mou.json       # /apec/ 的勞務備忘錄（人工核對後更新，沒有自動線）；建置時由 src/lib/apec.ts 檢查
 │   └── edition.json        # 本週主編短評、本週重點（picks）、右欄本週推薦
 ├── lib/entries.ts          # 讀取與建置時檢查 entries.json；日期格式、連結規則
 ├── lib/ilo.ts              # ILO 清單頁與文書頁共用的狀態／類型對照與網址規則
