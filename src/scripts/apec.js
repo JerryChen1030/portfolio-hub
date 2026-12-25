@@ -1,9 +1,12 @@
-// /apec/ 的互動：資料在頁面的 #apec-data，不連外。
-const D=JSON.parse(document.getElementById('apec-data').textContent);
+// /apec/ 的互動：資料隨程式打包，不連外；連結只接受 https。
+import cosponsor from '../data/apec-cosponsor.json';
+import events_ from '../data/feed-events.json';
+const D={...cosponsor,ev:events_};
+const go=(a,u)=>{if(u.startsWith('https://'))a.href=u};
 const $=i=>document.getElementById(i),el=(t,c,x)=>{const n=document.createElement(t);if(c)n.className=c;if(x!=null)n.textContent=x;return n},add=(p,...k)=>(p.append(...k),p);
 const ST=["概念文件未核定","概念文件已核定","執行中","已完成","已撤案"],ALL=D.c;let P0=2022,Y=[];const PL={2022:"近五年",2017:"近十年",2006:"2006 年起"};
 const co=i=>D.c.filter(c=>c.c.includes(i)),pr=i=>D.c.filter(c=>c.p.includes(i)),ours5=ALL.filter(c=>c.y>=2022&&c.p.includes(D.tw));let ours,max,M,NP;
-const link=(c,t)=>{const a=el("a","",t);a.href=c.u;return a};
+const link=(c,t)=>{const a=el("a","",t);go(a,c.u);return a};
 let sel=D.vn,by="az",mode="co";const LIM=6;
 $("days").textContent=Math.max(0,Math.round((Date.UTC(2027,1,22)-Date.parse(new Date().toLocaleDateString("en-CA",{timeZone:"Asia/Taipei"})))/864e5));
 $("at").textContent=D.at;
@@ -41,9 +44,9 @@ function events(){const i=sel,en=D.e[i][1],L=evOf(i),B=$("evsec"),hd=add(el("div
  add(hd.firstChild,el("h2","",`${nm(i)}的會談、協議與政策`),el("p","sub",`勞動與技能領域共 ${L.length} 筆，2016 年起，部長級以上會談與重大修法為主；越南 2025 年 7 月起另收副部長級。`),...(gap?[el("p","sub","缺口："+gap)]:[]));
  if(!L.length){B.replaceChildren(hd,el("p","","這段期間沒有收錄。"));return}
  const y0=Math.max(2016,P0),t0=y0*12,t1=2026*12+11,ps=d=>{const[y,m,q]=d.split("-").map(Number);return((y*12+m-1-t0)+((q||15)-1)/31)/(t1-t0+1)*100},N=["會談","協議","法規與政策"],tl=el("div");
- N.forEach((n,k)=>{const tr=el("div","trk"),q=L.filter(v=>v.k===k),put=[];q.forEach(v=>{const x=ps(v.d),h=put.filter(p=>Math.abs(p-x)<1.7).length;put.push(x);const a=el("a",v.st==="草案審議"?"open":"");a.href=v.u;a.style.left=x+"%";a.style.bottom=4+Math.min(h,3)*13+"px";a.title=`${v.d} ${v.t}`;a.setAttribute("aria-label",a.title);tr.append(a)});tl.append(add(el("div","lane"),el("span","",`${n} ${q.length}`),tr))});
+ N.forEach((n,k)=>{const tr=el("div","trk"),q=L.filter(v=>v.k===k),put=[];q.forEach(v=>{const x=ps(v.d),h=put.filter(p=>Math.abs(p-x)<1.7).length;put.push(x);const a=el("a",v.st==="草案審議"?"open":"");go(a,v.u);a.style.left=x+"%";a.style.bottom=4+Math.min(h,3)*13+"px";a.title=`${v.d} ${v.t}`;a.setAttribute("aria-label",a.title);tr.append(a)});tl.append(add(el("div","lane"),el("span","",`${n} ${q.length}`),tr))});
  const tk=el("div","tick");for(let y=y0;y<=2026;y+=y0<2020?2:1){const s=el("span","n",y);s.style.left=ps(y+"-01-01")+"%";tk.append(s)}tl.append(add(el("div","lane"),el("span"),tk),el("p","sub","實心：已舉行、簽署、通過或生效。空心：草案。點圓點看原始網頁。"));
- const g=el("div","evs");N.forEach((n,k)=>{const q=L.filter(v=>v.k===k),b=el("div"),u=el("ul","cases");q.forEach((v,x)=>{const w=el("p"),a=el("a","",v.t);if(/^https:/.test(v.u))a.href=v.u;w.append(a);const o=v.a.filter(z=>z!==en).map(zn).join("、"),li=add(el("li"),el("p","sub n",v.d.replaceAll("-","/")),w,el("p","",v.s),el("p","sub",[o,v.lv,v.st,"來源："+v.src,v.auto?"自動整理":""].filter(Boolean).join("・")));li.hidden=x>=LIM;u.append(li)});add(b,el("h3","",n),q.length?u:el("p","sub","沒有收錄"));
+ const g=el("div","evs");N.forEach((n,k)=>{const q=L.filter(v=>v.k===k),b=el("div"),u=el("ul","cases");q.forEach((v,x)=>{const w=el("p"),a=el("a","",v.t);go(a,v.u);w.append(a);const o=v.a.filter(z=>z!==en).map(zn).join("、"),li=add(el("li"),el("p","sub n",v.d.replaceAll("-","/")),w,el("p","",v.s),el("p","sub",[o,v.lv,v.st,"來源："+v.src,v.auto?"自動整理":""].filter(Boolean).join("・")));li.hidden=x>=LIM;u.append(li)});add(b,el("h3","",n),q.length?u:el("p","sub","沒有收錄"));
   if(q.length>LIM){const m=el("button","more-btn",`再看 ${q.length-LIM} 筆`);m.type="button";m.onclick=()=>{u.querySelectorAll("li").forEach(l=>l.hidden=false);m.remove()};b.append(m)}g.append(b)});
  B.replaceChildren(hd,tl,g)}
 function svg(t,a,...k){const n=document.createElementNS("http://www.w3.org/2000/svg",t);for(const x in a)n.setAttribute(x,a[x]);n.append(...k);return n}

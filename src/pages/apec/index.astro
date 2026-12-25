@@ -6,7 +6,6 @@ import events from '../../data/feed-events.json';
 import { checkEvents } from '../../lib/apec';
 
 checkEvents(events, cosponsor.e.map((x) => String(x[1])));
-const payload = JSON.stringify({ ...cosponsor, ev: events }).replace(/</g, '\\u003c');
 ---
 <BaseLayout title="APEC HRDWG 會前總覽" description="APEC 人力資源發展工作小組 21 個經濟體的提案、聯署、會談、協議與法規異動，全部整理自公開資料並附原始連結。" hasSample={false}>
   <div class="page wide">
@@ -51,7 +50,6 @@ const payload = JSON.stringify({ ...cosponsor, ev: events }).replace(/</g, '\\u0
 </section>
     </div>
   </div>
-  <script type="application/json" id="apec-data" set:html={payload}></script>
   <script>
     import '../../scripts/apec.js';
   </script>
