@@ -1,0 +1,349 @@
+{
+ "checked": "2026-12-25",
+ "names": {
+  "Bulgaria": "保加利亞",
+  "Lao PDR": "寮國",
+  "Germany": "德國",
+  "Albania": "阿爾巴尼亞",
+  "ASEAN": "東協",
+  "APEC": "APEC",
+  "ILO": "國際勞工組織"
+ },
+ "events": [
+  {
+   "d": "2026-11-21",
+   "k": 2,
+   "t": "越南國會通過修正職業安全衛生法",
+   "s": "第57/2026/QH16號法修正2015年職安法，增訂事故通報與資料共享條文，預定2027年3月1日生效。",
+   "a": [
+    "Viet Nam"
+   ],
+   "lv": "國會",
+   "st": "已通過",
+   "src": "媒體或法規資料庫",
+   "u": "https://luatvietnam.vn/legal-updates/law-amending-the-law-on-occupational-safety-and-health-2026-issued-892-116677-article.html"
+  },
+  {
+   "d": "2026-11-19",
+   "k": 0,
+   "t": "越南與日本會談勞動合作並討論育成就勞轉銜",
+   "s": "越南內政部副部長與日本厚生勞動省副大臣會談，重心由派遣人數轉向技能品質，討論技能實習轉入育成就勞制度（ESD）的準備；副部長另在與日本國際人材開發機構（IM JAPAN）會面時呼籲儘早簽署新的技能勞工派遣與接收合作協議；報導未見簽署文件。",
+   "a": [
+    "Viet Nam",
+    "Japan"
+   ],
+   "lv": "副部長級",
+   "st": "已舉行",
+   "src": "越南官媒",
+   "u": "https://en.vietnamplus.vn/vietnam-japan-deepen-practical-labour-cooperation-post356172.vnp"
+  },
+  {
+   "d": "2026-11-03",
+   "k": 0,
+   "t": "APEC第37屆部長級會議，越南提勞動力未來技能",
+   "s": "線上舉行，為深圳領袖會議籌備；越南外交部長提出三項主張，其一為打造創新與具生產力的亞太，包含讓勞動力具備面向未來的技能。",
+   "a": [
+    "Viet Nam",
+    "APEC"
+   ],
+   "lv": "部長級",
+   "st": "已舉行",
+   "src": "越南官媒",
+   "u": "https://vietnamnews.vn/politics-laws/1803529/viet-nam-advances-cooperation-initiatives-ahead-of-apec-2027.html"
+  },
+  {
+   "d": "2026-10-21",
+   "k": 2,
+   "t": "國會審議社保法與就業法修正草案",
+   "s": "第16屆國會第2會期審議：就業服務業改為事前通報、取消許可；擬由常委會決定無勞動契約者與平台工作者納入強制社保。",
+   "a": [
+    "Viet Nam"
+   ],
+   "lv": "國會",
+   "st": "草案審議",
+   "src": "越南官媒",
+   "u": "https://vietnamnews.vn/politics-laws/1802541/lawmakers-propose-scrapping-employment-service-licences-expanding-compulsory-social-insurance-coverage.html"
+  },
+  {
+   "d": "2026-10",
+   "k": 0,
+   "t": "越南內政部代表團訪薩斯喀徹溫省推動備忘錄",
+   "s": "越方副部長率團赴薩省，會見省府官員與院校，討論招募程序、職業標準與學歷證照認可機制；確切日期文中未載。",
+   "a": [
+    "Viet Nam",
+    "Canada"
+   ],
+   "lv": "副部長級",
+   "st": "執行中",
+   "src": "越南官媒",
+   "u": "https://en.vietnamplus.vn/vietnam-steps-up-labour-cooperation-with-canadas-saskatchewan-province-post354670.vnp"
+  },
+  {
+   "d": "2026-10",
+   "k": 0,
+   "t": "越南海外勞務管理局訪臺，商招募與查處機制",
+   "s": "據臺北時報，雙方討論旅館與貨物裝卸業招募、選工標準與違規雇主調查協助；細節留待第六屆臺越勞工合作會議，該會議日期未載。",
+   "a": [
+    "Viet Nam",
+    "Chinese Taipei"
+   ],
+   "lv": "司局級",
+   "st": "已舉行",
+   "src": "媒體或法規資料庫",
+   "u": "https://taipeitimes.com/News/taiwan/archives/2026/12/06/2003868973"
+  },
+  {
+   "d": "2026-09-03",
+   "k": 2,
+   "t": "越南總理核定2026-2031高齡社會因應計畫",
+   "s": "五年計畫涵蓋延長工作年限、再培訓、友善高齡職場與高齡勞工保護；政府期待ILO支持。決議編號來源未載。",
+   "a": [
+    "Viet Nam"
+   ],
+   "lv": "元首或總理",
+   "st": "已宣布",
+   "src": "國際組織",
+   "u": "https://www.ilo.org/resource/news/viet-nam-readies-itself-support-ageing-society-decent-work-skills-and"
+  },
+  {
+   "d": "2026-08-26",
+   "k": 0,
+   "t": "第29屆東協勞工部長會議，越南提技能認可倡議",
+   "s": "內政部副部長率團，提互認安排、技能證書數位驗證等三項優先事項；會議通過2026-2030工作計畫與移工招募宣言。",
+   "a": [
+    "Viet Nam",
+    "ASEAN"
+   ],
+   "lv": "部長級",
+   "st": "已舉行",
+   "src": "越南官媒",
+   "u": "https://en.vietnamplus.vn/vietnam-reaffirms-commitment-to-building-resilient-inclusive-and-integrated-asean-labour-market-post350887.vnp"
+  },
+  {
+   "d": "2026-08-24",
+   "k": 2,
+   "t": "越南國會通過修正海外契約勞工法",
+   "s": "2026年8月24日臨時會期通過，477票中476票贊成，2027年3月1日生效；規定訓練費須待外國雇主錄用後才可收取。",
+   "a": [
+    "Viet Nam"
+   ],
+   "lv": "國會",
+   "st": "已通過",
+   "src": "媒體或法規資料庫",
+   "u": "https://en.vneconomy.vn/amended-law-strengthens-legal-protections-for-overseas-contract-workers.htm"
+  },
+  {
+   "d": "2026-08-05",
+   "k": 2,
+   "t": "越南頒布企業人力培訓基金相關議定",
+   "s": "第308/2026/ND-CP號議定（8月5日頒布），指引2025年職業教育法，鼓勵企業主要以稅後利潤設培訓基金；ILO於9月30日發文，說明其支持的企業培訓基金研究。生效日來源未載。",
+   "a": [
+    "Viet Nam"
+   ],
+   "lv": "",
+   "st": "已頒布",
+   "src": "國際組織",
+   "u": "https://www.ilo.org/resource/news/viet-nam-advances-enterprise-workforce-development-new-training-fund"
+  },
+  {
+   "d": "2026-08-04",
+   "k": 1,
+   "t": "越南內政部與加拿大薩斯喀徹溫省簽勞動流動備忘錄",
+   "s": "越南內政部副部長在河內與薩省代表簽署備忘錄，規範公平、道德招募；雇主負擔招募費與機票，省方承諾出國前職訓與語言培訓。",
+   "a": [
+    "Viet Nam",
+    "Canada"
+   ],
+   "lv": "副部長級",
+   "st": "已簽署",
+   "src": "越南官方",
+   "u": "https://tcnnld.vn/news/detail/72925/Bo-Noi-vu-Viet-Nam-va-Bo-Di-tru-va-Dao-tao-nghe-bang-Saskatchewan-Canada-ky-ket-hop-tac-ve-luan-chuyen-lao-dong.html"
+  },
+  {
+   "d": "2026-07-29",
+   "k": 1,
+   "t": "越南與阿爾巴尼亞簽署勞工赴阿工作備忘錄",
+   "s": "越南內政部副部長與阿爾巴尼亞經濟與創新部部長簽署備忘錄；勞工免付出國前費用由雇主負擔，阿方需求約2至3萬名外籍勞工。",
+   "a": [
+    "Viet Nam",
+    "Albania"
+   ],
+   "lv": "副部長級",
+   "st": "已簽署",
+   "src": "越南官媒",
+   "u": "https://baotintuc.vn/thoi-su/ky-ket-hop-tac-dua-nguoi-lao-dong-viet-nam-di-lam-viec-tai-albania-20260729190022508.htm"
+  },
+  {
+   "d": "2026-07-01",
+   "k": 2,
+   "t": "越南調升退休金與社保津貼8%",
+   "s": "第162/2026/ND-CP號議定2026年5月15日發布，7月1日起退休金與社保津貼調升8%，低額領取者另加碼。",
+   "a": [
+    "Viet Nam"
+   ],
+   "lv": "政府",
+   "st": "已生效",
+   "src": "媒體或法規資料庫",
+   "u": "https://english.luatvietnam.vn/decree-no-162-2026-nd-cp-dated-may-15-2026-of-the-government-on-adjustment-of-pension-social-insurance-allowance-and-monthly-allowance-levels-434783-doc1.html"
+  },
+  {
+   "d": "2026-04-07",
+   "k": 2,
+   "t": "勞發署擴大越南直聘業別，新增7類",
+   "s": "自4月7日起，越南直聘由製造業擴及家庭看護、機構看護、農業、營造、屠宰、海洋漁撈及多元陪伴照顧；4月8日發布。",
+   "a": [
+    "Chinese Taipei",
+    "Viet Nam"
+   ],
+   "lv": "司局級",
+   "st": "已生效",
+   "src": "官方",
+   "u": "https://www.wda.gov.tw/News_Content.aspx?n=31&s=19010"
+  },
+  {
+   "d": "2026-01-01",
+   "k": 2,
+   "t": "越南2025年就業法生效",
+   "s": "第74/2025/QH15號就業法於2025年6月16日國會通過，2026年1月1日生效，取代2013年就業法。",
+   "a": [
+    "Viet Nam"
+   ],
+   "lv": "國會",
+   "st": "已生效",
+   "src": "媒體或法規資料庫",
+   "u": "https://english.luatvietnam.vn/law-on-employment-no-74-2025-qh15-dated-june-16-2025-of-the-national-assembly-405176-doc1.html"
+  },
+  {
+   "d": "2026-01-01",
+   "k": 2,
+   "t": "越南2026年地區最低工資調整生效",
+   "s": "第293/2025/ND-CP號政府議定於2025年11月10日發布，2026年1月1日生效；第一區月薪531萬越盾，第四區370萬越盾。",
+   "a": [
+    "Viet Nam"
+   ],
+   "lv": "政府",
+   "st": "已生效",
+   "src": "媒體或法規資料庫",
+   "u": "https://english.luatvietnam.vn/decree-no-293-2025-nd-cp-dated-november-10-2025-of-the-government-prescribing-minimum-wage-levels-applicable-to-employees-working-under-labor-contra-418212-doc1.html"
+  },
+  {
+   "d": "2025-12-10",
+   "k": 2,
+   "t": "越南國會通過新職業教育法",
+   "s": "第124/2025/QH15號職業教育法於2025年12月10日通過，2026年1月1日生效；部分條文2026年7月1日起施行。",
+   "a": [
+    "Viet Nam"
+   ],
+   "lv": "國會",
+   "st": "已通過",
+   "src": "媒體或法規資料庫",
+   "u": "https://english.luatvietnam.vn/law-on-vocational-education-no-124-2025-qh15-dated-december-10-2025-of-the-national-assembly-422919-doc1.html"
+  },
+  {
+   "d": "2025-12-09",
+   "k": 0,
+   "t": "越德勞動合作論壇在萊比錫舉行",
+   "s": "越南內政部副部長與德國聯邦勞動社會部國務秘書等出席，討論德語培訓、學歷加速認證與透明招募，同意強化培訓機構與企業連結；未見簽署文件。",
+   "a": [
+    "Viet Nam",
+    "Germany"
+   ],
+   "lv": "副部長級",
+   "st": "已舉行",
+   "src": "越南官媒",
+   "u": "https://en.vietnamplus.vn/vietnamgermany-labour-cooperation-strategically-complementary-mutually-beneficial-official-post334011.vnp"
+  },
+  {
+   "d": "2025-11-12",
+   "k": 1,
+   "t": "越南與寮國簽署勞動與有功人員合作備忘錄",
+   "s": "第9次越寮勞動部長會議在寧平省舉行，兩部長簽署修訂版備忘錄，涵蓋就業、勞動安全、移工、社會保險；第10次會議訂2027年在寮國舉行。",
+   "a": [
+    "Viet Nam",
+    "Lao PDR"
+   ],
+   "lv": "部長級",
+   "st": "已簽署",
+   "src": "越南官方",
+   "u": "https://baochinhphu.vn/viet-nam-va-lao-ky-hop-tac-trong-linh-vuc-lao-dong-va-nguoi-co-cong-102251112133432215.htm"
+  },
+  {
+   "d": "2025-11-03",
+   "k": 0,
+   "t": "越南與韓國在首爾會談並簽EPS服務合約",
+   "s": "越南內政部副部長與韓國雇用勞動部副部長會談EPS配額、韓語測驗、返國再融入與護理人員試點；HRD Korea與越南海外勞動中心簽服務合約。",
+   "a": [
+    "Viet Nam",
+    "Korea"
+   ],
+   "lv": "副部長級",
+   "st": "已舉行",
+   "src": "越南官媒",
+   "u": "https://en.vietnamplus.vn/vietnam-rok-promote-cooperation-in-labour-management-sustainable-migration-post331881.vnp"
+  },
+  {
+   "d": "2025-10-24",
+   "k": 1,
+   "t": "越南與保加利亞簽署勞動與社會政策合作備忘錄",
+   "s": "越南內政部副部長與保加利亞勞動與社會政策部部長在索菲亞簽署備忘錄，涵蓋就業政策、勞動移民、社會保險等，並設聯合工作組。",
+   "a": [
+    "Viet Nam",
+    "Bulgaria"
+   ],
+   "lv": "副部長級",
+   "st": "已簽署",
+   "src": "越南官方",
+   "u": "https://isol.moha.gov.vn/cong-tac-thong-tin-doi-ngoai/viet-nam-va-bun-ga-ri-ky-ban-ghi-nho-hop-tac-trong-linh-vuc-lao-dong-va-chinh-sach-xa-hoi-43868.html"
+  },
+  {
+   "d": "2025-08-11",
+   "k": 1,
+   "t": "越南與韓國簽署EPS勞工派遣接收備忘錄",
+   "s": "越南內政部與韓國雇用勞動部簽署依EPS計畫派遣與接收勞工赴韓的備忘錄，列於兩國領導人見證下交換的10份文件之一。",
+   "a": [
+    "Viet Nam",
+    "Korea"
+   ],
+   "lv": "元首或總理",
+   "st": "已簽署",
+   "src": "越南官方",
+   "u": "https://en.baochinhphu.vn/viet-nam-south-korea-sign-10-cooperation-documents-111250811163048888.htm"
+  },
+  {
+   "d": "2025-07-01",
+   "k": 2,
+   "t": "越南社會保險法施行細則生效",
+   "s": "第158/2025/ND-CP號議定2025年6月25日發布、7月1日生效，是2024年社會保險法強制社保部分的施行細則。",
+   "a": [
+    "Viet Nam"
+   ],
+   "lv": "政府",
+   "st": "已生效",
+   "src": "媒體或法規資料庫",
+   "u": "https://english.luatvietnam.vn/lao-dong/decree-158-2025-nd-cp-compulsory-social-insurance-403886-d1.html"
+  }
+ ],
+ "gaps": {
+  "Australia": "2016 年起的資料整理中，目前只有與越南有關的紀錄。",
+  "Brunei Darussalam": "2016 年起的資料整理中，目前只有與越南有關的紀錄。",
+  "Canada": "2016 年起的資料整理中，目前只有與越南有關的紀錄。",
+  "Chile": "2016 年起的資料整理中，目前只有與越南有關的紀錄。",
+  "China": "2016 年起的資料整理中，目前只有與越南有關的紀錄。",
+  "Hong Kong, China": "2016 年起的資料整理中，目前只有與越南有關的紀錄。",
+  "Indonesia": "2016 年起的資料整理中，目前只有與越南有關的紀錄。",
+  "Japan": "2016 年起的資料整理中，目前只有與越南有關的紀錄。",
+  "Korea": "2016 年起的資料整理中，目前只有與越南有關的紀錄。",
+  "Malaysia": "2016 年起的資料整理中，目前只有與越南有關的紀錄。",
+  "Mexico": "2016 年起的資料整理中，目前只有與越南有關的紀錄。",
+  "New Zealand": "2016 年起的資料整理中，目前只有與越南有關的紀錄。",
+  "Papua New Guinea": "2016 年起的資料整理中，目前只有與越南有關的紀錄。",
+  "Peru": "2016 年起的資料整理中，目前只有與越南有關的紀錄。",
+  "Philippines": "2016 年起的資料整理中，目前只有與越南有關的紀錄。",
+  "Russia": "2016 年起的資料整理中，目前只有與越南有關的紀錄。",
+  "Singapore": "2016 年起的資料整理中，目前只有與越南有關的紀錄。",
+  "Chinese Taipei": "2016 年起的資料整理中，目前只有與越南有關的紀錄。",
+  "Thailand": "2016 年起的資料整理中，目前只有與越南有關的紀錄。",
+  "United States": "2016 年起的資料整理中，目前只有與越南有關的紀錄。",
+  "Viet Nam": "2025 年 6 月以前的部長級會談與協議整理中。"
+ }
+}

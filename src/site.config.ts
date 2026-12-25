@@ -12,6 +12,7 @@ export const siteConfig = {
     { href: '/notes/', label: '筆記' },
     { href: '/topics/', label: '主題' },
     { href: '/standards/', label: '勞動標準' },
+    { href: '/apec/', label: 'APEC 互動' },
     { href: '/about/', label: '關於' },
   ],
 };

@@ -21,6 +21,8 @@ src/
 │   ├── entries.json        # 人工條目（動態、報告、論文、影片、工具、筆記）
 │   ├── feed-*.json         # 匯入線：muse、vm、weekly、apec、research（工具產生，建置時與 entries.json 合併、同網址去重）
 │   ├── ilo_instruments.json # ILO 文書清單
+│   ├── apec-cosponsor.json # APEC 專案資料庫的 HRDWG 提案與聯署（2006 年起，公開清單，不含聯絡人）
+│   ├── feed-events.json    # /apec/ 的會談、協議、法規事件；建置時由 src/lib/apec.ts 檢查，不進動態頁
 │   └── edition.json        # 本週主編短評、本週重點（picks）、右欄本週推薦
 ├── lib/entries.ts          # 讀取與建置時檢查 entries.json；日期格式、連結規則
 ├── lib/ilo.ts              # ILO 清單頁與文書頁共用的狀態／類型對照與網址規則
@@ -46,6 +48,7 @@ src/
     ├── topics/index.astro  # 27 個議題總覽
     ├── topics/[slug].astro # 單一議題頁
     ├── standards/[code].astro # ILO 文書全文頁（408 頁；C001 為缺文頁）
+    ├── apec/index.astro    # APEC HRDWG 互動：聯署、會談、協議、法規；互動在 src/scripts/apec.js，樣式在 src/styles/apec.css
     ├── about.astro         # 網站說明、內容來源、配圖原則、作品
     └── rss.xml.js          # RSS（全部條目）
 tools/
