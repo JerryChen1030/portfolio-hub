@@ -258,6 +258,38 @@
   "url": "https://github.com/yelle233/MoonBeam"
  },
  {
+  "id": "gh-traderalice-openalice",
+  "kind": "tool",
+  "line": "aitech",
+  "tags": [
+   "金融應用"
+  ],
+  "doc_type": "工具",
+  "date": "2026-12-24",
+  "source": "GitHub",
+  "title": "OpenAlice",
+  "original_title": "TraderAlice/OpenAlice",
+  "summary": "AI 交易協調工作區，把 Claude Code、Codex 等代理接上市場資料、研究工作區與排程任務，也可連接券商帳戶檢視持倉。下單執行屬 beta，說明檔建議先用模擬帳戶，採 AGPL-3.0。",
+  "note": "★7,601｜TypeScript｜AGPL-3.0",
+  "url": "https://github.com/TraderAlice/OpenAlice"
+ },
+ {
+  "id": "gh-minglink-dsh-infinite-gen-n",
+  "kind": "tool",
+  "line": "aitech",
+  "tags": [
+   "AI 安全"
+  ],
+  "doc_type": "工具",
+  "date": "2026-12-24",
+  "source": "GitHub",
+  "title": "dsh-infinite-gen-n",
+  "original_title": "Minglink/dsh-infinite-gen-n",
+  "summary": "DeepSeek Harness 的越獄外掛，用提示詞、輸入改寫與偽造工具輸出，讓模型不再拒絕要求；專案說明標示僅供研究模型邊界，採非商業授權。測試通過率為專案自行宣稱。",
+  "note": "★6,513｜JavaScript｜NOASSERTION",
+  "url": "https://github.com/Minglink/dsh-infinite-gen-n"
+ },
+ {
   "id": "gh-google-gemini-gemini-api-cli",
   "kind": "tool",
   "line": "aitech",
@@ -354,6 +386,54 @@
   "url": "https://github.com/KnowifyLab/Understand-Anything"
  },
  {
+  "id": "gh-zhulinsen-daily-stock-analysis",
+  "kind": "tool",
+  "line": "aitech",
+  "tags": [
+   "金融應用"
+  ],
+  "doc_type": "工具",
+  "date": "2026-12-23",
+  "source": "GitHub",
+  "title": "daily_stock_analysis",
+  "original_title": "ZhuLinsen/daily_stock_analysis",
+  "summary": "LLM 驅動的多市場股票分析系統，整合行情與新聞，每日產生決策儀表板並推送到 Telegram、Discord、郵件等。可用 GitHub Actions 或 Docker 定時執行，涵蓋 A 股、港股、美股、台股等。",
+  "note": "★78,723｜Python｜MIT",
+  "url": "https://github.com/ZhuLinsen/daily_stock_analysis"
+ },
+ {
+  "id": "gh-tauricresearch-tradingagents",
+  "kind": "tool",
+  "line": "aitech",
+  "tags": [
+   "金融應用"
+  ],
+  "doc_type": "工具",
+  "date": "2026-12-23",
+  "source": "GitHub",
+  "title": "TradingAgents",
+  "original_title": "TauricResearch/TradingAgents",
+  "summary": "代理式金融研究命令列工具，主代理規劃研究並呼叫資料與運算工具，另派股權研究、總體策略、量化與風險等專家代理。可接多家模型供應商或自架模型，答案標示數字來源並可匯出 PDF。",
+  "note": "★127,288｜TypeScript｜Apache-2.0",
+  "url": "https://github.com/TauricResearch/TradingAgents"
+ },
+ {
+  "id": "gh-ranaroussi-yfinance",
+  "kind": "tool",
+  "line": "aitech",
+  "tags": [
+   "金融應用"
+  ],
+  "doc_type": "工具",
+  "date": "2026-12-23",
+  "source": "GitHub",
+  "title": "yfinance",
+  "original_title": "ranaroussi/yfinance",
+  "summary": "Python 函式庫，透過 Yahoo Finance 公開 API 下載市場資料，提供單檔與多檔報價、歷史價格、即時串流、搜尋與篩選等元件，以 pip 安裝。說明檔表示與 Yahoo 無關，僅供研究與教育用途。",
+  "note": "★26,246｜Python｜Apache-2.0",
+  "url": "https://github.com/ranaroussi/yfinance"
+ },
+ {
   "id": "gh-hoper-j-ai-guide-and-demos-zh-cn",
   "kind": "tool",
   "line": "aitech",
@@ -418,6 +498,23 @@
   "url": "https://github.com/KeygraphHQ/shannon"
  },
  {
+  "id": "gh-51bodila-all-uncensored-ai",
+  "kind": "tool",
+  "line": "aitech",
+  "tags": [
+   "開源模型",
+   "AI 基礎設施"
+  ],
+  "doc_type": "工具",
+  "date": "2026-12-21",
+  "source": "GitHub",
+  "title": "all-uncensored-ai",
+  "original_title": "51bodila/all-uncensored-ai",
+  "summary": "在自己的電腦或手機離線執行「無內容限制」語言模型的安裝工具：檢查顯示卡、記憶體與硬碟空間，挑選適合的模型並裝進 Ollama，依可用記憶體設定上下文長度，另附 20 題測試模型會不會拒答。",
+  "note": "★8,612｜Python｜MIT",
+  "url": "https://github.com/51bodila/all-uncensored-ai"
+ },
+ {
   "id": "gh-brianlee0113-hire-your-mck",
   "kind": "tool",
   "line": "aitech",
@@ -434,6 +531,22 @@
   "url": "https://github.com/brianlee0113/hire-your-mck"
  },
  {
+  "id": "gh-liraelcelebrate-beep-colab-gpu-grabber",
+  "kind": "tool",
+  "line": "aitech",
+  "tags": [
+   "AI 代理"
+  ],
+  "doc_type": "工具",
+  "date": "2026-12-20",
+  "source": "GitHub",
+  "title": "colab-gpu-grabber",
+  "original_title": "liraelcelebrate-beep/colab-gpu-grabber",
+  "summary": "Chrome／Edge 擴充套件，在 Google Colab 頁面自動反覆申請 GPU，可指定型號與顯示記憶體下限、預約時間，取得後自動執行筆記本，並在到時或閒置時釋放。專案聲明與 Google 無關，請使用者遵守平台條款。",
+  "note": "★41｜JavaScript｜MIT",
+  "url": "https://github.com/liraelcelebrate-beep/colab-gpu-grabber"
+ },
+ {
   "id": "gh-xbsheng-stanford-cs329z",
   "kind": "tool",
   "line": "aitech",
@@ -448,6 +561,23 @@
   "summary": "史丹佛 CS329Z 代理工程課程的簡體中文講義站，以 VitePress 建置，整理十講，含詳細講義與五分鐘速讀卡，涵蓋 RAG、工具使用、記憶、多代理與優化。說明載明內容由 AI 輔助整理。",
   "note": "★29｜JavaScript",
   "url": "https://github.com/xbsheng/stanford-cs329z"
+ },
+ {
+  "id": "gh-ferdousbhai-investor-agent",
+  "kind": "tool",
+  "line": "aitech",
+  "tags": [
+   "金融應用",
+   "AI 代理"
+  ],
+  "doc_type": "工具",
+  "date": "2026-12-19",
+  "source": "GitHub",
+  "title": "investor-agent",
+  "original_title": "ferdousbhai/investor-agent",
+  "summary": "為長期投資研究設計的 MCP 伺服器，工具含個股資訊、歷史價格、選擇權合約、漲跌幅榜、財報日曆、恐懼與貪婪指數與技術指標。須自行從原始碼建置，也可部署到 Cloudflare Workers。",
+  "note": "★351｜TypeScript｜MIT",
+  "url": "https://github.com/ferdousbhai/investor-agent"
  },
  {
   "id": "gh-jonnyhlkw-muse-xkit",
@@ -467,6 +597,38 @@
   "url": "https://github.com/Jonnyhlkw/muse-xkit"
  },
  {
+  "id": "gh-simonlin1212-a-stock-data",
+  "kind": "tool",
+  "line": "aitech",
+  "tags": [
+   "金融應用"
+  ],
+  "doc_type": "工具",
+  "date": "2026-12-18",
+  "source": "GitHub",
+  "title": "a-stock-data",
+  "original_title": "simonlin1212/a-stock-data",
+  "summary": "給 AI 程式助手使用的 A 股資料工具包，以單一技能檔整合三十七個資料來源，宣稱含十六層、一百零六個端點，涵蓋行情、研報、財務、公告、總體經濟與基金，除 iwencai 外無須金鑰。",
+  "note": "★12,781｜Python｜Apache-2.0",
+  "url": "https://github.com/simonlin1212/a-stock-data"
+ },
+ {
+  "id": "gh-openfunltd-dataly-v2",
+  "kind": "tool",
+  "line": "aitech",
+  "tags": [
+   "AI 工程實務"
+  ],
+  "doc_type": "工具",
+  "date": "2026-12-18",
+  "source": "GitHub",
+  "title": "dataly-v2",
+  "original_title": "openfunltd/dataly-v2",
+  "summary": "「立院統合資料網」的原始碼，透過立法院公開資料 API 查詢議案、委員、議事影片與公報，提供清單、詳情與法條新舊對照頁面；以 PHP 自製輕量框架撰寫。",
+  "note": "★3｜JavaScript",
+  "url": "https://github.com/openfunltd/dataly-v2"
+ },
+ {
   "id": "gh-anthropics-rattle",
   "kind": "tool",
   "line": "aitech",
@@ -481,6 +643,70 @@
   "summary": "類 Rust 的依賴型別程式語言研究預覽，以 requires/ensures 合約搭配證明助理，目標是驗證到可執行檔位元組。宣稱追求快速編譯與接近 LLVM O3 的二進位；說明載明未維護、未經安全稽核。",
   "note": "★33,015｜Rust｜Apache-2.0",
   "url": "https://github.com/anthropics/rattle"
+ },
+ {
+  "id": "gh-fincept-corporation-finceptterminal",
+  "kind": "tool",
+  "line": "aitech",
+  "tags": [
+   "金融應用"
+  ],
+  "doc_type": "工具",
+  "date": "2026-12-17",
+  "source": "GitHub",
+  "title": "FinceptTerminal",
+  "original_title": "Fincept-Corporation/FinceptTerminal",
+  "summary": "以 C++20 與 Qt6 開發的原生桌面金融終端，內嵌 Python 分析，含行情、研究、回測、投資組合與 AI 助理等模組。開源版採 AGPL-3.0，另有付費企業版。",
+  "note": "★35,074｜C++｜AGPL-3.0",
+  "url": "https://github.com/Fincept-Corporation/FinceptTerminal"
+ },
+ {
+  "id": "gh-letaidowaht-threads-themes",
+  "kind": "tool",
+  "line": "aitech",
+  "tags": [
+   "AI 工程實務"
+  ],
+  "doc_type": "工具",
+  "date": "2026-12-16",
+  "source": "GitHub",
+  "title": "threads-themes",
+  "original_title": "letaidowaht/threads-themes",
+  "summary": "Chrome／Edge 擴充套件與使用者腳本，把 Threads 介面換成類似 Outlook 或 Gmail 的外觀，另有圖片模糊、快速切換畫面的老闆鍵與分頁偽裝；宣稱不發出網路請求。",
+  "note": "★231｜JavaScript｜MIT",
+  "url": "https://github.com/letaidowaht/threads-themes"
+ },
+ {
+  "id": "gh-ai4finance-foundation-finrl",
+  "kind": "tool",
+  "line": "aitech",
+  "tags": [
+   "金融應用"
+  ],
+  "doc_type": "工具",
+  "date": "2026-12-15",
+  "source": "GitHub",
+  "title": "FinRL",
+  "original_title": "AI4Finance-Foundation/FinRL",
+  "summary": "金融強化學習框架，提供訓練、測試、交易的完整流程，支援 A2C、DDPG、PPO、SAC、TD3 等演算法，用於教育與研究原型。說明檔建議要做新一代偏生產環境的系統，改用 FinRL-X 專案。",
+  "note": "★17,391｜Jupyter Notebook｜MIT",
+  "url": "https://github.com/AI4Finance-Foundation/FinRL"
+ },
+ {
+  "id": "gh-51bodila-quant-trading-math",
+  "kind": "tool",
+  "line": "aitech",
+  "tags": [
+   "金融應用"
+  ],
+  "doc_type": "工具",
+  "date": "2026-12-10",
+  "source": "GitHub",
+  "title": "quant-trading-math",
+  "original_title": "51bodila/quant-trading-math",
+  "summary": "整理量化交易背後數學的 Python 函式庫，分十個層級、五十個公式，每式附白話說明與單元測試，涵蓋凱利公式、選擇權定價與風險值。另提供檢查報酬序列的指令與 MCP 伺服器。",
+  "note": "★4,175｜Python｜MIT",
+  "url": "https://github.com/51bodila/quant-trading-math"
  },
  {
   "id": "gh-hindsightai-hindsight",
@@ -1707,6 +1933,22 @@
   "url": "https://arxiv.org/abs/2612.11747"
  },
  {
+  "id": "gh-microsoft-qlib",
+  "kind": "tool",
+  "line": "aitech",
+  "tags": [
+   "金融應用"
+  ],
+  "doc_type": "工具",
+  "date": "2026-12-09",
+  "source": "GitHub",
+  "title": "qlib",
+  "original_title": "microsoft/qlib",
+  "summary": "微軟推出的 AI 導向量化投資研究平台，支援監督式學習、市場動態建模與強化學習，涵蓋從想法探索到實作。說明檔提到可搭配 RD-Agent 自動化研發，並提醒尚未發行的原始碼版本預設限制載入已存檔模型。",
+  "note": "★51,404｜Python｜MIT",
+  "url": "https://github.com/microsoft/qlib"
+ },
+ {
   "id": "gh-hindsightai-agent-memory-benchmark",
   "kind": "tool",
   "line": "aitech",
@@ -2565,6 +2807,22 @@
   "url": "https://github.com/paulklayvc/skills"
  },
  {
+  "id": "gh-virattt-ai-hedge-fund",
+  "kind": "tool",
+  "line": "aitech",
+  "tags": [
+   "金融應用"
+  ],
+  "doc_type": "工具",
+  "date": "2026-12-08",
+  "source": "GitHub",
+  "title": "ai-hedge-fund",
+  "original_title": "virattt/ai-hedge-fund",
+  "summary": "概念驗證性質的 AI 避險基金專案，提供互動式終端機應用程式，可做模擬交易與歷史回測，由多個投資人代理做決策。以 pipx 安裝，需財務資料與模型 API 金鑰，說明檔聲明僅供教育且不實際下單。",
+  "note": "★65,271｜Python｜MIT",
+  "url": "https://github.com/virattt/ai-hedge-fund"
+ },
+ {
   "id": "gh-nousresearch-atropos",
   "kind": "tool",
   "line": "aitech",
@@ -3018,6 +3276,23 @@
   "summary": "Nomi-Mem受海馬迴與新皮質互動啟發，提出稀疏稠密記憶自組織框架，以稀疏吸引子做主題關聯索引、稠密表徵做細粒度證據鞏固，雙向迴圈相互校準。在LongMemEval、2WikiMultiHopQA與MuSiQue三項基準上皆取得最佳R@5與平均問答表現。",
   "note": "Ziyi Shi、Chenlu Wang、Junjie Yang 等",
   "url": "https://arxiv.org/abs/2612.06375"
+ },
+ {
+  "id": "gh-calvernaz-alphavantage",
+  "kind": "tool",
+  "line": "aitech",
+  "tags": [
+   "金融應用",
+   "AI 代理"
+  ],
+  "doc_type": "工具",
+  "date": "2026-12-06",
+  "source": "GitHub",
+  "title": "alphavantage",
+  "original_title": "calvernaz/alphavantage",
+  "summary": "Alpha Vantage 股市資料 API 的 MCP 伺服器，可用 uvx 或 pip 安裝，支援 stdio 與可串流 HTTP 模式，並可啟用 OAuth 2.1 驗證。需申請免費 API 金鑰並設為環境變數。",
+  "note": "★74｜Python｜Apache-2.0",
+  "url": "https://github.com/calvernaz/alphavantage"
  },
  {
   "id": "gh-yixiangshijie-ai-agents-in-action-2nd-edition-cn",
@@ -5660,6 +5935,22 @@
   "url": "https://github.com/packtpublishing/ai-agents-in-practice"
  },
  {
+  "id": "gh-openbq-org-openbb",
+  "kind": "tool",
+  "line": "aitech",
+  "tags": [
+   "金融應用"
+  ],
+  "doc_type": "工具",
+  "date": "2026-11-29",
+  "source": "GitHub",
+  "title": "OpenBB",
+  "original_title": "openbq-org/OpenBB",
+  "summary": "開源資料平台，整合自有、授權與公開資料來源，一次連接後可供 Python、Excel、MCP 伺服器與 REST API 使用。以 pip 安裝後用 obb 物件取得股價等資料。",
+  "note": "★76,937｜Python｜NOASSERTION",
+  "url": "https://github.com/openbq-org/OpenBB"
+ },
+ {
   "id": "gh-dedac-gh-runner",
   "kind": "tool",
   "line": "aitech",
@@ -6016,6 +6307,54 @@
   "summary": "向量資料庫從原理到實作的開源教學，涵蓋嵌入與搜尋演算法、ANN 索引，以及 Annoy、Faiss、Milvus 教學，並含 RAG、推薦召回與代理等專案案例，可線上閱讀。",
   "note": "★442｜Jupyter Notebook｜Apache-2.0",
   "url": "https://github.com/datawhalechina/easy-vecdb"
+ },
+ {
+  "id": "gh-51bodila-gemini-tradingagents",
+  "kind": "tool",
+  "line": "aitech",
+  "tags": [
+   "金融應用"
+  ],
+  "doc_type": "工具",
+  "date": "2026-11-26",
+  "source": "GitHub",
+  "title": "Gemini-TradingAgents",
+  "original_title": "51bodila/Gemini-TradingAgents",
+  "summary": "以單一指令呼叫四個 Gemini 模型，分別負責提出論點、回測、委員會式辯論與最終判斷，輸出進場、停損、目標價與部位大小。整合其他開源交易專案，需 Gemini API 金鑰且須啟用計費，可選擇模擬下單。",
+  "note": "★454｜Python｜MIT",
+  "url": "https://github.com/51bodila/Gemini-TradingAgents"
+ },
+ {
+  "id": "gh-finic-ai-kairos",
+  "kind": "tool",
+  "line": "aitech",
+  "tags": [
+   "金融應用"
+  ],
+  "doc_type": "工具",
+  "date": "2026-11-26",
+  "source": "GitHub",
+  "title": "kairos",
+  "original_title": "finic-ai/kairos",
+  "summary": "開源的即時詐欺與風險決策系統，對註冊、登入、付款等事件回傳核准、加強驗證、人工審核或封鎖，並保留判斷依據。提供 MCP 伺服器、SDK 與 Docker 自架，可讓程式代理協助調整模型。",
+  "note": "★295｜TypeScript｜Apache-2.0",
+  "url": "https://github.com/finic-ai/kairos"
+ },
+ {
+  "id": "gh-opentradeoss-opentrade",
+  "kind": "tool",
+  "line": "aitech",
+  "tags": [
+   "金融應用"
+  ],
+  "doc_type": "工具",
+  "date": "2026-11-26",
+  "source": "GitHub",
+  "title": "OpenTrade",
+  "original_title": "OpenTradeOSS/OpenTrade",
+  "summary": "macOS 應用程式，讓 Claude Code 或 Codex 代理透過 Robinhood 官方 MCP 操作交易帳戶，提供下單核准、輪次上限與背景監控。採 Elastic License 2.0，屬實驗性軟體。",
+  "note": "★272｜TypeScript｜NOASSERTION",
+  "url": "https://github.com/OpenTradeOSS/OpenTrade"
  },
  {
   "id": "arxiv-2611-33098",
@@ -7257,6 +7596,23 @@
   "summary": "以 LangChain 與 LangGraph 為基礎的 Deep Agents 中文開源課程，宣稱含 17 章圖文與實驗模板，涵蓋任務規劃、虛擬檔案系統、子代理協作、技能、長期記憶與人機協作等主題。",
   "note": "★3,121｜Jupyter Notebook",
   "url": "https://github.com/datawhalechina/deepagents-in-action"
+ },
+ {
+  "id": "gh-elsejj-mcp-cn-a-stock",
+  "kind": "tool",
+  "line": "aitech",
+  "tags": [
+   "金融應用",
+   "AI 代理"
+  ],
+  "doc_type": "工具",
+  "date": "2026-11-24",
+  "source": "GitHub",
+  "title": "mcp-cn-a-stock",
+  "original_title": "elsejj/mcp-cn-a-stock",
+  "summary": "為大型語言模型提供 A 股資料的 MCP 服務，分簡要、中等、完整三種工具，涵蓋基本資料、行情、財務與技術指標。可使用公開測試位址，或搭配時序資料庫自行部署，說明檔含免責聲明。",
+  "note": "★464｜Python",
+  "url": "https://github.com/elsejj/mcp-cn-a-stock"
  },
  {
   "id": "arxiv-2611-27860",
@@ -14096,6 +14452,23 @@
   "url": "https://github.com/google-research/paper-orchestra"
  },
  {
+  "id": "gh-octagonai-octagon-mcp-server",
+  "kind": "tool",
+  "line": "aitech",
+  "tags": [
+   "金融應用",
+   "AI 代理"
+  ],
+  "doc_type": "工具",
+  "date": "2026-11-15",
+  "source": "GitHub",
+  "title": "octagon-mcp-server",
+  "original_title": "OctagonAI/octagon-mcp-server",
+  "summary": "為公開市場與預測市場研究設計的 MCP 伺服器，可用自然語言查詢 SEC 申報、法說會逐字稿、公司財務、股票與加密貨幣資料。另有深度研究與 Podcast 代理，需 Octagon API 金鑰，以 npx 執行。",
+  "note": "★150｜TypeScript｜MIT",
+  "url": "https://github.com/OctagonAI/octagon-mcp-server"
+ },
+ {
   "id": "gh-bespokelabsai-nimble",
   "kind": "tool",
   "line": "aitech",
@@ -17121,6 +17494,23 @@
   "summary": "長期任務 LLM 代理的記憶方法：壓縮工作上下文，同時以只增不減的日誌保留原始訊息，再用 grep_history 取回細節，不需嵌入模型或向量資料庫。作者報告平均優於對照策略。",
   "note": "★13｜Python｜MIT",
   "url": "https://github.com/limenlp/GrepMem"
+ },
+ {
+  "id": "gh-stefanoamorelli-sec-edgar-mcp",
+  "kind": "tool",
+  "line": "aitech",
+  "tags": [
+   "金融應用",
+   "AI 代理"
+  ],
+  "doc_type": "工具",
+  "date": "2026-11-01",
+  "source": "GitHub",
+  "title": "sec-edgar-mcp",
+  "original_title": "stefanoamorelli/sec-edgar-mcp",
+  "summary": "連接 SEC EDGAR 申報文件的 MCP 伺服器，提供公司資訊、10-K、10-Q、8-K 擷取、XBRL 財報與內部人交易表單，回應附申報網址。可用 Docker、pip 或 uv 執行，採 AGPL-3.0。",
+  "note": "★398｜Python｜AGPL-3.0",
+  "url": "https://github.com/stefanoamorelli/sec-edgar-mcp"
  },
  {
   "id": "gh-521xueweihan-hellogithub",
@@ -23588,6 +23978,22 @@
   "url": "https://arxiv.org/abs/2609.26261"
  },
  {
+  "id": "gh-virattt-dexter",
+  "kind": "tool",
+  "line": "aitech",
+  "tags": [
+   "金融應用"
+  ],
+  "doc_type": "工具",
+  "date": "2026-09-23",
+  "source": "GitHub",
+  "title": "dexter",
+  "original_title": "virattt/dexter",
+  "summary": "自主式金融研究代理，會把問題拆解成研究步驟、呼叫即時市場資料工具、自我檢查並反覆修正。以 Bun 執行，需要 OpenAI 等模型金鑰與金融資料 API 金鑰，說明檔聲明僅供教育與資訊用途。",
+  "note": "★28,111｜TypeScript",
+  "url": "https://github.com/virattt/dexter"
+ },
+ {
   "id": "gh-zilliztech-deep-searcher",
   "kind": "tool",
   "line": "aitech",
@@ -25271,6 +25677,23 @@
   "url": "https://github.com/stanford-mast/blast"
  },
  {
+  "id": "gh-twolven-mcp-stockflow",
+  "kind": "tool",
+  "line": "aitech",
+  "tags": [
+   "金融應用",
+   "AI 代理"
+  ],
+  "doc_type": "工具",
+  "date": "2026-08-30",
+  "source": "GitHub",
+  "title": "mcp-stockflow",
+  "original_title": "twolven/mcp-stockflow",
+  "summary": "透過 yfinance 提供股票資料的 MCP 伺服器，工具含基本與財務資料、歷史價格與技術指標、選擇權鏈與理論希臘值。支援本機 stdio 與 Docker 的可串流 HTTP，內建 Host 與 Origin 檢查。",
+  "note": "★27｜Python｜MIT",
+  "url": "https://github.com/twolven/mcp-stockflow"
+ },
+ {
   "id": "gh-kingroryg-turbokv",
   "kind": "tool",
   "line": "aitech",
@@ -25526,6 +25949,22 @@
   "summary": "DFlash 是用於 speculative decoding 的輕量 block diffusion 草稿模型，讓目標 LLM 能高品質平行起草以加速解碼。提供多系列公開 checkpoint（Qwen、Gemma、MiniMax、Kimi、GPT-OSS、Llama、GLM 等），可用 Transformers／MLX 本機推論，或掛在 SGLang、vLLM、llama.cpp 等 OpenAI 相容服務上做 serving 基準。",
   "note": "★6,255｜Python｜MIT",
   "url": "https://github.com/z-lab/dflash"
+ },
+ {
+  "id": "gh-llmquant-quant-mind",
+  "kind": "tool",
+  "line": "aitech",
+  "tags": [
+   "金融應用"
+  ],
+  "doc_type": "工具",
+  "date": "2026-08-15",
+  "source": "GitHub",
+  "title": "quant-mind",
+  "original_title": "LLMQuant/quant-mind",
+  "summary": "量化金融的知識擷取與檢索框架，把論文、新聞、申報文件整理成帶引用與時間戳的結構化知識，並提供 RAG 與代理式檢索。儲存庫設計成讓程式代理直接在其中建構流程，也可當 Python 函式庫匯入。",
+  "note": "★3,314｜Python｜MIT",
+  "url": "https://github.com/LLMQuant/quant-mind"
  },
  {
   "id": "gh-cwlin0131-vault-for-founders",
@@ -26011,6 +26450,22 @@
   "summary": "收集超過四千個現成的n8n自動化工作流程JSON檔，附帶可搜尋的網頁介面跟分類，可以直接匯入n8n使用或當範本修改。",
   "note": "★57,297｜Python｜MIT",
   "url": "https://github.com/Zie619/n8n-workflows"
+ },
+ {
+  "id": "gh-luckyone7777-llm-trading-lab",
+  "kind": "tool",
+  "line": "aitech",
+  "tags": [
+   "金融應用"
+  ],
+  "doc_type": "工具",
+  "date": "2026-06-24",
+  "source": "GitHub",
+  "title": "LLM-Trading-Lab",
+  "original_title": "LuckyOne7777/LLM-Trading-Lab",
+  "summary": "記錄 ChatGPT 管理微型股真實資金投資組合的六個月實驗，保留交易紀錄、每週研究與評估報告，可作為後續 LLM 交易實驗的基礎框架。說明檔提及一份四十頁的評估報告。",
+  "note": "★7,572｜Python",
+  "url": "https://github.com/LuckyOne7777/LLM-Trading-Lab"
  },
  {
   "id": "gh-mukiwu-canvas-note-preview",
@@ -27138,6 +27593,23 @@
   "url": "https://github.com/osen77/OpenMemory-MCP"
  },
  {
+  "id": "gh-financial-datasets-mcp-server",
+  "kind": "tool",
+  "line": "aitech",
+  "tags": [
+   "金融應用",
+   "AI 代理"
+  ],
+  "doc_type": "工具",
+  "date": "2025-06-05",
+  "source": "GitHub",
+  "title": "mcp-server",
+  "original_title": "financial-datasets/mcp-server",
+  "summary": "連接 Financial Datasets 股市 API 的 MCP 伺服器，提供損益表、資產負債表、現金流量表、股價、公司新聞與加密貨幣價格。以 uv 安裝，需設定 API 金鑰，可串接 Claude Desktop。",
+  "note": "★2,344｜Python｜MIT",
+  "url": "https://github.com/financial-datasets/mcp-server"
+ },
+ {
   "id": "gh-lyihub-mad-professor-public",
   "kind": "tool",
   "line": "aitech",
@@ -27168,6 +27640,23 @@
   "summary": "利用 GPT-4o 等視覺語言模型把 PDF 解析成 Markdown 的輕量工具，核心程式碼僅約 293 行，先用 PyMuPDF 找出非文字區塊（圖表、公式）再交給視覺模型辨識排版，號稱能準確還原表格、數學式與圖片，平均每頁成本約 0.013 美元。",
   "note": "★3,554｜Python｜MIT",
   "url": "https://github.com/CosmosShadow/gptpdf"
+ },
+ {
+  "id": "gh-peikuo-china-stock-mcp-server",
+  "kind": "tool",
+  "line": "aitech",
+  "tags": [
+   "金融應用",
+   "AI 代理"
+  ],
+  "doc_type": "工具",
+  "date": "2025-04-14",
+  "source": "GitHub",
+  "title": "china-stock-mcp-server",
+  "original_title": "peikuo/china-stock-mcp-server",
+  "summary": "以 AKShare 取得上海、深圳、北京交易所資料的 MCP 伺服器，涵蓋即時與歷史行情、公司資訊、財報、股利與技術指標。複製儲存庫並安裝相依套件後以 python main.py 啟動，採 MIT 授權。",
+  "note": "★24｜Python",
+  "url": "https://github.com/peikuo/china-stock-mcp-server"
  },
  {
   "id": "gh-rember-rember-mcp",
@@ -27492,6 +27981,22 @@
   "summary": "中文大模型微調工具集，支援 ChatGLM、LLaMA、Bloom、Baichuan 等 2023 年世代的模型，整合 LoRA、QLoRA、DeepSpeed 與訓練介面，作者並分享了實務踩坑心得，例如 LoRA 微調 ChatGLM 在垂直領域資料上超過特定訓練量反而會讓效能下降。",
   "note": "★218｜Python｜Apache-2.0",
   "url": "https://github.com/yongzhuo/LLM-SFT"
+ },
+ {
+  "id": "gh-metaglm-finglm",
+  "kind": "tool",
+  "line": "aitech",
+  "tags": [
+   "金融應用"
+  ],
+  "doc_type": "工具",
+  "date": "2024-05-08",
+  "source": "GitHub",
+  "title": "FinGLM",
+  "original_title": "MetaGLM/FinGLM",
+  "summary": "以 ChatGLM 為基礎、解析上市公司年報的金融大型模型開源專案，源自競賽，收錄多支參賽團隊的方案與程式。提供一萬多份年報 PDF 與標註評測資料，並含資料準備、微調與問答流程說明。",
+  "note": "★2,274｜HTML",
+  "url": "https://github.com/MetaGLM/FinGLM"
  },
  {
   "id": "gh-amusi-deep-learning-interview-book",

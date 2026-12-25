@@ -57,6 +57,7 @@ export const TAG_GROUPS: { name: string; tags: Tag[] }[] = [
       { name: 'AI 基礎設施', slug: 'ai-infrastructure' },
       { name: '開源模型', slug: 'open-models' },
       { name: 'AI 安全', slug: 'ai-safety' },
+      { name: '金融應用', slug: 'finance' },
     ],
   },
 ];

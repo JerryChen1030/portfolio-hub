@@ -5,7 +5,7 @@
 
 只收公開欄位：名稱、完整名稱或 arXiv 編號、簡介、分類、語言、星數、授權、日期、作者。
 不收「與你 AI agent／公務的關聯分析」「建議」「用法／切入點」與官方標語；所有文字再濾掉信箱樣式。
-Finance & Markets 類不收（與本站主題無關）。
+全部分類都收（擁有者 2026-12-25；原本不收金融類是匯入時自加的，已拿掉）。
 """
 import json
 import re
@@ -40,8 +40,8 @@ TAGS = {
     "Dev & System Utilities": ["AI 工程實務"],
     "Learning & Resources": ["AI 工程實務"],
     "Other Tools": ["AI 工程實務"],
+    "Finance & Markets": ["金融應用"],
 }
-SKIP = {"Finance & Markets"}
 
 
 def clean(v):
@@ -67,7 +67,7 @@ def main():
     for r in rows(stars_path):
         cat, full = clean(r.get("分類")), clean(r.get("完整名稱 (owner/repo)"))
         d = date_of(r.get("最後更新"))
-        if cat in SKIP or cat not in TAGS or not re.match(r"^[\w.-]+/[\w.-]+$", full) or not d:
+        if cat not in TAGS or not re.match(r"^[\w.-]+/[\w.-]+$", full) or not d:
             skipped += 1
             continue
         stars = clean(r.get("★Stars"))
