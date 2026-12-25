@@ -1,0 +1,58 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import '../../styles/apec.css';
+import cosponsor from '../../data/apec-cosponsor.json';
+import events from '../../data/feed-events.json';
+import { checkEvents } from '../../lib/apec';
+
+checkEvents(events, cosponsor.e.map((x) => String(x[1])));
+const payload = JSON.stringify({ ...cosponsor, ev: events }).replace(/</g, '\\u003c');
+---
+<BaseLayout title="APEC HRDWG 會前總覽" description="APEC 人力資源發展工作小組 21 個經濟體的提案、聯署、會談、協議與法規異動，全部整理自公開資料並附原始連結。" hasSample={false}>
+  <div class="page wide">
+    <div class="col apec" id="main">
+      <header class="page-head">
+        <h1>APEC HRDWG 會前總覽</h1>
+        <p>人力資源發展工作小組 21 個經濟體怎麼互動：2006～2026 年共 333 件提案的聯署，加上勞動與技能領域的會談、協議與法規。全部來自公開資料。</p>
+      </header>
+      <div class="next"><span class="n" id="days">–</span><div><h3>天後，2027 第一次資深官員會議群</h3><p class="sub">2/22～3/6，越南芽莊。HRDWG 年會日期待公布。<a href="https://www.apec.org/press/news-releases/2026/1210_ISOM">越南三項優先：生產力、貿易投資、韌性與福祉</a></p></div></div>
+<section class="rules" id="rules" aria-label="表決門檻">
+ <div data-k="4"><h3><span class="n">4</span> 個共同發起，才能送概念文件</h3><div class="dots"></div><p class="sub">共同發起方要實際參與。近五年有 13 件自籌案少於 4 個</p></div>
+ <div data-k="14"><h3><span class="n">14</span> 個出席，才能作決定</h3><div class="dots"></div><p class="sub">連兩次全體會議不足，送資深官員決定存續</p></div>
+ <div data-k="21"><h3><span class="n">21</span> 個成員一致同意，論壇才背書</h3><div class="dots"></div><p class="sub"><a href="https://www.apec.org/docs/default-source/groups/hrd/2026/tor-for-hrdwg_cbn_ednet_lspn_2026-2029.pdf?sfvrsn=90abff9d_1">職權範圍 2026～2029</a> 第六、十一條</p></div>
+</section>
+<section>
+ <div class="head"><div><h2>點一個經濟體，看它參與了什麼</h2><p class="sub">數字是聯署案數，不含自己提的案。沒有列名不等於拒絕，可能沒被邀請或沒趕上。</p></div>
+ <div class="ctl"><div class="seg" role="group" aria-label="年份"><button type="button" data-y="2022" id="y-5" aria-pressed="true">近五年</button><button type="button" data-y="2017" id="y-10" aria-pressed="false">近十年</button><button type="button" data-y="2006" id="y-all" aria-pressed="false">2006 年起</button></div><div class="seg" role="group" aria-label="排列方式"><button type="button" id="s-az" aria-pressed="true">APEC 順序</button><button type="button" id="s-n" aria-pressed="false">依聯署數</button></div></div></div>
+ <div class="grid" id="grid"></div><div class="panel" id="panel" aria-live="polite"></div>
+</section>
+<section>
+ <div class="head"><div><h2 id="net-h"></h2><p class="sub" id="net-s"></p></div><div class="seg" role="group" aria-label="互動類型"><button type="button" id="m-co" aria-pressed="true">提案聯署</button><button type="button" id="m-ev" aria-pressed="false">會談與協議</button></div></div>
+ <div class="net"><div id="ring"></div><div class="lists" id="lists"></div></div>
+</section>
+<section id="evsec"></section>
+<section>
+ <div class="head"><div><h2>誰提案、誰聯署</h2><p class="sub">橫列是提案方，直欄是聯署方，格子裡是案數，顏色越深越多。<span id="none"></span></p></div></div>
+ <div class="scroll" tabindex="0" role="region" aria-label="提案方與聯署方對照表"><table class="mx" id="mx"></table></div>
+ <p class="sub" style="margin-top:8px">只反映 HRDWG 提案上的公開聯署，看不出雙邊會談、私下協調，也不代表兩國關係好壞。提案多的經濟體，格子數字自然較大。</p>
+</section>
+<section class="two">
+ <div><h2>近五年聯署都夠，仍有 35 案沒過</h2><p class="sub" style="margin-top:8px">申請 APEC 經費的 75 案，每案都有 4 個以上聯署。通過與沒過的聯署數，中位數都是 7。評分與未通過的理由，APEC 不公開。</p></div>
+ <div class="hist" id="hist"></div>
+</section>
+<section><div class="head"><div><h2>中華臺北近五年提案 17 案</h2><p class="sub">中文案名為本頁翻譯，不是官方譯名。點案名看官方頁。</p></div></div><ul class="our" id="our"></ul></section>
+<section class="method">
+ <h2>怎麼做的</h2>
+ <div class="evs">
+  <div><h3>資料</h3><p>提案與聯署取自 <a href="https://pdb.apec.org/">APEC Project Database</a> 公開清單，<span id="at"></span> 讀取。會談、協議與法規取自各經濟體政府、國際組織的公告，找不到時才用官媒、法規資料庫或媒體，來源類型寫在每一筆後面。</p></div>
+  <div><h3>方法</h3><p>用事件資料分析的作法，每筆記下誰、對誰、何時、什麼層級、走到哪一步，類別參考 <a href="https://github.com/openeventdata/plover">PLOVER</a> 編碼。法規把通過日和生效日分開記。標「自動整理」的由程式收錄並通過兩道檢查，其餘逐筆開原始網頁核對。</p></div>
+  <div><h3>限制</h3><p>各地官網公開程度不同，沒有列出不代表沒有發生，筆數多寡也不代表關係好壞，所以本頁不計算關係分數。「通過」指概念文件獲原則核定，含後來撤案的；2010 年以前的清單沒有未通過的案件。</p></div>
+ </div>
+</section>
+    </div>
+  </div>
+  <script type="application/json" id="apec-data" set:html={payload}></script>
+  <script>
+    import '../../scripts/apec.js';
+  </script>
+</BaseLayout>
