@@ -53,6 +53,20 @@
   "Mongolia": "蒙古",
   "Colombia": "哥倫比亞"
  },
+ "themes": [
+  "移工",
+  "身障",
+  "高齡",
+  "青年",
+  "性別",
+  "技能與職訓",
+  "社會保險",
+  "工資與工時",
+  "職業安全",
+  "就業服務",
+  "勞資關係",
+  "AI與數位"
+ ],
  "events": [
   {
    "d": "2026-11-21",
@@ -65,7 +79,10 @@
    "lv": "國會",
    "st": "已通過",
    "src": "法規資料庫",
-   "u": "https://luatvietnam.vn/legal-updates/law-amending-the-law-on-occupational-safety-and-health-2026-issued-892-116677-article.html"
+   "u": "https://luatvietnam.vn/legal-updates/law-amending-the-law-on-occupational-safety-and-health-2026-issued-892-116677-article.html",
+   "tp": [
+    "職業安全"
+   ]
   },
   {
    "d": "2026-11-19",
@@ -79,7 +96,14 @@
    "lv": "副部長級",
    "st": "已舉行",
    "src": "官媒",
-   "u": "https://en.vietnamplus.vn/vietnam-japan-deepen-practical-labour-cooperation-post356172.vnp"
+   "u": "https://en.vietnamplus.vn/vietnam-japan-deepen-practical-labour-cooperation-post356172.vnp",
+   "tp": [
+    "移工",
+    "技能與職訓"
+   ],
+   "fm": [
+    "雙邊"
+   ]
   },
   {
    "d": "2026-11-13",
@@ -92,7 +116,11 @@
    "lv": "國會",
    "st": "已通過",
    "src": "官方",
-   "u": "https://www.mol.gov.tw/1607/1632/1633/100107/"
+   "u": "https://www.mol.gov.tw/1607/1632/1633/100107/",
+   "tp": [
+    "性別",
+    "社會保險"
+   ]
   },
   {
    "d": "2026-11-06",
@@ -105,7 +133,10 @@
    "lv": "政府",
    "st": "已宣布",
    "src": "官方",
-   "u": "https://www.canada.ca/fr/emploi-developpement-social/nouvelles/2026/11/le-gouvernement-du-canada-annonce-des-reformes-ciblees-au-programme-des-travailleurs-etrangers-temporaires-afin-de-repondre-aux-besoins-du-marche-d.html"
+   "u": "https://www.canada.ca/fr/emploi-developpement-social/nouvelles/2026/11/le-gouvernement-du-canada-annonce-des-reformes-ciblees-au-programme-des-travailleurs-etrangers-temporaires-afin-de-repondre-aux-besoins-du-marche-d.html",
+   "tp": [
+    "移工"
+   ]
   },
   {
    "d": "2026-11-05",
@@ -119,7 +150,11 @@
    "lv": "副部長級",
    "st": "已簽署",
    "src": "官方",
-   "u": "https://www.mol.gov.tw/1607/1632/1633/100056/"
+   "u": "https://www.mol.gov.tw/1607/1632/1633/100056/",
+   "tp": [
+    "移工",
+    "技能與職訓"
+   ]
   },
   {
    "d": "2026-11-03",
@@ -133,7 +168,14 @@
    "lv": "部長級",
    "st": "已舉行",
    "src": "官媒",
-   "u": "https://vietnamnews.vn/politics-laws/1803529/viet-nam-advances-cooperation-initiatives-ahead-of-apec-2027.html"
+   "u": "https://vietnamnews.vn/politics-laws/1803529/viet-nam-advances-cooperation-initiatives-ahead-of-apec-2027.html",
+   "tp": [
+    "技能與職訓"
+   ],
+   "fm": [
+    "多邊",
+    "視訊"
+   ]
   },
   {
    "d": "2026-10-21",
@@ -146,7 +188,11 @@
    "lv": "國會",
    "st": "草案審議",
    "src": "官媒",
-   "u": "https://vietnamnews.vn/politics-laws/1802541/lawmakers-propose-scrapping-employment-service-licences-expanding-compulsory-social-insurance-coverage.html"
+   "u": "https://vietnamnews.vn/politics-laws/1802541/lawmakers-propose-scrapping-employment-service-licences-expanding-compulsory-social-insurance-coverage.html",
+   "tp": [
+    "社會保險",
+    "就業服務"
+   ]
   },
   {
    "d": "2026-10",
@@ -160,7 +206,14 @@
    "lv": "副部長級",
    "st": "執行中",
    "src": "官媒",
-   "u": "https://en.vietnamplus.vn/vietnam-steps-up-labour-cooperation-with-canadas-saskatchewan-province-post354670.vnp"
+   "u": "https://en.vietnamplus.vn/vietnam-steps-up-labour-cooperation-with-canadas-saskatchewan-province-post354670.vnp",
+   "tp": [
+    "移工",
+    "技能與職訓"
+   ],
+   "fm": [
+    "雙邊"
+   ]
   },
   {
    "d": "2026-10",
@@ -174,7 +227,13 @@
    "lv": "司局級",
    "st": "已舉行",
    "src": "媒體",
-   "u": "https://taipeitimes.com/News/taiwan/archives/2026/12/06/2003868973"
+   "u": "https://taipeitimes.com/News/taiwan/archives/2026/12/06/2003868973",
+   "tp": [
+    "移工"
+   ],
+   "fm": [
+    "雙邊"
+   ]
   },
   {
    "d": "2026-09-29",
@@ -188,7 +247,10 @@
    "lv": "司局級",
    "st": "已宣布",
    "src": "官方",
-   "u": "https://www.dol.gov/newsroom/releases/ilab/ilab20260929"
+   "u": "https://www.dol.gov/newsroom/releases/ilab/ilab20260929",
+   "tp": [
+    "勞資關係"
+   ]
   },
   {
    "d": "2026-09-03",
@@ -201,7 +263,11 @@
    "lv": "元首或總理",
    "st": "已宣布",
    "src": "國際組織",
-   "u": "https://www.ilo.org/resource/news/viet-nam-readies-itself-support-ageing-society-decent-work-skills-and"
+   "u": "https://www.ilo.org/resource/news/viet-nam-readies-itself-support-ageing-society-decent-work-skills-and",
+   "tp": [
+    "高齡",
+    "技能與職訓"
+   ]
   },
   {
    "d": "2026-08-26",
@@ -215,7 +281,14 @@
    "lv": "部長級",
    "st": "已舉行",
    "src": "官媒",
-   "u": "https://en.vietnamplus.vn/vietnam-reaffirms-commitment-to-building-resilient-inclusive-and-integrated-asean-labour-market-post350887.vnp"
+   "u": "https://en.vietnamplus.vn/vietnam-reaffirms-commitment-to-building-resilient-inclusive-and-integrated-asean-labour-market-post350887.vnp",
+   "tp": [
+    "移工",
+    "技能與職訓"
+   ],
+   "fm": [
+    "多邊"
+   ]
   },
   {
    "d": "2026-08-26",
@@ -229,7 +302,13 @@
    "lv": "部長級",
    "st": "已舉行",
    "src": "官媒",
-   "u": "https://thailand.prd.go.th/en/content/category/detail/id/2078/iid/536453"
+   "u": "https://thailand.prd.go.th/en/content/category/detail/id/2078/iid/536453",
+   "tp": [
+    "技能與職訓"
+   ],
+   "fm": [
+    "多邊"
+   ]
   },
   {
    "d": "2026-08-24",
@@ -242,7 +321,10 @@
    "lv": "國會",
    "st": "已通過",
    "src": "媒體",
-   "u": "https://en.vneconomy.vn/amended-law-strengthens-legal-protections-for-overseas-contract-workers.htm"
+   "u": "https://en.vneconomy.vn/amended-law-strengthens-legal-protections-for-overseas-contract-workers.htm",
+   "tp": [
+    "移工"
+   ]
   },
   {
    "d": "2026-08-05",
@@ -255,7 +337,10 @@
    "lv": "",
    "st": "已頒布",
    "src": "國際組織",
-   "u": "https://www.ilo.org/resource/news/viet-nam-advances-enterprise-workforce-development-new-training-fund"
+   "u": "https://www.ilo.org/resource/news/viet-nam-advances-enterprise-workforce-development-new-training-fund",
+   "tp": [
+    "技能與職訓"
+   ]
   },
   {
    "d": "2026-08-05",
@@ -269,7 +354,10 @@
    "lv": "政府",
    "st": "已宣布",
    "src": "媒體",
-   "u": "https://en.thairath.co.th/news/politic/2950863"
+   "u": "https://en.thairath.co.th/news/politic/2950863",
+   "tp": [
+    "移工"
+   ]
   },
   {
    "d": "2026-08-04",
@@ -283,7 +371,11 @@
    "lv": "副部長級",
    "st": "已簽署",
    "src": "官方",
-   "u": "https://tcnnld.vn/news/detail/72925/Bo-Noi-vu-Viet-Nam-va-Bo-Di-tru-va-Dao-tao-nghe-bang-Saskatchewan-Canada-ky-ket-hop-tac-ve-luan-chuyen-lao-dong.html"
+   "u": "https://tcnnld.vn/news/detail/72925/Bo-Noi-vu-Viet-Nam-va-Bo-Di-tru-va-Dao-tao-nghe-bang-Saskatchewan-Canada-ky-ket-hop-tac-ve-luan-chuyen-lao-dong.html",
+   "tp": [
+    "移工",
+    "技能與職訓"
+   ]
   },
   {
    "d": "2026-07-29",
@@ -297,7 +389,10 @@
    "lv": "副部長級",
    "st": "已簽署",
    "src": "官媒",
-   "u": "https://baotintuc.vn/thoi-su/ky-ket-hop-tac-dua-nguoi-lao-dong-viet-nam-di-lam-viec-tai-albania-20260729190022508.htm"
+   "u": "https://baotintuc.vn/thoi-su/ky-ket-hop-tac-dua-nguoi-lao-dong-viet-nam-di-lam-viec-tai-albania-20260729190022508.htm",
+   "tp": [
+    "移工"
+   ]
   },
   {
    "d": "2026-07-29",
@@ -310,7 +405,10 @@
    "lv": "國會",
    "st": "已通過",
    "src": "媒體",
-   "u": "https://www.1news.co.nz/2026/07/30/holiday-pay-changes-become-law-all-you-need-to-know/"
+   "u": "https://www.1news.co.nz/2026/07/30/holiday-pay-changes-become-law-all-you-need-to-know/",
+   "tp": [
+    "工資與工時"
+   ]
   },
   {
    "d": "2026-07-28",
@@ -324,7 +422,13 @@
    "lv": "部長級",
    "st": "已舉行",
    "src": "官媒",
-   "u": "https://en.antaranews.com/news/424393/indonesia-japan-deepen-labor-cooperation-to-develop-skilled-workers"
+   "u": "https://en.antaranews.com/news/424393/indonesia-japan-deepen-labor-cooperation-to-develop-skilled-workers",
+   "tp": [
+    "移工"
+   ],
+   "fm": [
+    "雙邊"
+   ]
   },
   {
    "d": "2026-07-08",
@@ -338,7 +442,13 @@
    "lv": "元首或總理",
    "st": "已舉行",
    "src": "官方",
-   "u": "https://www.pm.gov.au/media/australia-papua-new-guinea-leaders-meeting-2026"
+   "u": "https://www.pm.gov.au/media/australia-papua-new-guinea-leaders-meeting-2026",
+   "tp": [
+    "移工"
+   ],
+   "fm": [
+    "雙邊"
+   ]
   },
   {
    "d": "2026-07-01",
@@ -351,7 +461,11 @@
    "lv": "政府",
    "st": "已生效",
    "src": "法規資料庫",
-   "u": "https://english.luatvietnam.vn/decree-no-162-2026-nd-cp-dated-may-15-2026-of-the-government-on-adjustment-of-pension-social-insurance-allowance-and-monthly-allowance-levels-434783-doc1.html"
+   "u": "https://english.luatvietnam.vn/decree-no-162-2026-nd-cp-dated-may-15-2026-of-the-government-on-adjustment-of-pension-social-insurance-allowance-and-monthly-allowance-levels-434783-doc1.html",
+   "tp": [
+    "社會保險",
+    "高齡"
+   ]
   },
   {
    "d": "2026-06-19",
@@ -365,7 +479,13 @@
    "lv": "部長級",
    "st": "已舉行",
    "src": "國際組織",
-   "u": "https://www.ilo.org/resource/news/thailand-and-international-labour-organization-ilo-reaffirm-partnership"
+   "u": "https://www.ilo.org/resource/news/thailand-and-international-labour-organization-ilo-reaffirm-partnership",
+   "tp": [
+    "社會保險"
+   ],
+   "fm": [
+    "雙邊"
+   ]
   },
   {
    "d": "2026-06-08",
@@ -379,7 +499,11 @@
    "lv": "副部長級",
    "st": "已簽署",
    "src": "官方",
-   "u": "https://mom.gov.sg/newsroom/press-releases/2026/0608-ilo-and-singapore-renew-partnership-to-support-asean-to-navigate-the-future-of-work"
+   "u": "https://mom.gov.sg/newsroom/press-releases/2026/0608-ilo-and-singapore-renew-partnership-to-support-asean-to-navigate-the-future-of-work",
+   "tp": [
+    "AI與數位",
+    "高齡"
+   ]
   },
   {
    "d": "2026-06-02",
@@ -393,7 +517,11 @@
    "lv": "司局級",
    "st": "已簽署",
    "src": "媒體",
-   "u": "https://www.nationthailand.com/news/world/40067044"
+   "u": "https://www.nationthailand.com/news/world/40067044",
+   "tp": [
+    "移工",
+    "技能與職訓"
+   ]
   },
   {
    "d": "2026-04-27",
@@ -407,7 +535,10 @@
    "lv": "部長級",
    "st": "已簽署",
    "src": "媒體",
-   "u": "https://www.arabnews.com/node/2641455/amp"
+   "u": "https://www.arabnews.com/node/2641455/amp",
+   "tp": [
+    "移工"
+   ]
   },
   {
    "d": "2026-04-07",
@@ -421,7 +552,10 @@
    "lv": "司局級",
    "st": "已生效",
    "src": "官方",
-   "u": "https://www.wda.gov.tw/News_Content.aspx?n=31&s=19010"
+   "u": "https://www.wda.gov.tw/News_Content.aspx?n=31&s=19010",
+   "tp": [
+    "移工"
+   ]
   },
   {
    "d": "2026-04-01",
@@ -435,7 +569,10 @@
    "lv": "政府",
    "st": "已批准",
    "src": "國際組織",
-   "u": "https://www.ilo.org/resource/news/japan-ratifies-occupational-safety-and-health-convention-1981-no-155"
+   "u": "https://www.ilo.org/resource/news/japan-ratifies-occupational-safety-and-health-convention-1981-no-155",
+   "tp": [
+    "職業安全"
+   ]
   },
   {
    "d": "2026-03-31",
@@ -448,7 +585,10 @@
    "lv": "政府",
    "st": "已生效",
    "src": "媒體",
-   "u": "https://www.thestar.com.my/news/nation/2026/03/31/gig-workers-act-2025-comes-into-force-today"
+   "u": "https://www.thestar.com.my/news/nation/2026/03/31/gig-workers-act-2025-comes-into-force-today",
+   "tp": [
+    "就業服務"
+   ]
   },
   {
    "d": "2026-03-13",
@@ -461,7 +601,10 @@
    "lv": "政府",
    "st": "已宣布",
    "src": "官方",
-   "u": "https://www.canada.ca/en/employment-social-development/news/2026/03/government-of-canada-taking-action-to-support-rural-employers-under-the-temporary-foreign-worker-program.html"
+   "u": "https://www.canada.ca/en/employment-social-development/news/2026/03/government-of-canada-taking-action-to-support-rural-employers-under-the-temporary-foreign-worker-program.html",
+   "tp": [
+    "移工"
+   ]
   },
   {
    "d": "2026-03-03",
@@ -474,7 +617,10 @@
    "lv": "國會",
    "st": "已頒布",
    "src": "官方",
-   "u": "https://dof.gob.mx/nota_detalle_popup.php?codigo=5781417"
+   "u": "https://dof.gob.mx/nota_detalle_popup.php?codigo=5781417",
+   "tp": [
+    "工資與工時"
+   ]
   },
   {
    "d": "2026-03",
@@ -488,7 +634,10 @@
    "lv": "",
    "st": "已宣布",
    "src": "官方",
-   "u": "https://commission.europa.eu/topics/trade/eu-australia-trade-agreement_en"
+   "u": "https://commission.europa.eu/topics/trade/eu-australia-trade-agreement_en",
+   "tp": [
+    "勞資關係"
+   ]
   },
   {
    "d": "2026-02-17",
@@ -501,7 +650,11 @@
    "lv": "國會",
    "st": "已通過",
    "src": "媒體",
-   "u": "https://www.1news.co.nz/2026/02/17/govts-controversial-employment-relations-bill-passes-third-reading/"
+   "u": "https://www.1news.co.nz/2026/02/17/govts-controversial-employment-relations-bill-passes-third-reading/",
+   "tp": [
+    "就業服務",
+    "勞資關係"
+   ]
   },
   {
    "d": "2026-01-01",
@@ -514,7 +667,10 @@
    "lv": "國會",
    "st": "已生效",
    "src": "法規資料庫",
-   "u": "https://english.luatvietnam.vn/law-on-employment-no-74-2025-qh15-dated-june-16-2025-of-the-national-assembly-405176-doc1.html"
+   "u": "https://english.luatvietnam.vn/law-on-employment-no-74-2025-qh15-dated-june-16-2025-of-the-national-assembly-405176-doc1.html",
+   "tp": [
+    "就業服務"
+   ]
   },
   {
    "d": "2026-01-01",
@@ -527,7 +683,10 @@
    "lv": "政府",
    "st": "已生效",
    "src": "法規資料庫",
-   "u": "https://english.luatvietnam.vn/decree-no-293-2025-nd-cp-dated-november-10-2025-of-the-government-prescribing-minimum-wage-levels-applicable-to-employees-working-under-labor-contra-418212-doc1.html"
+   "u": "https://english.luatvietnam.vn/decree-no-293-2025-nd-cp-dated-november-10-2025-of-the-government-prescribing-minimum-wage-levels-applicable-to-employees-working-under-labor-contra-418212-doc1.html",
+   "tp": [
+    "工資與工時"
+   ]
   },
   {
    "d": "2025-12-10",
@@ -540,7 +699,10 @@
    "lv": "國會",
    "st": "已通過",
    "src": "法規資料庫",
-   "u": "https://english.luatvietnam.vn/law-on-vocational-education-no-124-2025-qh15-dated-december-10-2025-of-the-national-assembly-422919-doc1.html"
+   "u": "https://english.luatvietnam.vn/law-on-vocational-education-no-124-2025-qh15-dated-december-10-2025-of-the-national-assembly-422919-doc1.html",
+   "tp": [
+    "技能與職訓"
+   ]
   },
   {
    "d": "2025-12-09",
@@ -554,7 +716,14 @@
    "lv": "副部長級",
    "st": "已舉行",
    "src": "官媒",
-   "u": "https://en.vietnamplus.vn/vietnamgermany-labour-cooperation-strategically-complementary-mutually-beneficial-official-post334011.vnp"
+   "u": "https://en.vietnamplus.vn/vietnamgermany-labour-cooperation-strategically-complementary-mutually-beneficial-official-post334011.vnp",
+   "tp": [
+    "移工",
+    "技能與職訓"
+   ],
+   "fm": [
+    "雙邊"
+   ]
   },
   {
    "d": "2025-12-02",
@@ -567,7 +736,10 @@
    "lv": "國會",
    "st": "已通過",
    "src": "官方",
-   "u": "https://www.mol.gov.tw/1607/1632/1640/86798/"
+   "u": "https://www.mol.gov.tw/1607/1632/1640/86798/",
+   "tp": [
+    "職業安全"
+   ]
   },
   {
    "d": "2025-11-12",
@@ -581,7 +753,12 @@
    "lv": "部長級",
    "st": "已簽署",
    "src": "官方",
-   "u": "https://baochinhphu.vn/viet-nam-va-lao-ky-hop-tac-trong-linh-vuc-lao-dong-va-nguoi-co-cong-102251112133432215.htm"
+   "u": "https://baochinhphu.vn/viet-nam-va-lao-ky-hop-tac-trong-linh-vuc-lao-dong-va-nguoi-co-cong-102251112133432215.htm",
+   "tp": [
+    "移工",
+    "社會保險",
+    "職業安全"
+   ]
   },
   {
    "d": "2025-11-06",
@@ -595,7 +772,15 @@
    "lv": "部長級",
    "st": "已舉行",
    "src": "官方",
-   "u": "https://www.mol.gov.tw/1607/1632/1640/86268/"
+   "u": "https://www.mol.gov.tw/1607/1632/1640/86268/",
+   "tp": [
+    "AI與數位",
+    "技能與職訓",
+    "就業服務"
+   ],
+   "fm": [
+    "雙邊"
+   ]
   },
   {
    "d": "2025-11-04",
@@ -608,7 +793,11 @@
    "lv": "國會",
    "st": "已通過",
    "src": "官方",
-   "u": "https://www.mom.gov.sg/newsroom/press-releases/2025/workplace-fairness--dispute-resolution----bill-press-release"
+   "u": "https://www.mom.gov.sg/newsroom/press-releases/2025/workplace-fairness--dispute-resolution----bill-press-release",
+   "tp": [
+    "就業服務",
+    "勞資關係"
+   ]
   },
   {
    "d": "2025-11-03",
@@ -622,7 +811,13 @@
    "lv": "副部長級",
    "st": "已舉行",
    "src": "官媒",
-   "u": "https://en.vietnamplus.vn/vietnam-rok-promote-cooperation-in-labour-management-sustainable-migration-post331881.vnp"
+   "u": "https://en.vietnamplus.vn/vietnam-rok-promote-cooperation-in-labour-management-sustainable-migration-post331881.vnp",
+   "tp": [
+    "移工"
+   ],
+   "fm": [
+    "雙邊"
+   ]
   },
   {
    "d": "2025-10-24",
@@ -636,7 +831,12 @@
    "lv": "副部長級",
    "st": "已簽署",
    "src": "官方",
-   "u": "https://isol.moha.gov.vn/cong-tac-thong-tin-doi-ngoai/viet-nam-va-bun-ga-ri-ky-ban-ghi-nho-hop-tac-trong-linh-vuc-lao-dong-va-chinh-sach-xa-hoi-43868.html"
+   "u": "https://isol.moha.gov.vn/cong-tac-thong-tin-doi-ngoai/viet-nam-va-bun-ga-ri-ky-ban-ghi-nho-hop-tac-trong-linh-vuc-lao-dong-va-chinh-sach-xa-hoi-43868.html",
+   "tp": [
+    "移工",
+    "就業服務",
+    "社會保險"
+   ]
   },
   {
    "d": "2025-09-23",
@@ -650,7 +850,10 @@
    "lv": "元首或總理",
    "st": "已宣布",
    "src": "官方",
-   "u": "https://www.eeas.europa.eu/delegations/indonesia/ieucepa-pressrelease_en"
+   "u": "https://www.eeas.europa.eu/delegations/indonesia/ieucepa-pressrelease_en",
+   "tp": [
+    "勞資關係"
+   ]
   },
   {
    "d": "2025-08-28",
@@ -663,7 +866,11 @@
    "lv": "國會",
    "st": "已通過",
    "src": "媒體",
-   "u": "https://www.thestar.com.my/news/nation/2025/08/28/gig-workers-bill-2025-passes-in-dewan-rakyat"
+   "u": "https://www.thestar.com.my/news/nation/2025/08/28/gig-workers-bill-2025-passes-in-dewan-rakyat",
+   "tp": [
+    "就業服務",
+    "AI與數位"
+   ]
   },
   {
    "d": "2025-08-24",
@@ -676,7 +883,10 @@
    "lv": "國會",
    "st": "已通過",
    "src": "媒體",
-   "u": "https://www.koreaherald.com/article/10564042"
+   "u": "https://www.koreaherald.com/article/10564042",
+   "tp": [
+    "勞資關係"
+   ]
   },
   {
    "d": "2025-08-11",
@@ -690,7 +900,10 @@
    "lv": "元首或總理",
    "st": "已簽署",
    "src": "官方",
-   "u": "https://en.baochinhphu.vn/viet-nam-south-korea-sign-10-cooperation-documents-111250811163048888.htm"
+   "u": "https://en.baochinhphu.vn/viet-nam-south-korea-sign-10-cooperation-documents-111250811163048888.htm",
+   "tp": [
+    "移工"
+   ]
   },
   {
    "d": "2025-08-01",
@@ -703,7 +916,10 @@
    "lv": "",
    "st": "已宣布",
    "src": "官媒",
-   "u": "https://subsites.chinadaily.com.cn/supremepeoplescourt/2025-08/08/c_1115474.htm"
+   "u": "https://subsites.chinadaily.com.cn/supremepeoplescourt/2025-08/08/c_1115474.htm",
+   "tp": [
+    "社會保險"
+   ]
   },
   {
    "d": "2025-07-01",
@@ -716,7 +932,10 @@
    "lv": "政府",
    "st": "已生效",
    "src": "法規資料庫",
-   "u": "https://english.luatvietnam.vn/lao-dong/decree-158-2025-nd-cp-compulsory-social-insurance-403886-d1.html"
+   "u": "https://english.luatvietnam.vn/lao-dong/decree-158-2025-nd-cp-compulsory-social-insurance-403886-d1.html",
+   "tp": [
+    "社會保險"
+   ]
   },
   {
    "d": "2025-06-18",
@@ -729,7 +948,10 @@
    "lv": "國會",
    "st": "已通過",
    "src": "官方",
-   "u": "https://www.info.gov.hk/gia/general/202506/18/P2025061800282.htm"
+   "u": "https://www.info.gov.hk/gia/general/202506/18/P2025061800282.htm",
+   "tp": [
+    "工資與工時"
+   ]
   },
   {
    "d": "2025-06-16",
@@ -742,7 +964,12 @@
    "lv": "國會",
    "st": "已通過",
    "src": "官媒",
-   "u": "https://vietnamnews.vn/politics-laws/1719700/national-assembly-passes-amended-law-on-employment.html"
+   "u": "https://vietnamnews.vn/politics-laws/1719700/national-assembly-passes-amended-law-on-employment.html",
+   "tp": [
+    "就業服務",
+    "技能與職訓",
+    "社會保險"
+   ]
   },
   {
    "d": "2025-06-10",
@@ -756,7 +983,10 @@
    "lv": "部長級",
    "st": "已批准",
    "src": "國際組織",
-   "u": "https://www.ilo.org/resource/news/thailand-ratifies-occupational-safety-and-health-convention-no-155-and"
+   "u": "https://www.ilo.org/resource/news/thailand-ratifies-occupational-safety-and-health-convention-no-155-and",
+   "tp": [
+    "職業安全"
+   ]
   },
   {
    "d": "2025-05-12",
@@ -771,7 +1001,13 @@
    "lv": "部長級",
    "st": "已舉行",
    "src": "官方",
-   "u": "https://www.mol.gov.tw/1607/1632/1640/80363/"
+   "u": "https://www.mol.gov.tw/1607/1632/1640/80363/",
+   "tp": [
+    "移工"
+   ],
+   "fm": [
+    "多邊"
+   ]
   },
   {
    "d": "2025-05-12",
@@ -787,7 +1023,12 @@
    "lv": "部長級",
    "st": "已舉行",
    "src": "官方",
-   "u": "https://www.news.gov.hk/eng/2025/05/20250512/20250512_184626_810.html"
+   "u": "https://www.news.gov.hk/eng/2025/05/20250512/20250512_184626_810.html",
+   "fm": [
+    "雙邊",
+    "多邊",
+    "第三地"
+   ]
   },
   {
    "d": "2025-04-29",
@@ -801,7 +1042,10 @@
    "lv": "司局級",
    "st": "已簽署",
    "src": "媒體",
-   "u": "https://www.kun.uz/en/news/2025/04/30/russia-commits-to-ensuring-rights-of-uzbek-migrants-in-a-new-agreement"
+   "u": "https://www.kun.uz/en/news/2025/04/30/russia-commits-to-ensuring-rights-of-uzbek-migrants-in-a-new-agreement",
+   "tp": [
+    "移工"
+   ]
   },
   {
    "d": "2025-04-23",
@@ -815,7 +1059,10 @@
    "lv": "部長級",
    "st": "已簽署",
    "src": "官方",
-   "u": "https://www.mol.go.th/en/news/labour-minister-joins-pms-delegation-to-cambodia-to-sign-labour-mou-and-agreement-on-fair-employment-systems-and-protecting-workers-rights-in-both-countries"
+   "u": "https://www.mol.go.th/en/news/labour-minister-joins-pms-delegation-to-cambodia-to-sign-labour-mou-and-agreement-on-fair-employment-systems-and-protecting-workers-rights-in-both-countries",
+   "tp": [
+    "移工"
+   ]
   },
   {
    "d": "2025-04-01",
@@ -828,7 +1075,10 @@
    "lv": "政府",
    "st": "已生效",
    "src": "媒體",
-   "u": "https://www.thestar.com.my/aseanplus/aseanplus-news/2025/02/19/brunei039s-second-phase-of-minimum-wage-policy-covers-more-industries-from-april-2025"
+   "u": "https://www.thestar.com.my/aseanplus/aseanplus-news/2025/02/19/brunei039s-second-phase-of-minimum-wage-policy-covers-more-industries-from-april-2025",
+   "tp": [
+    "工資與工時"
+   ]
   },
   {
    "d": "2025-03-26",
@@ -841,7 +1091,11 @@
    "lv": "國會",
    "st": "已頒布",
    "src": "官方",
-   "u": "https://www.bcn.cl/leychile/navegar?idNorma=1212060"
+   "u": "https://www.bcn.cl/leychile/navegar?idNorma=1212060",
+   "tp": [
+    "社會保險",
+    "高齡"
+   ]
   },
   {
    "d": "2025-03",
@@ -855,7 +1109,10 @@
    "lv": "元首或總理",
    "st": "已簽署",
    "src": "官方",
-   "u": "https://www.mfat.govt.nz/assets/Countries-and-Regions/Pacific/Papua-New-Guinea-/New-Zealand-Papua-New-Guinea-Economic-Plan-of-Action-2025-2029.pdf"
+   "u": "https://www.mfat.govt.nz/assets/Countries-and-Regions/Pacific/Papua-New-Guinea-/New-Zealand-Papua-New-Guinea-Economic-Plan-of-Action-2025-2029.pdf",
+   "tp": [
+    "移工"
+   ]
   },
   {
    "d": "2025-02-01",
@@ -868,7 +1125,10 @@
    "lv": "政府",
    "st": "已生效",
    "src": "媒體",
-   "u": "https://www.malaymail.com/news/malaysia/2025/02/01/new-minimum-wage-of-rm1700-takes-effect-today-for-over-43-million-workers/165129"
+   "u": "https://www.malaymail.com/news/malaysia/2025/02/01/new-minimum-wage-of-rm1700-takes-effect-today-for-over-43-million-workers/165129",
+   "tp": [
+    "工資與工時"
+   ]
   },
   {
    "d": "2025-02-01",
@@ -882,7 +1142,10 @@
    "lv": "",
    "st": "已生效",
    "src": "官方",
-   "u": "https://policy.trade.ec.europa.eu/eu-trade-relationships-country-and-region/countries-and-regions/chile/eu-chile-agreement_en"
+   "u": "https://policy.trade.ec.europa.eu/eu-trade-relationships-country-and-region/countries-and-regions/chile/eu-chile-agreement_en",
+   "tp": [
+    "勞資關係"
+   ]
   },
   {
    "d": "2025-01-13",
@@ -896,7 +1159,10 @@
    "lv": "部長級",
    "st": "已簽署",
    "src": "官媒",
-   "u": "https://en.vietnamplus.vn/vietnam-finland-seal-mou-on-labour-migration-cooperation-post308225.vnp"
+   "u": "https://en.vietnamplus.vn/vietnam-finland-seal-mou-on-labour-migration-cooperation-post308225.vnp",
+   "tp": [
+    "移工"
+   ]
   },
   {
    "d": "2025-01-08",
@@ -909,7 +1175,10 @@
    "lv": "國會",
    "st": "已通過",
    "src": "官方",
-   "u": "https://www.mom.gov.sg/newsroom/press-releases/2025/passing-of-workplace-fairness-bill-marks-next-step-in-building-fair-and-harmonious-workplaces"
+   "u": "https://www.mom.gov.sg/newsroom/press-releases/2025/passing-of-workplace-fairness-bill-marks-next-step-in-building-fair-and-harmonious-workplaces",
+   "tp": [
+    "就業服務"
+   ]
   },
   {
    "d": "2025-01-01",
@@ -922,7 +1191,12 @@
    "lv": "政府",
    "st": "已生效",
    "src": "官方",
-   "u": "https://www.mom.gov.sg/newsroom/press-releases/2024/1217-commencement-of-platform-workers-act-from-1-jan-2025"
+   "u": "https://www.mom.gov.sg/newsroom/press-releases/2024/1217-commencement-of-platform-workers-act-from-1-jan-2025",
+   "tp": [
+    "就業服務",
+    "社會保險",
+    "AI與數位"
+   ]
   },
   {
    "d": "2024-12-24",
@@ -935,7 +1209,12 @@
    "lv": "國會",
    "st": "已頒布",
    "src": "官方",
-   "u": "https://dof.gob.mx/nota_detalle.php?codigo=5746132&fecha=24/12/2024"
+   "u": "https://dof.gob.mx/nota_detalle.php?codigo=5746132&fecha=24/12/2024",
+   "tp": [
+    "就業服務",
+    "社會保險",
+    "AI與數位"
+   ]
   },
   {
    "d": "2024-11-09",
@@ -948,7 +1227,10 @@
    "lv": "國會",
    "st": "已頒布",
    "src": "媒體",
-   "u": "https://www.interfax.ru/russia/990960"
+   "u": "https://www.interfax.ru/russia/990960",
+   "tp": [
+    "移工"
+   ]
   },
   {
    "d": "2024-10-31",
@@ -961,7 +1243,11 @@
    "lv": "法院",
    "st": "已宣布",
    "src": "媒體",
-   "u": "https://oneasia.legal/en/6205"
+   "u": "https://oneasia.legal/en/6205",
+   "tp": [
+    "勞資關係",
+    "移工"
+   ]
   },
   {
    "d": "2024-10-27",
@@ -975,7 +1261,14 @@
    "lv": "部長級",
    "st": "已舉行",
    "src": "官方",
-   "u": "https://www.mom.gov.sg/newsroom/press-releases/2024/3110-almm"
+   "u": "https://www.mom.gov.sg/newsroom/press-releases/2024/3110-almm",
+   "tp": [
+    "移工",
+    "職業安全"
+   ],
+   "fm": [
+    "多邊"
+   ]
   },
   {
    "d": "2024-10-21",
@@ -988,7 +1281,10 @@
    "lv": "政府",
    "st": "已宣布",
    "src": "官方",
-   "u": "https://www.canada.ca/en/employment-social-development/news/2024/10/minister-boissonnault-announces-further-temporary-foreign-worker-program-reforms-to-better-protect-the-canadian-labour-market-and-workers.html"
+   "u": "https://www.canada.ca/en/employment-social-development/news/2024/10/minister-boissonnault-announces-further-temporary-foreign-worker-program-reforms-to-better-protect-the-canadian-labour-market-and-workers.html",
+   "tp": [
+    "移工"
+   ]
   },
   {
    "d": "2024-09-13",
@@ -1001,7 +1297,11 @@
    "lv": "國會",
    "st": "已通過",
    "src": "官媒",
-   "u": "https://subsites.chinadaily.com.cn/npc/2024-09/14/c_1021899.htm"
+   "u": "https://subsites.chinadaily.com.cn/npc/2024-09/14/c_1021899.htm",
+   "tp": [
+    "高齡",
+    "社會保險"
+   ]
   },
   {
    "d": "2024-09-10",
@@ -1014,7 +1314,11 @@
    "lv": "國會",
    "st": "已通過",
    "src": "媒體",
-   "u": "https://www.thestar.com.my/aseanplus/aseanplus-news/2024/09/10/singapore-passes-landmark-bill-recognising-ride-hail-delivery-gig-workers-as-distinct-labour-class"
+   "u": "https://www.thestar.com.my/aseanplus/aseanplus-news/2024/09/10/singapore-passes-landmark-bill-recognising-ride-hail-delivery-gig-workers-as-distinct-labour-class",
+   "tp": [
+    "就業服務",
+    "AI與數位"
+   ]
   },
   {
    "d": "2024-08-27",
@@ -1027,7 +1331,11 @@
    "lv": "政府",
    "st": "已宣布",
    "src": "官方",
-   "u": "https://www.mom.gov.sg/newsroom/press-releases/2024/0827-skillsfuture-jobseeker-support"
+   "u": "https://www.mom.gov.sg/newsroom/press-releases/2024/0827-skillsfuture-jobseeker-support",
+   "tp": [
+    "就業服務",
+    "技能與職訓"
+   ]
   },
   {
    "d": "2024-08-26",
@@ -1041,7 +1349,10 @@
    "lv": "部長級",
    "st": "已簽署",
    "src": "官方",
-   "u": "https://www.info.gov.hk/gia/general/202408/26/P2024082600520.htm"
+   "u": "https://www.info.gov.hk/gia/general/202408/26/P2024082600520.htm",
+   "tp": [
+    "移工"
+   ]
   },
   {
    "d": "2024-08-15",
@@ -1055,7 +1366,11 @@
    "lv": "部長級",
    "st": "已簽署",
    "src": "官方",
-   "u": "https://www.moh.gov.sg/newsroom/memorandum-of-understanding-on-recruitment-of-healthcare-workers/"
+   "u": "https://www.moh.gov.sg/newsroom/memorandum-of-understanding-on-recruitment-of-healthcare-workers/",
+   "tp": [
+    "移工",
+    "技能與職訓"
+   ]
   },
   {
    "d": "2024-08-01",
@@ -1068,7 +1383,11 @@
    "lv": "國會",
    "st": "已生效",
    "src": "官方",
-   "u": "https://www.isl.gob.cl/ley-karin/"
+   "u": "https://www.isl.gob.cl/ley-karin/",
+   "tp": [
+    "性別",
+    "職業安全"
+   ]
   },
   {
    "d": "2024-06-29",
@@ -1081,7 +1400,10 @@
    "lv": "國會",
    "st": "已通過",
    "src": "國際組織",
-   "u": "https://www.ilo.org/resource/article/viet-nams-amended-social-insurance-law-step-towards-universal-coverage"
+   "u": "https://www.ilo.org/resource/article/viet-nams-amended-social-insurance-law-step-towards-universal-coverage",
+   "tp": [
+    "社會保險"
+   ]
   },
   {
    "d": "2024-06-20",
@@ -1094,7 +1416,10 @@
    "lv": "國會",
    "st": "已頒布",
    "src": "官方",
-   "u": "https://www.canada.ca/en/employment-social-development/news/2024/06/legislation-to-ban-the-use-of-replacement-workers-receives-royal-assent.html"
+   "u": "https://www.canada.ca/en/employment-social-development/news/2024/06/legislation-to-ban-the-use-of-replacement-workers-receives-royal-assent.html",
+   "tp": [
+    "勞資關係"
+   ]
   },
   {
    "d": "2024-06-14",
@@ -1107,7 +1432,11 @@
    "lv": "國會",
    "st": "已通過",
    "src": "媒體",
-   "u": "https://www.thestar.com.my/aseanplus/aseanplus-news/2024/06/14/japan-enacts-legislation-on-foreign-worker-training"
+   "u": "https://www.thestar.com.my/aseanplus/aseanplus-news/2024/06/14/japan-enacts-legislation-on-foreign-worker-training",
+   "tp": [
+    "移工",
+    "技能與職訓"
+   ]
   },
   {
    "d": "2024-06-12",
@@ -1121,7 +1450,10 @@
    "lv": "部長級",
    "st": "已批准",
    "src": "國際組織",
-   "u": "https://www.ilo.org/resource/news/thailand-ratifies-tripartite-consultation-international-labour-standards"
+   "u": "https://www.ilo.org/resource/news/thailand-ratifies-tripartite-consultation-international-labour-standards",
+   "tp": [
+    "勞資關係"
+   ]
   },
   {
    "d": "2024-06-01",
@@ -1134,7 +1466,10 @@
    "lv": "政府",
    "st": "已生效",
    "src": "媒體",
-   "u": "https://www.malaymail.com/news/malaysia/2024/04/04/human-resources-ministry-amended-occupational-safety-and-health-act-to-come-into-force-on-june-1/127335"
+   "u": "https://www.malaymail.com/news/malaysia/2024/04/04/human-resources-ministry-amended-occupational-safety-and-health-act-to-come-into-force-on-june-1/127335",
+   "tp": [
+    "職業安全"
+   ]
   },
   {
    "d": "2024-05-01",
@@ -1148,7 +1483,10 @@
    "lv": "",
    "st": "已生效",
    "src": "官方",
-   "u": "https://www.mfat.govt.nz/en/trade/free-trade-agreements/free-trade-agreements-concluded-but-not-in-force/new-zealand-european-union-free-trade-agreement/nz-eu-fta-overview"
+   "u": "https://www.mfat.govt.nz/en/trade/free-trade-agreements/free-trade-agreements-concluded-but-not-in-force/new-zealand-european-union-free-trade-agreement/nz-eu-fta-overview",
+   "tp": [
+    "勞資關係"
+   ]
   },
   {
    "d": "2024-04-23",
@@ -1161,7 +1499,10 @@
    "lv": "政府",
    "st": "已宣布",
    "src": "官方",
-   "u": "https://www.dol.gov/newsroom/releases/whd/whd20240423-0"
+   "u": "https://www.dol.gov/newsroom/releases/whd/whd20240423-0",
+   "tp": [
+    "工資與工時"
+   ]
   },
   {
    "d": "2024-04",
@@ -1174,7 +1515,10 @@
    "lv": "國會",
    "st": "已生效",
    "src": "官方",
-   "u": "https://dt.gob.cl/portal/1629/w3-article-127987.html"
+   "u": "https://dt.gob.cl/portal/1629/w3-article-127987.html",
+   "tp": [
+    "工資與工時"
+   ]
   },
   {
    "d": "2024-02-16",
@@ -1188,7 +1532,10 @@
    "lv": "司局級",
    "st": "已簽署",
    "src": "官方",
-   "u": "https://www.mol.gov.tw/1607/1632/1640/66411/"
+   "u": "https://www.mol.gov.tw/1607/1632/1640/66411/",
+   "tp": [
+    "移工"
+   ]
   },
   {
    "d": "2023-12-14",
@@ -1214,7 +1561,10 @@
    "lv": "國會",
    "st": "已通過",
    "src": "官方",
-   "u": "https://www.beehive.govt.nz/release/milestone-reached-repeal-fair-pay-agreements-legislation"
+   "u": "https://www.beehive.govt.nz/release/milestone-reached-repeal-fair-pay-agreements-legislation",
+   "tp": [
+    "勞資關係"
+   ]
   },
   {
    "d": "2023-12-13",
@@ -1228,7 +1578,11 @@
    "lv": "",
    "st": "已簽署",
    "src": "官方",
-   "u": "https://policy.trade.ec.europa.eu/eu-trade-relationships-country-and-region/countries-and-regions/chile/eu-chile-agreement_en"
+   "u": "https://policy.trade.ec.europa.eu/eu-trade-relationships-country-and-region/countries-and-regions/chile/eu-chile-agreement_en",
+   "tp": [
+    "勞資關係",
+    "性別"
+   ]
   },
   {
    "d": "2023-12-11",
@@ -1241,7 +1595,10 @@
    "lv": "政府",
    "st": "已宣布",
    "src": "媒體",
-   "u": "https://kpmg.com/xx/en/our-insights/gms-flash-alert/flash-alert-2023-240.html"
+   "u": "https://kpmg.com/xx/en/our-insights/gms-flash-alert/flash-alert-2023-240.html",
+   "tp": [
+    "移工"
+   ]
   },
   {
    "d": "2023-12-01",
@@ -1255,7 +1612,10 @@
    "lv": "部長級",
    "st": "已簽署",
    "src": "官媒",
-   "u": "https://english.vov.vn/en/society/vietnam-and-uae-sign-mou-on-human-resources-cooperation-post1062984.vov"
+   "u": "https://english.vov.vn/en/society/vietnam-and-uae-sign-mou-on-human-resources-cooperation-post1062984.vov",
+   "tp": [
+    "移工"
+   ]
   },
   {
    "d": "2023-11",
@@ -1269,7 +1629,11 @@
    "lv": "元首或總理",
    "st": "已簽署",
    "src": "媒體",
-   "u": "https://macaonews.org/news/lusofonia/timor-leste-brunei-cooperation-ramos-horta/"
+   "u": "https://macaonews.org/news/lusofonia/timor-leste-brunei-cooperation-ramos-horta/",
+   "tp": [
+    "移工",
+    "技能與職訓"
+   ]
   },
   {
    "d": "2023-09-27",
@@ -1282,7 +1646,11 @@
    "lv": "政府",
    "st": "已頒布",
    "src": "法規資料庫",
-   "u": "https://lawphil.net/statutes/repacts/ra2023/ra_11962_2023.html"
+   "u": "https://lawphil.net/statutes/repacts/ra2023/ra_11962_2023.html",
+   "tp": [
+    "就業服務",
+    "技能與職訓"
+   ]
   },
   {
    "d": "2023-07",
@@ -1295,7 +1663,10 @@
    "lv": "政府",
    "st": "已生效",
    "src": "媒體",
-   "u": "https://www.thestar.com.my/aseanplus/aseanplus-news/2025/02/19/brunei039s-second-phase-of-minimum-wage-policy-covers-more-industries-from-april-2025"
+   "u": "https://www.thestar.com.my/aseanplus/aseanplus-news/2025/02/19/brunei039s-second-phase-of-minimum-wage-policy-covers-more-industries-from-april-2025",
+   "tp": [
+    "工資與工時"
+   ]
   },
   {
    "d": "2023-05-24",
@@ -1309,7 +1680,10 @@
    "lv": "元首或總理",
    "st": "已簽署",
    "src": "媒體",
-   "u": "https://www.india-briefing.com/news/india-australia-migration-mobility-pact-latest-developments-close-ties-28363.html/"
+   "u": "https://www.india-briefing.com/news/india-australia-migration-mobility-pact-latest-developments-close-ties-28363.html/",
+   "tp": [
+    "移工"
+   ]
   },
   {
    "d": "2023-05-05",
@@ -1323,7 +1697,11 @@
    "lv": "元首或總理",
    "st": "已宣布",
    "src": "官方",
-   "u": "https://www.pm.gov.au/media/historic-trade-deal-united-kingdom"
+   "u": "https://www.pm.gov.au/media/historic-trade-deal-united-kingdom",
+   "tp": [
+    "移工",
+    "勞資關係"
+   ]
   },
   {
    "d": "2023-04-28",
@@ -1336,7 +1714,10 @@
    "lv": "國會",
    "st": "已通過",
    "src": "媒體",
-   "u": "https://chambers.com/articles/overview-of-the-new-freelance-act-and-some-remaining-issues-for-freelancers"
+   "u": "https://chambers.com/articles/overview-of-the-new-freelance-act-and-some-remaining-issues-for-freelancers",
+   "tp": [
+    "就業服務"
+   ]
   },
   {
    "d": "2023-03-21",
@@ -1349,7 +1730,10 @@
    "lv": "國會",
    "st": "已通過",
    "src": "官方",
-   "u": "https://www.ekon.go.id/publikasi/detail/5065/the-bill-on-the-determination-of-the-job-creation-perpu-is-officially-approved-by-the-house-of-representatives-to-become-law"
+   "u": "https://www.ekon.go.id/publikasi/detail/5065/the-bill-on-the-determination-of-the-job-creation-perpu-is-officially-approved-by-the-house-of-representatives-to-become-law",
+   "tp": [
+    "就業服務"
+   ]
   },
   {
    "d": "2023-01-17",
@@ -1363,7 +1747,11 @@
    "lv": "司局級",
    "st": "已簽署",
    "src": "官方",
-   "u": "https://www.dol.gov/newsroom/releases/ilab/ilab20230118"
+   "u": "https://www.dol.gov/newsroom/releases/ilab/ilab20230118",
+   "tp": [
+    "移工",
+    "職業安全"
+   ]
   },
   {
    "d": "2023-01-12",
@@ -1377,7 +1765,13 @@
    "lv": "元首或總理",
    "st": "已舉行",
    "src": "官方",
-   "u": "https://www.pm.gov.au/media/papua-new-guinea-australia-fourth-annual-leaders-dialogue"
+   "u": "https://www.pm.gov.au/media/papua-new-guinea-australia-fourth-annual-leaders-dialogue",
+   "tp": [
+    "移工"
+   ],
+   "fm": [
+    "雙邊"
+   ]
   },
   {
    "d": "2023-01-01",
@@ -1403,7 +1797,10 @@
    "lv": "國會",
    "st": "已頒布",
    "src": "官方",
-   "u": "https://dof.gob.mx/nota_detalle.php?codigo=5675889&fecha=27/12/2022"
+   "u": "https://dof.gob.mx/nota_detalle.php?codigo=5675889&fecha=27/12/2022",
+   "tp": [
+    "工資與工時"
+   ]
   },
   {
    "d": "2022-12-18",
@@ -1416,7 +1813,10 @@
    "lv": "政府",
    "st": "已生效",
    "src": "官方",
-   "u": "https://www.canada.ca/en/employment-social-development/news/2022/11/government-of-canada-improves-sickness-benefits-under-the-employment-insurance-system1.html"
+   "u": "https://www.canada.ca/en/employment-social-development/news/2022/11/government-of-canada-improves-sickness-benefits-under-the-employment-insurance-system1.html",
+   "tp": [
+    "社會保險"
+   ]
   },
   {
    "d": "2022-12-06",
@@ -1429,7 +1829,10 @@
    "lv": "國會",
    "st": "已頒布",
    "src": "法規資料庫",
-   "u": "https://www.legislation.gov.au/C2022A00079/latest/text"
+   "u": "https://www.legislation.gov.au/C2022A00079/latest/text",
+   "tp": [
+    "勞資關係"
+   ]
   },
   {
    "d": "2022-11-29",
@@ -1443,7 +1846,11 @@
    "lv": "部長級",
    "st": "已簽署",
    "src": "官媒",
-   "u": "https://en.vietnamplus.vn/vietnam-laos-sign-cooperation-agreement-on-human-resources-development-post245464.vnp"
+   "u": "https://en.vietnamplus.vn/vietnam-laos-sign-cooperation-agreement-on-human-resources-development-post245464.vnp",
+   "tp": [
+    "技能與職訓",
+    "移工"
+   ]
   },
   {
    "d": "2022-10-26",
@@ -1456,7 +1863,10 @@
    "lv": "國會",
    "st": "已通過",
    "src": "官方",
-   "u": "https://www.beehive.govt.nz/release/historic-day-everyday-workers-fair-pay-agreements-bill-passes-third-reading"
+   "u": "https://www.beehive.govt.nz/release/historic-day-everyday-workers-fair-pay-agreements-bill-passes-third-reading",
+   "tp": [
+    "勞資關係"
+   ]
   },
   {
    "d": "2022-10-16",
@@ -1470,7 +1880,10 @@
    "lv": "部長級",
    "st": "已簽署",
    "src": "媒體",
-   "u": "https://www.tbsnews.net/node/514618"
+   "u": "https://www.tbsnews.net/node/514618",
+   "tp": [
+    "移工"
+   ]
   },
   {
    "d": "2022-09-11",
@@ -1483,7 +1896,10 @@
    "lv": "國會",
    "st": "已頒布",
    "src": "法規資料庫",
-   "u": "https://busquedas.elperuano.pe/normaslegales/ley-del-teletrabajo-ley-n-31572-2104305-1/"
+   "u": "https://busquedas.elperuano.pe/normaslegales/ley-del-teletrabajo-ley-n-31572-2104305-1/",
+   "tp": [
+    "AI與數位"
+   ]
   },
   {
    "d": "2022-09",
@@ -1497,7 +1913,10 @@
    "lv": "部長級",
    "st": "已簽署",
    "src": "媒體",
-   "u": "https://www.argaam.com/en/article/articledetail/id/1587906"
+   "u": "https://www.argaam.com/en/article/articledetail/id/1587906",
+   "tp": [
+    "移工"
+   ]
   },
   {
    "d": "2022-08-12",
@@ -1542,7 +1961,14 @@
    "lv": "部長級",
    "st": "已舉行",
    "src": "國際組織",
-   "u": "https://www.ilo.org/resource/news/ilo-director-general-welcomes-brics-commitment-green-jobs-skills"
+   "u": "https://www.ilo.org/resource/news/ilo-director-general-welcomes-brics-commitment-green-jobs-skills",
+   "tp": [
+    "技能與職訓",
+    "就業服務"
+   ],
+   "fm": [
+    "多邊"
+   ]
   },
   {
    "d": "2022-06-09",
@@ -1555,7 +1981,10 @@
    "lv": "國會",
    "st": "已通過",
    "src": "官方",
-   "u": "https://www.info.gov.hk/gia/general/202206/09/P2022060900383.htm"
+   "u": "https://www.info.gov.hk/gia/general/202206/09/P2022060900383.htm",
+   "tp": [
+    "社會保險"
+   ]
   },
   {
    "d": "2022-04-20",
@@ -1568,7 +1997,10 @@
    "lv": "國會",
    "st": "已通過",
    "src": "官媒",
-   "u": "https://govt.chinadaily.com.cn/s/202204/21/WS6260bde5498e6a12c122a831/china-adopts-revised-vocational-education-law.html"
+   "u": "https://govt.chinadaily.com.cn/s/202204/21/WS6260bde5498e6a12c122a831/china-adopts-revised-vocational-education-law.html",
+   "tp": [
+    "技能與職訓"
+   ]
   },
   {
    "d": "2022-04-04",
@@ -1581,7 +2013,10 @@
    "lv": "政府",
    "st": "已生效",
    "src": "法規資料庫",
-   "u": "https://www.legislation.gov.au/F2022L00270/asmade/2022-03-04/text/original/epub/OEBPS/document_1/document_1.html"
+   "u": "https://www.legislation.gov.au/F2022L00270/asmade/2022-03-04/text/original/epub/OEBPS/document_1/document_1.html",
+   "tp": [
+    "移工"
+   ]
   },
   {
    "d": "2022-04-02",
@@ -1595,7 +2030,10 @@
    "lv": "部長級",
    "st": "已簽署",
    "src": "媒體",
-   "u": "https://www.nortonrosefulbright.com/en-au/knowledge/publications/d718dfca/the-australia-india-free-trade-agreement-a-multi-billion-dollar-opportunity"
+   "u": "https://www.nortonrosefulbright.com/en-au/knowledge/publications/d718dfca/the-australia-india-free-trade-agreement-a-multi-billion-dollar-opportunity",
+   "tp": [
+    "移工"
+   ]
   },
   {
    "d": "2022-04-01",
@@ -1609,7 +2047,10 @@
    "lv": "部長級",
    "st": "已簽署",
    "src": "官方",
-   "u": "https://setkab.go.id/en/indonesia-malaysia-enhance-cooperation-to-protect-indonesian-migrant-workers/"
+   "u": "https://setkab.go.id/en/indonesia-malaysia-enhance-cooperation-to-protect-indonesian-migrant-workers/",
+   "tp": [
+    "移工"
+   ]
   },
   {
    "d": "2022-01-27",
@@ -1622,7 +2063,10 @@
    "lv": "政府",
    "st": "已生效",
    "src": "官方",
-   "u": "https://www.moel.go.kr/english/news/moelNewsDetail.do?idx=3065"
+   "u": "https://www.moel.go.kr/english/news/moelNewsDetail.do?idx=3065",
+   "tp": [
+    "職業安全"
+   ]
   },
   {
    "d": "2021-12-30",
@@ -1635,7 +2079,10 @@
    "lv": "政府",
    "st": "已頒布",
    "src": "媒體",
-   "u": "https://www.gmanetwork.com/news/pinoyabroad/news/816433/duterte-signs-law-creating-department-of-migrant-workers/story/"
+   "u": "https://www.gmanetwork.com/news/pinoyabroad/news/816433/duterte-signs-law-creating-department-of-migrant-workers/story/",
+   "tp": [
+    "移工"
+   ]
   },
   {
    "d": "2021-12-29",
@@ -1648,7 +2095,10 @@
    "lv": "政府",
    "st": "已生效",
    "src": "官方",
-   "u": "https://www.canada.ca/en/employment-social-development/news/2021/12/federal-minimum-wage-to-rise-to-15-per-hour-on-december-29.html"
+   "u": "https://www.canada.ca/en/employment-social-development/news/2021/12/federal-minimum-wage-to-rise-to-15-per-hour-on-december-29.html",
+   "tp": [
+    "工資與工時"
+   ]
   },
   {
    "d": "2021-12-19",
@@ -1662,7 +2112,10 @@
    "lv": "部長級",
    "st": "已簽署",
    "src": "媒體",
-   "u": "https://www.malaymail.com/news/malaysia/2021/12/19/minister-malaysia-bangladesh-sign-five-year-mou-on-worker-recruitment/2029631"
+   "u": "https://www.malaymail.com/news/malaysia/2021/12/19/minister-malaysia-bangladesh-sign-five-year-mou-on-worker-recruitment/2029631",
+   "tp": [
+    "移工"
+   ]
   },
   {
    "d": "2021-11-23",
@@ -1676,7 +2129,11 @@
    "lv": "副部長級",
    "st": "已展延",
    "src": "國際組織",
-   "u": "https://www.ilo.org/asia/media-centre/news/WCMS_829505/lang--en/index.htm"
+   "u": "https://www.ilo.org/asia/media-centre/news/WCMS_829505/lang--en/index.htm",
+   "tp": [
+    "職業安全",
+    "勞資關係"
+   ]
   },
   {
    "d": "2021-11-01",
@@ -1689,7 +2146,10 @@
    "lv": "政府",
    "st": "草案審議",
    "src": "官方",
-   "u": "https://www.mom.gov.sg/newsroom/press-releases/2021/1101-retirement-and-re-employment-amendment-bill-2021-and-cpf-amendment-bill-2021"
+   "u": "https://www.mom.gov.sg/newsroom/press-releases/2021/1101-retirement-and-re-employment-amendment-bill-2021-and-cpf-amendment-bill-2021",
+   "tp": [
+    "高齡"
+   ]
   },
   {
    "d": "2021-10-27",
@@ -1703,7 +2163,11 @@
    "lv": "部長級",
    "st": "已簽署",
    "src": "媒體",
-   "u": "https://kun.uz/en/news/2021/10/27/uzbekistan-russia-sign-agreement-on-organized-recruitment-of-labor-migrants-from-uzbekistan"
+   "u": "https://kun.uz/en/news/2021/10/27/uzbekistan-russia-sign-agreement-on-organized-recruitment-of-labor-migrants-from-uzbekistan",
+   "tp": [
+    "移工",
+    "技能與職訓"
+   ]
   },
   {
    "d": "2021-07-16",
@@ -1716,7 +2180,10 @@
    "lv": "國會",
    "st": "已頒布",
    "src": "官方",
-   "u": "https://www.info.gov.hk/gia/general/202107/16/P2021071400502p.htm"
+   "u": "https://www.info.gov.hk/gia/general/202107/16/P2021071400502p.htm",
+   "tp": [
+    "工資與工時"
+   ]
   },
   {
    "d": "2021-05",
@@ -1730,7 +2197,10 @@
    "lv": "部長級",
    "st": "已簽署",
    "src": "官方",
-   "u": "https://setkab.go.id/en/indonesia-rok-sign-mou-on-fishing-crew-placement-protection-in-korea/"
+   "u": "https://setkab.go.id/en/indonesia-rok-sign-mou-on-fishing-crew-placement-protection-in-korea/",
+   "tp": [
+    "移工"
+   ]
   },
   {
    "d": "2021-04-23",
@@ -1743,7 +2213,10 @@
    "lv": "國會",
    "st": "已頒布",
    "src": "媒體",
-   "u": "https://www.littler.com/publication-press/publication/mexico-subcontracting-reform-has-been-published"
+   "u": "https://www.littler.com/publication-press/publication/mexico-subcontracting-reform-has-been-published",
+   "tp": [
+    "就業服務"
+   ]
   },
   {
    "d": "2021-04-23",
@@ -1756,7 +2229,11 @@
    "lv": "國會",
    "st": "已通過",
    "src": "官方",
-   "u": "https://www.mol.gov.tw/1607/1632/1640/32988/"
+   "u": "https://www.mol.gov.tw/1607/1632/1640/32988/",
+   "tp": [
+    "社會保險",
+    "職業安全"
+   ]
   },
   {
    "d": "2021-04-20",
@@ -1770,7 +2247,10 @@
    "lv": "政府",
    "st": "已批准",
    "src": "國際組織",
-   "u": "https://www.ilo.org/resource/news/korea-recognizing-respect-fundamental-labour-standards-foundation-tackling"
+   "u": "https://www.ilo.org/resource/news/korea-recognizing-respect-fundamental-labour-standards-foundation-tackling",
+   "tp": [
+    "勞資關係"
+   ]
   },
   {
    "d": "2021-04-06",
@@ -1783,7 +2263,10 @@
    "lv": "政府",
    "st": "已頒布",
    "src": "官方",
-   "u": "https://setkab.go.id/en/?p=214967"
+   "u": "https://setkab.go.id/en/?p=214967",
+   "tp": [
+    "移工"
+   ]
   },
   {
    "d": "2021-01-25",
@@ -1797,7 +2280,10 @@
    "lv": "",
    "st": "已宣布",
    "src": "官方",
-   "u": "https://www.eeas.europa.eu/delegations/south-korea/panel-experts-confirms-korea-breach-labour-commitments-under-our-trade-agreement_en"
+   "u": "https://www.eeas.europa.eu/delegations/south-korea/panel-experts-confirms-korea-breach-labour-commitments-under-our-trade-agreement_en",
+   "tp": [
+    "勞資關係"
+   ]
   },
   {
    "d": "2020-12-31",
@@ -1810,7 +2296,10 @@
    "lv": "國會",
    "st": "已頒布",
    "src": "法規資料庫",
-   "u": "https://busquedas.elperuano.pe/normaslegales/ley-del-regimen-laboral-agrario-y-de-incentivos-para-el-sect-ley-n-31110-1916568-7/"
+   "u": "https://busquedas.elperuano.pe/normaslegales/ley-del-regimen-laboral-agrario-y-de-incentivos-para-el-sect-ley-n-31110-1916568-7/",
+   "tp": [
+    "工資與工時"
+   ]
   },
   {
    "d": "2020-12-11",
@@ -1823,7 +2312,10 @@
    "lv": "國會",
    "st": "已生效",
    "src": "官方",
-   "u": "https://www.labour.gov.hk/eng/news/EAO2020.htm"
+   "u": "https://www.labour.gov.hk/eng/news/EAO2020.htm",
+   "tp": [
+    "性別"
+   ]
   },
   {
    "d": "2020-11-13",
@@ -1836,7 +2328,10 @@
    "lv": "國會",
    "st": "已通過",
    "src": "法規資料庫",
-   "u": "https://english.luatvietnam.vn/law-no-69-2020-qh14-dated-november-13-2020-of-the-national-assembly-on-vietnamese-guest-workers-195185-doc1.html"
+   "u": "https://english.luatvietnam.vn/law-no-69-2020-qh14-dated-november-13-2020-of-the-national-assembly-on-vietnamese-guest-workers-195185-doc1.html",
+   "tp": [
+    "移工"
+   ]
   },
   {
    "d": "2020-07-01",
@@ -1878,7 +2373,10 @@
    "lv": "政府",
    "st": "已生效",
    "src": "官方",
-   "u": "https://english.www.gov.cn/policies/latestreleases/202001/07/content_WS5e148c74c6d0cee5d284b565.html"
+   "u": "https://english.www.gov.cn/policies/latestreleases/202001/07/content_WS5e148c74c6d0cee5d284b565.html",
+   "tp": [
+    "工資與工時"
+   ]
   },
   {
    "d": "2020-03-27",
@@ -1905,7 +2403,10 @@
    "lv": "政府",
    "st": "已簽署",
    "src": "官方",
-   "u": "https://www.mofa.go.jp/press/release/press4e_002770.html"
+   "u": "https://www.mofa.go.jp/press/release/press4e_002770.html",
+   "tp": [
+    "移工"
+   ]
   },
   {
    "d": "2020-01-29",
@@ -1931,7 +2432,10 @@
    "lv": "國會",
    "st": "已通過",
    "src": "媒體",
-   "u": "https://www.allens.com.au/insights-news/insights/2020/02/how-is-vietnams-labour-law-changing/"
+   "u": "https://www.allens.com.au/insights-news/insights/2020/02/how-is-vietnams-labour-law-changing/",
+   "tp": [
+    "勞資關係"
+   ]
   },
   {
    "d": "2019-09-01",
@@ -1945,7 +2449,14 @@
    "lv": "部長級",
    "st": "已舉行",
    "src": "官方",
-   "u": "https://www.mhlw.go.jp/seisakunitsuite/bunya/hokabunya/kokusai/g20/labour/session-outcome.html"
+   "u": "https://www.mhlw.go.jp/seisakunitsuite/bunya/hokabunya/kokusai/g20/labour/session-outcome.html",
+   "tp": [
+    "性別",
+    "就業服務"
+   ],
+   "fm": [
+    "多邊"
+   ]
   },
   {
    "d": "2019-08",
@@ -1959,7 +2470,12 @@
    "lv": "副部長級",
    "st": "已簽署",
    "src": "官方",
-   "u": "https://en.baochinhphu.vn/vn-rok-strengthen-cooperation-in-vocational-training-11136038.htm"
+   "u": "https://en.baochinhphu.vn/vn-rok-strengthen-cooperation-in-vocational-training-11136038.htm",
+   "tp": [
+    "技能與職訓",
+    "職業安全",
+    "勞資關係"
+   ]
   },
   {
    "d": "2019-07-01",
@@ -1973,7 +2489,10 @@
    "lv": "部長級",
    "st": "已簽署",
    "src": "官媒",
-   "u": "https://en.vietnamplus.vn/vietnam-japan-agree-on-employing-specific-skilled-workers-post155335.vnp"
+   "u": "https://en.vietnamplus.vn/vietnam-japan-agree-on-employing-specific-skilled-workers-post155335.vnp",
+   "tp": [
+    "移工"
+   ]
   },
   {
    "d": "2019-06-25",
@@ -1987,7 +2506,10 @@
    "lv": "部長級",
    "st": "已簽署",
    "src": "官方",
-   "u": "https://www.mofa.go.jp/press/release/press4e_002489.html"
+   "u": "https://www.mofa.go.jp/press/release/press4e_002489.html",
+   "tp": [
+    "移工"
+   ]
   },
   {
    "d": "2019-06-14",
@@ -2001,7 +2523,10 @@
    "lv": "國會",
    "st": "已通過",
    "src": "國際組織",
-   "u": "https://www.ilo.org/hanoi/Informationresources/Publicinformation/newsitems/WCMS_710542/lang--en/index.htm"
+   "u": "https://www.ilo.org/hanoi/Informationresources/Publicinformation/newsitems/WCMS_710542/lang--en/index.htm",
+   "tp": [
+    "勞資關係"
+   ]
   },
   {
    "d": "2019-05-01",
@@ -2014,7 +2539,10 @@
    "lv": "國會",
    "st": "已頒布",
    "src": "官方",
-   "u": "https://sidof.segob.gob.mx/notas/5559130"
+   "u": "https://sidof.segob.gob.mx/notas/5559130",
+   "tp": [
+    "勞資關係"
+   ]
   },
   {
    "d": "2019-03-19",
@@ -2028,7 +2556,10 @@
    "lv": "部長級",
    "st": "已簽署",
    "src": "官方",
-   "u": "https://www.mofa.go.jp/press/release/press4e_002381.html"
+   "u": "https://www.mofa.go.jp/press/release/press4e_002381.html",
+   "tp": [
+    "移工"
+   ]
   },
   {
    "d": "2019-02-21",
@@ -2042,7 +2573,10 @@
    "lv": "部長級",
    "st": "已舉行",
    "src": "官方",
-   "u": "https://www.mol.go.th/en/news/thailand-laos-collaborate-on-improvement-of-workers-quality-of-life"
+   "u": "https://www.mol.go.th/en/news/thailand-laos-collaborate-on-improvement-of-workers-quality-of-life",
+   "fm": [
+    "雙邊"
+   ]
   },
   {
    "d": "2019-02-07",
@@ -2055,7 +2589,11 @@
    "lv": "政府",
    "st": "已頒布",
    "src": "媒體",
-   "u": "https://businessmirror.com.ph/2021/01/20/revisiting-ra-11199-or-the-social-security-act-of-2018/"
+   "u": "https://businessmirror.com.ph/2021/01/20/revisiting-ra-11199-or-the-social-security-act-of-2018/",
+   "tp": [
+    "社會保險",
+    "移工"
+   ]
   },
   {
    "d": "2019-02-02",
@@ -2068,7 +2606,10 @@
    "lv": "國會",
    "st": "已頒布",
    "src": "官方",
-   "u": "https://www.sii.cl/destacados/boletas_honorarios/aumenta_retencion.html"
+   "u": "https://www.sii.cl/destacados/boletas_honorarios/aumenta_retencion.html",
+   "tp": [
+    "社會保險"
+   ]
   },
   {
    "d": "2019-01-30",
@@ -2096,7 +2637,11 @@
    "lv": "部長級",
    "st": "已簽署",
    "src": "官方",
-   "u": "https://www.mol.gov.tw/1607/1632/1640/11776/"
+   "u": "https://www.mol.gov.tw/1607/1632/1640/11776/",
+   "tp": [
+    "移工",
+    "技能與職訓"
+   ]
   },
   {
    "d": "2018-11-23",
@@ -2110,7 +2655,10 @@
    "lv": "政府",
    "st": "已批准",
    "src": "國際組織",
-   "u": "https://www.ilo.org/resource/news/mexico-ratifies-right-organise-and-collective-bargaining-convention-1949-no"
+   "u": "https://www.ilo.org/resource/news/mexico-ratifies-right-organise-and-collective-bargaining-convention-1949-no",
+   "tp": [
+    "勞資關係"
+   ]
   },
   {
    "d": "2018-08-17",
@@ -2123,7 +2671,10 @@
    "lv": "政府",
    "st": "已頒布",
    "src": "法規資料庫",
-   "u": "https://lawphil.net/statutes/repacts/ra2018/ra_11058_2018.html"
+   "u": "https://lawphil.net/statutes/repacts/ra2018/ra_11058_2018.html",
+   "tp": [
+    "職業安全"
+   ]
   },
   {
    "d": "2018-06-29",
@@ -2136,7 +2687,10 @@
    "lv": "國會",
    "st": "已通過",
    "src": "媒體",
-   "u": "https://www.orrick.com/ja-JP/Insights/2018/08/Japan-Enacts-Work-Style-Reform-Law"
+   "u": "https://www.orrick.com/ja-JP/Insights/2018/08/Japan-Enacts-Work-Style-Reform-Law",
+   "tp": [
+    "工資與工時"
+   ]
   },
   {
    "d": "2018-06-04",
@@ -2164,7 +2718,10 @@
    "lv": "部長級",
    "st": "已簽署",
    "src": "媒體",
-   "u": "https://newsinfo.inquirer.net/989669/ph-kuwait-sign-moa-to-protect-ofws"
+   "u": "https://newsinfo.inquirer.net/989669/ph-kuwait-sign-moa-to-protect-ofws",
+   "tp": [
+    "移工"
+   ]
   },
   {
    "d": "2018-02-28",
@@ -2177,7 +2734,10 @@
    "lv": "國會",
    "st": "已通過",
    "src": "媒體",
-   "u": "https://www.jil.go.jp/foreign/labor_system/2018/07/korea.html"
+   "u": "https://www.jil.go.jp/foreign/labor_system/2018/07/korea.html",
+   "tp": [
+    "工資與工時"
+   ]
   },
   {
    "d": "2018-01-10",
@@ -2190,7 +2750,10 @@
    "lv": "國會",
    "st": "已通過",
    "src": "官方",
-   "u": "https://www.mol.gov.tw/1607/1632/1640/20151/"
+   "u": "https://www.mol.gov.tw/1607/1632/1640/20151/",
+   "tp": [
+    "工資與工時"
+   ]
   },
   {
    "d": "2017-06-22",
@@ -2203,7 +2766,10 @@
    "lv": "政府",
    "st": "已頒布",
    "src": "國際組織",
-   "u": "https://www.ilo.org/resource/news/ilo-urges-more-tripartite-dialogue-addressing-migrant-labour-issues"
+   "u": "https://www.ilo.org/resource/news/ilo-urges-more-tripartite-dialogue-addressing-migrant-labour-issues",
+   "tp": [
+    "移工"
+   ]
   },
   {
    "d": "2017-06-15",
@@ -2216,7 +2782,10 @@
    "lv": "國會",
    "st": "已頒布",
    "src": "媒體",
-   "u": "https://www.garrigues.com/es_ES/noticia/chile-ley-ndeg-21015-que-incentiva-la-inclusion-de-personas-con-discapacidad-al-mundo"
+   "u": "https://www.garrigues.com/es_ES/noticia/chile-ley-ndeg-21015-que-incentiva-la-inclusion-de-personas-con-discapacidad-al-mundo",
+   "tp": [
+    "身障"
+   ]
   },
   {
    "d": "2017-04-24",
@@ -2230,7 +2799,13 @@
    "lv": "部長級",
    "st": "已舉行",
    "src": "官方",
-   "u": "https://www.info.gov.hk/gia/general/201704/24/P2017042400560.htm"
+   "u": "https://www.info.gov.hk/gia/general/201704/24/P2017042400560.htm",
+   "tp": [
+    "移工"
+   ],
+   "fm": [
+    "雙邊"
+   ]
   },
   {
    "d": "2017-03-22",
@@ -2244,7 +2819,12 @@
    "lv": "部長級",
    "st": "已簽署",
    "src": "官媒",
-   "u": "https://en.qdnd.vn/foreign-affairs/bilateral-relations/vietnam-cambodia-sign-mou-on-labour-cooperation-479274"
+   "u": "https://en.qdnd.vn/foreign-affairs/bilateral-relations/vietnam-cambodia-sign-mou-on-labour-cooperation-479274",
+   "tp": [
+    "技能與職訓",
+    "勞資關係",
+    "移工"
+   ]
   },
   {
    "d": "2016-12-06",
@@ -2257,7 +2837,10 @@
    "lv": "國會",
    "st": "已通過",
    "src": "官方",
-   "u": "https://www.mol.gov.tw/1607/1632/1640/19763/"
+   "u": "https://www.mol.gov.tw/1607/1632/1640/19763/",
+   "tp": [
+    "工資與工時"
+   ]
   },
   {
    "d": "2016-09-06",
@@ -2271,7 +2854,10 @@
    "lv": "部長級",
    "st": "已簽署",
    "src": "國際組織",
-   "u": "https://www.ilo.org/resource/news/ilo-china-strategic-partnership-consolidated-mou-renewal"
+   "u": "https://www.ilo.org/resource/news/ilo-china-strategic-partnership-consolidated-mou-renewal",
+   "tp": [
+    "就業服務"
+   ]
   },
   {
    "d": "2016-05-23",
@@ -2284,7 +2870,10 @@
    "lv": "政府",
    "st": "已宣布",
    "src": "官方",
-   "u": "https://www.federalregister.gov/documents/2016/05/23/2016-11754/defining-and-delimiting-the-exemptions-for-executive-administrative-professional-outside-sales-and"
+   "u": "https://www.federalregister.gov/documents/2016/05/23/2016-11754/defining-and-delimiting-the-exemptions-for-executive-administrative-professional-outside-sales-and",
+   "tp": [
+    "工資與工時"
+   ]
   },
   {
    "d": "2016-05",
@@ -2298,7 +2887,10 @@
    "lv": "",
    "st": "已簽署",
    "src": "官媒",
-   "u": "https://en.vietnamplus.vn/vietnam-rok-labour-mou-helps-boost-bilateral-ties-post93360.vnp"
+   "u": "https://en.vietnamplus.vn/vietnam-rok-labour-mou-helps-boost-bilateral-ties-post93360.vnp",
+   "tp": [
+    "移工"
+   ]
   }
  ],
  "gaps": {

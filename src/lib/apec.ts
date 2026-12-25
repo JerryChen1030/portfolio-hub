@@ -1,6 +1,7 @@
 // 建置時檢查 feed-events.json：欄位、日期、連結、經濟體名稱。格式錯就讓建置失敗。
-interface Ev { d: string; k: number; t: string; s: string; a: string[]; lv: string; st: string; src: string; u: string; auto?: number }
-interface Feed { checked: string; names: Record<string, string>; gaps: Record<string, string>; events: Ev[] }
+interface Ev { d: string; k: number; t: string; s: string; a: string[]; lv: string; st: string; src: string; u: string; auto?: number; tp?: string[]; fm?: string[] }
+const FORMS = ['雙邊', '多邊', '第三地', '視訊'];
+interface Feed { checked: string; themes: string[]; names: Record<string, string>; gaps: Record<string, string>; events: Ev[] }
 
 export function checkEvents(feed: Feed, economies: string[]): void {
   const known = new Set([...economies, ...Object.keys(feed.names)]);
@@ -13,6 +14,8 @@ export function checkEvents(feed: Feed, economies: string[]): void {
     if (!/^https:\/\//.test(v.u)) bad('連結必須是 https');
     if (!v.a.length || !v.a.some((a) => economies.includes(a))) bad('沒有 APEC 經濟體');
     for (const a of v.a) if (!known.has(a)) bad(`名稱不在清單：${a}`);
+    if (v.tp && (v.tp.length > 3 || new Set(v.tp).size !== v.tp.length || v.tp.some((x) => !feed.themes.includes(x)))) bad('主題不在清單、重複或超過 3 個');
+    if (v.fm && (v.k !== 0 || new Set(v.fm).size !== v.fm.length || v.fm.some((x) => !FORMS.includes(x)))) bad('會談形式不在清單，或不是會談');
     const key = `${v.d}|${v.t}`;
     if (seen.has(key)) bad('重複');
     seen.add(key);

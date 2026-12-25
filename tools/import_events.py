@@ -36,7 +36,7 @@ def merge(feed, new, today, limit, gone=(), skip=(), sites=None):
         elif any(check_events.norm_url(v["u"]) == check_events.norm_url(x["u"]) or same(v, x) for x in feed["events"] + add):
             dup += 1
         else:
-            add.append({k: v[k] for k in check_events.KEYS})
+            add.append({k: v[k] for k in check_events.KEYS} | {k: v[k] for k in check_events.OPT if v.get(k)})
     feed["events"] = sorted(feed["events"] + add, key=lambda v: v["d"], reverse=True)
     return {"added": len(add), "same": dup, "refused": no}
 
