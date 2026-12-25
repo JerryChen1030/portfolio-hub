@@ -35,6 +35,9 @@ FILE = "src/data/feed-events.json"
 SKIP_FILE = "tools/events_skip.json"
 MAX_ADDED, DAYS = 20, 70
 KEYS = ("d", "k", "t", "s", "a", "lv", "st", "src", "u", "auto")
+THEMES = ("移工", "身障", "高齡", "青年", "性別", "技能與職訓", "社會保險", "工資與工時", "職業安全", "就業服務", "勞資關係", "AI與數位")      # same list as "themes" in feed-events.json
+FORMS = ("雙邊", "多邊", "第三地", "視訊")
+OPT = {"tp": (THEMES, 3), "fm": (FORMS, 3)}                          # optional: what the event is about; how a meeting was held
 ECONOMIES = ("Australia", "Brunei Darussalam", "Canada", "Chile", "China", "Hong Kong, China", "Indonesia", "Japan", "Korea", "Malaysia", "Mexico", "New Zealand",
              "Papua New Guinea", "Peru", "Philippines", "Russia", "Singapore", "Chinese Taipei", "Thailand", "United States", "Viet Nam")
 LEVELS = ("元首或總理", "部長級", "副部長級", "國會", "政府")
@@ -222,8 +225,12 @@ def taipei_today():
 
 def item_problem(v, names, today, sites=None):
     """Why this new item may not go up; empty when it may. With sites, the link must be on one of them."""
-    if set(v) != set(KEYS) or v["auto"] != 1:
+    if not set(KEYS) <= set(v) <= set(KEYS) | set(OPT) or v["auto"] != 1:
         return "fields"
+    for k, (names_, most) in OPT.items():
+        x = v.get(k, [])
+        if not isinstance(x, list) or len(x) > most or any(not isinstance(y, str) or y not in names_ for y in x) or len(set(x)) != len(x) or (k == "fm" and x and v["k"] != 0):
+            return "themes or meeting form"
     if not all(isinstance(v[k], str) for k in ("d", "t", "s", "lv", "st", "src", "u")) or not isinstance(v["k"], int) or isinstance(v["k"], bool):
         return "field types"
     if v["k"] not in STAGES or v["st"] not in STAGES[v["k"]] or v["lv"] not in LEVELS or v["src"] not in SOURCES:

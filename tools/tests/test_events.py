@@ -48,6 +48,19 @@ class Check(unittest.TestCase):
     def test_meeting_needs_a_vice_minister(self):
         self.assertTrue(C.item_problem({**NEW, "k": 0, "st": "已舉行", "lv": "政府"}, {}, TODAY))
 
+    def test_themes_and_meeting_form_are_optional_and_from_the_lists(self):
+        meet = {**NEW, "k": 0, "st": "已舉行", "t": "越南與韓國勞動部長會談勞工派遣合作", "fm": ["雙邊", "視訊"], "tp": ["移工"]}
+        for ok in (meet, {**NEW, "tp": []}, {**NEW, "tp": ["移工", "技能與職訓", "社會保險"]}): self.assertEqual(C.item_problem(ok, {}, TODAY), "")
+        for bad in ({**NEW, "tp": ["別的"]}, {**NEW, "tp": ["移工"] * 2}, {**NEW, "tp": "移工"}, {**NEW, "tp": list(C.THEMES[:4])}, {**NEW, "fm": ["雙邊"]}, {**meet, "fm": ["面對面"]}, {**meet, "fm": [1]}):
+            self.assertEqual(C.item_problem(bad, {}, TODAY), "themes or meeting form", bad)
+
+    def test_the_site_file_uses_the_same_lists(self):
+        feed = json.loads((Path(C.__file__).resolve().parents[1] / "src/data/feed-events.json").read_text(encoding="utf-8"))
+        self.assertEqual(tuple(feed["themes"]), C.THEMES)
+        for v in feed["events"]:
+            self.assertLessEqual(set(v.get("tp", [])), set(C.THEMES)); self.assertLessEqual(set(v.get("fm", [])), set(C.FORMS)); self.assertTrue(v["k"] == 0 or not v.get("fm"))
+            self.assertTrue(v.get("auto") or v["k"] != 0 or v.get("fm"), v["t"])          # every hand-checked meeting has a form
+
     def test_only_adding_is_allowed(self):
         for h in (head(NEW, names={}), head(NEW, gaps={"Japan": "x"}), dict(head(NEW), more=1), dict(BASE, events=[NEW]), dict(BASE, events=[NEW, {**OLD, "t": "改過的標題"}]), head(NEW, OLD)):
             self.assertTrue(any("changed_other" in x for x in C.check(h, BASE, TODAY)[0]))
@@ -83,6 +96,12 @@ class Import(unittest.TestCase):
 
 def git(cwd, *args):
     return subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@example.org", "-c", "core.autocrlf=false", *args], cwd=cwd, capture_output=True, check=True)
+
+
+class ImportOptional(unittest.TestCase):
+    def test_themes_are_carried_over_and_empty_ones_dropped(self):
+        feed = copy.deepcopy(BASE); I.merge(feed, [{**NEW, "tp": ["移工"]}], TODAY, 20); self.assertEqual(feed["events"][0]["tp"], ["移工"])
+        feed = copy.deepcopy(BASE); I.merge(feed, [{**NEW, "tp": []}], TODAY, 20); self.assertNotIn("tp", feed["events"][0])
 
 
 class Withdrawn(unittest.TestCase):
