@@ -13,11 +13,11 @@ for (const [k, n] of [...counts.entries()].sort((a, b) => (a[0] < b[0] ? 1 : -1)
   years.get(y)!.push([k, n]);
 }
 ---
-<BaseLayout title="動態月份" description="依月份瀏覽全部每日動態。">
+<BaseLayout title="每日動態逐月存檔" description="依月份瀏覽全部勞動政策與 AI 動態。">
   <div class="page two">
     <div class="col" id="main">
       <header class="page-head">
-        <h1>動態月份</h1>
+        <h1>每日動態逐月存檔</h1>
         <p>首頁只放最近 30 天的動態；全部動態依月份放在這裡。</p>
       </header>
       {[...years.entries()].map(([y, months]) => (

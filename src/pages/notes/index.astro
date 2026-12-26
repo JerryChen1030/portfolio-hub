@@ -1,5 +1,6 @@
 ---
 import ListPage from '../../layouts/ListPage.astro';
-import { ofKind } from '../../lib/entries';
+import { LISTS } from '../../lib/lists';
+const n = LISTS.note.length;
 ---
-<ListPage title="筆記" intro="站主的筆記與分析：把動態與報告串起來，寫成可以回頭查的整理。" entries={ofKind('note')} />
+<ListPage title="站主筆記：勞動政策與 AI 應用分析" intro={`把動態與報告串起來的長篇整理。目前的 ${n} 篇是版面示意，還沒有正式內容。`} list="note" />

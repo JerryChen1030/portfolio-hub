@@ -11,7 +11,8 @@
     linear-gradient(180deg, #0E1424 0%, #0B0F1A 45%, #080B13 100%);
   --link: #8FDFFF; --seal: #FFB000; --seal-ink: #1A1000; --glow: .55;
   --t-tw: #FF4D8D; --t-gov: #2EE6F6; --t-intl: #B98CFF; --t-aiwork: #FFD23F; --t-tech: #4BFF9A;
-  --serif: "Noto Serif TC", "Songti TC", "PMingLiU", serif;
+  /* 只用系統字型：中文網頁字型在首頁要下載 3.9 MB（W-0464）。Windows 沒有好看的粗明體，標題退回黑體。 */
+  --serif: "Noto Serif TC", "Noto Serif CJK TC", "Songti TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
   --sans: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
   color-scheme: dark;
 }
@@ -39,7 +40,7 @@ button { font: inherit; }
 .brand span { font-size: .95rem; font-weight: 500; letter-spacing: .04em; color: var(--t-gov); }
 .brand span::before { content: ""; display: inline-block; width: .55rem; height: .55rem; margin-right: .5rem; background: var(--t-tw); border-radius: 1px; transform: translateY(-.05rem); box-shadow: 0 0 10px rgb(255 77 141 / var(--glow)); }
 .mast-right { display: flex; align-items: center; gap: 1.25rem; flex-wrap: wrap; }
-nav ul { display: flex; gap: 1.3rem; list-style: none; margin: 0; padding: 0; flex-wrap: wrap; font-size: 1rem; }
+nav ul { display: flex; gap: .1rem 1.3rem; list-style: none; margin: 0; padding: 0; flex-wrap: wrap; font-size: 1rem; }
 nav a { color: var(--muted); }
 nav a:hover { color: var(--fg-strong); }
 nav a[aria-current="page"] { color: var(--fg-strong); font-weight: 700; box-shadow: inset 0 -2px 0 var(--fg-strong); }
@@ -216,3 +217,8 @@ footer.site a { color: var(--link); }
   .feed.fading { animation: fade .2s ease-out; }
   @keyframes fade { from { opacity: .4; } to { opacity: 1; } }
 }
+
+/* 清單的搜尋框與「載入更多」（W-0464） */
+.find { width: 100%; font: inherit; font-size: .95rem; color: var(--fg-strong); background: var(--raise); border: 1px solid var(--rule); border-radius: 8px; padding: .45rem .8rem; min-height: 44px; margin-bottom: 1.4rem; }
+.find::placeholder { color: var(--muted); }
+.more-btn { display: block; width: 100%; margin: 2rem 0; padding: .7rem; min-height: 44px; background: var(--raise); color: var(--link); border: 1px solid var(--rule); border-radius: 8px; cursor: pointer; }

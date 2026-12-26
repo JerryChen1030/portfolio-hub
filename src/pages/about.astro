@@ -1,50 +1,89 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { getCollection } from 'astro:content';
-import { LINES } from '../data/taxonomy';
+import { LINES, ALL_TAGS } from '../data/taxonomy';
+import { ENTRIES, FEED_KINDS, ofKind } from '../lib/entries';
 import { siteConfig } from '../site.config';
 
-const works = (await getCollection('project', ({ data }) => !data.private)).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const nf = (n: number) => n.toLocaleString('en-US');
+const news = ofKind('news').length, reports = ofKind('report').length, papers = ofKind('paper').length, tools = ofKind('tool').length;
+const ilo = (await getCollection('ilo')).length;
+const newest = ofKind(...FEED_KINDS).find((e) => e.date.length === 10)!.date;
+const oldest = Math.min(...ENTRIES.map((e) => +e.date.slice(0, 4)));
 ---
-<BaseLayout title="關於" description={`關於 ${siteConfig.title}：網站說明、內容來源與授權。`}>
+<BaseLayout title="關於本站：收錄範圍、資料來源與製作方式" description={`${siteConfig.title} 收錄哪些勞動政策與 AI 資料、從哪裡來、怎麼核對、AI 做了哪些工作，以及使用上的限制。`} hasSample={false}>
   <div class="page two">
     <div class="col prose" id="main">
       <header class="page-head">
-        <h1>關於本站</h1>
-        <p>{siteConfig.title} 追蹤勞動政策、國際組織動向，以及 AI 對工作的影響。每則條目用三層寫：摘要說發生了什麼，「為什麼重要」說影響，「評」是站主自己的看法。</p>
+        <h1>關於本站：收錄範圍、資料來源與製作方式</h1>
+        <p>我是 Jerry Chen。這個網站把分散在各國政府、國際組織與研究機構的公開資料，整理成可以查、可以比較的中文條目，主題是勞動政策、技能發展，以及 AI 對工作的影響。</p>
       </header>
 
-      <h2>五條主題線</h2>
+      <h2>目前收錄了什麼</h2>
+      <p>共 {nf(ENTRIES.length)} 則條目，時間從 {oldest} 年到 {newest}，每天更新。</p>
+      <ul>
+        <li><a href="/">每日動態</a>：{nf(news)} 則各國勞動政策、法規、統計與國際組織消息。首頁放最近 30 天，更早的在<a href="/archive/">逐月存檔</a>。</li>
+        <li><a href="/reports/">勞動報告</a>：{nf(reports)} 份，主要來自 ILO、OECD、APEC、Eurofound 與各國勞動部門、統計機關。</li>
+        <li><a href="/papers/">論文</a>：{nf(papers)} 篇，大多是 arXiv 的 AI 技術論文，另有國際組織的勞動研究。</li>
+        <li><a href="/tools/">AI 開源工具</a>：{nf(tools)} 個 GitHub 專案。</li>
+        <li><a href="/standards/">ILO 公約與建議書</a>：{ilo} 份英文原文全文，標示現行狀態。</li>
+        <li><a href="/apec/">APEC 人力資源發展工作小組</a>：21 個經濟體的提案聯署、會談、協議與勞務備忘錄。</li>
+        <li><a href="/evals/">AI 模型實測</a>：19 項測試的題目、數據與結論。</li>
+      </ul>
+
+      <h2>怎麼分類、怎麼找</h2>
+      <p>每則條目屬於一條主題線，再加上最多三個議題標籤。</p>
       <ul>
         {LINES.map((l) => <li><b>{l.name}</b>：{l.desc}</li>)}
       </ul>
-      <p>主題線之下有 27 個議題標籤，每個標籤都有自己的<a href="/topics/">主題頁</a>。</p>
+      <p>清單頁左側可以搜尋關鍵字，也可以依主題線、{ALL_TAGS.length} 個<a href="/topics/">議題</a>、地區與文件類型組合篩選。篩選後的網址可以直接分享，對方會看到同樣的結果。</p>
 
-      <h2>內容從哪裡來</h2>
+      <h2>一則條目怎麼讀</h2>
       <ul>
-        <li>每日動態：各國政府、國際組織與研究機構的公開發布，每則都附原文連結。</li>
-        <li>報告精讀：只放摘要、重點與原文連結，不放完整譯文；全文請看原發布機關的版本。</li>
-        <li>論文、影片、工具：站主挑選的公開資源。</li>
-        <li>筆記：站主自己的整理與分析。</li>
-      </ul>
-      <p>站上的摘要與評論是站主的整理，不代表任何機關的立場；引用數字前請以原文為準。</p>
-
-      <h2>配圖</h2>
-      <p>統計類條目用資料圖表；本週重點用編輯插圖；一般動態用開放授權的分享圖並標出處。都沒有的時候，用依主題線顏色產生的示意圖。</p>
-
-      <h2>作品</h2>
-      <ul class="works">
-        {works.map((w) => (
-          <li>
-            <span class="title">{w.data.title}</span>
-            <p>{w.data.description}</p>
-            <p>{w.data.url && <a href={w.data.url}>網站</a>}{w.data.url && w.data.repoUrl && '　'}{w.data.repoUrl && <a href={w.data.repoUrl}>原始碼</a>}</p>
-          </li>
-        ))}
+        <li><b>摘要</b>：原文說了什麼，只寫原文有的事實與數字。</li>
+        <li><b>為什麼重要</b>：對政策或實務的影響，屬於整理者的判斷。</li>
+        <li><b>評</b>：站主自己的看法，有寫才會出現。</li>
+        <li><b>收錄日</b>：原頁沒有刊登日期時，標的是收進本站的日期，不是發布日期。</li>
+        <li><b>（示例）</b>：版面示意，不是真實消息。</li>
       </ul>
 
-      <h2>訂閱</h2>
-      <p>可以用 <a href="/rss.xml">RSS</a> 訂閱全站更新。</p>
+      <h2>資料從哪裡來、怎麼核對</h2>
+      <ol>
+        <li><b>收集</b>：程式每天讀取政府公告、國際組織網站、媒體報導與論文平台，只取公開頁面。</li>
+        <li><b>撰寫</b>：由 AI 依原文寫中文標題與摘要，並附原文連結。</li>
+        <li><b>核對</b>：其中一條每日新聞線，由兩家不同公司的 AI 模型各自對照原文，兩家都判定相符才上站。其他來源先過網址、日期、分類與重複檢查，部分再抽查內容。</li>
+        <li><b>更正</b>：抽查或讀者發現錯誤，就改掉站上的文字。所有修改在 <a href="https://github.com/JerryChen1030/portfolio-hub/commits/main">GitHub 紀錄</a>都查得到。</li>
+      </ol>
+      <p>各模型實際會犯哪些錯、漏多少，寫在<a href="/evals/">實測頁</a>。</p>
+
+      <h2>使用上的限制</h2>
+      <ul>
+        <li>摘要可能有錯。引用數字或法規前，請以原文為準。</li>
+        <li>各國官網公開程度不同，某國的條目少，不代表那裡沒有動態。</li>
+        <li>站上的摘要與評論是個人整理，不代表任何機關的立場。</li>
+        <li>報告與論文只放摘要和連結，不放完整譯文。ILO 文書例外，放的是官方英文原文。</li>
+        <li>配圖是依主題線顏色自動產生的示意圖，不是新聞照片。</li>
+      </ul>
+
+      <h2>隱私</h2>
+      <p>沒有登入、廣告、瀏覽統計，也不使用 cookie。瀏覽器只會記住你選的深色或淺色。網頁不載入其他公司的字型或程式。</p>
+
+      <h2>網站怎麼做的</h2>
+      <p>靜態網站，瀏覽時不呼叫任何 AI。</p>
+      <details>
+        <summary>技術細節</summary>
+        <ul>
+          <li>用 Astro 與 TypeScript 建置，部署在 Cloudflare Workers 的靜態資產服務，合併到主分支後自動上線。</li>
+          <li>條目是 JSON 檔。建置時檢查分類、日期與網址，同一個原文網址只留一筆；任何一則不合格，整站就不會更新。</li>
+          <li>清單頁先送出前 50 則，其餘在捲動、篩選或搜尋時才下載。中文只用系統字型，不下載網頁字型。</li>
+          <li>檔名帶內容雜湊的檔案快取一年；網頁本身每次都確認是不是最新版。</li>
+          <li>內容安全政策只允許本站自己的程式執行。</li>
+        </ul>
+      </details>
+      <p>原始碼在 <a href="https://github.com/JerryChen1030/portfolio-hub">GitHub</a>。</p>
+
+      <h2>聯絡與訂閱</h2>
+      <p>發現錯誤或想建議來源，可以到 <a href="https://github.com/JerryChen1030/portfolio-hub/issues">GitHub Issues</a> 留言。用 <a href="/rss.xml">RSS</a> 可以訂閱最新 200 則。</p>
     </div>
   </div>
 </BaseLayout>

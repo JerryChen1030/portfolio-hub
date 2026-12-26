@@ -1,5 +1,6 @@
 ---
 import ListPage from '../../layouts/ListPage.astro';
-import { ofKind } from '../../lib/entries';
+import { LISTS } from '../../lib/lists';
+const n = LISTS.tool.length;
 ---
-<ListPage title="工具" intro="值得一試的 AI 工具與資料集，附一句話說明能解決什麼問題。" entries={ofKind('tool')} />
+<ListPage title="AI 開源工具與 GitHub 專案" intro={`站主收藏的 ${n.toLocaleString()} 個 GitHub 專案，附星數與一句話說明能解決什麼問題。`} list="tool" />

@@ -1,5 +1,6 @@
 ---
 import ListPage from '../../layouts/ListPage.astro';
-import { ofKind } from '../../lib/entries';
+import { LISTS } from '../../lib/lists';
+const n = LISTS.report.length;
 ---
-<ListPage title="報告精讀" intro="國際組織與各國政府報告的摘要卡：每份只放摘要、為什麼重要與原文連結，不放完整譯文。" entries={ofKind('report')} />
+<ListPage title="國際組織與各國勞動報告精讀" intro={`ILO、OECD、APEC、Eurofound 與各國勞動部門、統計機關的 ${n.toLocaleString()} 份報告，最早到 1995 年。每份寫摘要、為什麼重要，並附原文連結，不放完整譯文。`} list="report" />

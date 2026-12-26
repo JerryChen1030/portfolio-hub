@@ -1,6 +1,6 @@
 ---
 import ListPage from '../../layouts/ListPage.astro';
-import { ENTRIES } from '../../lib/entries';
+import { LISTS } from '../../lib/lists';
 import { ALL_TAGS, TAG_GROUPS } from '../../data/taxonomy';
 
 export function getStaticPaths() {
@@ -8,6 +8,6 @@ export function getStaticPaths() {
 }
 const { tag } = Astro.props;
 const group = TAG_GROUPS.find((g) => g.tags.some((t) => t.name === tag))?.name ?? '';
-const list = ENTRIES.filter((e) => e.tags.includes(tag));
+const list = `topic-${Astro.params.slug}`;
 ---
-<ListPage title={`# ${tag}`} intro={`${group}議題。這一頁彙整所有標上「${tag}」的動態、報告、論文、影片、工具與筆記，共 ${list.length} 則。`} entries={list} />
+<ListPage title={`${tag}：動態、報告與論文彙整`} intro={`「${group}」底下的議題，共 ${LISTS[list].length.toLocaleString()} 則，包含各國政策動態、報告、論文與工具，最新在上。`} list={list} />

@@ -17,7 +17,7 @@
 src/
 ├── site.config.ts          # 站名、說明、導覽列（8 個分頁）
 ├── data/
-│   ├── taxonomy.ts         # 5 條主題線、27 個議題標籤（含網址 slug）、地區、文件類型、條目種類
+│   ├── taxonomy.ts         # 5 條主題線、28 個議題標籤（含網址 slug）、地區、文件類型、條目種類
 │   ├── entries.json        # 人工條目（動態、報告、論文、影片、工具、筆記）
 │   ├── feed-*.json         # 匯入線：muse、vm、weekly、apec、research（工具產生，建置時與 entries.json 合併、同網址去重）
 │   ├── ilo_instruments.json # ILO 文書清單
@@ -25,6 +25,7 @@ src/
 │   ├── feed-events.json    # /apec/ 的會談、協議、法規事件；建置時由 src/lib/apec.ts 檢查，不進動態頁
 │   ├── apec-mou.json       # /apec/ 的勞務備忘錄（人工核對後更新，沒有自動線）；建置時由 src/lib/apec.ts 檢查
 │   └── edition.json        # 本週主編短評、本週重點（picks）、右欄本週推薦
+├── lib/lists.ts            # 每份清單的條目與分批檔（首頁、各分頁、每個議題、每個月份）
 ├── lib/entries.ts          # 讀取與建置時檢查 entries.json；日期格式、連結規則
 ├── lib/ilo.ts              # ILO 清單頁與文書頁共用的狀態／類型對照與網址規則
 ├── content/
@@ -37,7 +38,7 @@ src/
 │   └── ListPage.astro      # 分頁共用：頁首＋左欄篩選＋清單＋右欄探索
 ├── components/
 │   ├── FilterRail.astro    # 左欄篩選（主題線、議題、地區、文件類型）
-│   ├── FeedList.astro      # 依日期分組清單＋瀏覽器端組合篩選（網址參數 ?line=&tag=&region=&dt=）
+│   ├── FeedList.astro      # 依日期分組清單，網頁裡只有前 50 則；其餘在 /data/<清單>.<雜湊>.json，由 src/scripts/feed.js 載入、篩選、搜尋（網址參數 ?line=&tag=&region=&dt=&q=）
 │   ├── FeedItem.astro      # 單則條目：摘要、為什麼重要、評、出處、看原文、配圖
 │   ├── Cover.astro         # 配圖；沒有圖片時畫主題色示意圖
 │   ├── Kicker.astro        # 主題線＋議題標籤
@@ -46,7 +47,7 @@ src/
     ├── index.astro         # 動態（首頁）：主編短評、本週重點、每日動態
     ├── reports/ papers/ videos/ tools/ notes/   # 各分頁
     ├── notes/[slug].astro  # 筆記全文
-    ├── topics/index.astro  # 27 個議題總覽
+    ├── topics/index.astro  # 28 個議題總覽
     ├── topics/[slug].astro # 單一議題頁
     ├── standards/[code].astro # ILO 文書全文頁（408 頁；C001 為缺文頁）
     ├── apec/index.astro    # APEC HRDWG 互動：聯署、會談、協議、法規；互動在 src/scripts/apec.js，樣式在 src/styles/apec.css

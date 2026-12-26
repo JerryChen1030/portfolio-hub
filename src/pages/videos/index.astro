@@ -1,5 +1,6 @@
 ---
 import ListPage from '../../layouts/ListPage.astro';
-import { ofKind } from '../../lib/entries';
+import { LISTS } from '../../lib/lists';
+const n = LISTS.video.length;
 ---
-<ListPage title="影片" intro="精選演講與訪談，附一句話說明值得看的原因。" entries={ofKind('video')} />
+<ListPage title="勞動政策與 AI 技術演講影片" intro={`目前的 ${n} 則是版面示意，還沒有正式內容。之後會放國際組織、研究機構與技術會議的公開演講。`} list="video" />
