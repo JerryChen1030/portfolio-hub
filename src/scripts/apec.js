@@ -6,7 +6,7 @@ import { graph } from './apec-graph.js';
 const D={...cosponsor,ev:events_},YN=Math.max(2026,...events_.events.map(v=>+v.d.slice(0,4)),+new Date().toLocaleDateString("en-CA",{timeZone:"Asia/Taipei"}).slice(0,4)),YC=Math.max(2026,...cosponsor.c.map(c=>c.y));
 const go=(a,u)=>{if(u.startsWith('https://'))a.href=u};
 const $=i=>document.getElementById(i),el=(t,c,x)=>{const n=document.createElement(t);if(c)n.className=c;if(x!=null)n.textContent=x;return n},add=(p,...k)=>(p.append(...k),p);
-const ST=["概念文件未核定","概念文件已核定","執行中","已完成","已撤案"],ALL=D.c;let P0=2022,Y=[];const PL={2022:"近五年",2017:"近十年",2006:"2006 年起"};
+const ST=["未獲原則核定","已獲原則核定","執行中","已完成","已撤案"],ALL=D.c;let P0=2022,Y=[];const PL={2022:"近五年",2017:"近十年",2006:"2006 年起"};
 const co=i=>D.c.filter(c=>c.c.includes(i)),pr=i=>D.c.filter(c=>c.p.includes(i)),ours5=ALL.filter(c=>c.y>=2022&&c.p.includes(D.tw));let ours,max,M,NP;
 const link=(c,t)=>{const a=el("a","",t);go(a,c.u);return a};
 let sel=D.vn,by="az",mode="co",thm="",wide=false;const LIM=6;
@@ -33,7 +33,7 @@ function panel(){const i=sel,c=co(i),p=pr(i),L=el("div","left"),hd=el("div"),sel
  add(R,el("h3","",all.length>6?`最近 6 案（共 ${all.length} 案）`:`全部 ${all.length} 案`),all.length?u:el("p","sub",PL[P0]+"沒有列名"));
  $("panel").replaceChildren(L,R)}
 [["s-az","az"],["s-n","n"]].forEach(([id,k])=>$(id).onclick=()=>{by=k;$("s-az").setAttribute("aria-pressed",k==="az");$("s-n").setAttribute("aria-pressed",k==="n");grid()});
-{const A=ALL.filter(c=>c.y>=2022&&!c.self),X=[4,5,6,7,8,9,10,11],cnt=(f,x)=>A.filter(c=>f(c)&&c.c.length===x).length,F=[["通過",c=>c.s!==0,"--mark"],["沒過",c=>c.s===0,"--alt"]],m=Math.max(...F.flatMap(f=>X.map(x=>cnt(f[1],x))));
+{const A=ALL.filter(c=>c.y>=2022&&!c.self),X=[4,5,6,7,8,9,10,11],cnt=(f,x)=>A.filter(c=>f(c)&&c.c.length===x).length,F=[["已獲原則核定",c=>c.s!==0,"--mark"],["未獲原則核定",c=>c.s===0,"--alt"]],m=Math.max(...F.flatMap(f=>X.map(x=>cnt(f[1],x))));
  F.forEach(([n,f,k])=>{const b=el("div"),h=el("h3"),q=el("i","key"),r=el("div","hrow");q.style.background=`var(${k})`;add(h,q,`${n} ${A.filter(f).length} 案`);
   X.forEach(x=>{const v=cnt(f,x),d=el("div"),u=el("u");u.style.height=v/m*100+"%";u.style.background=`var(${k})`;d.title=`聯署 ${x} 個：${n} ${v} 案`;add(d,el("span","n",v||""),u);r.append(d)});add(b,h,r);$("hist").append(b)});
  const ax=el("div","axis");X.forEach(x=>ax.append(el("span","n",x)));add($("hist"),add(el("div"),ax,el("p","sub","橫軸是每案的聯署經濟體數，直條是案數")))}
