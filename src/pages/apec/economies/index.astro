@@ -1,0 +1,34 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ApecTabs from '../../../components/ApecTabs.astro';
+import '../../../styles/apec.css';
+---
+<BaseLayout title="APEC 人力資源發展工作小組：21 個經濟體的提案與聯署" description="APEC 人力資源發展工作小組 21 個經濟體各提過、聯署過哪些案件，參與的主題與長期變化，全部取自 APEC 專案資料庫。" hasSample={false}>
+  <div class="page wide">
+    <div class="col apec" id="main">
+      <header class="page-head">
+        <h1>21 個經濟體的提案與聯署</h1>
+        <p>人力資源發展工作小組 2006～2026 年列有聯署方的 333 件案子，看每個經濟體提了什麼、聯署了誰的案、關心哪些主題。</p>
+      </header>
+      <ApecTabs at="economies" />
+<section>
+ <div class="head"><div><h2>點一個經濟體，看它參與了什麼</h2><p class="sub">數字是聯署案數，不含自己提的案。沒有列名不等於拒絕，可能沒被邀請或沒趕上。</p></div>
+ <div class="ctl"><div class="seg" role="group" aria-label="年份"><button type="button" data-y="2022" id="y-5" aria-pressed="true">近五年</button><button type="button" data-y="2017" id="y-10" aria-pressed="false">近十年</button><button type="button" data-y="2006" id="y-all" aria-pressed="false">2006 年起</button></div><div class="seg" role="group" aria-label="排列方式"><button type="button" id="s-az" aria-pressed="true">APEC 順序</button><button type="button" id="s-n" aria-pressed="false">依聯署數</button></div></div></div>
+ <div class="grid" id="grid"></div><div class="panel" id="panel" aria-live="polite"></div>
+</section>
+<section>
+ <div class="head"><div><h2>誰提案、誰聯署</h2><p class="sub">橫列是提案方，直欄是聯署方，格子裡是案數，顏色越深越多。<span id="none"></span></p></div></div>
+ <div class="scroll" tabindex="0" role="region" aria-label="提案方與聯署方對照表"><table class="mx" id="mx"></table></div>
+ <p class="sub" style="margin-top:8px">只反映 HRDWG 提案上的公開聯署，看不出雙邊會談、私下協調，也不代表雙方關係好壞。提案多的經濟體，格子數字自然較大。</p>
+</section>
+<section class="method">
+ <h2>怎麼讀這一頁</h2>
+ <p>資料取自 <a href="https://pdb.apec.org/">APEC 專案資料庫</a>，2026 年 12 月 26 日逐件對過官方頁。聯署名單合併同一案在同一年送出的各版文件，所以可能比單看一頁官方資料多。</p>
+ <p>申請 APEC 經費的概念文件，2025 年以前要 6 個以上共同發起，2026～2029 年的<a href="https://www.apec.org/docs/default-source/groups/hrd/2026/tor-for-hrdwg_cbn_ednet_lspn_2026-2029.pdf?sfvrsn=90abff9d_1">職權範圍</a>改為 4 個，兩個時期的聯署數不宜直接比較。沒有列名不等於拒絕，可能沒被邀請或沒趕上；提案數多寡也不代表關係好壞。</p>
+</section>
+    </div>
+  </div>
+  <script>
+    import '../../../scripts/apec-economies.js';
+  </script>
+</BaseLayout>

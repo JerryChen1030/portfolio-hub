@@ -1,74 +1,168 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import '../../styles/apec.css';
-import cosponsor from '../../data/apec-cosponsor.json';
-import events from '../../data/feed-events.json';
-import mou from '../../data/apec-mou.json';
-import { checkEvents, checkPacts } from '../../lib/apec';
+import ApecTabs from '../../components/ApecTabs.astro';
+import d from '../../data/apec-hrdwg.json';
+import { ISSUES, NETS, cols, matrix, hrdwg, crossCount, otherForums, forums } from '../../lib/apec-cases';
 
-const economies = cosponsor.e.map((x) => String(x[1]));
-checkEvents(events, economies);
-checkPacts(mou, [...economies, ...Object.keys(events.names)]);
+// 每一列都要有公開網址，缺了就讓建置失敗。
+const need = [...d.next, ...d.chain, ...d.rules, ...d.nets, ...d.nets.flatMap((n) => n.out), ...d.tasks, ...d.meets, ...d.docs, d.fotc];
+for (const r of need) if (!/^https:\/\//.test(r.u)) throw new Error(`apec-hrdwg.json 缺公開網址：${JSON.stringify(r).slice(0, 80)}`);
+
+const zh = Object.fromEntries(forums.map(([k, v]) => [k, v.replace(/工作小組$|政策夥伴關係$|指導小組$|委員會$/, '')]));
+const links = ISSUES.map(([n], i) => {
+  const c = cols.map((x, j) => ({ ...x, v: matrix[i].cells[j] })).filter((x) => x.v);
+  return { n, i: i + 1, nets: c.filter((x) => x.k[0] === 'n').sort((a, b) => b.v - a.v), out: c.filter((x) => x.k[0] === 'f' && x.k !== 'fx').sort((a, b) => b.v - a.v).slice(0, 4) };
+});
+const href = (i: number, k: string) => `/apec/projects/?i=${i}&fo=${k}`;
 ---
-<BaseLayout title="APEC 人力資源發展工作小組：聯署、會談與協議總覽" description="APEC 人力資源發展工作小組 21 個經濟體的提案、聯署、會談、協議與法規異動，全部整理自公開資料並附原始連結。" hasSample={false}>
+<BaseLayout title="APEC 人力資源發展工作小組：三個分組、上級交辦與合作論壇" description="一頁掌握 APEC 人力資源發展工作小組（HRDWG）：向誰報告，能力建構、勞動與社會保障、教育三個分組各管什麼，領袖與部長交辦了什麼，哪些題目要和其他論壇一起做。每項都附官方連結。" hasSample={false}>
   <div class="page wide">
-    <div class="col apec" id="main">
+    <div class="col hr" id="main">
       <header class="page-head">
-        <h1>APEC 人力資源發展工作小組：聯署、會談與協議總覽</h1>
-        <p>人力資源發展工作小組 21 個經濟體怎麼互動：2006～2026 年共 333 件提案的聯署，加上勞動與技能領域的會談、協議與法規。全部來自公開資料。</p>
+        <h1>APEC 人力資源發展工作小組：分組、交辦與合作論壇</h1>
+        <p>人力資源發展工作小組（HRDWG）底下有三個分組，議題常常彼此重疊，也和婦女、中小企業、衛生等論壇交會。這一頁整理誰管什麼、上級交辦了什麼、哪些題目要一起做，每項都附官方連結。</p>
       </header>
-      <div class="next"><span class="n" id="days">–</span><div><h3>天後，2027 第一次資深官員會議群</h3><p class="sub">2/22～3/6，越南芽莊。HRDWG 年會日期待公布。<a href="https://www.apec.org/press/news-releases/2026/1210_ISOM">越南三項優先：生產力、貿易投資、韌性與福祉</a></p></div></div>
-<section class="rules" id="rules" aria-label="送案與決議門檻">
- <div data-k="4"><h3><span class="n">4</span> 個共同發起，才能送概念文件</h3><div class="dots"></div><p class="sub">2026～2029 年職權範圍的規定，之前要 6 個。自籌案不受限，近五年有 13 件少於 4 個</p></div>
- <div data-k="14"><h3><span class="n">14</span> 個出席，才能作決定</h3><div class="dots"></div><p class="sub">連兩次全體會議不足，送資深官員決定存續</p></div>
- <div data-k="21"><h3><span class="n">21</span> 個成員一致同意，論壇才背書</h3><div class="dots"></div><p class="sub"><a href="https://www.apec.org/docs/default-source/groups/hrd/2026/tor-for-hrdwg_cbn_ednet_lspn_2026-2029.pdf?sfvrsn=90abff9d_1">職權範圍 2026～2029</a> 第六、十一條</p></div>
-</section>
-<section>
- <div class="head"><div><h2>點一個經濟體，看它參與了什麼</h2><p class="sub">數字是聯署案數，不含自己提的案。沒有列名不等於拒絕，可能沒被邀請或沒趕上。</p></div>
- <div class="ctl"><div class="seg" role="group" aria-label="年份"><button type="button" data-y="2022" id="y-5" aria-pressed="true">近五年</button><button type="button" data-y="2017" id="y-10" aria-pressed="false">近十年</button><button type="button" data-y="2006" id="y-all" aria-pressed="false">2006 年起</button></div><div class="seg" role="group" aria-label="排列方式"><button type="button" id="s-az" aria-pressed="true">APEC 順序</button><button type="button" id="s-n" aria-pressed="false">依聯署數</button></div></div></div>
- <div class="grid" id="grid"></div><div class="panel" id="panel" aria-live="polite"></div>
-</section>
-<section>
- <div class="head"><div><h2 id="net-h"></h2><p class="sub" id="net-s"></p></div><div class="seg" role="group" aria-label="互動類型"><button type="button" id="m-co" aria-pressed="true">提案聯署</button><button type="button" id="m-ev" aria-pressed="false">會談與協議</button></div></div>
- <div class="net"><div id="ring"></div><div class="lists" id="lists"></div></div>
-</section>
-<section id="evsec"></section>
-<section id="graph">
- <div class="head"><div><h2>經濟體之間有哪些往來文件</h2><p class="sub">線是兩方之間的會談、協議或備忘錄，越粗越多筆；藍點是 APEC 經濟體。<span id="g-n"></span>點圓點看它的對象，點線看文件，用滑鼠可以拖動。</p></div><div class="seg" id="g-year" role="group" aria-label="年份"></div></div>
- <div class="chips" id="g-topic" role="group" aria-label="主題"></div>
- <div class="g2"><div id="g-box"></div><div id="g-side" aria-live="polite"></div></div>
- <p class="sub">四方以上的多邊會議不畫線。沒有連線不代表沒有往來，可能是還沒查到。</p>
-</section>
-<section id="mou">
- <div class="head"><div><h2>誰和誰簽了勞務備忘錄</h2><p class="sub">政府之間的勞工派遣、技能訓練、移工保護與社會保險協議，含歷次續約與已失效的。<span id="mou-n"></span>。</p></div></div>
- <div class="mou2">
-  <div><p class="sub">直欄是接收方，橫列是派遣方，數字是份數。點數字只看那一組。只有一份的接收方列在清單裡。</p>
-   <div class="scroll" tabindex="0" role="region" aria-label="派遣方與接收方對照表"><table class="mx" id="mou-mx"></table></div><div id="mou-more"></div></div>
-  <div><div class="seg" id="mou-seg" role="group" aria-label="篩選備忘錄"></div><h3 id="mou-c" aria-live="polite"></h3><div id="mou-list"></div></div>
- </div>
- <details><summary>還沒查到的</summary><ul id="mou-gap"></ul><p class="sub">「現行」指頁面寫明仍在效期內，或主管機關的清單現在還列著。頁面沒寫的一律標「現況未載明」。</p></details>
-</section>
-<section>
- <div class="head"><div><h2>誰提案、誰聯署</h2><p class="sub">橫列是提案方，直欄是聯署方，格子裡是案數，顏色越深越多。<span id="none"></span></p></div></div>
- <div class="scroll" tabindex="0" role="region" aria-label="提案方與聯署方對照表"><table class="mx" id="mx"></table></div>
- <p class="sub" style="margin-top:8px">只反映 HRDWG 提案上的公開聯署，看不出雙邊會談、私下協調，也不代表雙方關係好壞。提案多的經濟體，格子數字自然較大。</p>
-</section>
-<section class="two">
- <div><h2>近五年申請經費的 75 案，35 案未獲原則核定</h2><p class="sub" style="margin-top:8px">每案都達到當年的聯署門檻：2025 年以前每案至少 6 個，2026 年起至少 4 個。兩組的聯署數中位數都是 7，看不出聯署多就容易通過。未獲核定可以修改後重送；評分不對外公開，提案方可以向 APEC 秘書處索取各項平均分數。</p></div>
- <div class="hist" id="hist"></div>
-</section>
-<section><div class="head"><div><h2>中華臺北近五年提案 17 案</h2><p class="sub">中文案名為本頁翻譯，不是官方譯名。點案名看官方頁。</p></div></div><ul class="our" id="our"></ul></section>
-<section class="method">
- <h2>怎麼做的</h2>
- <div class="evs">
-  <div><h3>資料</h3><p>提案與聯署取自 <a href="https://pdb.apec.org/">APEC Project Database</a> 公開清單，<span id="at"></span> 讀取。會談、協議與法規取自各經濟體政府、國際組織的公告，找不到時才用官媒、法規資料庫或媒體，來源類型寫在每一筆後面。</p></div>
-  <div><h3>方法</h3><p>每筆記下誰、對誰、何時、什麼層級、走到哪一步，類別為本頁自訂：會談、協議、法規。法規把通過日和生效日分開記。聯署名單合併同一案在同一年送出的各版文件，所以可能比單看一頁官方資料多；2026 年 12 月 26 日逐件對過官方頁，333 件的名單都查得到出處。主題與會談形式由兩個模型各自編碼，不一致的再由第三個裁定。標「自動整理」的由程式收錄並通過兩道檢查，其餘逐筆開原始網頁核對。</p></div>
-  <div><h3>限制</h3><p>各地官網公開程度不同，沒有列出不代表沒有發生，筆數多寡也不代表關係好壞，所以本頁不計算關係分數。「已獲原則核定」含後來撤案的；2010 年以前的清單沒有未通過的案件。</p></div>
- </div>
-</section>
+      <ApecTabs at="home" />
+
+      <section>
+        <h2>接下來的日程</h2>
+        <ol class="next">{d.next.map((x) => <li><b>{x.d}</b><a href={x.u}>{x.t}</a><span>{x.s}</span></li>)}</ol>
+      </section>
+
+      <section>
+        <h2>向誰報告，底下有誰</h2>
+        <ol class="chain">{d.chain.map((x) => <li><a href={x.u}>{x.n}</a><span>{x.s}</span></li>)}</ol>
+        <div class="nets">
+          {d.nets.map((n) => (
+            <article>
+              <h3><b>{n.k}</b>{n.n}</h3>
+              <dl>
+                <div><dt>管什麼</dt><dd><a href={n.u}>{n.scope}</a></dd></div>
+                <div><dt>主持</dt><dd>{n.lead}</dd></div>
+                <div><dt>計畫</dt><dd><a href={n.pu}>{n.plan}</a></dd></div>
+                <div><dt>常合作</dt><dd><a href={n.wu}>{n.with_}</a></dd></div>
+              </dl>
+              <h4>公開成果</h4>
+              <ul>{n.out.map((o) => <li><a href={o.u}>{o.t}</a><span>{o.y}</span></li>)}</ul>
+              <p><a class="go" href={`/apec/projects/?fo=n${n.f}`}>看 {n.k} 2022 年以來的案件</a></p>
+            </article>
+          ))}
+        </div>
+        <p class="fotc"><a href={d.fotc.u}>{d.fotc.t}</a>：{d.fotc.s}<a href={d.fotc.u2}>目標全文</a></p>
+      </section>
+
+      <section>
+        <h2>同一個題目，要找誰一起做</h2>
+        <p class="sub">依 2022～2026 年的案件數排列：HRDWG 內有哪些分組在做，外面還有哪些論壇。點名稱直接看案件。</p>
+        <div class="scroll" tabindex="0" role="region" aria-label="議題與合作論壇">
+          <table class="tb link">
+            <thead><tr><th scope="col">議題</th><th scope="col">HRDWG 分組</th><th scope="col">其他論壇</th></tr></thead>
+            <tbody>{links.map((l) => (
+              <tr>
+                <th scope="row">{l.n}</th>
+                <td>{l.nets.length ? l.nets.map((x) => <a href={href(l.i, x.k)}>{x.n}<i>{x.v}</i></a>) : '－'}</td>
+                <td>{l.out.length ? l.out.map((x) => <a href={href(l.i, x.k)} title={x.full}>{x.n} {zh[x.n]}<i>{x.v}</i></a>) : '－'}</td>
+              </tr>))}</tbody>
+          </table>
+        </div>
+        <p class="sub">完整對照表和 {hrdwg + crossCount} 件案件在<a href="/apec/projects/">議題與案件</a>，含其他 {otherForums} 個論壇。議題與分組是本站依案名判斷，案頁有寫分組的以官方頁為準。</p>
+      </section>
+
+      <section>
+        <h2>領袖與部長交辦了什麼</h2>
+        <p class="sub">標「點名」的，文件直接寫出 HRDWG；其餘是依內容對到分組，屬本站判斷。</p>
+        <div class="scroll" tabindex="0" role="region" aria-label="上級交辦">
+          <table class="tb">
+            <thead><tr><th scope="col">時間</th><th scope="col">文件</th><th scope="col">交辦內容</th><th scope="col">對應分組</th></tr></thead>
+            <tbody>{d.tasks.map((t) => (
+              <tr>
+                <td class="nw">{t.d}<br /><span>{t.by}</span></td>
+                <td><a href={t.u}>{t.t}</a><br /><span>{t.p}</span></td>
+                <td>{t.s}</td>
+                <td class="nw">{t.n.map((x) => <em>{x}</em>)}{t.x ? <strong>點名</strong> : null}</td>
+              </tr>))}</tbody>
+          </table>
+        </div>
+      </section>
+
+      <section>
+        <h2>近五年年會談了什麼</h2>
+        <div class="scroll" tabindex="0" role="region" aria-label="近五年年會">
+          <table class="tb">
+            <thead><tr><th scope="col">年會</th><th scope="col">HRDWG 大會</th><th scope="col">CBN 能力建構</th><th scope="col">LSPN 勞動與社會保障</th><th scope="col">EDNET 教育</th></tr></thead>
+            <tbody>{d.meets.map((m) => (
+              <tr><td><a href={m.u}>{m.y}</a><br /><span>{m.w}</span></td><td>{m.h}{'u2' in m && m.u2 ? <>（<a href={m.u2 as string}>聲明</a>）</> : null}</td><td>{m.c}</td><td>{m.l}</td><td>{m.e}</td></tr>))}</tbody>
+          </table>
+        </div>
+      </section>
+
+      <section>
+        <h2>議事規則</h2>
+        <ul class="rules">{d.rules.map((r) => <li><b>{r.k}</b><span>{r.s}</span><a href={r.u}>職權範圍{r.p}</a></li>)}</ul>
+        <p class="sub">2026 年以前，概念文件要 6 個共同提案（<a href="https://report.ndc.gov.tw/ReportFront/PageSystem/reportFileDownload/C11301205/001">2024 年年會報告</a>）。專案資料庫裡的自籌案常少於這個數。</p>
+      </section>
+
+      <section class="how">
+        <h2>原始文件與查證方式</h2>
+        <p class="docs">{d.docs.map((x) => <a href={x.u}>{x.t}</a>)}</p>
+        <p>全部取自 APEC 官網、APEC 專案資料庫與各經濟體公開的會議報告，{d.at.replaceAll('-', '/')} 逐項開啟原文，再由另一位查核員重新核對。主持單位以官方小組頁為準，該頁標示 2026 年 7 月更新。2026 年分組會議的公開紀錄還沒找到，所以留白，不用轉述補上。</p>
+      </section>
     </div>
   </div>
-  <script>
-    import '../../scripts/apec.js';
-  </script>
 </BaseLayout>
+
+<style>
+  .hr { display: grid; gap: 2.6rem; }
+  .hr > * { min-width: 0; }
+  .hr .page-head { margin-bottom: 0; }
+  .hr h2 { font-size: 1.3rem; color: var(--fg-strong); margin: 0 0 .7rem; }
+  .hr a { color: inherit; text-decoration: underline; text-decoration-color: var(--link); text-underline-offset: 3px; }
+  .hr a:focus-visible, .scroll:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
+  .sub { color: var(--soft); font-size: .94rem; margin: 0 0 .7rem; line-height: 1.65; }
+  .hr ol, .hr ul { list-style: none; margin: 0; padding: 0; }
+  .next li { display: grid; grid-template-columns: 9.5rem 14rem minmax(0, 1fr); gap: .2rem 1rem; padding: .5rem 0; border-top: 1px solid var(--line); line-height: 1.6; }
+  .next b { color: var(--fg-strong); font-variant-numeric: tabular-nums; }
+  .next span { color: var(--soft); }
+  .chain { display: grid; }
+  .chain li { position: relative; display: grid; grid-template-columns: 17rem minmax(0, 1fr); gap: .1rem 1rem; padding: .45rem 0 .45rem 1.6rem; line-height: 1.6; }
+  .chain li::before { content: ''; position: absolute; left: .25rem; top: .95rem; width: 10px; height: 10px; border-radius: 50%; background: var(--link); }
+  .chain li:not(:last-child)::after { content: ''; position: absolute; left: calc(.25rem + 4px); top: 1.6rem; bottom: -.9rem; width: 2px; background: var(--rule); }
+  .chain a { font-weight: 700; color: var(--fg-strong); }
+  .chain span { color: var(--soft); }
+  .nets { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-top: 1.2rem; }
+  .nets article { background: var(--raise); border-radius: 10px; padding: 1.1rem 1.2rem; display: grid; gap: .7rem; align-content: start; min-width: 0; }
+  .nets h3 { margin: 0; font-size: 1rem; font-weight: 500; color: var(--soft); }
+  .nets h3 b { display: block; font-size: 1.5rem; color: var(--fg-strong); line-height: 1.2; }
+  .nets h4 { margin: .2rem 0 -.4rem; font-size: .88rem; color: var(--soft); font-weight: 600; }
+  .nets dl { margin: 0; display: grid; gap: .55rem; }
+  .nets dt { font-size: .82rem; color: var(--soft); }
+  .nets dd { margin: 0; font-size: .95rem; line-height: 1.6; }
+  .nets ul li { display: flex; justify-content: space-between; gap: .8rem; font-size: .93rem; padding: .25rem 0; line-height: 1.5; }
+  .nets ul span { color: var(--soft); font-variant-numeric: tabular-nums; }
+  .nets p { margin: 0; }
+  .go { font-weight: 700; font-size: .95rem; }
+  .fotc { margin: 1rem 0 0; font-size: .97rem; line-height: 1.7; }
+  .fotc a:first-child { font-weight: 700; }
+  .scroll { overflow-x: auto; }
+  .tb { border-collapse: collapse; width: 100%; font-size: .95rem; line-height: 1.6; min-width: 46rem; }
+  .tb th, .tb td { text-align: left; vertical-align: top; padding: .6rem .9rem .6rem 0; border-top: 1px solid var(--line); }
+  .tb thead th { color: var(--soft); font-size: .86rem; font-weight: 600; border-top: 0; }
+  .tb tbody th { font-weight: 700; color: var(--fg-strong); white-space: nowrap; }
+  .tb td span { color: var(--soft); font-size: .88rem; }
+  .nw { white-space: nowrap; }
+  .tb em { font-style: normal; margin-right: .5rem; }
+  .tb strong { color: var(--link); font-size: .86rem; }
+  .link td a { display: inline-block; margin-right: 1.1rem; white-space: nowrap; }
+  .link i { font-style: normal; color: var(--soft); margin-left: .3rem; font-variant-numeric: tabular-nums; }
+  .rules li { display: grid; grid-template-columns: 10rem minmax(0, 1fr) auto; gap: .2rem 1rem; padding: .5rem 0; border-top: 1px solid var(--line); line-height: 1.6; }
+  .rules b { color: var(--fg-strong); }
+  .rules a { font-size: .9rem; color: var(--soft); }
+  .rules + .sub { margin-top: .7rem; }
+  .how { border-top: 1px solid var(--line); padding-top: 1.4rem; }
+  .how p { font-size: .95rem; line-height: 1.7; margin: .4rem 0; }
+  .docs { display: flex; flex-wrap: wrap; gap: .3rem 1.2rem; }
+  @media (max-width: 860px) { .nets { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 640px) {
+    .next li, .chain li, .rules li { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>

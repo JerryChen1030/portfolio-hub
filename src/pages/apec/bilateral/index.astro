@@ -1,0 +1,50 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ApecTabs from '../../../components/ApecTabs.astro';
+import '../../../styles/apec.css';
+import cosponsor from '../../../data/apec-cosponsor.json';
+import events from '../../../data/feed-events.json';
+import mou from '../../../data/apec-mou.json';
+import { checkEvents, checkPacts } from '../../../lib/apec';
+
+const economies = cosponsor.e.map((x) => String(x[1]));
+checkEvents(events, economies);
+checkPacts(mou, [...economies, ...Object.keys(events.names)]);
+---
+<BaseLayout title="APEC 經濟體之間的勞動會談、協議與勞務備忘錄" description="APEC 21 個經濟體在勞動與技能領域的會談、協議與重大法規，以及 131 份政府間勞務備忘錄，每筆都附原始連結。" hasSample={false}>
+  <div class="page wide">
+    <div class="col apec" id="main">
+      <header class="page-head">
+        <h1>經濟體之間的勞動會談、協議與備忘錄</h1>
+        <p>2016 年以來的部長級會談、雙邊協議與重大法規，加上歷年政府間的勞務備忘錄。準備雙邊會談時，先選對方，看它最近和誰談過什麼。</p>
+      </header>
+      <ApecTabs at="bilateral" />
+<section>
+ <label class="eco">選一個經濟體<select id="eco"></select></label>
+ <div id="evsec"></div>
+</section>
+<section id="mou">
+ <div class="head"><div><h2>誰和誰簽了勞務備忘錄</h2><p class="sub">政府之間的勞工派遣、技能訓練、移工保護與社會保險協議，含歷次續約與已失效的。<span id="mou-n"></span>。</p></div></div>
+ <div class="mou2">
+  <div><p class="sub">直欄是接收方，橫列是派遣方，數字是份數。點數字只看那一組。只有一份的接收方列在清單裡。</p>
+   <div class="scroll" tabindex="0" role="region" aria-label="派遣方與接收方對照表"><table class="mx" id="mou-mx"></table></div><div id="mou-more"></div></div>
+  <div><div class="seg" id="mou-seg" role="group" aria-label="篩選備忘錄"></div><h3 id="mou-c" aria-live="polite"></h3><div id="mou-list"></div></div>
+ </div>
+ <details><summary>還沒查到的</summary><ul id="mou-gap"></ul><p class="sub">「現行」指頁面寫明仍在效期內，或主管機關的清單現在還列著。頁面沒寫的一律標「現況未載明」。</p></details>
+</section>
+<section class="method">
+ <h2>怎麼做的</h2>
+ <p>會談、協議與法規取自各經濟體政府、國際組織的公告，找不到時才用官媒、法規資料庫或媒體，來源類型寫在每一筆後面。每筆記下誰、對誰、何時、什麼層級、走到哪一步，類別為本頁自訂；法規把通過日和生效日分開記。</p>
+ <p>主題與會談形式由兩個模型各自分類，不一致的再由第三個裁定。標「自動整理」的由程式收錄並通過兩道檢查，其餘逐筆開原始網頁核對。各地官網公開程度不同，沒有列出不代表沒有發生，筆數多寡也不代表關係好壞。</p>
+</section>
+    </div>
+  </div>
+  <script>
+    import '../../../scripts/apec-bilateral.js';
+  </script>
+</BaseLayout>
+
+<style>
+  .eco { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; margin-bottom: 1.4rem; font-weight: 700; color: var(--fg-strong); }
+  .eco select { font: inherit; font-weight: 400; min-height: 42px; border: 1px solid var(--rule); border-radius: 6px; background: var(--raise); color: var(--fg-strong); padding: .3rem .6rem; }
+</style>

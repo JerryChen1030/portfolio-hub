@@ -1,0 +1,11 @@
+---
+// APEC 底下的分頁共用。
+const { at } = Astro.props as { at: 'home' | 'projects' | 'economies' | 'bilateral' };
+const tabs = [['home', '/apec/', '小組與三個分組'], ['projects', '/apec/projects/', '議題與案件'], ['economies', '/apec/economies/', '各經濟體的提案與聯署'], ['bilateral', '/apec/bilateral/', '會談、協議與備忘錄']];
+---
+<nav class="std-tabs" aria-label="APEC 的分頁">{tabs.map(([k, href, t]) => <a href={href} aria-current={k === at ? 'page' : undefined}>{t}</a>)}</nav>
+<style>
+  .std-tabs { display: flex; flex-wrap: wrap; gap: .3rem 1.4rem; margin: .4rem 0 0; border-bottom: 1px solid var(--line); }
+  .std-tabs a { padding: .5rem 0; color: var(--soft); min-height: 44px; display: inline-flex; align-items: center; text-decoration: none; }
+  .std-tabs a[aria-current='page'] { box-shadow: inset 0 -3px 0 var(--link); color: var(--fg-strong); }
+</style>
