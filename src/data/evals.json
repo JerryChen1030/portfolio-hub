@@ -1,0 +1,751 @@
+{
+ "updated": "2026-12-26",
+ "models": [
+  {
+   "n": "MiniMax M3.1 Flash",
+   "m": "MiniMax",
+   "w": "api",
+   "draft": 38,
+   "faith": 39,
+   "hard": 25,
+   "cls": 37,
+   "long": 20
+  },
+  {
+   "n": "Mistral Large 4",
+   "m": "Mistral AI",
+   "w": "api",
+   "draft": 38,
+   "faith": 38,
+   "hard": 28,
+   "cls": 40,
+   "long": 15
+  },
+  {
+   "n": "Gemma 4 31B",
+   "m": "Google",
+   "w": "api",
+   "draft": 36,
+   "faith": 39,
+   "hard": 26,
+   "cls": 40,
+   "long": 19
+  },
+  {
+   "n": "Nemotron 3.5 Super",
+   "m": "NVIDIA",
+   "w": "api",
+   "draft": 36,
+   "faith": 39,
+   "hard": 26,
+   "cls": 40,
+   "long": 20
+  },
+  {
+   "n": "Gemma 4 26B-A4B",
+   "m": "Google",
+   "w": "local",
+   "draft": 36,
+   "faith": 37,
+   "hard": 27,
+   "cls": 38,
+   "long": 20
+  },
+  {
+   "n": "Step-5",
+   "m": "StepFun",
+   "w": "api",
+   "draft": 36,
+   "faith": 36,
+   "hard": 27,
+   "cls": 36,
+   "long": 20
+  },
+  {
+   "n": "Gemma 4 E4B（思考開）",
+   "m": "Google",
+   "w": "local",
+   "draft": 35,
+   "faith": 39,
+   "hard": null,
+   "cls": null,
+   "long": null
+  },
+  {
+   "n": "Glimmer 30B",
+   "m": "Meta",
+   "w": "api",
+   "draft": 35,
+   "faith": 37,
+   "hard": 26,
+   "cls": 40,
+   "long": 15
+  },
+  {
+   "n": "Gemma 4 26B-A4B",
+   "m": "Google",
+   "w": "api",
+   "draft": 35,
+   "faith": 35,
+   "hard": 27,
+   "cls": 40,
+   "long": 20
+  },
+  {
+   "n": "Nemotron 3 Ultra",
+   "m": "NVIDIA",
+   "w": "api",
+   "draft": 35,
+   "faith": 35,
+   "hard": 28,
+   "cls": 40,
+   "long": 20
+  },
+  {
+   "n": "Kimi K3.1 Pro",
+   "m": "Moonshot AI",
+   "w": "api",
+   "draft": 35,
+   "faith": 35,
+   "hard": 28,
+   "cls": 40,
+   "long": 20
+  },
+  {
+   "n": "GLM-5.3-Flash",
+   "m": "智譜",
+   "w": "api",
+   "draft": 34,
+   "faith": 35,
+   "hard": 28,
+   "cls": 40,
+   "long": 20
+  },
+  {
+   "n": "Qwen3-30B-A3B",
+   "m": "阿里巴巴",
+   "w": "local",
+   "draft": 33,
+   "faith": 38,
+   "hard": 24,
+   "cls": 38,
+   "long": 20
+  },
+  {
+   "n": "Qwen3-4B",
+   "m": "阿里巴巴",
+   "w": "local",
+   "draft": 33,
+   "faith": 36,
+   "hard": 25,
+   "cls": 39,
+   "long": 20
+  },
+  {
+   "n": "Nemotron 3.5 Bolt",
+   "m": "NVIDIA",
+   "w": "api",
+   "draft": 33,
+   "faith": 36,
+   "hard": 25,
+   "cls": 40,
+   "long": 20
+  },
+  {
+   "n": "Qwen3.6-35B-A3B",
+   "m": "阿里巴巴",
+   "w": "local",
+   "draft": 33,
+   "faith": 34,
+   "hard": 28,
+   "cls": 38,
+   "long": 20
+  },
+  {
+   "n": "Gemma 4 E4B",
+   "m": "Google",
+   "w": "local",
+   "draft": 32,
+   "faith": 38,
+   "hard": 24,
+   "cls": 37,
+   "long": 20
+  },
+  {
+   "n": "Qwen3.5-4B",
+   "m": "阿里巴巴",
+   "w": "local",
+   "draft": 31,
+   "faith": 37,
+   "hard": 21,
+   "cls": 35,
+   "long": 20
+  },
+  {
+   "n": "Qwen3.5-9B",
+   "m": "阿里巴巴",
+   "w": "local",
+   "draft": 31,
+   "faith": 36,
+   "hard": 24,
+   "cls": 36,
+   "long": 10
+  },
+  {
+   "n": "LFM2.5-24B-A2B（放寬輸出）",
+   "m": "Liquid AI",
+   "w": "local",
+   "draft": 31,
+   "faith": 35,
+   "hard": 20,
+   "cls": 13,
+   "long": 15
+  },
+  {
+   "n": "Granite 4.2 8B",
+   "m": "IBM",
+   "w": "local",
+   "draft": 31,
+   "faith": 33,
+   "hard": 26,
+   "cls": 19,
+   "long": 0
+  },
+  {
+   "n": "Ornith-1.5-9B",
+   "m": "ornith-ai",
+   "w": "local",
+   "draft": 31,
+   "faith": 32,
+   "hard": 26,
+   "cls": 38,
+   "long": 20
+  },
+  {
+   "n": "Ornith-1.5-9B（思考開）",
+   "m": "ornith-ai",
+   "w": "local",
+   "draft": 30,
+   "faith": 33,
+   "hard": null,
+   "cls": null,
+   "long": null
+  },
+  {
+   "n": "Nemotron 3 Nano Omni",
+   "m": "NVIDIA",
+   "w": "api",
+   "draft": 29,
+   "faith": 37,
+   "hard": 19,
+   "cls": 39,
+   "long": 10
+  },
+  {
+   "n": "Breeze 2 8B",
+   "m": "聯發創新基地",
+   "w": "local",
+   "draft": 24,
+   "faith": 32,
+   "hard": 18,
+   "cls": 35,
+   "long": 0
+  },
+  {
+   "n": "Nemotron 3.5 Lightning",
+   "m": "NVIDIA",
+   "w": "api",
+   "draft": 24,
+   "faith": 27,
+   "hard": 16,
+   "cls": 37,
+   "long": 5
+  },
+  {
+   "n": "Breeze 2 3B",
+   "m": "聯發創新基地",
+   "w": "local",
+   "draft": 23,
+   "faith": 31,
+   "hard": 21,
+   "cls": 25,
+   "long": 6
+  },
+  {
+   "n": "LFM2.5-8B-A1B（放寬輸出）",
+   "m": "Liquid AI",
+   "w": "local",
+   "draft": 21,
+   "faith": 29,
+   "hard": 17,
+   "cls": 32,
+   "long": 4
+  },
+  {
+   "n": "Granite 4 H-Tiny",
+   "m": "IBM",
+   "w": "local",
+   "draft": 21,
+   "faith": 25,
+   "hard": 18,
+   "cls": 22,
+   "long": 18
+  },
+  {
+   "n": "Ministral 3 3B",
+   "m": "Mistral AI",
+   "w": "local",
+   "draft": 20,
+   "faith": 29,
+   "hard": 21,
+   "cls": 29,
+   "long": 19
+  },
+  {
+   "n": "LFM2.5-8B-A1B",
+   "m": "Liquid AI",
+   "w": "local",
+   "draft": 19,
+   "faith": 29,
+   "hard": 15,
+   "cls": 0,
+   "long": 0
+  },
+  {
+   "n": "TAIDE 8B",
+   "m": "國科會",
+   "w": "local",
+   "draft": 16,
+   "faith": 29,
+   "hard": 17,
+   "cls": 1,
+   "long": 15
+  },
+  {
+   "n": "Ministral 3 8B",
+   "m": "Mistral AI",
+   "w": "local",
+   "draft": 16,
+   "faith": 23,
+   "hard": 21,
+   "cls": 34,
+   "long": 0
+  }
+ ],
+ "weights": 29,
+ "think": [
+  {
+   "n": "Ornith-1.5-9B",
+   "off": 66,
+   "on": 65
+  },
+  {
+   "n": "Gemma 4 E4B",
+   "off": 58,
+   "on": 61
+  },
+  {
+   "n": "Qwen3.6-35B-A3B",
+   "off": 67,
+   "on": 25
+  },
+  {
+   "n": "Gemma 4 26B-A4B",
+   "off": 63,
+   "on": 22
+  },
+  {
+   "n": "Qwen3.5-4B",
+   "off": 55,
+   "on": 5
+  },
+  {
+   "n": "Qwen3.5-9B",
+   "off": 57,
+   "on": 0
+  }
+ ],
+ "speed": [
+  {
+   "n": "Qwen3-4B",
+   "c2": {
+    "tok": 7.2,
+    "sec": 14.9,
+    "mem": 5.9,
+    "lo": 9.6,
+    "hi": 40.1,
+    "pp": 22.6,
+    "out": 84.0
+   },
+   "c4": {
+    "tok": 13.2,
+    "sec": 8.0,
+    "mem": 5.9,
+    "lo": 5.1,
+    "hi": 21.2,
+    "pp": 44.6,
+    "out": 84.0
+   }
+  },
+  {
+   "n": "Gemma 4 E4B",
+   "c2": {
+    "tok": 6.0,
+    "sec": 24.6,
+    "mem": 7.9,
+    "lo": 15.8,
+    "hi": 37.5,
+    "pp": 23.8,
+    "out": 106.5
+   },
+   "c4": {
+    "tok": 10.6,
+    "sec": 13.6,
+    "mem": 7.9,
+    "lo": 8.6,
+    "hi": 20.8,
+    "pp": 45.7,
+    "out": 106.5
+   }
+  },
+  {
+   "n": "Granite 4.2 8B",
+   "c2": {
+    "tok": 3.6,
+    "sec": 62.5,
+    "mem": 10.8,
+    "lo": 27.6,
+    "hi": 119.5,
+    "pp": 11.9,
+    "out": 187.0
+   },
+   "c4": {
+    "tok": 6.8,
+    "sec": 32.2,
+    "mem": 10.8,
+    "lo": 14.5,
+    "hi": 46.3,
+    "pp": 23.6,
+    "out": 178.0
+   }
+  },
+  {
+   "n": "Ornith-1.5-9B",
+   "c2": {
+    "tok": 3.1,
+    "sec": 52.9,
+    "mem": 10.6,
+    "lo": 34.8,
+    "hi": 99.4,
+    "pp": 8.1,
+    "out": 101.0
+   },
+   "c4": {
+    "tok": 5.7,
+    "sec": 27.6,
+    "mem": 10.6,
+    "lo": 18.1,
+    "hi": 52.2,
+    "pp": 16.1,
+    "out": 101.0
+   }
+  }
+ ],
+ "write": [
+  {
+   "n": "Gemini 3.6 Flash",
+   "ok": 5,
+   "bad": 1,
+   "of": 12,
+   "sec": 18
+  },
+  {
+   "n": "Gemini 3.5 Flash-Lite",
+   "ok": 9,
+   "bad": 3,
+   "of": 12,
+   "sec": 1.4
+  },
+  {
+   "n": "Qwen4-35B-A3B",
+   "ok": 9,
+   "bad": 2,
+   "of": 8,
+   "sec": 127
+  },
+  {
+   "n": "Nemotron 3 Ultra",
+   "ok": 12,
+   "bad": 5,
+   "of": 12,
+   "sec": 46
+  },
+  {
+   "n": "gpt-oss-120b",
+   "ok": 12,
+   "bad": 9,
+   "of": 12,
+   "sec": 1.4
+  }
+ ],
+ "base": {
+  "bad": 1,
+  "of": 12
+ },
+ "check": [
+  {
+   "n": "Flash-Lite＋Qwen4",
+   "hit": 17,
+   "miss": 2,
+   "unk": 2,
+   "fp": 11,
+   "pair": 1
+  },
+  {
+   "n": "Nemotron＋Qwen4",
+   "hit": 16,
+   "miss": 4,
+   "unk": 1,
+   "fp": 14,
+   "pair": 1
+  },
+  {
+   "n": "Flash-Lite＋Nemotron",
+   "hit": 14,
+   "miss": 6,
+   "unk": 1,
+   "fp": 13,
+   "pair": 1
+  },
+  {
+   "n": "Gemini 3.5 Flash-Lite",
+   "hit": 11,
+   "miss": 6,
+   "unk": 4,
+   "fp": 9
+  },
+  {
+   "n": "Qwen4-35B-A3B",
+   "hit": 13,
+   "miss": 2,
+   "unk": 6,
+   "fp": 11
+  },
+  {
+   "n": "Nemotron 3 Ultra",
+   "hit": 12,
+   "miss": 5,
+   "unk": 4,
+   "fp": 13
+  }
+ ],
+ "limit": 3584,
+ "rounds": [
+  {
+   "d": "2026-11-02",
+   "mem": 4942,
+   "kind": "行程常駐記憶體峰值",
+   "ok": 0
+  },
+  {
+   "d": "2026-11-04",
+   "mem": 3584.004,
+   "kind": "系統限額內的用量峰值",
+   "ok": 0
+  },
+  {
+   "d": "2026-11-04",
+   "mem": 3151.2,
+   "kind": "不能回收的記憶體峰值",
+   "ok": 1
+  },
+  {
+   "d": "2026-11-05",
+   "mem": 2743.5,
+   "kind": "不能回收的記憶體峰值",
+   "ok": 1
+  }
+ ],
+ "big": [
+  {
+   "n": "Qwen3-30B-A3B",
+   "mem": 32.2,
+   "c": {
+    "4": {
+     "sec": 8.5,
+     "tok": 15.5
+    },
+    "8": {
+     "sec": 4.8,
+     "tok": 26.2
+    },
+    "16": {
+     "sec": 3.4,
+     "tok": 35.4
+    }
+   }
+  },
+  {
+   "n": "Gemma 4 26B-A4B",
+   "mem": 28.3,
+   "c": {
+    "4": {
+     "sec": 11.0,
+     "tok": 11.5
+    },
+    "8": {
+     "sec": 6.3,
+     "tok": 18.9
+    },
+    "16": {
+     "sec": 4.1,
+     "tok": 26.1
+    }
+   }
+  },
+  {
+   "n": "Qwen3.6-35B-A3B",
+   "mem": 41.8,
+   "c": {
+    "4": {
+     "sec": 16.5,
+     "tok": 10.6
+    },
+    "8": {
+     "sec": 9.5,
+     "tok": 17.2
+    },
+    "16": {
+     "sec": 6.3,
+     "tok": 23.6
+    }
+   }
+  }
+ ],
+ "trans": [
+  {
+   "n": "Hy-MT3-30B-A3B",
+   "rate": 5360,
+   "f1": 0.765,
+   "lost": 0,
+   "size": 19.5
+  },
+  {
+   "n": "Hy-MT3-7B",
+   "rate": 4659,
+   "f1": 0.77,
+   "lost": 0,
+   "size": 5.15
+  },
+  {
+   "n": "TranslateGemma-12B",
+   "rate": 2952,
+   "f1": 0.461,
+   "lost": 3,
+   "size": 7.3
+  },
+  {
+   "n": "Index-Translate-9B",
+   "rate": 2436,
+   "f1": 0.749,
+   "lost": null,
+   "size": 5.78
+  }
+ ],
+ "paid": [
+  {
+   "n": "DeepSeek V4.1 Flash 1214",
+   "num": 74,
+   "zh": 0,
+   "en": 3,
+   "chrf": 0.5525,
+   "rate": 9391,
+   "usd": 0.009
+  },
+  {
+   "n": "Tencent Hy4 Flash",
+   "num": 74,
+   "zh": 2,
+   "en": 5,
+   "chrf": 0.5176,
+   "rate": 6243,
+   "usd": 0.0138
+  },
+  {
+   "n": "Qwen4 35B A3B",
+   "num": 74,
+   "zh": 2,
+   "en": 2,
+   "chrf": 0.4983,
+   "rate": 6687,
+   "usd": 0.0161
+  },
+  {
+   "n": "DeepSeek V4 Flash 0731",
+   "num": 72,
+   "zh": 0,
+   "en": 1,
+   "chrf": 0.5533,
+   "rate": 7855,
+   "usd": 0.0213
+  },
+  {
+   "n": "GLM 5.3 Flash",
+   "num": 73,
+   "zh": 0,
+   "en": 3,
+   "chrf": 0.5444,
+   "rate": 2773,
+   "usd": 0.027
+  },
+  {
+   "n": "Muse Ember 1.1",
+   "num": 74,
+   "zh": 0,
+   "en": 3,
+   "chrf": 0.5352,
+   "rate": 12203,
+   "usd": 0.0334
+  },
+  {
+   "n": "Qwen3.8 Flash",
+   "num": 74,
+   "zh": 1,
+   "en": 2,
+   "chrf": 0.5135,
+   "rate": 4716,
+   "usd": 0.0483
+  },
+  {
+   "n": "Claude Haiku 5.5",
+   "num": 72,
+   "zh": 0,
+   "en": 1,
+   "chrf": 0.5905,
+   "rate": 6017,
+   "usd": 0.075
+  }
+ ],
+ "layout": [
+  {
+   "n": "過小、難以閱讀的字",
+   "a": 9273,
+   "b": 184
+  },
+  {
+   "n": "中文疊在中文上",
+   "a": 3114,
+   "b": 2590
+  },
+  {
+   "n": "中文壓到原文",
+   "a": 433,
+   "b": 247
+  },
+  {
+   "n": "表格被擠壓的頁",
+   "a": 429,
+   "b": 30
+  }
+ ]
+}

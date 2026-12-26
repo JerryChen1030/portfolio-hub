@@ -1,0 +1,16 @@
+---
+// 每項測試一個區塊：問題、答案、圖、短文、建議，最下面是可以展開的技術細節。
+interface Props { id: string; t: string; a: string; r?: string; tags: string; st: string; s?: string; d: string; by: string; cond: string }
+const { id, t, a, r = '', tags, st, s = '', d, by, cond } = Astro.props;
+---
+<article id={id} class="test">
+  <h3>{t}</h3>
+  <p class="c">{a}</p>
+  <slot />
+  {r && <p class="tip"><b>建議</b>{r}</p>}
+  <details class="tech"><summary><b>技術細節</b><span>{tags}</span></summary>
+    <p class="meta"><span class={`st ${s}`}>{st}</span>{d.replaceAll('-', '/')}　執行：{by}</p>
+    <slot name="tech" />
+    <p>{cond}</p>
+  </details>
+</article>
