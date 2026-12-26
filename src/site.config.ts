@@ -11,7 +11,7 @@ export const siteConfig = {
     { href: '/tools/', label: 'AI 開源工具' },
     { href: '/notes/', label: '站主筆記' },
     { href: '/topics/', label: '議題索引' },
-    { href: '/standards/', label: 'ILO 公約全文' },
+    { href: '/standards/', label: 'ILO 公約與企業人權' },
     { href: '/apec/', label: 'APEC 聯署與協議' },
     { href: '/evals/', label: 'AI 模型實測' },
     { href: '/about/', label: '關於本站' },

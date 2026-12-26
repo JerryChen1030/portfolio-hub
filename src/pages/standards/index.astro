@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import data from '../../data/ilo_instruments.json';
 import { STATUS, TYPE, CAT, standardHref } from '../../lib/ilo';
+import StandardsTabs from '../../components/StandardsTabs.astro';
 
 type Inst = { code: string; type: string; category: string; year: string; title: string; subject: string;
   subcategory: string; status: string; note: string; url: string };
@@ -21,11 +22,14 @@ const isFund = (i: Inst) => i.category === 'Fundamental' || i.note.includes('Fun
         <p>國際勞工組織（ILO）全部編號文書：公約 {n('Convention')} 項、建議書 {n('Recommendation')} 項、議定書 {n('Protocol')} 項，其中現行有效 {upToDate} 項。依 NORMLEX「依主題與狀態列出的文書」整理，資料日期 {data.as_of}。名稱與分類保留英文原文，狀態譯為中文；每列名稱連到站內全文頁（英文原文），另附 NORMLEX 原頁連結。</p>
       </header>
 
+      <StandardsTabs at="ilo" />
+
       <div class="ilo-controls" role="search">
         <input id="ilo-q" type="search" placeholder="搜尋名稱、主題或編號，例如 C190、apprenticeship" aria-label="搜尋文書" />
         <select id="ilo-type" aria-label="類型"><option value="">全部類型</option>{Object.entries(TYPE).map(([k, v]) => <option value={k}>{v}</option>)}</select>
         <select id="ilo-subj" aria-label="主題"><option value="">全部主題</option>{subjects.map((s) => <option value={s}>{s}</option>)}</select>
         <select id="ilo-status" aria-label="狀態"><option value="">全部狀態</option>{statuses.map((s) => <option value={s}>{STATUS[s][0]}</option>)}</select>
+        <label class="ilo-core"><input id="ilo-core" type="checkbox" />只看企業盡職調查要對照的基本公約（{list.filter(isFund).length}）</label>
         <span id="ilo-count" class="ilo-count" aria-live="polite">共 {list.length} 項</span>
       </div>
 
@@ -34,7 +38,7 @@ const isFund = (i: Inst) => i.category === 'Fundamental' || i.note.includes('Fun
           <thead><tr><th>編號</th><th>年</th><th>名稱</th><th>主題</th><th>狀態</th></tr></thead>
           <tbody>
             {list.map((i) => (
-              <tr data-type={i.type} data-subj={i.subject} data-status={i.status}
+              <tr data-core={isFund(i) ? 1 : undefined} data-type={i.type} data-subj={i.subject} data-status={i.status}
                   data-q={[i.code, i.title, i.subject, i.subcategory, i.year].join(' ').toLowerCase()}>
                 <td class="code">{i.code}</td>
                 <td class="yr">{i.year}</td>
@@ -62,6 +66,8 @@ const isFund = (i: Inst) => i.category === 'Fundamental' || i.note.includes('Fun
   .ilo-controls input { flex: 1 1 16rem; }
   .ilo-controls select { max-width: 100%; min-width: 0; text-overflow: ellipsis; }
   .ilo-controls select option { color: #111; }
+  .ilo-core { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; font-size: .92rem; }
+  .ilo-controls .ilo-core input { flex: none; min-height: 0; width: 1.1rem; height: 1.1rem; }
   .ilo-count { margin-left: auto; opacity: .75; font-size: .9rem; }
   .ilo-scroll { overflow-x: auto; }
   .ilo-table { width: 100%; border-collapse: collapse; font-size: .95rem; }
@@ -95,18 +101,21 @@ const isFund = (i: Inst) => i.category === 'Fundamental' || i.note.includes('Fun
   const ty = document.getElementById('ilo-type') as HTMLSelectElement;
   const su = document.getElementById('ilo-subj') as HTMLSelectElement;
   const st = document.getElementById('ilo-status') as HTMLSelectElement;
+  const core = document.getElementById('ilo-core') as HTMLInputElement;
+  core.checked = new URLSearchParams(location.search).get('core') === '1';
   const count = document.getElementById('ilo-count')!;
   const rows = Array.from(document.querySelectorAll<HTMLTableRowElement>('.ilo-table tbody tr'));
   const apply = () => {
     const term = q.value.trim().toLowerCase();
     let shown = 0;
     for (const r of rows) {
-      const ok = (!ty.value || r.dataset.type === ty.value) && (!su.value || r.dataset.subj === su.value)
+      const ok = (!core.checked || !!r.dataset.core) && (!ty.value || r.dataset.type === ty.value) && (!su.value || r.dataset.subj === su.value)
         && (!st.value || r.dataset.status === st.value) && (!term || (r.dataset.q ?? '').includes(term));
       r.hidden = !ok;
       if (ok) shown++;
     }
     count.textContent = shown === rows.length ? `共 ${rows.length} 項` : `顯示 ${shown}／${rows.length} 項`;
   };
-  [q, ty, su, st].forEach((el) => el.addEventListener(el === q ? 'input' : 'change', apply));
+  [q, ty, su, st, core].forEach((el) => el.addEventListener(el === q ? 'input' : 'change', apply));
+  if (core.checked) apply();
 </script>

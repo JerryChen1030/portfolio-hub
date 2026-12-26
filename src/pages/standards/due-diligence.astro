@@ -1,0 +1,101 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import StandardsTabs from '../../components/StandardsTabs.astro';
+import data from '../../data/due-diligence.json';
+
+// 拘束力分四種，顏色與篩選都從這裡來。
+const FORCE = { law: '有拘束力', soon: '已通過，義務還沒開始', soft: '沒有拘束力', draft: '草案或談判中' } as Record<string, string>;
+const places = [...new Set(data.items.map((i) => i.p))];
+const n = (k: string) => data.items.filter((i) => i.f === k).length;
+const day = (d: string) => d.split('-').map((x, k) => +x + ['年', '月', '日'][k]).join('').replace('年', ' 年 ').replace('月', ' 月 ').replace('日', ' 日').trim();
+---
+<BaseLayout title="企業人權與盡職調查：國際準則、各國法律與臺灣現況" description={`${data.items.length} 份企業人權與盡職調查文書的現況：有沒有拘束力、適用哪些企業、要求什麼、走到哪一步，逐筆附官方原文連結。`} hasSample={false}>
+  <div class="page wide">
+    <div class="col dd" id="main">
+      <header class="page-head">
+        <h1>企業人權與盡職調查</h1>
+        <p>國際準則、各國法律與臺灣的進度，共 {data.items.length} 份。每份寫有沒有拘束力、適用哪些企業、要求什麼、現在走到哪一步。查證日期 {day(data.as_of)}。</p>
+      </header>
+      <StandardsTabs at="dd" />
+
+      <div class="dd-top">
+        <section>
+          <h2>接下來的日期</h2>
+          <ol class="dd-next">{data.next.map(([d, t]) => <li><time datetime={d}>{day(d)}</time><span>{t}</span></li>)}</ol>
+        </section>
+        <section>
+          <h2>要對照哪些 ILO 公約</h2>
+          <p>聯合國指導原則要求企業至少尊重 ILO 的五類基本權利，對應 10 項基本公約，加上 2014 年強迫勞動議定書。議定書第 2 條直接要求國家支持公部門與企業做盡職調查，2017 年的<a href="/standards/r205/">第 205 號建議書</a>也提到人權盡職調查。</p>
+          <p><a class="more-link" href="/standards/?core=1">在公約清單裡看這 11 項</a></p>
+        </section>
+      </div>
+
+      <div class="dd-filter" role="group" aria-label="依拘束力篩選">
+        <button type="button" data-f="" aria-pressed="true">全部 {data.items.length}</button>
+        {Object.entries(FORCE).map(([k, v]) => <button type="button" data-f={k} aria-pressed="false"><i class={k}></i>{v} {n(k)}</button>)}
+      </div>
+
+      {places.map((p) => (
+        <section class="dd-place">
+          <h2>{p}</h2>
+          {data.items.filter((i) => i.p === p).map((i) => (
+            <article class="dd-item" data-f={i.f}>
+              <header><h3><a href={i.u} rel="noopener">{i.n}</a></h3><p class="dd-force"><i class={i.f}></i>{FORCE[i.f]}</p></header>
+              <p class="dd-orig">{i.b}・{i.y}・<span lang="en">{i.o}</span></p>
+              <dl>
+                <div><dt>現況</dt><dd>{i.s}</dd></div>
+                <div><dt>適用對象</dt><dd>{i.w}</dd></div>
+                <div><dt>要求</dt><dd>{i.r}</dd></div>
+                <div><dt>和勞動標準的關係</dt><dd>{i.i}</dd></div>
+              </dl>
+              {!i.q && <p class="dd-note">官方網站擋自動程式，內容取自該站的搜尋摘要，引用前請開原文確認。</p>}
+            </article>
+          ))}
+        </section>
+      ))}
+
+      <p class="ilo-foot">只收官方公開文件，不是法律意見。韓國與泰國的人權盡職調查法案、紐西蘭現代奴役法案，因為查不到官方頁面確認現況，暫時沒有列入。</p>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .dd-top { display: grid; grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr)); gap: 1.2rem; margin: 1.6rem 0; }
+  .dd-top section { background: var(--raise); border-radius: 10px; padding: 1.1rem 1.3rem; }
+  .dd h2 { margin: 0 0 .6rem; font-size: 1.15rem; color: var(--fg-strong); }
+  .dd-top p { margin: 0 0 .5rem; font-size: .95rem; line-height: 1.7; }
+  .dd-top p a:not(.more-link) { color: var(--link); }
+  .dd-next { list-style: none; margin: 0; padding: 0; font-size: .95rem; line-height: 1.6; }
+  .dd-next li { display: grid; grid-template-columns: 8.6rem 1fr; gap: .6rem; padding: .3rem 0; border-top: 1px solid var(--line); }
+  .dd-next li:first-child { border-top: 0; }
+  .dd-next time { color: var(--fg-strong); font-weight: 700; font-variant-numeric: tabular-nums; }
+  .dd-filter { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1.4rem 0 .4rem; }
+  .dd-filter button { min-height: 44px; padding: .4rem 1rem; border-radius: 999px; border: 1px solid var(--rule); background: transparent; color: var(--soft); cursor: pointer; font-size: .92rem; }
+  .dd-filter button[aria-pressed='true'] { background: var(--raise2); color: var(--fg-strong); border-color: var(--fg-strong); font-weight: 700; }
+  .dd i { display: inline-block; width: .62rem; height: .62rem; border-radius: 2px; margin-right: .4rem; background: var(--muted); }
+  .dd i.law { background: #3b82f6; } .dd i.soon { background: #e0a020; } .dd i.soft { background: #8b93a3; } .dd i.draft { background: transparent; border: 2px solid #9a7fd0; }
+  .dd-place { margin-top: 2.2rem; }
+  .dd-place > h2 { font-size: 1.35rem; padding-bottom: .5rem; border-bottom: 2px solid var(--rule); }
+  .dd-item { padding: 1.1rem 0 1.2rem; border-bottom: 1px solid var(--line); }
+  .dd-item header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .2rem 1rem; }
+  .dd-item h3 { margin: 0; font-size: 1.12rem; line-height: 1.5; }
+  .dd-item h3 a { color: var(--fg-strong); text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: 4px; }
+  .dd-item h3 a:hover { color: var(--link); }
+  .dd-force { margin: 0; font-size: .9rem; color: var(--soft); white-space: nowrap; }
+  .dd-orig { margin: .1rem 0 .7rem; font-size: .86rem; color: var(--muted); line-height: 1.5; }
+  .dd-item dl { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .7rem 2rem; font-size: .96rem; line-height: 1.65; }
+  .dd-item dt { font-size: .82rem; color: var(--muted); }
+  .dd-item dd { margin: 0; }
+  .dd-note { margin: .7rem 0 0; font-size: .85rem; color: var(--seal); }
+  .ilo-foot { font-size: .88rem; color: var(--muted); margin-top: 1.4rem; }
+  @media (max-width: 700px) { .dd-item dl { grid-template-columns: minmax(0, 1fr); } .dd-next li { grid-template-columns: 1fr; gap: 0; } }
+</style>
+
+<script>
+  const buttons = [...document.querySelectorAll<HTMLButtonElement>('.dd-filter button')];
+  buttons.forEach((b) => b.addEventListener('click', () => {
+    buttons.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    document.querySelectorAll<HTMLElement>('.dd-item').forEach((i) => { i.hidden = !!b.dataset.f && i.dataset.f !== b.dataset.f; });
+    document.querySelectorAll<HTMLElement>('.dd-place').forEach((s) => { s.hidden = !s.querySelector('.dd-item:not([hidden])'); });
+  }));
+</script>
