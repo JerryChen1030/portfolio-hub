@@ -4,7 +4,7 @@ import { siteConfig } from '../site.config';
 import { LINE_NAME } from '../data/taxonomy';
 
 export async function GET(context) {
-  const items = ENTRIES.map((e) => {
+  const items = ENTRIES.slice(0, 200).map((e) => {
     const href = entryHref(e);
     const parts = [e.summary, e.why ? `為什麼重要：${e.why}` : '', e.judge ? `評：${e.judge}` : ''].filter(Boolean);
     const d = e.date.length === 10 ? e.date : e.date.length === 7 ? `${e.date}-01` : `${e.date}-01-01`;

@@ -2,14 +2,16 @@
 // 左欄：所有篩選集中在這裡。數字是建置時的初始值，瀏覽器端的篩選程式會依目前組合重算。
 import type { Entry } from '../lib/entries';
 import { LINES, TAG_GROUPS, REGIONS, ALL_DOC_TYPES } from '../data/taxonomy';
+import { LISTS } from '../lib/lists';
 
-interface Props { entries: Entry[] }
-const { entries } = Astro.props;
+interface Props { list: string }
+const entries = LISTS[Astro.props.list];
 const n = (f: (e: Entry) => boolean) => entries.filter(f).length;
 const dts = ALL_DOC_TYPES.filter((t) => entries.some((e) => e.doc_type === t));
 const showRegion = entries.some((e) => e.region);
 ---
 <aside class="lrail" id="lrail" aria-label="篩選">
+  <input type="search" class="find" id="find" placeholder="搜尋標題、摘要、來源" aria-label="搜尋這一頁的條目" autocomplete="off" />
   <button type="button" class="filter-toggle" id="filterToggle" aria-expanded="false" aria-controls="lrailInner">篩選條件</button>
   <div class="lrail-inner" id="lrailInner">
     <div class="rail-sec">

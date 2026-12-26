@@ -2,15 +2,15 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import RightRail from '../../components/RightRail.astro';
 import { ENTRIES, countTags } from '../../lib/entries';
-import { TAG_GROUPS, LINES } from '../../data/taxonomy';
+import { ALL_TAGS, TAG_GROUPS, LINES } from '../../data/taxonomy';
 
 const counts = countTags(ENTRIES);
 ---
-<BaseLayout title="主題" description="27 個議題標籤，每個議題一頁，彙整該議題的動態、報告、論文與筆記。">
+<BaseLayout title={`勞動與 AI 的 ${ALL_TAGS.length} 個議題索引`} description="勞動與 AI 議題，每個議題一頁，彙整該議題的動態、報告、論文與筆記。">
   <div class="page two">
     <div class="col" id="main">
       <header class="page-head">
-        <h1>主題</h1>
+        <h1>勞動與 AI 的 {ALL_TAGS.length} 個議題索引</h1>
         <p>每個議題一頁，彙整動態、報告、論文與筆記。議題可以跨主題線，例如「AI 與就業法規」同時出現在各國政府與國際組織的條目。</p>
       </header>
       <section class="topic-group">

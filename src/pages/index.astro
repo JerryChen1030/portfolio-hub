@@ -5,36 +5,39 @@ import FeedList from '../components/FeedList.astro';
 import RightRail from '../components/RightRail.astro';
 import Kicker from '../components/Kicker.astro';
 import Cover from '../components/Cover.astro';
-import { EDITION, byId, ofKind, FEED_KINDS, dayLabel, dateLabel, entryHref } from '../lib/entries';
+import { EDITION, byId, ofKind, FEED_KINDS, dayLabel, shortDate, dateLabel, entryHref } from '../lib/entries';
+import { LISTS, RECENT_DAYS, newest } from '../lib/lists';
 
 const feed = ofKind(...FEED_KINDS);
 const [lead, ...sides] = EDITION.picks.map(byId);
 const ed = EDITION.date;
-const weekStart = (() => { const d = new Date(ed + 'T00:00:00Z'); d.setUTCDate(d.getUTCDate() - 6); return d.toISOString().slice(0, 10); })();
-// 收錄日（dateKind: captured）不代表當天有新消息：不計入今日、本週數字，條目仍留在列表（擁有者 2026-12-18）。
+// 則數以站上最新一天為準；短評日期可能是好幾天前。
+const weekStart = (() => { const d = new Date(newest + 'T00:00:00Z'); d.setUTCDate(d.getUTCDate() - 6); return d.toISOString().slice(0, 10); })();
+// 收錄日（dateKind: captured）不代表當天有新消息：不計入這兩個數字，條目仍留在列表（擁有者 2026-12-18）。
 const fresh = feed.filter((e) => e.dateKind !== 'captured');
-const todayN = fresh.filter((e) => e.date === ed).length;
-const weekN = fresh.filter((e) => e.date.length === 10 && e.date >= weekStart && e.date <= ed).length;
+const todayN = fresh.filter((e) => e.date === newest).length;
+const weekN = fresh.filter((e) => e.date.length === 10 && e.date >= weekStart && e.date <= newest).length;
 // 首頁精選：最新論文 5 篇、星數最高的工具 5 個（每日動態仍只放勞動政策新聞）。
-// 首頁只放最近 30 天的動態，減輕頁面；更早的動態依月份放在 /archive/（2026-12-22 站主同意）。
-const RECENT_DAYS = 30;
-const newest = feed.find((e) => e.date.length === 10)?.date ?? ed;
-const cutoff = (() => { const d = new Date(newest + 'T00:00:00Z'); d.setUTCDate(d.getUTCDate() - (RECENT_DAYS - 1)); return d.toISOString().slice(0, 10); })();
-const recent = feed.filter((e) => e.date >= cutoff);
-const older = feed.length - recent.length;
+const older = feed.length - LISTS.home.length;
 const latestPapers = ofKind('paper').slice(0, 5);
 const stars = (n?: string) => Number((n ?? '').match(/★([\d,]+)/)?.[1]?.replace(/,/g, '') ?? 0);
 const topTools = [...ofKind('tool')].sort((a, b) => stars(b.note) - stars(a.note)).slice(0, 5);
 ---
-<BaseLayout>
+<BaseLayout title="勞動政策與 AI 就業每日動態">
   <div class="page">
-    <FilterRail entries={recent} />
+    <FilterRail list="home" />
     <div class="col" id="main">
-      <section class="today" aria-label="本週主編短評">
-        <p class="date">{dayLabel(ed)}　本週主編短評</p>
-        <h1><span class="judge"><span class="seal" aria-label="站主判斷">評</span><span>{EDITION.headline}</span></span></h1>
-        <p class="more">{EDITION.more}</p>
-        <div class="stats"><div><b>{todayN}</b>今日新增</div><div><b>{weekN}</b>本週則數</div><div><b>{EDITION.picks.length}</b>本週重點</div></div>
+      <section class="today" aria-label="本站近況">
+        {EDITION.sample ? <>
+          <p class="date">更新到 {dayLabel(newest)}</p>
+          <h1>勞動政策與 AI 就業每日動態</h1>
+          <p class="more">各國政府、國際組織與研究機構的公開消息，每則寫中文摘要與為什麼重要，並附原文連結。</p>
+        </> : <>
+          <p class="date">{dayLabel(ed)}　本週主編短評</p>
+          <h1><span class="judge"><span class="seal" aria-label="站主判斷">評</span><span>{EDITION.headline}</span></span></h1>
+          <p class="more">{EDITION.more}</p>
+        </>}
+        <div class="stats"><div><b>{todayN}</b>{shortDate(newest)}新增</div><div><b>{weekN}</b>近 7 天則數</div><div><b>{EDITION.picks.length}</b>本週重點</div></div>
       </section>
 
       <div class="sec"><h2>本週重點</h2><p>摘要說發生什麼，「為什麼重要」說影響，「評」是站主的看法。</p></div>
@@ -78,7 +81,7 @@ const topTools = [...ofKind('tool')].sort((a, b) => stars(b.note) - stars(a.note
       </div>
 
       <div class="sec"><h2>每日動態</h2><p>最近 {RECENT_DAYS} 天，最新在上。左側可以依主題線、議題、地區、文件類型篩選。</p></div>
-      <FeedList entries={recent} />
+      <FeedList list="home" />
       {older > 0 && <p><a class="more-link" href="/archive/">看更早的 {older} 則動態（依月份）</a></p>}
     </div>
     <RightRail />

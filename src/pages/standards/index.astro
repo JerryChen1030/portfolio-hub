@@ -13,11 +13,11 @@ const subjects = [...new Set(list.map((i) => i.subject))].sort((a, b) => parseIn
 const statuses = Object.keys(STATUS).filter((s) => list.some((i) => i.status === s));
 const isFund = (i: Inst) => i.category === 'Fundamental' || i.note.includes('Fundamental');
 ---
-<BaseLayout title="國際勞動標準" description={`ILO 全部 ${list.length} 項編號文書（公約、建議書、議定書），可依類型、主題與現行狀態篩選，每列連到站內全文頁與 NORMLEX 原頁。`} hasSample={false}>
+<BaseLayout title="ILO 國際勞動標準：公約、建議書與議定書全文" description={`ILO 全部 ${list.length} 項編號文書（公約、建議書、議定書），可依類型、主題與現行狀態篩選，每列連到站內全文頁與 NORMLEX 原頁。`} hasSample={false}>
   <div class="page wide">
     <div class="col" id="main">
       <header class="page-head">
-        <h1>國際勞動標準</h1>
+        <h1>ILO 國際勞動標準：公約、建議書與議定書全文</h1>
         <p>國際勞工組織（ILO）全部編號文書：公約 {n('Convention')} 項、建議書 {n('Recommendation')} 項、議定書 {n('Protocol')} 項，其中現行有效 {upToDate} 項。依 NORMLEX「依主題與狀態列出的文書」整理，資料日期 {data.as_of}。名稱與分類保留英文原文，狀態譯為中文；每列名稱連到站內全文頁（英文原文），另附 NORMLEX 原頁連結。</p>
       </header>
 
