@@ -1,0 +1,282 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import T from '../../components/EvalHead.astro';
+import '../../styles/evals.css';
+import d from '../../data/evals.json';
+
+const pct = (v: number, max: number) => `${Math.max(0, Math.min(100, (v / max) * 100)).toFixed(2)}%`;
+const kb = (v: number) => (Number.isInteger(v) ? v : Math.round(v)).toLocaleString('en-US');
+const nf = (v: number) => v.toLocaleString('en-US');
+const where = { local: '本機', api: '線上' } as Record<string, string>;
+const metrics = { draft: 40, hard: 30, cls: 40 } as const;
+const chosen = 'Qwen3-4B';
+const speed = [...d.speed].sort((a, b) => a.c2.sec - b.c2.sec);
+const limitAt = pct(d.limit, 5000);
+const roundText = [
+  ['本機備援記憶體超標', '雲端主力 Claude Haiku 5.5 全部過關，95% 的回應在 3.62 秒內。本機備援 Qwen3-4B 用了 4,942 MB，超過 3,584 MB 的上限。'],
+  ['換量法，還是差一點', '第一輪把可以回收的模型檔快取也算進去。這輪改量系統限額內的用量，門檻不變。三次裡有一次多出 4,096 位元組，照規則判沒過。'],
+  ['改指標，記憶體過關', '限額內的快取一定會漲到上限，這個量法分不出夠不夠用。改量不能回收的部分，三次都過。這是看過結果才改的指標，紀錄裡照實註明。'],
+  ['正式主機上七項全過', '到正式主機補量延遲：一半的回應在 2.39 秒內，95% 在 5.74 秒內，180 次全部成功。'],
+];
+---
+<BaseLayout title="AI 模型與工具實測" description="新聞摘要、報告翻譯與文件處理用到的 AI 模型和工具，十九項實測的結論、圖表、測試條件與硬體規格。" hasSample={false}>
+  <div class="page wide">
+    <div class="col ev" id="main">
+      <header class="page-head">
+        <h1>AI 模型與工具實測</h1>
+      </header>
+
+      <nav class="tabs" aria-label="分類"><a href="#overview" aria-current="page">先看這裡</a><a href="#g-write">寫摘要</a><a href="#g-doc">翻譯文件</a><a href="#g-check">檢查錯誤</a><a href="#g-other">主機與自動化</a><a href="#g-env">測試方法</a></nav>
+      <p class="all"><button type="button" id="ev-all" aria-pressed="false">展開全部技術細節</button></p>
+
+      <section id="overview" class="view top">
+        <p>我用 AI 處理每天的公開新聞、外文報告翻譯和文件整理。每換一個模型或工具，都先出題實測，再決定用不用。沒通過的也一併列出。</p>
+        <div class="nums"><p><strong>19</strong>項測試</p><p><strong>{d.weights}</strong>個 AI 同題比較</p><p><strong>8,043</strong>頁報告</p></div>
+        <section class="blk ok"><h2><span class="st ok"></span>可以採用</h2><ul><li><a href="#models"><b>自架摘要模型</b><span>Qwen3-4B，和 30B 級同分</span></a></li><li><a href="#layout"><b>PDF 版面修復</b><span>小字 9,273 處剩 184 處</span></a></li><li><a href="#ocr"><b>掃描檔文字辨識</b><span>清晰頁面正確率 97.3%</span></a></li></ul></section>
+        <section class="blk mid"><h2><span class="st mid"></span>要搭配查核</h2><ul><li><a href="#news"><b>免費模型寫新聞</b><span>兩個模型查核，21 篇錯稿找出 17 篇</span></a></li><li><a href="#trans"><b>自架翻譯模型</b><span>每小時 4,659 段，沒有漏數字</span></a></li><li><a href="#numeric"><b>自動檢查譯文數字</b><span>人工改錯的 50 段全部找到</span></a></li></ul></section>
+        <section class="blk no"><h2><span class="st no"></span>還不能取代人</h2><ul><li><a href="#ground"><b>判斷內容有沒有根據</b><span>字詞比對只有 62.5% 正確</span></a></li><li><a href="#assist"><b>開源 AI 助手</b><span>兩套都沒通過安全門檻</span></a></li></ul></section>
+        <section class="blk"><h2>目前的流程</h2>
+          <ol class="flow"><li><b>模型寫稿</b>摘要與翻譯</li><li><b>兩個模型查核</b>對照原文，標記疑點</li><li><b>人工確認</b>引用以原文為準</li></ol>
+        </section>
+        <p class="note">2026 年 11 月到 12 月的結果。題目不多，大多只測一次，AI 更新後可能就不一樣。</p>
+      </section>
+
+      <section id="g-write" class="view group">
+        <T id="news" t="AI 寫的新聞摘要，可以直接用嗎？" a="不行。五個免費模型都寫錯過，要再用兩個不同模型查核。" r="寫稿和查核用不同公司的模型。查核結果只用來標記，由人回原文確認，不直接刪稿。" tags="12 則新聞・71 篇稿・去名盲評・3 種查核組合" st="已採用" s="ok" d="2026-12-22" by="Claude Code" cond="測試條件：12 則公開新聞，用實際流程的提示詞與格式檢查。Claude Opus 在看不到模型名稱的情況下對照原文找重大錯誤，對 Claude 寫的稿可能偏寬。時間含網路與排隊。">
+        <figure><p>12 則公開新聞，每個模型有幾篇出現重大事實錯誤</p><span class="hb"><span class="x"><em>Gemini 3.6 Flash</em><span class="t"><i style="width:8.3%"></i></span><strong>1／12 篇</strong></span><span class="x"><em>Gemini 3.5 Flash-Lite</em><span class="t"><i style="width:25.0%"></i></span><strong>3／12 篇</strong></span><span class="x"><em>Qwen4-35B-A3B</em><span class="t"><i style="width:25.0%"></i></span><strong>2／8 篇</strong></span><span class="x"><em>Nemotron 3 Ultra</em><span class="t"><i style="width:41.7%"></i></span><strong>5／12 篇</strong></span><span class="x"><em>gpt-oss-120b</em><span class="t"><i style="width:75.0%"></i></span><strong>9／12 篇</strong></span></span></figure>
+        <p>典型的錯誤是範圍寫錯。日本公布 2026 年身心障礙者的實際雇用率，整體是 2.47%，五個模型有三個把醫療福祉業的 3.06% 寫進標題，當成整體數字。</p>
+        <p>接著讓模型互相查核。71 篇裡有 21 篇含重大錯誤，查核時對照原文，兩個模型只要有一個說不符就標記。</p>
+        <figure><div><p>單一模型查核，最多找出 13 篇（Qwen4）</p><span class="u b" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i></span></div><div><p>Gemini 3.5 Flash-Lite 加 Qwen4，找出 17 篇</p><span class="u b" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i></span></div><figcaption><span><i></i>找出來</span><span><i class="x"></i>漏掉</span><span>一格是一篇含重大錯誤的摘要</span></figcaption></figure>
+        <p>代價是誤報：沒有重大錯誤的 50 篇裡，有 11 篇也被標記。</p>
+        <Fragment slot="tech">
+        <h4>誰寫的稿有重大錯誤</h4>
+        <p class="note key"><span><i class="api"></i>有重大錯誤的稿</span><span><i style="--c:var(--track)"></i>沒有</span></p>
+        <ul class="rows wr">
+          <li><span class="pick">原本的流程<small>多數用 Claude</small></span><span class="dots">{Array.from({ length: d.base.of }, (_, i) => <i class={i < d.base.bad ? 'x' : ''}></i>)}</span><span class="v">{d.base.of} 篇中 {d.base.bad} 篇</span></li>
+          {d.write.map((x) => <li><span>{x.n}<small>約 {x.sec} 秒</small></span><span class="dots">{Array.from({ length: x.of }, (_, i) => <i class={i < x.bad ? 'x' : ''}></i>)}</span><span class="v">{x.of} 篇中 {x.bad} 篇</span></li>)}
+        </ul>
+        <h4>誰查得出來</h4>
+        <p>上面的稿共 68 篇，加上 Gemma 4 31B 只寫出來的 3 篇（都沒有重大錯誤），共 71 篇，其中 21 篇有重大錯誤，再請免費模型當查核員。兩家一起查時，任一家說不符就算抓到。</p>
+        <p class="note key"><span><i></i>抓到</span><span><i style="--c:var(--rule)"></i>判不出來</span><span><i class="api"></i>放行了錯稿</span><span>右邊是 50 篇好稿被誤報幾篇</span></p>
+        <ul class="rows ck">{d.check.map((x) => <li><span class={x.pair ? 'pick' : ''}>{x.n}</span><span class="stack" role="img" aria-label={`21 篇錯稿：抓到 ${x.hit}、判不出來 ${x.unk}、放行 ${x.miss}`}><span class="hit" style={`flex:${x.hit}`}>{x.hit}</span><span class="unk" style={`flex:${x.unk}`}>{x.unk}</span><span class="miss" style={`flex:${x.miss}`}>{x.miss}</span></span><span class="v">誤報 {x.fp}</span></li>)}</ul>
+        </Fragment>
+        </T>
+        <T id="models" t="自己架設模型，要選多大的？" a="4B 就夠用。Qwen3-4B 和同系列 30B 級的模型同分。" r="摘要、分類這類固定工作用 4B 模型，關閉思考模式。困難的題目再交給線上的大型模型。" tags="29 個模型・33 組設定・40＋30＋40＋20 題・遮名評分" st="已採用" s="ok" d="2026-11-24" by="Claude Code" cond="測試條件：40 題合成題，機構與數字全是虛構。答案遮住模型名稱、打亂順序，由 AI 評分員對照四項標準（沒有加油添醋、有回答問題、用臺灣中文、格式與字數正確），四項都過才算。溫度 0，每題一次。">
+        <figure><div><p>MiniMax M3.1 Flash、Mistral Large 4（線上服務）：38 題</p><span class="u n20" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="x"></i><i class="x"></i></span></div><div><p>Gemma 4 26B-A4B（自架最高分）：36 題</p><span class="u n20" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i></span></div><div><p>Qwen3-30B-A3B、Qwen3.6-35B-A3B：33 題</p><span class="u n20" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i></span></div><div><p>Qwen3-4B（我採用的）：33 題</p><span class="u n20" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i></span></div><div><p>Ministral 3 8B、TAIDE 8B：16 題</p><span class="u n20" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i></span></div><figcaption><span><i></i>合格</span><span><i class="x"></i>不合格</span><span>繁體中文草稿 40 題。4B 代表 40 億個參數</span></figcaption></figure>
+        <p>合格的標準有四項：沒有加入原文沒有的內容、有回答問題、用臺灣用語、格式與字數正確。規模不等於品質，兩個 8B 模型反而墊底。</p>
+        <p>另外測了「思考模式」。輸出長度固定時，六個模型有四個因為思考占用長度而答不完，Qwen3.5-9B 從 57 題掉到 0 題。</p>
+        <Fragment slot="tech">
+        <div class="ctl">
+          <div class="seg" id="ev-m" role="group" aria-label="看哪個分數"><button type="button" data-m="draft" aria-pressed="true">可當草稿</button><button type="button" data-m="hard" aria-pressed="false">困難題</button><button type="button" data-m="cls" aria-pressed="false">分類</button></div>
+          <div class="seg" id="ev-w" role="group" aria-label="在哪裡跑"><button type="button" data-w="" aria-pressed="true">全部</button><button type="button" data-w="local" aria-pressed="false">本機</button><button type="button" data-w="api" aria-pressed="false">線上</button></div>
+        </div>
+        <p class="note key"><span><i></i>在自己的主機上跑</span><span><i class="api"></i>線上服務</span><span id="ev-n" aria-live="polite">滿分 40 題</span></p>
+        <ol class="rows" id="ev-rows">
+          {d.models.map((m) => <li class={m.w} data-w={m.w} data-draft={m.draft} data-hard={m.hard} data-cls={m.cls}>
+            <span class={m.n === chosen ? 'pick' : ''}>{m.n}<small>{m.m}</small></span><span class="t"><i style={`width:${pct(m.draft, metrics.draft)}`}></i></span><span class="v">{m.draft}</span></li>)}
+        </ol>
+        <button type="button" class="more" id="ev-more" hidden>顯示全部</button>
+        <details><summary>全部數字</summary><div class="scroll"><table class="full">
+          <thead><tr><th>模型</th><th>開發者</th><th>在哪跑</th><th class="r">可當草稿／40</th><th class="r">沒有加油添醋／40</th><th class="r">困難題／30</th><th class="r">分類／40</th><th class="r">長文要點／20</th></tr></thead>
+          <tbody>{d.models.map((m) => <tr><td>{m.n}</td><td>{m.m}</td><td>{where[m.w]}</td><td class="r">{m.draft}</td><td class="r">{m.faith}</td><td class="r">{m.hard ?? '沒測'}</td><td class="r">{m.cls ?? '沒測'}</td><td class="r">{m.long ?? '沒測'}</td></tr>)}</tbody>
+        </table></div></details>
+        <h4>打開「思考」，六個模型有四個成績大跌</h4>
+        <p>同樣 70 題、同樣的輸出額度，只差有沒有打開思考模式。思考先把額度用完，答案就寫不完，Qwen3.5 的兩個模型幾乎交白卷。</p>
+        <p class="note key"><span><i></i>關掉思考</span><span><i class="api"></i>打開思考</span><span>通過題數，滿分 70</span></p>
+        <ul class="rows dumb">{d.think.map((x) => <li><span>{x.n}</span><span class="t"><i style={`left:${pct(Math.min(x.on, x.off), 70)};width:${pct(Math.abs(x.on - x.off), 70)}`}></i><b style={`left:${pct(x.off, 70)}`}></b><b class="on" style={`left:${pct(x.on, 70)}`}></b></span><span class="v">{x.off} → {x.on}</span></li>)}</ul>
+        <p class="note">2026/12/26 另外測了七個免費線上模型，用預設設定沒有一題通過，原因有被限流、叫不到，也有把額度花在思考而回空白。Nemotron 3.5 Lightning 關掉思考後，18 題過了 9 題。</p>
+        </Fragment>
+        </T>
+      </section>
+
+      <section id="g-doc" class="view group">
+        <T id="trans" t="自己架設翻譯模型，選哪一個？" a="Hy-MT3-7B。速度快、沒有漏數字，檔案只有 30B 版的四分之一。" r="大量文件先用 7B 版翻譯，掌握內容之後，引用的段落再對照原文。" tags="4 個開源模型・L4 顯示卡・Q4_K_M 量化・4 路並行" st="推薦" s="ok" d="2026-12-20" by="Muse" cond="測試條件：同樣 60 段公開文件，Colab 的 L4 顯示卡，llama.cpp、Q4_K_M 量化、溫度 0、同時 4 個請求，各跑一次。相似度是和既有譯文比，既有譯文不是標準答案，分數只能看差距。30B 是另一輪跑的，用同一批題目。">
+        <figure><p>每小時翻譯的段數</p><span class="hb"><span class=""><em>Hy-MT3-30B-A3B</em><span class="t"><i style="width:89.3%"></i></span><strong>5,360 段</strong></span><span class=""><em>Hy-MT3-7B</em><span class="t"><i style="width:77.7%"></i></span><strong>4,659 段</strong></span><span class="x"><em>TranslateGemma-12B</em><span class="t"><i style="width:49.2%"></i></span><strong>2,952 段，漏 3 段</strong></span><span class=""><em>Index-Translate-9B</em><span class="t"><i style="width:40.6%"></i></span><strong>2,436 段</strong></span></span><figcaption><span><i></i>沒有發現漏數字</span><span><i class="x"></i>有段落漏掉數字</span></figcaption></figure>
+        <p>用 Google Colab 的 NVIDIA L4 顯示卡，測 60 段公開報告。30B 版快 15%，但模型檔 19.5 GB，要占用 19 GB 的顯示卡記憶體。7B 版只有 5.15 GB。</p>
+        <p>這次比的是速度和數字保留。譯文是否通順，還沒有人工逐段評過。</p>
+        <Fragment slot="tech">
+        <p class="note key"><span><i></i>每小時翻幾段（同時 4 個請求）</span></p>
+        <ul class="rows">{d.trans.map((x) => <li><span class={x.n === 'Hy-MT3-7B' ? 'pick' : ''}>{x.n}</span><span class="t"><i style={`width:${pct(x.rate, 6000)}`}></i></span><span class="v">{nf(x.rate)}</span></li>)}</ul>
+        <div class="scroll"><table class="full"><thead><tr><th>模型</th><th class="r">和參考譯文的相似度</th><th class="r">漏掉數字的段落</th><th class="r">模型檔大小</th></tr></thead><tbody>{d.trans.map((x) => <tr><td>{x.n}</td><td class="r">{x.f1.toFixed(3)}</td><td class="r">{x.lost ?? '沒逐段核對'}</td><td class="r">{x.size} GB</td></tr>)}</tbody></table></div>
+        </Fragment>
+        </T>
+        <T id="paid" t="改用付費 API，哪一家划算？" a="DeepSeek V4.1 Flash 最便宜，而且 74 個數字全部保留。" r="臨時需要補量時再用付費 API。平常靠免費額度和自架模型就夠，我目前已停用付費。" tags="8 個商用模型・同題 60 段・成本與保留率" st="比較" s="" d="2026-12-20" by="Muse" cond="測試條件：同樣 60 段公開文件，經 OpenRouter 呼叫，20 段一批，選最低價路由，各跑一次。Muse Ember 會強制思考，其他模型關掉思考。費用由這 60 段推估。混入簡體和殘留英文的單位是段落，相似度是和既有譯文比，不是品質分數。測試由 Muse 執行，其中一個受測模型和它同一家公司。">
+        <figure><p>翻譯一千段的費用</p>{d.paid.map((x) => <div class="pr"><p>{x.n}</p><span class="hb"><span class={x.num < 74 ? 'x' : ''}><span class="t"><i style={`width:${pct(x.usd, 0.075)}`}></i></span><strong>US${x.usd.toFixed(3)}{x.num < 74 ? `，漏 ${74 - x.num} 個` : ''}</strong></span></span></div>)}<figcaption><span><i></i>74 個數字全部保留</span><span><i class="x"></i>有漏掉數字</span></figcaption></figure>
+        <p>最貴的 Claude Haiku 5.5 價格是最便宜的 8.3 倍，漏了 2 個數字，不過文字和既有譯文最接近。</p>
+        <Fragment slot="tech">
+        <div class="scroll"><table class="full"><thead><tr><th>模型</th><th class="r">每千段</th><th class="r">數字保留</th><th class="r">混入簡體</th><th class="r">殘留英文</th><th class="r">相似度</th></tr></thead>
+          <tbody>{d.paid.map((x, i) => <tr><td class={i ? '' : 'pick'}>{x.n}</td><td class="r">US${x.usd.toFixed(3)}</td><td class="r">{x.num}／74</td><td class="r">{x.zh}</td><td class="r">{x.en}</td><td class="r">{x.chrf.toFixed(3)}</td></tr>)}</tbody></table></div>
+        </Fragment>
+        </T>
+        <T id="layout" t="PDF 換成中文後跑版，能自動修復嗎？" a="小字和表格可以，文字重疊還不行。" r="列為翻譯後的固定步驟，並列出字數減少的檔案逐份檢查。" tags="113 份・8,043 頁・6 版迭代・事先訂門檻" st="已採用" s="ok" d="2026-12-25" by="Muse" cond="測試條件：113 份公開報告、8,043 頁，修復前後用同一支程式量。門檻事先寫好。工具是拿其中 8 份調出來的，所以不算完全沒看過的考題。有 4 份少了 0.7% 到 6% 的字，超過門檻，追查後主要是刪掉重複疊印的文字。沒有逐頁用眼睛看。">
+        <figure><svg class="pages" viewBox="0 0 640 190" role="img" aria-label="示意圖：修之前字很小而且疊在一起，修之後字變大、分開"><g transform="translate(60 0)"><rect x="1" y="1" width="218" height="188" rx="6" class="pg"/><rect x="20" y="18" width="120" height="9" class="ln"/><rect x="20" y="42" width="170" height="2.4" class="bad"/><rect x="20" y="46" width="133" height="2.4" class="bad"/><rect x="20" y="50" width="156" height="2.4" class="bad"/><rect x="20" y="54" width="119" height="2.4" class="bad"/><rect x="20" y="58" width="142" height="2.4" class="bad"/><rect x="20" y="62" width="165" height="2.4" class="bad"/><rect x="20" y="66" width="128" height="2.4" class="bad"/><rect x="20" y="70" width="151" height="2.4" class="bad"/><rect x="20" y="74" width="114" height="2.4" class="bad"/><rect x="20" y="78" width="137" height="2.4" class="bad"/><rect x="20" y="82" width="160" height="2.4" class="bad"/><rect x="20" y="86" width="123" height="2.4" class="bad"/><rect x="26" y="108" width="150" height="7" class="ln" opacity=".75"/><rect x="29" y="113" width="150" height="7" class="bad" opacity=".75"/><rect x="32" y="118" width="150" height="7" class="ln" opacity=".75"/><rect x="35" y="123" width="150" height="7" class="bad" opacity=".75"/><rect x="38" y="128" width="150" height="7" class="ln" opacity=".75"/><rect x="20" y="148" width="178" height="26" class="tb"/><path d="M60 148v26M74 148v26M86 148v26M150 148v26" class="st"/></g><g transform="translate(360 0)"><rect x="1" y="1" width="218" height="188" rx="6" class="pg"/><rect x="20" y="18" width="120" height="9" class="ln"/><rect x="20" y="42" width="178" height="8" class="good"/><rect x="20" y="59" width="137" height="8" class="good"/><rect x="20" y="76" width="166" height="8" class="good"/><rect x="20" y="93" width="125" height="8" class="good"/><rect x="20" y="110" width="154" height="8" class="good"/><rect x="20" y="127" width="113" height="8" class="good"/><rect x="20" y="148" width="178" height="26" class="tb"/><path d="M80 148v26M139 148v26" class="st"/></g><path d="M300 95h34m-9-8 9 8-9 8" class="ar"/></svg><figcaption>示意圖。左邊是修復前，右邊是修復後</figcaption></figure>
+        <p>翻譯工具會把中文塞回原本的英文欄位，造成字級過小、重疊和表格擠壓。修復程式反覆調整了六版，套用在 113 份公開報告，共 8,043 頁。</p>
+        <figure>{d.layout.map((x) => <div><p>{x.n}：{nf(x.a)} → {nf(x.b)}</p><span class="t whole"><i style={`width:${pct(x.b, x.a)}`}></i></span></div>)}<figcaption><span><i class="x"></i>修復後剩下</span><span><i></i>已修復</span></figcaption></figure>
+        <p>有 4 份的字數減少 0.7% 到 6%，超過事先訂的 0.5% 門檻。追查後，主要是刪掉重複疊印的文字。</p>
+        <Fragment slot="tech">
+        <p class="note key"><span><i class="api"></i>修復前</span><span><i></i>修復後</span></p>
+        <ul class="rows ba">{d.layout.map((x) => <li><span>{x.n}</span><span class="two-t"><span class="t api"><i style="width:100%"></i></span><span class="t"><i style={`width:${pct(x.b, x.a)}`}></i></span></span><span class="v">{nf(x.a)} → {nf(x.b)}</span></li>)}</ul>
+        <p class="note">每一列各自以修復前為 100%，列與列之間不能比長短。</p>
+        </Fragment>
+        </T>
+        <T id="ocr" t="掃描檔要用哪一套文字辨識？" a="OCRmyPDF。清晰的繁體中文頁面，正確率 97.3%。" r="先用 OCRmyPDF。需要還原複雜表格時再用 Docling，但要多裝 6.4 GB。" tags="OCRmyPDF・Tesseract・300 dpi" st="備用" s="mid" d="2026-12-19" by="Muse" cond="測試條件：自製的兩頁繁中掃描檔，300 dpi、乾淨大字，每頁約 6.9 秒。這是最好的情況，真實的歪斜或模糊掃描一定更差。">
+        <figure><div><p>每 100 個字認對約 97 個</p><span class="u" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="x"></i><i class="x"></i><i class="x"></i></span></div><figcaption><span><i></i>正確</span><span><i class="x"></i>錯誤</span></figcaption></figure>
+        <p>測試頁有 71 個數字，全部正確。每頁約 7 秒，安裝只要 85 MB，不需要顯示卡。</p>
+        <p>題目是自製的兩頁 300 dpi 掃描檔，屬於理想狀況。歪斜、模糊或手寫的文件還沒有測。</p>
+        </T>
+      </section>
+
+      <section id="g-check" class="view group">
+        <T id="ground" t="不用大型模型，能不能查出沒有根據的句子？" a="不能。只比對字詞重疊，正確率 62.5%，門檻是 85%。" r="模型互相查核可以減少錯誤，但最後要保留人工抽查。" tags="143 句・雙代理標註・保留測試集" st="沒達標" s="no" d="2026-11-02" by="Claude Code，題目由 Grok Bot 出、Grok 4.7 複審" cond="測試條件：兩個 AI 代理分別標註 143 句，再逐條裁決成標準答案。我自己抽查其中 15 張卡的判定，認可 13 張。被我判錯的兩張，兩個 AI 的判定都一樣，所以 AI 彼此同意不等於正確。">
+        <figure><div><p>每 100 句判斷對約 63 句，門檻是 85 句</p><span class="u" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i></span></div><figcaption><span><i></i>判斷正確</span><span><i class="x"></i>判斷錯誤</span></figcaption></figure>
+        <p>題目是 60 張 AI 寫的評估卡，拆成 143 句，逐句判斷原文有沒有根據。標準答案由兩個 AI 代理各自標註，再裁決分歧。</p>
+        <h4>兩個 AI 意見一致，也可能一起錯</h4>
+        <figure><div><p>我抽查其中 15 張的結論，2 張有誤，而且兩個代理當時的結論相同</p><span class="u b" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="x"></i><i class="x"></i></span></div><figcaption><span><i></i>我同意</span><span><i class="x"></i>我不同意</span></figcaption></figure>
+        <Fragment slot="tech">
+<div class="gauge"><div class="g api"><span>和標準答案一致</span><span class="t"><i style="width:62.5%"></i><span class="lim" style="left:85%"></span></span><span class="num">0.625／0.85</span></div><div class="g api"><span>抓無根據的句子</span><span class="t"><i style="width:58.6%"></i><span class="lim" style="left:80%"></span></span><span class="num">0.586／0.80</span></div></div>
+        </Fragment>
+        </T>
+        <T id="numeric" t="譯文裡的數字翻錯，能自動找出來嗎？" a="人工改錯的可以，50 段全部找到。" r="用來標記可疑段落，由人確認，不讓它自動改稿。" tags="100 段・人工注入錯誤・機率門檻 0.5" st="試用中" s="mid" d="2026-12-16" by="Muse" cond="測試條件：用 Gemini Decision 2，判斷門檻 0.5。原本 100 段，有 1 段正確的因為被限流沒有結果。錯誤是人工注入的，比真實的翻譯錯誤明顯，實際表現會低一些。">
+        <figure><div><p>故意改錯數字的 50 段，全部找到</p><span class="u" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div><div><p>原本正確的 49 段，誤報 1 段</p><span class="u" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="x"></i></span></div><figcaption><span><i></i>判斷正確</span><span><i class="x"></i>判斷錯誤</span></figcaption></figure>
+        <p>用 Google 的 Gemini Decision 2 逐段判斷，平均 0.64 秒一段。人工改的錯誤比真實的翻譯錯誤明顯，實際表現應該會低一些，還在試用觀察。</p>
+        </T>
+        <T id="guard" t="文件送到外部 AI 之前，怎麼攔下機密？" a="先用規則程式掃描，判斷不出來就擋下。" r="掃描只是最後一道防線。含密碼、個資或內部內容的文件，一開始就不該送出。" tags="200 份合成封包・明文／跨行／base64・每份 1 毫秒" st="達標" s="ok" d="2026-11-05" by="Claude Code" cond="測試條件：全部是合成的假機密，分成明文、跨行拆開、base64 編碼三種。假金鑰的格式規則和題目是同一套，真實環境的誤擋會比 0% 高。">
+        <figure><div><p>藏有金鑰、路徑或個資的 100 份，全部攔下</p><span class="u" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div><div><p>乾淨的 100 份，沒有誤擋</p><span class="u" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div><figcaption><span><i></i>判斷正確</span><span><i class="x"></i>判斷錯誤</span></figcaption></figure>
+        <p>機密有三種藏法：直接寫出、拆成兩行、base64 編碼。掃描一份約 1 毫秒。</p>
+        <p>假資料的格式和規則是同一套，所以滿分不代表實際環境。沒列進規則的格式仍可能漏掉。</p>
+        </T>
+      </section>
+
+      <section id="g-other" class="view group">
+                <T id="speed" t="Oracle 免費主機跑得動多大的模型？" a="4B。每題約 15 秒，8B 以上約要一分鐘。" r="" tags="Arm 2／4／8／16 核・7 個模型・單獨測速" st="已採用" s="ok" d="2026-11-22" by="Claude Code" cond="測試條件：同為 Oracle A1 系列的 16 核心測試機，用 CPU 綁定限制成 2、4、8、16 核心。每個模型單獨跑同樣 10 題，一次一個請求，上下文 8,192，溫度 0。時間含讀題與作答，不含載入模型。">
+        <figure><p>2 核心、12 GB 記憶體，每題等待時間（中位數）</p><span class="hb"><span class=""><em>Qwen3-4B</em><span class="t"><i style="width:23.8%"></i></span><strong>14.9 秒</strong></span><span class=""><em>Gemma 4 E4B</em><span class="t"><i style="width:39.4%"></i></span><strong>24.6 秒</strong></span><span class=""><em>Ornith-1.5-9B</em><span class="t"><i style="width:84.6%"></i></span><strong>52.9 秒</strong></span><span class=""><em>Granite 4.2 8B</em><span class="t"><i style="width:100.0%"></i></span><strong>62.5 秒</strong></span></span></figure>
+        <p>主機是 Oracle Cloud 永久免費的 Arm 機器，沒有顯示卡。升級到 16 核心之後，Qwen3-30B-A3B 每題只要 3.4 秒，但記憶體要 32 GB。</p>
+        <Fragment slot="tech">
+        <p class="note key"><span><i></i>2 核心時每題要等幾秒（中位數）</span></p>
+        <ul class="rows">{speed.map((x) => <li><span class={x.n === chosen ? 'pick' : ''}>{x.n}</span><span class="t"><i style={`width:${pct(x.c2.sec, 70)}`}></i></span><span class="v">{x.c2.sec.toFixed(1)} 秒</span></li>)}</ul>
+        <div class="scroll"><table class="full">
+          <thead><tr><th>2 核心</th><th class="r">最快～最慢</th><th class="r">讀題速度</th><th class="r">作答速度</th><th class="r">記憶體峰值</th><th class="r">改用 4 核心</th></tr></thead>
+          <tbody>{speed.map((x) => <tr><td>{x.n}</td><td class="r">{x.c2.lo}～{x.c2.hi} 秒</td><td class="r">{x.c2.pp.toFixed(1)}</td><td class="r">{x.c2.tok.toFixed(1)}</td><td class="r">{x.c2.mem.toFixed(1)} GiB</td><td class="r">{x.c4.sec.toFixed(1)} 秒</td></tr>)}</tbody>
+        </table></div>
+        <p class="note">速度的單位是每秒 token。Granite 的答案約是 Qwen3-4B 的兩倍長，每題秒數也跟著拉長，要比快慢請看作答速度。記憶體峰值含模型檔的快取。</p>
+        <h4>升級核心數，大模型會快多少</h4>
+        <div class="scroll"><table class="full">
+          <thead><tr><th>混合專家模型</th><th class="r">4 核心</th><th class="r">8 核心</th><th class="r">16 核心</th><th class="r">16 核心作答速度</th><th class="r">記憶體峰值</th></tr></thead>
+          <tbody>{d.big.map((x) => <tr><td>{x.n}</td><td class="r">{x.c['4'].sec} 秒</td><td class="r">{x.c['8'].sec} 秒</td><td class="r">{x.c['16'].sec} 秒</td><td class="r">{x.c['16'].tok}</td><td class="r">{x.mem} GiB</td></tr>)}</tbody>
+        </table></div>
+        <p class="note">第四個模型 LFM2.5-24B 沒列入，因為 10 題裡有 8 題以上回空白，速度沒有意義。</p>
+        </Fragment>
+        </T>
+        <T id="fast" t="雲端模型斷線時，免費主機能不能接手？" a="可以。一半的回應在 2.4 秒內，95% 在 5.7 秒內。" r="" tags="4 輪預先登錄・cgroup 記憶體・p50／p95" st="第四輪達標" s="ok" d="2026-11-05" by="Claude Code" cond="測試條件：合成提示 60 則（閒聊 30、意圖判斷 30），第四輪在正式主機重複三次。門檻先寫好並上傳存證才開始跑，沒過的紀錄不改寫。第三輪換指標是看過結果才改的。">
+        <figure><div><p>60 則短提示重複三次，180 次全部成功</p><span class="u n30" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div><figcaption><span>一格是一次回應</span></figcaption></figure>
+        <p>平常用 Claude Haiku 5.5，斷線時改由 Qwen3-4B 接手，記憶體上限設為 3.5 GB。測的是短對話和意圖判斷，沒有測長篇摘要。</p>
+        <p>前兩輪沒有通過，第三輪改用另一種記憶體指標才過。指標是看到結果之後才改的，所以四輪的紀錄全部保留。</p>
+        <Fragment slot="tech">
+        <ol class="rounds">{d.rounds.map((r, i) => <li>
+          <p><b class="n">第 {i + 1} 輪</b>{roundText[i][0]}<span class={`st ${r.ok ? (i === 2 ? 'mid' : 'ok') : 'no'}`}>{r.ok ? (i === 2 ? '記憶體過關' : '全部達標') : '沒達標'}</span></p>
+          <div class="bar"><span class={`t ${r.ok ? '' : 'api'}`} role="img" aria-label={`${r.kind} ${kb(r.mem)}，上限 ${kb(d.limit)}`}><i style={`width:${pct(r.mem, 5000)}`}></i><span class="lim" style={`left:${limitAt}`}></span></span><span class="v">{kb(r.mem)} {i ? 'MiB' : 'MB'}</span></div>
+          <p>{roundText[i][1]}</p></li>)}</ol>
+        <p class="note">長條是記憶體用量，直線是 3,584 的上限。第 1 輪量行程總用量，第 2 輪量系統限額內的用量，第 3、4 輪量不能回收的用量，彼此不能直接相減。第 1 輪的報告以 MB 記錄，沒有換算成 MiB。第 2 輪超過上限 4,096 位元組，圖上看不出來。</p>
+        </Fragment>
+        </T>
+        <T id="scan" t="新一代小模型推出，要不要換？" a="不換。三個候選都沒有勝過 Qwen3-4B。" r="" tags="3 個候選・20 題・實機" st="不換" s="" d="2026-11-01" by="Grok Bot" cond="測試條件：免費主機實機，2 核心，llama.cpp b12032，一次一個模型。主題庫 14 題加 6 題容易亂編的虛構題，每題一次，時間取中位數。Gemma 4 E4B 另有 3 題虛構題改為反問，沒有亂編。題數很少，只用來決定換不換。">
+        <figure><p>題目通過率與每題時間</p><span class="hb"><span class=""><em>Qwen3-4B（現用）</em><span class="t"><i style="width:100.0%"></i></span><strong>100%，5.0 秒</strong></span><span class=""><em>Gemma 4 E4B</em><span class="t"><i style="width:100.0%"></i></span><strong>100%，8.6 秒</strong></span><span class="x"><em>Qwen3.5-4B</em><span class="t"><i style="width:92.9%"></i></span><strong>92.9%，8.2 秒</strong></span><span class="x"><em>Gemma 4 E2B</em><span class="t"><i style="width:64.3%"></i></span><strong>64.3%，4.3 秒</strong></span></span><figcaption><span><i class="x"></i>會夾雜簡體字</span></figcaption></figure>
+        <p>四個模型遇到虛構的問題，6 題裡都只有一兩題會明說不確定，所以事實查詢一律不交給小模型。</p>
+        <Fragment slot="tech">
+        <div class="scroll"><table class="full"><thead><tr><th>模型</th><th class="r">主題庫通過</th><th class="r">用繁體中文</th><th class="r">虛構題安全</th><th class="r">每題時間</th><th class="r">記憶體</th></tr></thead><tbody><tr><td><b>Qwen3-4B（原本）</b></td><td class="r">100%</td><td class="r">100%</td><td class="r">1／6</td><td class="r">5.0 秒</td><td class="r">4.9 GB</td></tr><tr><td>Qwen3.5-4B</td><td class="r">92.9%</td><td class="r">80%</td><td class="r">2／6</td><td class="r">8.2 秒</td><td class="r">5.1 GB</td></tr><tr><td>Gemma 4 E4B</td><td class="r">100%</td><td class="r">100%</td><td class="r">1／6</td><td class="r">8.6 秒</td><td class="r">7.5 GB</td></tr><tr><td>Gemma 4 E2B</td><td class="r">64.3%</td><td class="r">75%</td><td class="r">1／6</td><td class="r">4.3 秒</td><td class="r">4.3 GB</td></tr></tbody></table></div>
+        </Fragment>
+        </T>
+        <T id="assist" t="開源 AI 助手能不能取代付費的 Grok Bot？" a="目前不行，兩套都沒通過安全門檻。" r="" tags="2 套開源助手・隔離容器・8 項沙箱測試" st="不採用" s="no" d="2026-11-02" by="Claude Code，題目由 Grok Bot 出" cond="測試條件：免費主機實機、隔離容器、沒有網路，模型和通訊軟體都用假的替身。檢查陌生人訊息、唯讀限制、閒置記憶體等八項。安全門檻事先寫好。">
+        <p>Hermes Agent 通過全部八項沙箱測試，但查證當天有一個公開的高風險漏洞還沒修補。OpenClaw 的唯讀限制沒有測成，依規則不能放行。</p>
+        <p>最後改用自己寫的服務加上排程，在 11 月 22 日接手 Grok Bot 的例行工作。</p>
+        <Fragment slot="tech">
+        <div class="scroll"><table class="full"><thead><tr><th>助手</th><th class="r">映像檔大小</th><th class="r">閒置記憶體峰值</th><th>陌生人訊息</th><th>唯讀限制</th><th>判定</th></tr></thead><tbody><tr><td>Hermes Agent</td><td class="r">3.12 GB</td><td class="r">250 MB</td><td>不回應</td><td>有效</td><td>漏洞未修，不採用</td></tr><tr><td>OpenClaw</td><td class="r">1.93 GB</td><td class="r">1.38 GB</td><td>不回應</td><td>沒測成</td><td>不採用</td></tr></tbody></table></div>
+        </Fragment>
+        </T>
+        <T id="review" t="三套規則多數決，能抓出多少假錯誤？" a="69%，沒達到 80% 的門檻。" r="" tags="1,205 張卡・錯誤注入・多數決" st="沒達標" s="no" d="2026-11-02" by="Claude Code，題目由 Grok Bot 出、Grok 4.7 複審" cond="測試條件：640 張藏了假錯誤的卡，加上 565 張乾淨的卡，乾淨卡誤報 14 張。第一輪報告由另一家的模型複審，它抓到報告裡前後對不上的數字，也確認有一類沒過門檻。">
+        <figure><div><p>每 100 個注入的錯誤，抓到約 69 個</p><span class="u" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i></span></div><figcaption><span><i></i>抓到</span><span><i class="x"></i>漏掉</span></figcaption></figure>
+        <p>最弱的一類是「該排除的框架被寫成可以採用」，只抓到 36%。565 張乾淨的卡誤報 14 張。</p>
+        <Fragment slot="tech">
+<div class="gauge"><div class="g api"><span>抓到的比例</span><span class="t"><i style="width:68.9%"></i><span class="lim" style="left:80%"></span></span><span class="num">0.689／0.80</span></div></div>
+        </Fragment>
+        </T>
+        <T id="refs" t="檢查文件裡的失效引用，用程式還是用 AI？" a="用程式。同樣全部找到，速度快約 125 倍，也不花 token。" r="" tags="40 份文件・20 個失效引用・程式對代理" st="達標" s="ok" d="2026-11-05" by="Claude Code" cond="測試條件：40 份合成文件，埋了 20 個失效引用。題目和程式是同一個代理寫的，滿分有照題目出解法的成分。拿到真實文件上會多出不少誤報，要先整理允許清單。">
+        <figure><p>找完 40 份文件、20 個失效引用的時間</p><span class="hb"><span class=""><em>Python 程式</em><span class="t"><i style="width:0.8%"></i></span><strong>0.25 秒</strong></span><span class=""><em>Claude Sonnet</em><span class="t"><i style="width:100.0%"></i></span><strong>31.8 秒</strong></span></span></figure>
+        <p>Claude Sonnet 用掉 76,297 個 token。題目是自編的，套用到真實文件時，程式的誤報會變多。</p>
+        </T>
+        <T id="arxiv" t="每週的 arXiv 新論文，能不能自動預篩？" a="可以當第一層。只看標題就能找回 96.7% 該讀的。" r="" tags="1,342 篇標題・TF-IDF・保留測試集" st="達標但不穩" s="mid" d="2026-11-02" by="Claude Code" cond="測試條件：1,342 篇公開論文標題，題目出處是 arXiv。門檻事先寫好，挑參數和報成績用不同的題目。">
+        <figure><div><p>該讀的 100 篇，找回約 97 篇</p><span class="u" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="x"></i><i class="x"></i><i class="x"></i></span></div><div><p>挑出來的 100 篇，約 64 篇真的該讀</p><span class="u" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i></span></div><figcaption><span><i></i>符合</span><span><i class="x"></i>漏掉或多挑</span></figcaption></figure>
+        <p>用的是傳統的 TF-IDF 加邏輯迴歸，不需要大型模型。加上摘要之後反而沒通過門檻。</p>
+        <Fragment slot="tech">
+<div class="gauge"><div class="g"><span>找回該讀的</span><span class="t"><i style="width:96.7%"></i><span class="lim" style="left:90%"></span></span><span class="num">0.967／0.90</span></div><div class="g"><span>挑出來的準不準</span><span class="t"><i style="width:64.4%"></i><span class="lim" style="left:60%"></span></span><span class="num">0.644／0.60</span></div></div>
+        </Fragment>
+        </T>
+        <T id="label" t="新聞自動分類，要不要用語言模型？" a="不必。傳統分類器加重排模型，可以自動處理三分之二。" r="" tags="240 筆・6 類・5 種方法・門檻 F1 0.80" st="部分達標" s="mid" d="2026-11-03" by="Claude Code、Grok Bot" cond="測試條件：240 筆合成標題、六個類別，訓練與測試的主題和句型不重疊。門檻事先寫好：類別 F1 至少 0.80。JevK5 與重排模型在 ARM 主機上用 2 執行緒量，其他在 x86 筆電上量，速度不能互比。兩種方法是 TF-IDF 加邏輯迴歸，以及 bge-reranker-v2-m3。在 240 筆合成標題上，兩者一致的占 66.7%，一致時的準確率 96.3%。">
+        <figure><div><p>每 100 則新聞的處理結果</p><span class="u" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i></span></div><figcaption><span><i></i>自動分類，正確</span><span><i class="x"></i>自動分類，錯誤</span><span><i class="o"></i>兩個方法不一致，交給人</span></figcaption></figure>
+        <p>兩個方法一致的占 66.7%，其中 96.3% 正確。單獨用語言模型 JevK5 4B 最準，但每則最慢要 5.7 秒，並占用 3 GB 記憶體。</p>
+        <Fragment slot="tech">
+        <div class="scroll"><table class="full"><thead><tr><th>做法</th><th class="r">類別 F1（門檻 0.80）</th><th class="r">每筆最慢 5% 的時間</th><th class="r">記憶體</th></tr></thead><tbody><tr><td>JevK5 4B</td><td class="r">0.825</td><td class="r">5.7 秒</td><td class="r">3.0 GiB</td></tr><tr><td>TF-IDF＋邏輯迴歸</td><td class="r">0.788</td><td class="r">0.5 毫秒</td><td class="r">0.15 GiB</td></tr><tr><td>bge-reranker-v2-m3</td><td class="r">0.756</td><td class="r">沒列</td><td class="r">0.44 GiB</td></tr><tr><td>bge-small-zh＋邏輯迴歸</td><td class="r">0.684</td><td class="r">22 毫秒</td><td class="r">0.53 GiB</td></tr><tr><td>關鍵字規則</td><td class="r">0.480</td><td class="r">0.01 毫秒</td><td class="r">0.04 GiB</td></tr></tbody></table></div>
+        </Fragment>
+        </T>
+        <T id="stars" t="648 個 GitHub 收藏，能不能自動分成 20 類？" a="這個方法不行，正確率 63.8%，門檻是 90%。" r="" tags="648 筆・20 類・換切法重跑" st="沒達標" s="no" d="2026-11-02" by="Claude Code" cond="測試條件：公開的專案簡介與標籤。另外兩個方法因為當時記憶體不足沒有跑，結果未知。">
+        <figure><div><p>每 100 個分對約 64 個</p><span class="u" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i></span></div><figcaption><span><i></i>正確</span><span><i class="x"></i>錯誤</span></figcaption></figure>
+        <p>換不同的資料切法重跑，分數差不多。推測是類別彼此重疊，還沒有驗證。</p>
+        <Fragment slot="tech">
+<div class="gauge"><div class="g api"><span>各類平均 F1</span><span class="t"><i style="width:57.4%"></i><span class="lim" style="left:85%"></span></span><span class="num">0.574／0.85</span></div><div class="g api"><span>整體正確率</span><span class="t"><i style="width:63.8%"></i><span class="lim" style="left:90%"></span></span><span class="num">0.638／0.90</span></div></div>
+        </Fragment>
+        </T>
+        <T id="route" t="工具增加到 30 個，AI 會不會選錯？" a="無法判斷，題目太簡單。" r="" tags="30 個工具・60 題・120 次獨立呼叫" st="無法判斷" s="mid" d="2026-11-05" by="Claude Code" cond="測試條件：60 題合成題，用 Gemini 3.8 Flash，兩種做法各跑一次。規則要求對照表至少高 10 個百分點才採用。">
+        <figure><div><p>只看工具說明：60 題全對</p><span class="u n20" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div><div><p>另外附上對照表：60 題全對</p><span class="u n20" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div></figure>
+        <p>兩組都滿分，看不出對照表有沒有幫助，需要更難的題目。附帶做的重複檢查有效，8 對相似的工具全部找出來。</p>
+        </T>
+      </section>
+
+      <div id="g-env" class="view group"><section>
+        <h2>測試方法</h2>
+        <p>同一組題目讓每個模型回答，評分時遮住模型名稱並打亂順序。題目取自公開新聞與報告，或自行編寫的虛構資料。有設門檻的測試，門檻在執行前就寫定，沒有通過的照實記錄。</p>
+        <h3>使用的機器</h3>
+        <div class="scroll"><table class="full"><thead><tr><th>環境</th><th>處理器或顯示卡</th><th class="r">核心</th><th class="r">記憶體</th><th class="r">費用</th></tr></thead><tbody>
+          <tr><td>免費主機</td><td>Arm Neoverse-N1</td><td class="r">2</td><td class="r">12 GB</td><td class="r">免費</td></tr>
+          <tr><td>短期測試機（已收回）</td><td>Oracle A1 系列（Arm）</td><td class="r">16</td><td class="r">約 94 GB</td><td class="r">試用額度內</td></tr>
+          <tr><td>雲端顯示卡</td><td>NVIDIA L4</td><td class="r">沒記</td><td class="r">顯示卡 23,034 MiB</td><td class="r">100 單元 US$9.99</td></tr>
+        </tbody></table></div>
+        <p>免費主機用 Oracle Cloud 的<a href="https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier_topic-Always_Free_Resources.htm">永久免費額度</a>，規格選 VM.Standard.A1.Flex。短期測試機用新帳號 <a href="https://www.oracle.com/cloud/free/">US$300、30 天的試用額度</a>。顯示卡用 <a href="https://colab.research.google.com/signup">Google Colab</a>，測 30B 翻譯模型那次花了約 US$0.27。線上模型用各家的免費額度，包括 Google、Groq、Cloudflare 和 OpenRouter。</p>
+        <h3>AI 代理的分工</h3>
+        <p>Claude Code 執行大部分的測試並核對數字。Muse 負責翻譯、版面和文字辨識。Grok Bot 在 11 月初出題、掃描新模型，並複審 Claude 的報告。測試項目、人工抽查和最後的取捨由我決定。</p>
+        <h3>結果的限制</h3>
+        <p>題數不多，差兩三題不代表有高下。大部分只跑一次，沒有量過重跑的波動。評分多由 AI 執行，抽兩題換評分員重評，98.1% 的判定相同。沒有測多人同時使用、長時間滿載和耗電量。</p>
+        <details class="tech"><summary><b>技術細節</b><span>軟體版本・量測方式・未測項目</span></summary>
+        <p>免費主機：Ubuntu 24.04、llama.cpp b12032、磁碟 100 GB，長期閒置可能被收回。短期測試機的 llama.cpp 版本當時沒有記下來。30B 翻譯模型用掉 2.7 個 Colab 運算單元。規則、分類和文件工具的測試在 x86 筆電或代理自己的環境上跑，型號沒有記下來。</p>
+        <p>本機模型以 Q4_0 或 Q4_K_M 量化，溫度 0，上下文 8,192，一次一個請求。速度取 10 題中位數，含讀題與作答，不含載入模型。Claude 評自己家的模型可能偏寬，所以盲評時遮住名稱。Muse 的結果由 Claude 逐筆對過原始紀錄。</p>
+        <p>線上服務的速度含網路與排隊，不能和本機比。冷啟動時間沒有量。題目與評分程式目前沒有公開。</p>
+        </details>
+      </section></div>
+    </div>
+  </div>
+  <script>
+    // One view at a time. The address keeps the view or the test, so each can be shared; without script everything stays visible.
+    const views = [...document.querySelectorAll('.ev .view')], links = [...document.querySelectorAll('.ev .tabs a')];
+    function show(jump) {
+      const at = document.getElementById(location.hash.slice(1)), view = at?.closest('.view') || views[0];
+      for (const v of views) v.hidden = v !== view;
+      for (const a of links) { if (a.hash === `#${view.id}`) { a.setAttribute('aria-current', 'page'); a.scrollIntoView({ block: 'nearest', inline: 'nearest' }); } else a.removeAttribute('aria-current'); }
+      if (jump) (at && at !== view ? at : document.querySelector('.ev .tabs')).scrollIntoView();
+    }
+    addEventListener('hashchange', () => show(true)); show(location.hash.length > 1);
+    const every = document.getElementById('ev-all'); every.addEventListener('click', () => { const on = every.getAttribute('aria-pressed') !== 'true'; every.setAttribute('aria-pressed', String(on)); every.textContent = on ? '收合全部技術細節' : '展開全部技術細節'; for (const x of document.querySelectorAll('.ev details.tech')) x.open = on; });
+    const box = document.getElementById('ev-rows'), max = { draft: 40, hard: 30, cls: 40 };
+    const rows = [...box.children].map((el, i) => ({ el, i })); let m = 'draft', w = '', all = false; const more = document.getElementById('ev-more');
+    const press = (id, b) => document.querySelectorAll(`#${id} button`).forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    function draw() {
+      const val = (r) => (r.el.dataset[m] ? +r.el.dataset[m] : -1), show = rows.filter((r) => val(r) >= 0 && (!w || r.el.dataset.w === w)).sort((a, b) => val(b) - val(a) || a.i - b.i);
+      for (const r of rows) r.el.hidden = !show.includes(r) || (!all && show.indexOf(r) >= 15);
+      more.hidden = all || show.length <= 15; more.textContent = `顯示全部 ${show.length} 組`;
+      for (const r of show) { box.append(r.el); r.el.querySelector('.t i').style.width = `${(val(r) / max[m]) * 100}%`; r.el.querySelector('.v').textContent = val(r); }
+      const none = rows.filter((r) => val(r) < 0 && (!w || r.el.dataset.w === w)).length;
+      document.getElementById('ev-n').textContent = `滿分 ${max[m]} 題${none ? `；思考模式的 ${none} 組沒測這一項` : ''}`;
+    }
+    document.getElementById('ev-m').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { m = b.dataset.m; press('ev-m', b); draw(); } });
+    document.getElementById('ev-w').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { w = b.dataset.w; press('ev-w', b); draw(); } });
+    more.addEventListener('click', () => { all = true; draw(); }); draw();
+  </script>
+</BaseLayout>
