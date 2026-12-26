@@ -19,26 +19,26 @@ const roundText = [
   ['正式主機上七項全過', '到正式主機補量延遲：一半的回應在 2.39 秒內，95% 在 5.74 秒內，180 次全部成功。'],
 ];
 ---
-<BaseLayout title="AI 模型與工具實測：19 項測試的結論與數據" description="新聞摘要、報告翻譯與文件處理用到的 AI 模型和工具，十九項實測的結論、圖表、測試條件與硬體規格。" hasSample={false}>
+<BaseLayout title="AI 模型與工具實測：22 項測試的結論與數據" description="新聞摘要、報告翻譯、文件處理與資料查詢用到的 AI 模型和工具，二十二項實測的結論、圖表、測試條件與硬體規格。" hasSample={false}>
   <div class="page wide">
     <div class="col ev" id="main">
       <header class="page-head">
         <h1>AI 模型與工具實測</h1>
       </header>
 
-      <nav class="tabs" aria-label="分類"><a href="#overview" aria-current="page">先看這裡</a><a href="#g-write">寫摘要</a><a href="#g-doc">翻譯文件</a><a href="#g-check">檢查錯誤</a><a href="#g-other">主機與自動化</a><a href="#g-env">測試方法</a></nav>
+      <nav class="tabs" aria-label="分類"><a href="#overview" aria-current="page">先看這裡</a><a href="#g-write">寫摘要</a><a href="#g-doc">翻譯文件</a><a href="#g-check">檢查錯誤</a><a href="#g-search">查資料</a><a href="#g-other">主機與自動化</a><a href="#g-env">測試方法</a></nav>
       <p class="all"><button type="button" id="ev-all" aria-pressed="false">展開全部技術細節</button></p>
 
       <section id="overview" class="view top">
-        <p>我用 AI 處理每天的公開新聞、外文報告翻譯和文件整理。每換一個模型或工具，都先出題實測，再決定用不用。沒通過的也一併列出。</p>
-        <div class="nums"><p><strong>19</strong>項測試</p><p><strong>{d.weights}</strong>個 AI 同題比較</p><p><strong>8,043</strong>頁報告</p></div>
-        <section class="blk ok"><h2><span class="st ok"></span>可以採用</h2><ul><li><a href="#models"><b>自架摘要模型</b><span>Qwen3-4B，和 30B 級同分</span></a></li><li><a href="#layout"><b>PDF 版面修復</b><span>小字 9,273 處剩 184 處</span></a></li><li><a href="#ocr"><b>掃描檔文字辨識</b><span>清晰頁面正確率 97.3%</span></a></li></ul></section>
+        <p>我用 AI 處理每天的公開新聞、外文報告翻譯、文件整理和資料查詢。每換一個模型或工具，都先出題實測，再決定用不用。沒通過的也一併列出。</p>
+        <div class="nums"><p><strong>22</strong>項測試</p><p><strong>{d.weights}</strong>個 AI 同題比較</p><p><strong>8,043</strong>頁報告</p></div>
+        <section class="blk ok"><h2><span class="st ok"></span>可以採用</h2><ul><li><a href="#models"><b>自架摘要模型</b><span>Qwen3-4B，和 30B 級同分</span></a></li><li><a href="#layout"><b>PDF 版面修復</b><span>小字 9,273 處剩 184 處</span></a></li><li><a href="#ocr"><b>掃描檔文字辨識</b><span>清晰頁面正確率 97.3%</span></a></li><li><a href="#xlang"><b>用中文找外文原文</b><span>138 題找到 136 題</span></a></li></ul></section>
         <section class="blk mid"><h2><span class="st mid"></span>要搭配查核</h2><ul><li><a href="#news"><b>免費模型寫新聞</b><span>兩個模型查核，21 篇錯稿找出 17 篇</span></a></li><li><a href="#trans"><b>自架翻譯模型</b><span>每小時 4,659 段，沒有漏數字</span></a></li><li><a href="#numeric"><b>自動檢查譯文數字</b><span>人工改錯的 50 段全部找到</span></a></li></ul></section>
         <section class="blk no"><h2><span class="st no"></span>還不能取代人</h2><ul><li><a href="#ground"><b>判斷內容有沒有根據</b><span>字詞比對只有 62.5% 正確</span></a></li><li><a href="#assist"><b>開源 AI 助手</b><span>兩套都沒通過安全門檻</span></a></li></ul></section>
         <section class="blk"><h2>目前的流程</h2>
           <ol class="flow"><li><b>模型寫稿</b>摘要與翻譯</li><li><b>兩個模型查核</b>對照原文，標記疑點</li><li><b>人工確認</b>引用以原文為準</li></ol>
         </section>
-        <p class="note">2026 年 11 月到 12 月的結果。題目不多，大多只測一次，AI 更新後可能就不一樣。</p>
+        <p class="note">2026 年 10 月到 12 月的結果。題目不多，大多只測一次，AI 更新後可能就不一樣。</p>
       </section>
 
       <section id="g-write" class="view group">
@@ -147,6 +147,34 @@ const roundText = [
         </T>
       </section>
 
+      <section id="g-search" class="view group">
+        <T id="xlang" t="用中文問題，能不能找到外文報告的原文？" a="可以。138 題新題裡，136 題的正確報告排在前 10 名。" r="原文語意搜尋和關鍵字搜尋並用。搜尋結果固定列出最相近的 10 份，仍要看摘錄判斷是不是真的相關。" tags="bge-m3・bge-reranker-v2-m3・238 題・外文公開報告" st="已採用" s="ok" d="2026-12-26" by="Claude Code" cond="測試條件：公開報告的原文，問題由 AI 看中文譯文寫成，題目裡不能出現標題與機構名稱。100 題用來挑做法，138 題新題只考一次。新題有 137 題的答案是英文報告，日文、韓文等只有 1 題，其他語言的準確率等於沒有測。">
+        <figure><p>100 題裡，正確報告排在前 10 名的題數</p><span class="hb"><span class=""><em>每份看 1 段，取 50 份</em><span class="t"><i style="width:82.0%"></i></span><strong>82 題</strong></span><span class=""><em>每份看 3 段，取 100 份</em><span class="t"><i style="width:91.0%"></i></span><strong>91 題</strong></span><span class=""><em>每份看 3 段，取 150 份</em><span class="t"><i style="width:92.0%"></i></span><strong>92 題</strong></span><span class="x"><em>每份看 5 段，取 300 份</em><span class="t"><i style="width:95.0%"></i></span><strong>95 題</strong></span></span><figcaption><span><i class="x"></i>採用的做法</span></figcaption></figure>
+        <p>原本的關鍵字搜尋，70 題都找不到外文原文，因為問題是中文、原文是外文，字面對不上。改用語意比對以後才找得到。</p>
+        <p>差別在每份報告看幾段。一份報告平均有 35 段，只拿最像的一段去排序，常常挑到不是重點的段落。多看幾段、取分數最高的，排第一名的題數從 61 題升到 76 題。</p>
+        <Fragment slot="tech">
+        <div class="scroll"><table class="full"><thead><tr><th>做法</th><th class="r">第 1 名</th><th class="r">前 3 名</th><th class="r">前 5 名</th><th class="r">前 10 名</th></tr></thead><tbody><tr><td>挑做法的 100 題：300 份、各 5 段，不重排</td><td class="r">37</td><td class="r">56</td><td class="r">60</td><td class="r">72</td></tr><tr><td>挑做法的 100 題：50 份、各 1 段</td><td class="r">61</td><td class="r">71</td><td class="r">76</td><td class="r">82</td></tr><tr><td>挑做法的 100 題：150 份、各 3 段</td><td class="r">73</td><td class="r">87</td><td class="r">89</td><td class="r">92</td></tr><tr><td><b>挑做法的 100 題：300 份、各 5 段</b></td><td class="r">76</td><td class="r">89</td><td class="r">93</td><td class="r">95</td></tr><tr><td>新的 138 題：50 份、各 1 段</td><td class="r">103</td><td class="r">125</td><td class="r">130</td><td class="r">134</td></tr><tr><td><b>新的 138 題：300 份、各 5 段</b></td><td class="r">109</td><td class="r">130</td><td class="r">135</td><td class="r">136</td></tr></tbody></table></div>
+        <p>先用 bge-m3 把問題和每一段原文轉成向量，取最接近的報告，再用重排模型逐段評分。採用的做法每題要評約 1,500 段，在電腦的顯示卡上約 26 秒，另加載入模型的時間。只求快的話，50 份各 1 段每題約 1 秒。</p>
+        </Fragment>
+        </T>
+        <T id="rerank" t="重排模型要不要換新的？" a="不換。三個候選都沒有勝過 bge-reranker-v2-m3。" r="換模型之前，先確認重排在自己的資料上真的有幫助。" tags="4 個模型・40 題與 250 個排序單位・筆電顯示卡" st="不換" s="" d="2026-11-20" by="Claude Code" cond="測試條件：中文政策文件，題目和文件是內部資料，所以只公布分數。Qwen3 和現用模型比 40 題，每題 50 份候選；兩者差距的 95% 信賴區間包含 0，依事先寫好的規則判定不換。jina 和 bge-reranker-base 是 10 月的另一輪，題組與指標不同，不能和這張圖的分數並列。">
+        <figure><p>正確文件排得多前面（MRR@10，越高越好，1 是全部排第一）</p><span class="hb"><span class=""><em>不重排</em><span class="t"><i style="width:52.2%"></i></span><strong>0.522</strong></span><span class="x"><em>bge-reranker-v2-m3（現用）</em><span class="t"><i style="width:54.1%"></i></span><strong>0.541</strong></span><span class=""><em>Qwen3-Reranker-0.6B</em><span class="t"><i style="width:45.7%"></i></span><strong>0.457</strong></span></span></figure>
+        <p>Qwen3 比較新，在這裡排得比不重排還差，時間也多六成。jina-reranker-v2 和 bge-reranker-base 在另一輪測試也輸給現用模型。</p>
+        <p>重排帶來的進步其實不大。另一組 23 題的跨語言測試，加了重排反而從 0.736 降到 0.631，不過題數太少，不能確定是真的變差。後來改成每份看 5 段，重排的效果才明顯：找外文原文那 100 題，排進前 10 名的從 72 題升到 95 題。</p>
+        <Fragment slot="tech">
+        <div class="scroll"><table class="full"><thead><tr><th>模型</th><th class="r">MRR@10</th><th class="r">nDCG@5</th><th class="r">速度</th><th class="r">顯示卡記憶體</th><th>結果</th></tr></thead><tbody><tr><td><b>bge-reranker-v2-m3</b></td><td class="r">0.541</td><td class="r">0.494</td><td class="r">每題 49.0 秒</td><td class="r">1,181 MB</td><td>現用</td></tr><tr><td>Qwen3-Reranker-0.6B</td><td class="r">0.457</td><td class="r">0.421</td><td class="r">每題 80.6 秒</td><td class="r">1,699 MB</td><td>不換</td></tr><tr><td>jina-reranker-v2-base-multilingual</td><td class="r">另一輪</td><td class="r">另一輪</td><td class="r">每秒 3.98 段</td><td class="r">1,346 MB</td><td>輸給現用，授權也不准商用</td></tr><tr><td>bge-reranker-base</td><td class="r">另一輪</td><td class="r">另一輪</td><td class="r">每秒 4.94 段</td><td class="r">1,209 MB</td><td>輸給現用</td></tr></tbody></table></div>
+        <p>速度在 NVIDIA MX450 筆電顯示卡上量，每題 50 段，取中位數。Qwen3 的輸入上限有一部分被指令範本占用，看到的文件內容比較少，可能吃虧。逐題比較：Qwen3 較好 4 題、較差 15 題、相同 21 題。</p>
+        </Fragment>
+        </T>
+        <T id="embed" t="做語意搜尋，向量模型選哪一個？" a="bge-m3。另外兩個比較小、比較快，但排序都變差。" r="文件只需要轉一次向量，速度不是重點，先選準的。" tags="3 個模型・250 個排序單位・筆電顯示卡" st="已採用" s="ok" d="2026-10-20" by="Claude Code" cond="測試條件：中文政策文件，題目和文件是內部資料，所以只公布比較結果。只換向量模型，其他步驟不變。沒有測更大的模型，也沒有測 2026 年下半年才推出的模型。">
+        <figure><p>每秒能處理幾段文字</p><span class="hb"><span class=""><em>multilingual-e5-small</em><span class="t"><i style="width:100.0%"></i></span><strong>33.2 段</strong></span><span class=""><em>gte-multilingual-base</em><span class="t"><i style="width:15.8%"></i></span><strong>5.2 段</strong></span></span></figure>
+        <p>multilingual-e5-small 快了六倍，但四項排序指標全部退步，而且退得最多。gte-multilingual-base 退得少一些，同樣四項都沒有贏過 bge-m3。</p>
+        <Fragment slot="tech">
+        <div class="scroll"><table class="full"><thead><tr><th>模型</th><th class="r">四項排序指標</th><th class="r">速度</th><th class="r">顯示卡記憶體</th><th>授權</th></tr></thead><tbody><tr><td><b>bge-m3</b></td><td class="r">基準</td><td class="r">沒有在同一台量</td><td class="r">沒有在同一台量</td><td>MIT</td></tr><tr><td>gte-multilingual-base</td><td class="r">四項都較差</td><td class="r">每秒 5.23 段</td><td class="r">1,608 MB</td><td>Apache-2.0</td></tr><tr><td>multilingual-e5-small</td><td class="r">四項都較差，差距最大</td><td class="r">每秒 33.2 段</td><td class="r">574 MB</td><td>MIT</td></tr></tbody></table></div>
+        </Fragment>
+        </T>
+      </section>
+
       <section id="g-other" class="view group">
                 <T id="speed" t="Oracle 免費主機跑得動多大的模型？" a="4B。每題約 15 秒，8B 以上約要一分鐘。" r="" tags="Arm 2／4／8／16 核・7 個模型・單獨測速" st="已採用" s="ok" d="2026-11-22" by="Claude Code" cond="測試條件：同為 Oracle A1 系列的 16 核心測試機，用 CPU 綁定限制成 2、4、8、16 核心。每個模型單獨跑同樣 10 題，一次一個請求，上下文 8,192，溫度 0。時間含讀題與作答，不含載入模型。">
         <figure><p>2 核心、12 GB 記憶體，每題等待時間（中位數）</p><span class="hb"><span class=""><em>Qwen3-4B</em><span class="t"><i style="width:23.8%"></i></span><strong>14.9 秒</strong></span><span class=""><em>Gemma 4 E4B</em><span class="t"><i style="width:39.4%"></i></span><strong>24.6 秒</strong></span><span class=""><em>Ornith-1.5-9B</em><span class="t"><i style="width:84.6%"></i></span><strong>52.9 秒</strong></span><span class=""><em>Granite 4.2 8B</em><span class="t"><i style="width:100.0%"></i></span><strong>62.5 秒</strong></span></span></figure>
@@ -233,7 +261,7 @@ const roundText = [
 
       <div id="g-env" class="view group"><section>
         <h2>測試方法</h2>
-        <p>同一組題目讓每個模型回答，評分時遮住模型名稱並打亂順序。題目取自公開新聞與報告，或自行編寫的虛構資料。有設門檻的測試，門檻在執行前就寫定，沒有通過的照實記錄。</p>
+        <p>同一組題目讓每個模型回答，評分時遮住模型名稱並打亂順序。題目取自公開新聞與報告，或自行編寫的虛構資料；重排與向量模型那兩項用內部文件，所以只公布分數。有設門檻的測試，門檻在執行前就寫定，沒有通過的照實記錄。</p>
         <h3>使用的機器</h3>
         <div class="scroll"><table class="full"><thead><tr><th>環境</th><th>處理器或顯示卡</th><th class="r">核心</th><th class="r">記憶體</th><th class="r">費用</th></tr></thead><tbody>
           <tr><td>免費主機</td><td>Arm Neoverse-N1</td><td class="r">2</td><td class="r">12 GB</td><td class="r">免費</td></tr>
