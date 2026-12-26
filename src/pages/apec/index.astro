@@ -18,8 +18,8 @@ checkPacts(mou, [...economies, ...Object.keys(events.names)]);
         <p>人力資源發展工作小組 21 個經濟體怎麼互動：2006～2026 年共 333 件提案的聯署，加上勞動與技能領域的會談、協議與法規。全部來自公開資料。</p>
       </header>
       <div class="next"><span class="n" id="days">–</span><div><h3>天後，2027 第一次資深官員會議群</h3><p class="sub">2/22～3/6，越南芽莊。HRDWG 年會日期待公布。<a href="https://www.apec.org/press/news-releases/2026/1210_ISOM">越南三項優先：生產力、貿易投資、韌性與福祉</a></p></div></div>
-<section class="rules" id="rules" aria-label="表決門檻">
- <div data-k="4"><h3><span class="n">4</span> 個共同發起，才能送概念文件</h3><div class="dots"></div><p class="sub">共同發起方要實際參與。近五年有 13 件自籌案少於 4 個</p></div>
+<section class="rules" id="rules" aria-label="送案與決議門檻">
+ <div data-k="4"><h3><span class="n">4</span> 個共同發起，才能送概念文件</h3><div class="dots"></div><p class="sub">2026～2029 年職權範圍的規定，之前要 6 個。自籌案不受限，近五年有 13 件少於 4 個</p></div>
  <div data-k="14"><h3><span class="n">14</span> 個出席，才能作決定</h3><div class="dots"></div><p class="sub">連兩次全體會議不足，送資深官員決定存續</p></div>
  <div data-k="21"><h3><span class="n">21</span> 個成員一致同意，論壇才背書</h3><div class="dots"></div><p class="sub"><a href="https://www.apec.org/docs/default-source/groups/hrd/2026/tor-for-hrdwg_cbn_ednet_lspn_2026-2029.pdf?sfvrsn=90abff9d_1">職權範圍 2026～2029</a> 第六、十一條</p></div>
 </section>
@@ -34,7 +34,7 @@ checkPacts(mou, [...economies, ...Object.keys(events.names)]);
 </section>
 <section id="evsec"></section>
 <section id="graph">
- <div class="head"><div><h2>國與國怎麼連在一起</h2><p class="sub">線是兩方之間的會談、協議或備忘錄，越粗越多筆；藍點是 APEC 經濟體。<span id="g-n"></span>點圓點看它的對象，點線看文件，用滑鼠可以拖動。</p></div><div class="seg" id="g-year" role="group" aria-label="年份"></div></div>
+ <div class="head"><div><h2>經濟體之間有哪些往來文件</h2><p class="sub">線是兩方之間的會談、協議或備忘錄，越粗越多筆；藍點是 APEC 經濟體。<span id="g-n"></span>點圓點看它的對象，點線看文件，用滑鼠可以拖動。</p></div><div class="seg" id="g-year" role="group" aria-label="年份"></div></div>
  <div class="chips" id="g-topic" role="group" aria-label="主題"></div>
  <div class="g2"><div id="g-box"></div><div id="g-side" aria-live="polite"></div></div>
  <p class="sub">四方以上的多邊會議不畫線。沒有連線不代表沒有往來，可能是還沒查到。</p>
@@ -51,10 +51,10 @@ checkPacts(mou, [...economies, ...Object.keys(events.names)]);
 <section>
  <div class="head"><div><h2>誰提案、誰聯署</h2><p class="sub">橫列是提案方，直欄是聯署方，格子裡是案數，顏色越深越多。<span id="none"></span></p></div></div>
  <div class="scroll" tabindex="0" role="region" aria-label="提案方與聯署方對照表"><table class="mx" id="mx"></table></div>
- <p class="sub" style="margin-top:8px">只反映 HRDWG 提案上的公開聯署，看不出雙邊會談、私下協調，也不代表兩國關係好壞。提案多的經濟體，格子數字自然較大。</p>
+ <p class="sub" style="margin-top:8px">只反映 HRDWG 提案上的公開聯署，看不出雙邊會談、私下協調，也不代表雙方關係好壞。提案多的經濟體，格子數字自然較大。</p>
 </section>
 <section class="two">
- <div><h2>近五年聯署都夠，仍有 35 案沒過</h2><p class="sub" style="margin-top:8px">申請 APEC 經費的 75 案，每案都有 4 個以上聯署。通過與沒過的聯署數，中位數都是 7。評分與未通過的理由，APEC 不公開。</p></div>
+ <div><h2>近五年申請經費的 75 案，35 案未獲原則核定</h2><p class="sub" style="margin-top:8px">每案都達到當年的聯署門檻：2025 年以前每案至少 6 個，2026 年起至少 4 個。兩組的聯署數中位數都是 7，看不出聯署多就容易通過。未獲核定可以修改後重送；評分不對外公開，提案方可以向 APEC 秘書處索取各項平均分數。</p></div>
  <div class="hist" id="hist"></div>
 </section>
 <section><div class="head"><div><h2>中華臺北近五年提案 17 案</h2><p class="sub">中文案名為本頁翻譯，不是官方譯名。點案名看官方頁。</p></div></div><ul class="our" id="our"></ul></section>
@@ -62,8 +62,8 @@ checkPacts(mou, [...economies, ...Object.keys(events.names)]);
  <h2>怎麼做的</h2>
  <div class="evs">
   <div><h3>資料</h3><p>提案與聯署取自 <a href="https://pdb.apec.org/">APEC Project Database</a> 公開清單，<span id="at"></span> 讀取。會談、協議與法規取自各經濟體政府、國際組織的公告，找不到時才用官媒、法規資料庫或媒體，來源類型寫在每一筆後面。</p></div>
-  <div><h3>方法</h3><p>用事件資料分析的作法，每筆記下誰、對誰、何時、什麼層級、走到哪一步，類別參考 <a href="https://github.com/openeventdata/plover">PLOVER</a> 編碼。法規把通過日和生效日分開記。主題與會談形式由兩個模型各自編碼，不一致的再由第三個裁定。標「自動整理」的由程式收錄並通過兩道檢查，其餘逐筆開原始網頁核對。</p></div>
-  <div><h3>限制</h3><p>各地官網公開程度不同，沒有列出不代表沒有發生，筆數多寡也不代表關係好壞，所以本頁不計算關係分數。「通過」指概念文件獲原則核定，含後來撤案的；2010 年以前的清單沒有未通過的案件。</p></div>
+  <div><h3>方法</h3><p>每筆記下誰、對誰、何時、什麼層級、走到哪一步，類別為本頁自訂：會談、協議、法規。法規把通過日和生效日分開記。聯署名單合併同一案在同一年送出的各版文件，所以可能比單看一頁官方資料多；2026 年 12 月 26 日逐件對過官方頁，333 件的名單都查得到出處。主題與會談形式由兩個模型各自編碼，不一致的再由第三個裁定。標「自動整理」的由程式收錄並通過兩道檢查，其餘逐筆開原始網頁核對。</p></div>
+  <div><h3>限制</h3><p>各地官網公開程度不同，沒有列出不代表沒有發生，筆數多寡也不代表關係好壞，所以本頁不計算關係分數。「已獲原則核定」含後來撤案的；2010 年以前的清單沒有未通過的案件。</p></div>
  </div>
 </section>
     </div>
