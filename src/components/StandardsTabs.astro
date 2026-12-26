@@ -1,9 +1,9 @@
 ---
-// 勞動標準底下的兩頁共用：公約全文、企業人權與盡職調查。
-const { at } = Astro.props as { at: 'ilo' | 'dd' };
-const tabs = [['ilo', '/standards/', 'ILO 公約與建議書全文'], ['dd', '/standards/due-diligence/', '企業人權與盡職調查']];
+// 勞動標準底下的三頁共用：公約全文、企業人權法規與準則、調查方法與揭露標準。
+const { at } = Astro.props as { at: 'ilo' | 'dd' | 'dt' };
+const tabs = [['ilo', '/standards/', 'ILO 公約與建議書全文'], ['dd', '/standards/due-diligence/', '企業人權法規與準則'], ['dt', '/standards/due-diligence-tools/', '調查方法、指標與揭露']];
 ---
-<nav class="std-tabs" aria-label="勞動標準的兩個分頁">{tabs.map(([k, href, t]) => <a href={href} aria-current={k === at ? 'page' : undefined}>{t}</a>)}</nav>
+<nav class="std-tabs" aria-label="勞動標準的分頁">{tabs.map(([k, href, t]) => <a href={href} aria-current={k === at ? 'page' : undefined}>{t}</a>)}</nav>
 <style>
   .std-tabs { display: flex; flex-wrap: wrap; gap: .3rem 1.4rem; margin: .4rem 0 1rem; border-bottom: 1px solid var(--line); }
   .std-tabs a { padding: .5rem 0; color: var(--soft); min-height: 44px; display: inline-flex; align-items: center; }
