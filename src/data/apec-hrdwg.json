@@ -1,0 +1,406 @@
+{
+ "at": "2026-12-26",
+ "next": [
+  {
+   "d": "2027/2/22～3/6",
+   "t": "第一次資深官員會議",
+   "s": "越南慶和省芽莊",
+   "u": "https://www.apec.org/engage-with-us/events-calendar"
+  },
+  {
+   "d": "2027/5/6～15",
+   "t": "第二次資深官員會議",
+   "s": "河內；5/13～14 另有教育高階對話，日期與地點仍標待確認",
+   "u": "https://www.apec.org/engage-with-us/events-calendar"
+  },
+  {
+   "d": "2027/8/9～26",
+   "t": "第三次資深官員會議",
+   "s": "胡志明市",
+   "u": "https://www.apec.org/engage-with-us/events-calendar"
+  },
+  {
+   "d": "日期未公布",
+   "t": "HRDWG 年會與三個分組會議",
+   "s": "策略計畫載明 2027 年由越南主辦，2028 年墨西哥",
+   "u": "https://www.apec.org/docs/default-source/groups/hrd/2026/hrdwg-strategic-plan-2026-2029.pdf"
+  },
+  {
+   "d": "日期未公布",
+   "t": "2027 年提案送件",
+   "s": "2026 年第一期 3/5 送件、4/6 背書；第二期 6/16、7/13",
+   "u": "https://www.apec.org/Projects/Applying-for-Funds"
+  }
+ ],
+ "chain": [
+  {
+   "n": "經濟領袖會議",
+   "s": "每年一次，定方向與優先事項",
+   "u": "https://www.apec.org/about-us/how-apec-operates"
+  },
+  {
+   "n": "部長會議",
+   "s": "年度部長會議檢視進度；人力資源、教育等專業部長會議各管自己的領域",
+   "u": "https://www.apec.org/about-us/how-apec-operates"
+  },
+  {
+   "n": "資深官員會議",
+   "s": "協調工作計畫，監督委員會與工作小組，向部長與領袖提建議",
+   "u": "https://www.apec.org/about-us/how-apec-operates"
+  },
+  {
+   "n": "經濟暨技術合作指導委員會（SCE）",
+   "s": "監督 14 個論壇，核可各小組的策略計畫與年度工作計畫",
+   "u": "https://www.apec.org/groups/som-steering-committee-on-economic-and-technical-cooperation"
+  },
+  {
+   "n": "人力資源發展工作小組（HRDWG）",
+   "s": "1990 年成立。主席 2025～2026 年：美國勞工部",
+   "u": "https://www.apec.org/what-we-do/som-steering-committee-on-economic-and-technical-cooperation/human-resources-development/overview--human-resources-development-working-group"
+  }
+ ],
+ "rules": [
+  {
+   "k": "14 個經濟體出席",
+   "s": "大會與三個分組都要到 14 個才能作決定；連續兩次大會未達，送資深官員決定小組存續",
+   "p": "第 11 條",
+   "u": "https://www.apec.org/docs/default-source/groups/hrd/2026/tor-for-hrdwg_cbn_ednet_lspn_2026-2029.pdf"
+  },
+  {
+   "k": "全體一致同意",
+   "s": "選主席與協調人、背書提案、邀請外部單位，都要全體同意",
+   "p": "第 3、6、9 條",
+   "u": "https://www.apec.org/docs/default-source/groups/hrd/2026/tor-for-hrdwg_cbn_ednet_lspn_2026-2029.pdf"
+  },
+  {
+   "k": "4 個共同提案",
+   "s": "概念文件至少 4 個經濟體共同提案，而且要實際參與",
+   "p": "第 6 條",
+   "u": "https://www.apec.org/docs/default-source/groups/hrd/2026/tor-for-hrdwg_cbn_ednet_lspn_2026-2029.pdf"
+  },
+  {
+   "k": "每任兩年",
+   "s": "主席可續一次，協調人最多兩任；共同主席由當年主辦經濟體派，任期一年",
+   "p": "第 3 條",
+   "u": "https://www.apec.org/docs/default-source/groups/hrd/2026/tor-for-hrdwg_cbn_ednet_lspn_2026-2029.pdf"
+  },
+  {
+   "k": "到 2029 年底",
+   "s": "小組期限 2026～2029 年，到期前由 SCE 審查，續存要資深官員同意",
+   "p": "第 12 條",
+   "u": "https://www.apec.org/docs/default-source/groups/hrd/2026/tor-for-hrdwg_cbn_ednet_lspn_2026-2029.pdf"
+  }
+ ],
+ "nets": [
+  {
+   "k": "CBN",
+   "n": "能力建構分組",
+   "f": 1,
+   "scope": "技能發展、人力資源管理、職業訓練",
+   "lead": "協調人 2025～2026 年：菲律賓勞動就業部",
+   "plan": "路徑圖 2022～2025：能力建構新思維、數位能力、技能再造與提升、更新做法；附 2023～2025 年行動計畫",
+   "with_": "路徑圖點名合作：婦女與經濟（PPWE）、企業諮詢委員會（ABAC）、數位經濟（DESG）",
+   "wu": "https://www.apec.org/docs/default-source/groups/hrd/2024/capacitybuildingnetwork_cbn_roadmap2022-2025.pdf",
+   "u": "https://www.apec.org/docs/default-source/groups/hrd/2026/tor-for-hrdwg_cbn_ednet_lspn_2026-2029.pdf",
+   "pu": "https://www.apec.org/docs/default-source/groups/hrd/2024/capacitybuildingnetwork_cbn_roadmap2022-2025.pdf",
+   "out": [
+    {
+     "t": "綠色職業技能工作坊報告",
+     "y": "2025",
+     "u": "https://www.apec.org/publications/2025/01/project-report-of-apec-green-vocational-skills-workshop"
+    },
+    {
+     "t": "觀光餐旅職業標準：太平洋聯盟試行報告",
+     "y": "2024",
+     "u": "https://www.apec.org/publications/2024/08/final-report--sub-regional-pilot-of-the-apec-occupational-standards-for-the-travel--tourism-and-hospitality-industry-in-the-pacific-alliance"
+    },
+    {
+     "t": "女性新媒體數位技能訓練工具包",
+     "y": "2024",
+     "u": "https://www.apec.org/docs/default-source/publications/2024/1/224_hrd_a-toolkit-for-developing-digital-upskilling-training-program-in-new-media-from-the-gender-lens.pdf?sfvrsn=f213a666_2"
+    }
+   ]
+  },
+  {
+   "k": "LSPN",
+   "n": "勞動與社會保障分組",
+   "f": 2,
+   "scope": "勞動市場、社會保障、職業安全衛生、勞資對話",
+   "lead": "協調人 2025～2026 年：中華臺北勞動部",
+   "plan": "行動計畫 2025～2026：性別平等、勞動就業與社會保障、跨論壇合作、研究；計畫寫明 2026 年修訂",
+   "with_": "2024 年與能源工作小組談公正能源轉型；近年國際勞工組織、OECD 參與",
+   "wu": "https://report.ndc.gov.tw/ReportFront/PageSystem/reportFileDownload/C11301205/001",
+   "u": "https://www.apec.org/docs/default-source/groups/hrd/2026/tor-for-hrdwg_cbn_ednet_lspn_2026-2029.pdf",
+   "pu": "https://www.apec.org/docs/default-source/groups/hrd/2024/apec-hrdwg-lspn-action-plan-2025-2026.pdf",
+   "out": [
+    {
+     "t": "無償照顧政策工具包",
+     "y": "2023",
+     "u": "https://www.apec.org/publications/2023/12/apec-embracing-carers-policy-toolkit-to-address-the-unpaid-care-gap"
+    },
+    {
+     "t": "社會對話因應勞動市場挑戰",
+     "y": "2022",
+     "u": "https://www.apec.org/publications/2022/07/social-dialogue-as-a-tool-to-address-labour-market-challenges"
+    },
+    {
+     "t": "平台工作者社會保障指引",
+     "y": "2021",
+     "u": "https://www.apec.org/publications/2021/12/guidelines-on-providing-social-protection-to-digital-platform-workers"
+    }
+   ]
+  },
+  {
+   "k": "EDNET",
+   "n": "教育分組",
+   "f": 3,
+   "scope": "優質教育、跨境教育合作、教師、資歷與就業銜接",
+   "lead": "協調人 2025～2026 年：中國大陸，聯合國教科文組織國際農村教育研究與培訓中心",
+   "plan": "APEC 教育策略 2016～2030 與 2022 年更新的行動計畫；2025 年完成期中檢討",
+   "with_": "職權範圍寫明與 CBN 在技職教育互補；夥伴有 UNESCO、OECD、世界銀行",
+   "wu": "https://www.apec.org/EDNET/Partnership",
+   "u": "https://www.apec.org/docs/default-source/groups/hrd/2026/tor-for-hrdwg_cbn_ednet_lspn_2026-2029.pdf",
+   "pu": "https://www.apec.org/docs/default-source/groups/hrd/2025/mid-term-progress-review-of-apec-education-strategy-2016-2030.pdf",
+   "out": [
+    {
+     "t": "線上微學分工具包",
+     "y": "2024",
+     "u": "https://www.apec.org/publications/2024/06/online-micro-credentials-toolkit---addressing-skill-needs-through-online-micro-credentials-in-higher-education"
+    },
+    {
+     "t": "APEC 教育策略 2016～2030",
+     "y": "2016",
+     "u": "https://www.apec.org/docs/default-source/Satellite/EDNET/Resources/APEC-Education-Strategy.pdf"
+    },
+    {
+     "t": "教育策略行動計畫（2022 年更新）",
+     "y": "2022",
+     "u": "https://www.apec.org/docs/default-source/satellite/ednet/resources/action-plan-of-apec-education-strategy_clean_new2023.pdf"
+    }
+   ]
+  }
+ ],
+ "fotc": {
+  "t": "身心障礙政策主席之友（FotC）",
+  "s": "2024 年設立的跨分組小組，向 HRDWG 主席報告。和三個分組一起推動《阿雷基帕目標》，2030 年前改善身心障礙者的教育、職訓與就業，每年向大會報告。",
+  "u": "https://www.apec.org/docs/default-source/groups/hrd/2024/fotconpromotingdisabilitypolicies-termsofreference2024.pdf",
+  "u2": "https://www.apec.org/docs/default-source/groups/hrd/2024/hrdwgarequipagoals_endorsed.pdf"
+ },
+ "tasks": [
+  {
+   "d": "2026/11",
+   "by": "領袖",
+   "t": "數位與新興科技促進就業聲明",
+   "p": "第 6 段",
+   "s": "指定 HRDWG 會同其他論壇推動執行，進度寫進每年的資深官員經濟技術合作報告",
+   "n": [
+    "全體"
+   ],
+   "x": 1,
+   "u": "https://www.apec.org/meeting-papers/leaders-declarations/2026/2026-apec-leaders-declaration/apec-statement-on-harnessing-digital-and-emerging-technologies-for-employment-and-prosperity-in-the-asia-pacific-region"
+  },
+  {
+   "d": "2026/11",
+   "by": "領袖",
+   "t": "數位與新興科技促進就業聲明",
+   "p": "第 4 段",
+   "s": "擴大數位素養與技能訓練，含技能再造、提升與職業訓練；就業服務運用新科技",
+   "n": [
+    "CBN",
+    "LSPN"
+   ],
+   "x": 0,
+   "u": "https://www.apec.org/meeting-papers/leaders-declarations/2026/2026-apec-leaders-declaration/apec-statement-on-harnessing-digital-and-emerging-technologies-for-employment-and-prosperity-in-the-asia-pacific-region"
+  },
+  {
+   "d": "2026/11",
+   "by": "領袖",
+   "t": "深圳領袖宣言",
+   "p": "第 14 段",
+   "s": "優質就業、終身學習、職業訓練、勞工權利、優化社會保障",
+   "n": [
+    "全體"
+   ],
+   "x": 0,
+   "u": "https://www.apec.org/meeting-papers/leaders-declarations/2026/2026-apec-leaders-declaration"
+  },
+  {
+   "d": "2026/11",
+   "by": "部長",
+   "t": "第 37 屆部長會議聲明",
+   "p": "第 31 段",
+   "s": "整合數位與技術技能；讓身心障礙者等所有人有就業與職訓機會；執行人口變化合作架構",
+   "n": [
+    "CBN",
+    "LSPN"
+   ],
+   "x": 0,
+   "u": "https://www.apec.org/meeting-papers/annual-ministerial-meetings/2026/2026-apec-ministerial-meeting"
+  },
+  {
+   "d": "2026/9",
+   "by": "人力部長",
+   "t": "南京聲明（第 8 屆）",
+   "p": "第 23 段",
+   "s": "透過 HRDWG 與三個分組，並與身心障礙政策主席之友合作，加強跨論壇協作、檢視進展",
+   "n": [
+    "全體"
+   ],
+   "x": 1,
+   "u": "https://www.apec.org/meeting-papers/sectoral-ministerial-meetings/humanresourcesdevelopment/joint-statement-of-the-8th-apec-human-resources-development-ministerial-meeting"
+  },
+  {
+   "d": "2026/9",
+   "by": "人力部長",
+   "t": "南京聲明（第 8 屆）",
+   "p": "第 12～16 段",
+   "s": "終身職業訓練、學徒制、新興職業與職業標準、數位技能與 AI 素養、技能競賽、訓練師培訓",
+   "n": [
+    "CBN",
+    "EDNET"
+   ],
+   "x": 0,
+   "u": "https://www.apec.org/meeting-papers/sectoral-ministerial-meetings/humanresourcesdevelopment/joint-statement-of-the-8th-apec-human-resources-development-ministerial-meeting"
+  },
+  {
+   "d": "2026/9",
+   "by": "人力部長",
+   "t": "南京聲明（第 8 屆）",
+   "p": "第 17～22 段",
+   "s": "社會保障：新型態就業與高齡化、精算能力、數位化、經驗分享",
+   "n": [
+    "LSPN"
+   ],
+   "x": 0,
+   "u": "https://www.apec.org/meeting-papers/sectoral-ministerial-meetings/humanresourcesdevelopment/joint-statement-of-the-8th-apec-human-resources-development-ministerial-meeting"
+  },
+  {
+   "d": "2025/11",
+   "by": "領袖",
+   "t": "人口變化合作架構 2026～2030",
+   "p": "執行與檢視",
+   "s": "鼓勵 HRDWG、衛生、婦女等論壇把架構納入工作計畫，2030 年最終檢視",
+   "n": [
+    "全體"
+   ],
+   "x": 1,
+   "u": "https://www.apec.org/meeting-papers/leaders-declarations/2025/2025-apec-leaders--gyeongju-declaration/apec-collaborative-framework-for-demographic-changes"
+  },
+  {
+   "d": "2025/5",
+   "by": "教育部長",
+   "t": "第 7 屆教育部長聲明",
+   "p": "第 9～16 段",
+   "s": "教師與學生的 AI 能力、教育合作、技職教育與終身學習、偏鄉教育",
+   "n": [
+    "EDNET",
+    "CBN"
+   ],
+   "x": 0,
+   "u": "https://www.apec.org/meeting-papers/sectoral-ministerial-meetings/education/2025-apec-education-ministerial-meeting"
+  },
+  {
+   "d": "2025/5",
+   "by": "人力部長",
+   "t": "第 7 屆人力資源部長聲明",
+   "p": "兩個主題各項",
+   "s": "彈性勞動市場與社會安全網；職訓對接產業、青年、女性、高齡與身心障礙者",
+   "n": [
+    "LSPN",
+    "CBN"
+   ],
+   "x": 0,
+   "u": "https://www.apec.org/meeting-papers/sectoral-ministerial-meetings/humanresourcesdevelopment/joint-statement-of--the-7th-human-resources-development-ministerial-meeting"
+  },
+  {
+   "d": "2024/11",
+   "by": "領袖",
+   "t": "利馬路徑圖 2025～2040",
+   "p": "關鍵領域 D",
+   "s": "以教育、能力建構與就業協助轉型到正式經濟，各論壇應納入工作計畫",
+   "n": [
+    "全體"
+   ],
+   "x": 0,
+   "u": "https://www.apec.org/meeting-papers/leaders-declarations/2024/2024-apec-leaders'-machu-picchu-declaration/lima-roadmap-to-promote-the-transition-to-the-formal-and-global-economies-(2025-2040)"
+  }
+ ],
+ "meets": [
+  {
+   "y": "2026",
+   "w": "9/16～20 南京，第 51 次",
+   "h": "同期 9/21 第 8 屆人力資源部長會議通過南京聲明",
+   "c": "公開紀錄未找到",
+   "l": "公開紀錄未找到",
+   "e": "公開紀錄未找到",
+   "u": "https://www.apec.org/ednet",
+   "u2": "https://www.apec.org/meeting-papers/sectoral-ministerial-meetings/humanresourcesdevelopment/joint-statement-of-the-8th-apec-human-resources-development-ministerial-meeting"
+  },
+  {
+   "y": "2025",
+   "w": "5/6～10 濟州，第 50 次",
+   "h": "AI、人口變化、新型態就業；緊接兩場部長會議",
+   "c": "強化職業訓練政策、數位技能、技能再造",
+   "l": "新型態就業者保障、積極勞動市場政策、高齡化與 AI",
+   "e": "教育策略期中檢討、AI 課堂創新、縮小教育落差",
+   "u": "https://report.ndc.gov.tw/ReportFront/PageSystem/reportFileDownload/C11400966/001"
+  },
+  {
+   "y": "2024",
+   "w": "5/5～8 阿雷基帕，第 49 次",
+   "h": "通過阿雷基帕目標",
+   "c": "行動計畫、數位技能與就業力、非正式部門技能再造",
+   "l": "轉型到正式經濟、公正能源轉型、行動計畫草案",
+   "e": "偏鄉師資、融合教育、AI 時代的數位落差",
+   "u": "https://report.ndc.gov.tw/ReportFront/PageSystem/reportFileDownload/C11301205/001"
+  },
+  {
+   "y": "2023",
+   "w": "5/16～19 底特律，第 48 次",
+   "h": "提出底特律平等與包容原則，7 月由 HRDWG 認可",
+   "c": "包容性技職訓練、政府與民間合作、綠色與數位技能",
+   "l": "公正轉型、包容職場、數位經濟、職業安全衛生",
+   "e": "學校作為社區樞紐、師資、數位素養",
+   "u": "https://report.ndc.gov.tw/ReportFront/PageSystem/reportFileDownload/C11201080/001"
+  },
+  {
+   "y": "2022",
+   "w": "5/9～12 曼谷，第 47 次",
+   "h": "數位與環保意識、數位時代架構期中檢視",
+   "c": "路徑圖、電動車產業人才、技能與資格認可",
+   "l": "疫後復甦、平台工作者保障、綠色工作",
+   "e": "教育數位化、綠色技能、跨境流動",
+   "u": "https://report.ndc.gov.tw/ReportFront/PageSystem/reportFileDownload/C11100271/001"
+  }
+ ],
+ "docs": [
+  {
+   "t": "職權範圍 2026～2029",
+   "u": "https://www.apec.org/docs/default-source/groups/hrd/2026/tor-for-hrdwg_cbn_ednet_lspn_2026-2029.pdf"
+  },
+  {
+   "t": "策略計畫 2026～2029",
+   "u": "https://www.apec.org/docs/default-source/groups/hrd/2026/hrdwg-strategic-plan-2026-2029.pdf"
+  },
+  {
+   "t": "阿雷基帕目標",
+   "u": "https://www.apec.org/docs/default-source/groups/hrd/2024/hrdwgarequipagoals_endorsed.pdf"
+  },
+  {
+   "t": "2026 年資深官員經濟技術合作報告",
+   "u": "https://www.apec.org/publications/2026/11/apec-senior-officials'-report-on-economic-and-technical-cooperation-2026"
+  },
+  {
+   "t": "歷屆人力資源部長會議聲明",
+   "u": "https://www.apec.org/meeting-papers/listings/sectoral-ministerial-meetings/human-resources-development"
+  },
+  {
+   "t": "歷屆教育部長會議聲明",
+   "u": "https://www.apec.org/meeting-papers/listings/sectoral-ministerial-meetings/education"
+  },
+  {
+   "t": "教育分組網站",
+   "u": "https://www.apec.org/EDNET"
+  }
+ ]
+}

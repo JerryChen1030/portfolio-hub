@@ -14,7 +14,10 @@
 | `/standards/due-diligence/` | 企業人權與盡職調查：國際準則、各國法律、臺灣進度的現況，資料在 `src/data/due-diligence.json`（人工查證後更新，沒有自動線） |
 | `/standards/due-diligence-tools/` | 企業人權的調查方法、指標、稽核、評比與揭露標準，資料在 `src/data/due-diligence-tools.json`（人工查證後更新） |
 | `/standards/` | ILO 文書清單；每份文書一頁（`/standards/<slug>/`），只放英文原文全文 |
-| `/apec/` | APEC 人力資源發展工作小組 21 個經濟體的提案聯署、會談、協議與法規 |
+| `/apec/` | APEC 人力資源發展工作小組：三個分組、上級交辦、合作論壇。資料在 `src/data/apec-hrdwg.json`，人工查證，每列必附公開網址，缺了建置會失敗 |
+| `/apec/projects/` | 議題 × 論壇對照表與可搜尋的案件總表，資料在 `src/data/apec-cases.json`（APEC 專案資料庫） |
+| `/apec/economies/` | 21 個經濟體的提案與聯署 |
+| `/apec/bilateral/` | 會談、協議、法規與勞務備忘錄 |
 | `/about/` | 網站說明、內容來源、作品 |
 | `/rss.xml` | RSS 訂閱 |
 
