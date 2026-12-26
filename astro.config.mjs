@@ -17,7 +17,7 @@ const headers = {
       const csp = `default-src 'self'; script-src 'self' ${[...inline].sort().join(' ')}; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'`;
       const year = 'Cache-Control: public, max-age=31536000, immutable';
       await writeFile(new URL('_headers', dir), `/*
-  Content-Security-Policy-Report-Only: ${csp}
+  Content-Security-Policy: ${csp}
   Strict-Transport-Security: max-age=31536000
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
