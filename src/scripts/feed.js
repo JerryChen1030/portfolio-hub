@@ -9,6 +9,7 @@ if (rail && feed && active) {
   const words = (i) => (i.text ??= (node(i).textContent ?? '').toLowerCase());
   const all = [...feed.querySelectorAll('.item')].map((el) => ({ line: el.dataset.line, tag: el.dataset.tags.split('|'), region: el.dataset.region, dt: el.dataset.dt, day: el.dataset.day, label: el.closest('.day-group').querySelector('.day').firstChild.textContent, el }));
   const names = Object.fromEntries([...rail.querySelectorAll('.opt[data-k="line"]')].map((b) => [b.dataset.v, b.childNodes[1]?.textContent?.trim()]));
+  const heading = feed.querySelector('.day')?.tagName ?? 'h2';
   let S = {}, limit = PAGE, hits = all, turn = 0, loading = null, whole = !feed.dataset.more;
 
   const load = () => (loading ??= fetch(feed.dataset.more).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).then((rows) => {
@@ -27,7 +28,7 @@ if (rail && feed && active) {
       if (g?.dataset.day !== i.day) {
         g = Object.assign(document.createElement('section'), { className: 'day-group' });
         g.dataset.day = i.day;
-        const h = Object.assign(document.createElement('h3'), { className: 'day', textContent: i.label });
+        const h = Object.assign(document.createElement(heading), { className: 'day', textContent: i.label });
         h.append(Object.assign(document.createElement('small'), { textContent: `${n.get(i.day)} 則` }));
         g.append(h, document.createElement('ol'));
         groups.push(g);

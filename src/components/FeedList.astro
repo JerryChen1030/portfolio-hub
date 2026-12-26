@@ -8,6 +8,7 @@ import FeedItem from './FeedItem.astro';
 interface Props { list: string }
 const { list } = Astro.props;
 const entries = LISTS[list];
+const Day = list === 'home' ? 'h3' : 'h2'; // 首頁的清單在「每日動態」這個 h2 底下
 const more = entries.length > FIRST ? `/data/${(await rest(list)).name}.json` : undefined;
 const days: { date: string; items: Entry[] }[] = [];
 for (const e of entries.slice(0, FIRST)) {
@@ -19,7 +20,7 @@ for (const e of entries.slice(0, FIRST)) {
 <div class="feed" id="feed" data-more={more}>
   {days.map((d) => (
     <section class="day-group" data-day={d.date}>
-      <h3 class="day">{dayLabel(d.date)}<small>{entries.filter((e) => e.date === d.date).length} 則</small></h3>
+      <Day class="day">{dayLabel(d.date)}<small>{entries.filter((e) => e.date === d.date).length} 則</small></Day>
       <ol>{d.items.map((e) => <FeedItem entry={e} />)}</ol>
     </section>
   ))}
