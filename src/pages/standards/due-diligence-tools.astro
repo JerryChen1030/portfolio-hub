@@ -1,0 +1,83 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import StandardsTabs from '../../components/StandardsTabs.astro';
+import data from '../../data/due-diligence-tools.json';
+
+const START = [
+  ['GRI 通用準則與勞動主題準則', '國內永續報告書的主要依據，有官方繁體中文'],
+  ['RBA 行為準則與驗證稽核', '電子業供應鏈最常用，有官方繁體中文'],
+  ['達卡原則與雇主付費原則', '移工零付費招募的共同依據，有官方繁體中文'],
+  ['公平與道德招募盡職調查工具包', '10 項現成工具，含工人訪談與申訴管理'],
+  ['強迫勞動指標', 'ILO 2025 年新版，個案判斷的共同標準'],
+];
+const id = (n: string) => `t${data.items.findIndex((i) => i.n === n)}`;
+---
+<BaseLayout title="企業人權的調查方法、指標與揭露標準" description={`${data.items.length} 項企業人權工具：風險查詢、實地調查、招募指引、稽核認證、公司評比與非財務資訊揭露標準，寫明版本、拿得到什麼、有沒有中文版。`} hasSample={false}>
+  <div class="page wide">
+    <div class="col dt" id="main">
+      <header class="page-head">
+        <h1>企業人權的調查方法、指標與揭露標準</h1>
+        <p>民間組織、國際組織與標準機構的 {data.items.length} 項工具，依盡職調查的步驟排列。每項寫拿得到什麼、怎麼用、是不是最新版、有沒有中文。</p>
+      </header>
+      <StandardsTabs at="dt" />
+
+      <section class="dt-start">
+        <h2>可以先用這 5 項</h2>
+        <ul>{START.map(([n, why]) => <li><a href={`#${id(n)}`}>{n}</a><span>{why}</span></li>)}</ul>
+      </section>
+
+      {data.steps.map(([g, what], k) => (
+        <section class="dt-step">
+          <h2><b>{k + 1}</b>{g}<small>{what}</small></h2>
+          <div class="dt-grid">
+            {data.items.map((i, m) => i.g === g && (
+              <article id={`t${m}`}>
+                <h3><a href={i.u} rel="noopener">{i.n}</a></h3>
+                <p class="dt-by">{i.b}・{i.v}</p>
+                <dl>
+                  <div><dt>拿得到</dt><dd>{i.get}</dd></div>
+                  <div><dt>怎麼用</dt><dd>{i.use}</dd></div>
+                  {i.s && <div><dt>留意</dt><dd>{i.s}</dd></div>}
+                </dl>
+                <p class="dt-tags">{i.zh && <span class="zh">{i.zh}</span>}{i.fee && <span>{i.fee}</span>}<span lang="en">{i.o}</span></p>
+                {!i.q && <p class="dt-note">官方網站擋自動程式，內容取自該站的搜尋摘要，引用前請開原文確認。</p>}
+              </article>
+            ))}
+          </div>
+        </section>
+      ))}
+
+      <p class="dt-foot">查證日期 2026 年 12 月 26 日，以發布單位的網站與文件為準。沒寫中文版或費用的，是官方頁面沒有說明。勞動力揭露倡議（WDI）與 amfori BSCI 查不到現況，沒有列入。</p>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .dt h2 { font-size: 1.25rem; color: var(--fg-strong); margin: 0 0 .8rem; }
+  .dt-start { background: var(--raise); border-radius: 10px; padding: 1.1rem 1.3rem; margin: 1.6rem 0 0; }
+  .dt-start h2 { font-size: 1.15rem; margin-bottom: .4rem; }
+  .dt-start ul { list-style: none; margin: 0; padding: 0; }
+  .dt-start li { display: grid; grid-template-columns: 17rem 1fr; gap: .2rem 1rem; padding: .4rem 0; border-top: 1px solid var(--line); font-size: .97rem; line-height: 1.6; }
+  .dt-start li:first-child { border-top: 0; }
+  .dt-start a { color: var(--link); font-weight: 700; }
+  .dt-step { margin-top: 2.4rem; }
+  .dt-step h2 { display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem .7rem; padding-bottom: .5rem; border-bottom: 2px solid var(--rule); }
+  .dt-step h2 b { color: var(--link); }
+  .dt-step h2 small { font-size: .92rem; font-weight: 400; color: var(--muted); }
+  .dt-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(20rem, 1fr)); gap: 1rem; }
+  .dt-grid article { background: var(--raise); border-radius: 10px; padding: 1rem 1.2rem; scroll-margin-top: 1rem; }
+  .dt-grid article:target { outline: 2px solid var(--link); }
+  .dt h3 { margin: 0; font-size: 1.08rem; line-height: 1.5; }
+  .dt h3 a { color: var(--fg-strong); text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: 4px; }
+  .dt h3 a:hover { color: var(--link); }
+  .dt-by { margin: .15rem 0 .6rem; font-size: .87rem; color: var(--muted); line-height: 1.5; }
+  .dt dl { margin: 0; font-size: .95rem; line-height: 1.65; }
+  .dt dl div { display: grid; grid-template-columns: 3.6rem 1fr; gap: .5rem; padding: .15rem 0; }
+  .dt dt { color: var(--muted); font-size: .85rem; padding-top: .1rem; }
+  .dt dd { margin: 0; }
+  .dt-tags { display: flex; flex-wrap: wrap; gap: .3rem .9rem; margin: .7rem 0 0; font-size: .82rem; color: var(--muted); line-height: 1.5; }
+  .dt-tags .zh { color: var(--t-tech); }
+  .dt-note { margin: .5rem 0 0; font-size: .83rem; color: var(--seal); line-height: 1.5; }
+  .dt-foot { font-size: .88rem; color: var(--muted); margin-top: 1.6rem; }
+  @media (max-width: 640px) { .dt-start li { grid-template-columns: 1fr; gap: 0; } .dt-grid { grid-template-columns: minmax(0, 1fr); } }
+</style>
