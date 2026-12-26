@@ -147,6 +147,16 @@ class Build(unittest.TestCase):
         self.assertEqual([u["url"] for u in left], ["https://example.org/2"])
         self.assertTrue(left[0]["reason"])
 
+    def test_titles_that_were_left_out_on_20261225_and_26(self):
+        import muse_classify as mc
+        host = {"jp": "https://www.mhlw.go.jp/stf/x.html", "kr": "https://moel.go.kr/x"}
+        for title, url, want in (("日本2026年11月有效求人倍率1.20倍，較前月升0.01點", host["jp"], ("日本", ["勞動市場統計"], "統計數據")),
+                                 ("2025年日本照護職員約215.2萬人，較前年增2.6萬人", host["jp"], ("日本", ["勞動市場統計"], "統計數據")),
+                                 ("韓國公共部門200處監督162處違法，364日契約查獲345件", host["kr"], ("韓國", ["勞動條件與工時"], "新聞"))):
+            c, reason = mc.classify(item(title, url))
+            self.assertIsNone(reason, title)
+            self.assertEqual((c["region"], c["tags"], c["doc_type"]), want)
+
     def test_every_rule_result_is_in_the_site_taxonomy(self):
         import muse_classify as mc
         tags = {t for t, _ in mc.TAGS + mc.EXTRA_TAGS + mc.AI_TAGS} | set(mc.THEME_TAG.values())
