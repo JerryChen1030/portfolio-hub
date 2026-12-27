@@ -7,6 +7,8 @@ from pathlib import Path
 DATA = Path(__file__).resolve().parents[2] / "src" / "data" / "due-diligence.json"
 FORCES = {"law", "soon", "soft", "draft"}
 FIELDS = ("g", "n", "b", "f", "y", "w", "k", "r", "s", "i", "u")
+# 法規官方全名照原文寫；只有這裡列名的名稱可以含「我國」。
+OFFICIAL_TITLES = ("境外僱用非我國籍船員許可及管理辦法",)
 # 民國年是 100 到 129 這種三位數接「年」；本頁給各國讀者看，一律用西元。
 ROC_YEAR = re.compile(r"民國|(?<![\d,.])1[0-2]\d\s*(?:年|學年)")
 
@@ -26,6 +28,8 @@ class TaiwanRows(unittest.TestCase):
     def test_url_is_https(self):
         for row in self.rows:
             self.assertTrue(row["u"].startswith("https://"), row["n"])
+            if "u2" in row:
+                self.assertTrue(row["u2"].startswith("https://"), row["n"])
 
     def test_force_is_known(self):
         for row in self.rows:
@@ -33,7 +37,9 @@ class TaiwanRows(unittest.TestCase):
 
     def test_wording_for_international_readers(self):
         for row in self.rows:
-            text = " ".join(str(v) for k, v in row.items() if k != "u")
+            text = " ".join(str(v) for k, v in row.items() if k not in ("u", "u2"))
+            for title in OFFICIAL_TITLES:
+                text = text.replace(title, "")
             self.assertIsNone(ROC_YEAR.search(text), f"{row['n']}: 用了民國年")
             for word in ("我國", "本部", "國內"):
                 self.assertNotIn(word, text, f"{row['n']}: 用了「{word}」")
