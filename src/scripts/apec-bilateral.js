@@ -1,4 +1,4 @@
-// /apec/bilateral/ 的互動：經濟體往來圖、會談、協議、法規與勞務備忘錄、國與國關係圖。資料隨程式打包，不連外；連結只接受 https。
+// /apec/bilateral/ 的互動：經濟體往來圖、會談、協議、法規與勞務備忘錄、經濟體／國家／組織關係圖。資料隨程式打包，不連外；連結只接受 https。
 import events_ from "../data/feed-events.json";
 import pacts_ from "../data/apec-mou.json";
 import { mou, mouNames } from "./apec-mou.js";
@@ -28,7 +28,7 @@ function events(){const i=sel,en=wide?"":D.e[i][1],every=wide?EV.filter(v=>+v.d.
  const lv=add(el("div","seg lv"),...[["部長級以上",false],[`全部層級（多 ${more} 筆）`,true]].map(([x,v])=>btn(x,low===v,()=>{low=v;events();keep();document.querySelector('#evsec .lv [aria-pressed="true"]').focus()})));lv.setAttribute("role","group");lv.setAttribute("aria-label","會談與協議的層級");hd.append(lv);
  add(chips,btn(`全部主題 ${L0.length}`,!thm,()=>{thm="";events();keep()}),...TP.map(t=>[t,L0.filter(v=>has(v,t)).length]).filter(([t,n])=>n||t===thm).map(([t,n])=>btn(`${t} ${n}`,t===thm,()=>{thm=t===thm?"":t;events();keep()})));
  // 標題照目前清單寫結論；沒有資料或並列時只寫範圍
- const by=["會談","協議","法規與政策"].map((n,k)=>[n,L.filter(v=>v.k===k).length]).sort((a,b)=>b[1]-a[1]),lead=by[0][1]>by[1][1]?`：${L.length} 筆裡，${by[0][0]}最多（${by[0][1]} 筆）`:"";
+ const by=["會談","協議","法規與政策"].map((n,k)=>[n,L.filter(v=>v.k===k).length]).sort((a,b)=>b[1]-a[1]),lead=by[0][1]>by[1][1]?`：收錄的 ${L.length} 筆（${low?"全部層級":"部長級以上"}）裡，${by[0][0]}最多（${by[0][1]} 筆）`:"";
  add(hd.firstChild,el("h2","",`${wide?"21 個經濟體":nm(i)}的${thm||"會談、協議與政策"}${thm?"事件":""}${lead}`),el("p","sub",`勞動與技能領域共 ${L.length} 筆，${tr.own()?`${rangeText(R)}（收錄從 2016 年起）`:"2016 年起"}。會談與協議${low?"列出所有層級":"不含副部長級與司局級"}；法規以重大修法為主。`),...(gap?[el("p","sub","已知缺口："+gap)]:[]));
  tr.note(L.map(v=>v.d));
  if(!line.length){B.replaceChildren(hd,chips,el("p","","這段期間沒有收錄，不代表沒有發生。"));return}

@@ -49,7 +49,7 @@ function period(y){P0=y;N=D.e.map((_,i)=>counts(ALL,i,y));max=Math.max(...N.map(
 document.querySelectorAll("[data-y]").forEach(b=>b.onclick=()=>period(+b.dataset.y));
 function mat(){const mx=Math.max(...M.flat()),T=$("mx"),h=el("tr");h.append(el("td","self"));D.e.forEach((_,i)=>h.append(el("th",i===sel?"on":"",nm(i))));const hd=add(el("thead"),h),bd=el("tbody");
  D.e.map((_,i)=>i).filter(i=>NP[i]).sort((a,b)=>NP[b]-NP[a]||a-b).forEach(p=>{const r=add(el("tr"),el("th",p===sel?"on":"",`${nm(p)}（${NP[p]}）`));D.e.forEach((_,q)=>{const n=M[p][q],c=el("td",p===q?"self":"",p===q?"–":n||"");if(p!==q){if(n)c.style.background=`color-mix(in srgb,var(--mark) ${8+n/mx*52}%,var(--card))`;c.title=`${nm(p)}提出且有列聯署方的 HRDWG 案 ${NP[p]} 件，${nm(q)}聯署其中 ${n} 件`;c.onclick=()=>pick(q)}r.append(c)});bd.append(r)});T.replaceChildren(hd,bd);
- $("mx-h").textContent=reciprocityTitle(signed(ALL,P0));
+ $("mx-h").textContent=reciprocityTitle(signed(ALL,P0),D.e.length);
  const z=D.e.map((_,i)=>i).filter(i=>!NP[i]).map(nm);$("none").textContent=z.length?`${PL[P0]}沒有提出有列聯署方 HRDWG 案的不列橫列：${z.join("、")}。`:""}
 function keep(){const p=new URLSearchParams();if(sel>=0)p.set("e",sel);if(sel>=0&&vs>=0)p.set("vs",vs);if(P0!==2022)p.set("y",P0);tr.params(p);history.replaceState(null,"",(p.size?`?${p}`:location.pathname)+location.hash)}
 function pick(i){sel=i;if(vs===i||i<0)vs=-1;document.querySelectorAll(".tile").forEach(t=>t.setAttribute("aria-pressed",+t.dataset.i===i));panel();mat();charts(i,P0,vs);keep()}

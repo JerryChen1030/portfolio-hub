@@ -30,14 +30,14 @@ const pool = signed(raw.c, 2006).length;
  <noscript><p>21 個經濟體專頁：{raw.en.map((n, i) => <Fragment>{i > 0 && '、'}<a href={pageOf(n)}>{raw.e[i]}</a></Fragment>)}</p></noscript>
 </section>
 <section class="ac" id="bars">
- <div><h2>直條圖：<span id="bars-h">全部經濟體的聯署變化</span></h2><p class="sub">選了經濟體，前兩張會換成它的數字；第三張固定是全部經濟體。三張都只算 HRDWG 有列聯署方的案，下方註記的分母也一樣，不是提案數。圖跟上面的年份按鈕（長期比較與經費案件固定），不跟案件清單的時間段。</p></div>
+ <div><h2>直條圖：<span id="bars-h">全部經濟體的 HRDWG 聯署變化</span></h2><p class="sub">選了經濟體，前兩張會換成它的數字；第三張固定是全部經濟體。三張都只算 HRDWG 有列聯署方的案，下方註記的分母也一樣，不是提案數。圖跟上面的年份按鈕（長期比較與經費案件固定），不跟案件清單的時間段。</p></div>
  <div class="ac-bars"><div><h3 id="b-year-h"></h3><div class="ac-cols" id="b-year"></div></div>
   <div><h3 id="b-long-h"></h3><div class="ac-cols" id="b-long"></div></div>
   <div><h3>近五年申請經費的案件：幾個經濟體聯署</h3><div class="ac-key" id="b-key"></div><div class="ac-cols short" id="b-hist"></div></div></div>
  <p class="sub" id="b-note"></p>
 </section>
 <section>
- <div class="head"><div><h2 id="mx-h">{reciprocityTitle(signed(raw.c))}</h2><p class="sub">橫列是提案方，直欄是聯署方，格子裡是 HRDWG 案件數，顏色越深越多。橫列括號是分母：該經濟體提出且有列聯署方的 HRDWG 案數，不是提案數。跟上面的年份按鈕，不跟案件清單的時間段。<span id="none"></span></p></div></div>
+ <div class="head"><div><h2 id="mx-h">{reciprocityTitle(signed(raw.c), raw.e.length)}</h2><p class="sub">橫列是提案方，直欄是聯署方，格子裡是 HRDWG 案件數，顏色越深越多。橫列括號是分母：該經濟體提出且有列聯署方的 HRDWG 案數，不是提案數。跟上面的年份按鈕，不跟案件清單的時間段。<span id="none"></span></p></div></div>
  <div class="scroll" tabindex="0" role="region" aria-label="提案方與聯署方對照表"><table class="mx" id="mx"></table></div>
  <p class="sub" style="margin-top:8px">只反映 HRDWG 提案上的公開聯署，看不出雙邊會談、私下協調，也不代表雙方關係好壞。提案多的經濟體，格子數字自然較大。</p>
 </section>

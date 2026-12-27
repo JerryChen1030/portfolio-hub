@@ -8,13 +8,15 @@ import { ISSUES } from '../lib/apec-cases';
 import { topicPage } from '../lib/apec-topics.js';
 import { bridgeStats, talkHref, memoHref } from '../lib/apec-bridges.js';
 
-const { only } = Astro.props as { only?: string[] };
+// plain：上層已用段落當區塊標題時（議題專頁），組名不用標題元素，免得掛到前一個 h2 底下
+const { only, plain } = Astro.props as { only?: string[]; plain?: boolean };
+const Name = plain ? 'p' : 'h3';
 const groups = bridgeStats({ cases, feed, mou, insights }).groups.filter((g) => !only || only.includes(g.key));
 ---
 <div class="br">
   {groups.map((g) => (
     <div class="bg" data-bridge={g.key}>
-      <h3>{g.name}</h3>
+      <Name class="name">{g.name}</Name>
       <p class="k">案件 {g.cases.length} 件</p>
       {g.issueCounts.length
         ? <ul>{g.issueCounts.map((x) => <li><a href={topicPage(x.i - 1)}>{ISSUES[x.i - 1][0]} <span>{x.n}</span></a></li>)}</ul>
@@ -30,7 +32,7 @@ const groups = bridgeStats({ cases, feed, mou, insights }).groups.filter((g) => 
 <style>
   .br { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: 12px; }
   .bg { background: var(--raise); border-radius: 8px; padding: 12px 16px; min-width: 0; overflow-wrap: anywhere; }
-  .br h3 { margin: 0 0 4px; font-size: 16px; color: var(--fg-strong); }
+  .br .name { margin: 0 0 4px; font-size: 16px; font-weight: 700; color: var(--fg-strong); }
   .br p { margin: 0; }
   .k { font-size: 14px; color: var(--soft); padding-top: 6px; }
   .br .none { font-size: 14px; color: var(--soft); }

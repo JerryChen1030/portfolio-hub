@@ -31,7 +31,7 @@ const two = mou.pacts.filter((p) => 'mu' in p && p.mu).length;
 <ApecMatrix />
 <section>
  <div class="eco need-js"><label>選一個經濟體<select id="eco" data-names={JSON.stringify([cases.e, cases.en])}></select></label><a id="eco-page" href="/apec/economies/" hidden>看完整專頁</a></div>
- <TimeRange anchor={events.checked} text="時間段：全部（會談與協議從 2016 年起）" note="套用到下面的會談、協議、法規清單和下方的勞務備忘錄清單；上方的經濟體往來圖、時間軸、對照表與頁面下方的國與國關係圖不跟這裡的時間段。備忘錄只要有一個時間點（簽署、續約、到期等）落在時間段內就列入，依最近一個時間點排序；只有「一年半內到期」固定依到期日由近到遠排。" />
+ <TimeRange anchor={events.checked} text="時間段：全部（會談與協議從 2016 年起）" note="套用到下面的會談、協議、法規清單和下方的勞務備忘錄清單；上方的經濟體往來圖、時間軸、對照表與頁面下方的經濟體、國家與組織的關係圖不跟這裡的時間段。備忘錄只要有一個時間點（簽署、續約、到期等）落在時間段內就列入，依最近一個時間點排序；只有「一年半內到期」固定依到期日由近到遠排。" />
  <div id="evsec"></div>
 </section>
 <section id="mou">
@@ -45,7 +45,7 @@ const two = mou.pacts.filter((p) => 'mu' in p && p.mu).length;
 </section>
 <section class="ac" id="nations">
  <details class="ac-fold">
- <summary><h2 id="nations-h">國與國關係圖</h2><span class="sub">含非 APEC 國家與國際組織，點開看圖與清單</span></summary>
+ <summary><h2 id="nations-h">經濟體、國家與組織的關係圖</h2><span class="sub">含非 APEC 國家與國際組織，點開看圖與清單</span></summary>
  <div class="ac-in">
  <div class="ac-row"><div><p class="sub">連非 APEC 國家與國際組織都在內。藍點是 APEC 經濟體，線越粗文件越多，用滑鼠可以拖動，不分層級。年份用這張圖自己的按鈕選，不跟清單的時間段。<span id="nations-n"></span></p></div><div class="ac-seg" id="nations-year" role="group" aria-label="年份"></div></div>
  <div class="ac-chips" id="nations-chips" role="group" aria-label="主題"></div>

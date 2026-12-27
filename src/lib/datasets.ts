@@ -7,6 +7,7 @@ import { OECD, OECD_UPDATED } from './oecd';
 import { STATUS, TYPE, standardHref } from './ilo';
 import { parseCsv } from './csv.js';
 import { caseUrl } from './apec-bridges.js';
+import { basis, state } from '../scripts/apec-mou.js';
 import { ISSUES, NETS } from './apec-cases';
 import { LINE_NAME } from '../data/taxonomy';
 import cases from '../data/apec-cases.json';
@@ -97,7 +98,8 @@ async function build(site: URL): Promise<Dataset[]> {
 
   const caseRows = cases.c as unknown as any[][];
   add({
-    key: 'apec-cases', name: 'APEC 人力相關案件', page: '/apec/projects/', unit: '件', update: `自 APEC 專案資料庫讀取，讀取日 ${slash(cases.at)}`, period: years(caseRows.map((r) => r[0])),
+    key: 'apec-cases', name: 'APEC 人力相關案件', page: '/apec/projects/', unit: '件', update: `自 APEC 專案資料庫讀取，讀取日 ${slash(cases.at)}`,
+    period: `${years(caseRows.map((r) => r[0]))}（其他論壇只收 ${Math.min(...caseRows.filter((r) => r[1] > 0).map((r) => r[0]))} 年起）`,
     cols: ['年', '論壇', '編號', '中文案名（本站翻譯）', '英文案名', '提案方', '聯署方', '狀態', '議題', 'HRDWG 分組', '來源類型', '原始連結'], link: '原始連結', kind: '來源類型',
     values: caseRows.map((r) => [r[0], cases.f[r[1]][0], r[2], r[4], r[3], r[5].map((k: number) => cases.e[k]), r[6].map((k: number) => cases.e[k]), CASE_STATES[r[7]], r[8].map((i: number) => ISSUES[i - 1][0]), NETS[r[9]], '官方', caseUrl(r)]),
   });
@@ -120,13 +122,17 @@ async function build(site: URL): Promise<Dataset[]> {
 
   const memoRows: unknown[][] = [];
   for (const p of mou.pacts as any[]) {
-    const head = [zh(p.r), zh(p.s), p.p, p.c, p.st, p.mu ? '是' : '', p.t, p.ef, p.x];
+    // 現況與依據用頁面卡片同一支函式；雙向協定沒有派遣與接收之分，兩方欄都加註
+    const side = (n: string) => (p.mu ? `${zh(n)}（雙向）` : zh(n));
+    const shared = (mou.notes as any[]).filter((n) => n.r === p.r && n.p === p.p);
+    const head = [side(p.r), side(p.s), p.p, p.c, state(p), basis(p), [p.n, ...shared.map((n) => n.t)].filter(Boolean).join(' '), p.mu ? '是，不分派遣與接收' : '', p.t, p.ef, p.x, p.xc ? `依條文推算${p.xb ? `：${p.xb}` : ''}` : ''];
     for (const [d, t, u, k] of p.e) memoRows.push([...head, '時間點', d, t, k, u]);
     for (const [t, u, k] of p.q ?? []) memoRows.push([...head, '條文或佐證', '', t, k, u]);
+    for (const [t, u, k] of shared.flatMap((n) => n.q)) memoRows.push([...head, '共用註記的來源', '', t, k, u]);
   }
   add({
     key: 'apec-memos', name: '政府間勞務備忘錄', page: '/apec/bilateral/#mou', unit: '份', count: mou.pacts.length, update: `人工核對後更新，核對日 ${slash(mou.checked)}`, period: span(mou.pacts.flatMap((p: any) => p.e.map((x: string[]) => x[0]))),
-    cols: ['接收方', '派遣方', '制度別', '類別', '現況', '雙向', '說明', '生效日', '到期日', '紀錄種類', '日期', '事件', '來源類型', '原始連結'], link: '原始連結', kind: '來源類型',
+    cols: ['接收方', '派遣方', '制度別', '類別', '現況', '現況依據', '註記', '雙向', '說明', '生效日', '到期日', '到期日依據', '紀錄種類', '日期', '事件', '來源類型', '原始連結'], link: '原始連結', kind: '來源類型',
     values: memoRows,
   });
 

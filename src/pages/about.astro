@@ -11,10 +11,15 @@ import evals from '../data/evals.json';
 const sets = await datasets(Astro.site!);
 const abs = (p: string) => new URL(p, Astro.site).href;
 const nf = (n: number) => n.toLocaleString('en-US');
-const news = ofKind('news').length, reports = ofKind('report').length, papers = ofKind('paper').length, tools = ofKind('tool').length;
+// 版面示意（示例）不算真實條目，下載檔也不收；這頁的筆數和下載表用同一個口徑
+const real = ENTRIES.filter((e) => !e.sample), samples = ENTRIES.length - real.length;
+const count = (kind: Parameters<typeof ofKind>[0]) => ofKind(kind).filter((e) => !e.sample).length;
+const news = count('news'), reports = count('report'), papers = count('paper'), tools = count('tool');
 const ilo = (await getCollection('ilo')).length;
-const newest = ofKind(...FEED_KINDS).find((e) => e.date.length === 10)!.date;
-const oldest = Math.min(...ENTRIES.map((e) => +e.date.slice(0, 4)));
+const newest = ofKind(...FEED_KINDS).find((e) => !e.sample && e.date.length === 10)!.date;
+const oldest = Math.min(...real.map((e) => +e.date.slice(0, 4)));
+// 連回本站頁面的列數，有就照實寫
+const own = sets.flatMap((d) => d.rows.filter((r) => String(r[d.link]).startsWith(Astro.site!.href)).map(() => d.name));
 ---
 <BaseLayout title="關於本站：收錄範圍、資料來源與製作方式" description={`${siteConfig.title} 收錄哪些勞動政策與 AI 資料、從哪裡來、怎麼核對、AI 做了哪些工作，以及使用上的限制。`} hasSample={false}>
   <div class="page two">
@@ -25,10 +30,10 @@ const oldest = Math.min(...ENTRIES.map((e) => +e.date.slice(0, 4)));
       </header>
 
       <h2 id="purpose">網站宗旨</h2>
-      <p>讓要做比較、寫報告的人，很快找到公開資料、看得出可不可靠，並且能回到原文。做法是：每一筆附原始連結，寫明來源類型與查核方式，缺什麼直接講。</p>
+      <p>讓要做比較、寫報告的人，很快找到公開資料、看得出可不可靠，並且能回到原文。做法是：每一筆附連結讓人查原文；專題資料寫明來源類型，每日動態寫來源名稱與文件類型；缺什麼直接講。</p>
 
       <h2>目前收錄了什麼</h2>
-      <p>共 {nf(ENTRIES.length)} 則條目，時間從 {oldest} 年到 {newest}，每天更新。</p>
+      <p>共 {nf(real.length)} 則條目，時間從 {oldest} 年到 {newest}，每天更新。{samples > 0 && `另有 ${samples} 則版面示意（標「（示例）」），不算在內，下載檔也不收。`}</p>
       <ul>
         <li><a href="/">每日動態</a>：{nf(news)} 則各國勞動政策、法規、統計與國際組織消息。首頁放最近 30 天，更早的在<a href="/archive/">逐月存檔</a>。</li>
         <li><a href="/reports/">勞動報告</a>：{nf(reports)} 份，主要來自 ILO、OECD、APEC、Eurofound 與各國勞動部門、統計機關。</li>
@@ -41,7 +46,7 @@ const oldest = Math.min(...ENTRIES.map((e) => +e.date.slice(0, 4)));
       </ul>
 
       <h2 id="datasets">資料集總覽與下載</h2>
-      <p>筆數與下載檔在每次網站更新時，從同一份資料重新產生。CSV 可直接用 Excel 開啟。每一列都有原始連結；專題資料另附來源類型，每日動態附來源名稱與文件類型。</p>
+      <p>筆數與下載檔在每次網站更新時，從同一份資料重新產生。CSV 可直接用 Excel 開啟。每一列都附連結{own.length > 0 ? `，其中 ${own.length} 列（${[...new Set(own)].join('、')}）連的是本站頁面，其餘連原始網頁` : '，連到原始網頁'}。專題資料另附來源類型（盡職調查清單的來源類型由本站依網域判定）；每日動態沒有來源類型，只有來源名稱與文件類型。</p>
       <table class="sets">
         <thead><tr><th scope="col">資料集</th><th scope="col">筆數</th><th scope="col">涵蓋期間</th><th scope="col">更新方式</th><th scope="col">下載</th></tr></thead>
         <tbody>

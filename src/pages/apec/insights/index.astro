@@ -32,7 +32,6 @@ const share = ([a, b]: number[]) => ((100 * a) / b).toFixed(1);
 const years = d.notes.years.join('～');
 // 圖的標題寫結論；資料不再支持時退回中性寫法
 const rising = tiers.every((t, i) => !i || t.rate > tiers[i - 1].rate), gapped = tiers.slice(1).every((t) => !!t.ci && t.ci[0] > 0);
-const spread = (v: number[]) => Math.max(...v) - Math.min(...v), wider = spread(tested.map((y) => y.rate)) > spread(tested.map((y) => y.model));
 const pairTitle = now.yes.mean > now.no.mean ? '有雙邊文件的組，平均互相聯署較多' : now.yes.mean < now.no.mean ? '有雙邊文件的組，平均互相聯署較少' : '平均互相聯署幾件';
 
 // 篩選：依判定、依主題。沒有符合的組整組收起來；兩個條件湊不出任何項目時顯示一句話。
@@ -68,7 +67,7 @@ const ld = JSON.stringify({
 
       <section id="top">
         <nav class="jump" aria-label="本頁內容"><a href="#english" lang="en">English summary</a><a href="#cases">案件核定</a><a href="#pairs">雙邊往來</a><a href="#follow">36 項承諾</a><a href="#limits">看不出來的</a><a href="#method">方法與資料</a></nav>
-        <h2>先說結論</h2>
+        <h2>這些結論有多可信</h2>
         <ol class="key">
           <li><p><b>聯署多的案件，較常獲原則核定。</b>大約 {M.knot.at} 個以後，看不出再增加。這是全部 {d.notes.forums} 個論壇的結果；只看人力資源發展工作小組（HRDWG），證據較弱。</p><p class="sub"><span class="lv ok">較可信</span>換過幾種算法，方向都一樣；但案件資料只有一個來源。</p></li>
           <li><p><b>過去核定率高的提案方，之後仍較常獲核定。</b>有些經濟體一直比較高，有些一直比較低；同一個經濟體前後的變化，看不出關係。</p><p class="sub"><span class="lv ok">較可信</span>加入申請金額再算，結果相近；同樣只有一個來源。</p></li>
@@ -148,7 +147,7 @@ const ld = JSON.stringify({
 
       <section id="pairs">
         <h2>雙邊往來和一起提案，是不是同一回事</h2>
-        <p class="intro"><b>看起來有重疊，但還不能說有關。</b>21 個經濟體兩兩配成 {now.yes.n + now.no.n} 組，比較本站收錄有雙邊勞動文件的組，和沒有的組。雙邊文件是指只有兩方的勞動協議或備忘錄；會談、三方以上的協定都不算。</p>
+        <p class="intro"><b>看起來有重疊，但還不能說有關。</b>21 個經濟體兩兩配成 {now.yes.n + now.no.n} 組，比較本站收錄有雙邊勞動文件的組，和沒有的組。雙邊文件是指只有兩方的勞動協議或備忘錄；會談、三方以上的協定都不算。<a href="/apec/bilateral/#web">經濟體往來圖</a>的組數算法不同（會談和部分三方協定也算，已失效、洽商中與只有公告的不算），兩邊的組數不能互相對照。</p>
         <div class="duo">
           <figure>
             <figcaption><h3>{pairTitle}</h3><p class="sub">2022 年起與人力有關的 {now.cases} 件案件，其中 {now.signed} 件列有聯署方。</p></figcaption>
@@ -243,7 +242,7 @@ const ld = JSON.stringify({
           </div>
         </div>
         <figure class="yr">
-          <figcaption><h3>{wider ? '各年核定率差很多，模型估不準' : '各年核定率與模型估計'}</h3><p class="sub">藍色長條是實際核定率，橘色橫線是模型事先估的平均。實際在 {span(tested.map((y) => y.rate))} 之間，模型只估 {span(tested.map((y) => y.model))}，平均每年差 {d.ml.gap} 個百分點。</p></figcaption>
+          <figcaption><h3>各年實際核定率最低 {r0(Math.min(...tested.map((y) => y.rate)))}%、最高 {r0(Math.max(...tested.map((y) => y.rate)))}%</h3><p class="sub">藍色長條是實際核定率，橘色橫線是模型事先估的平均。實際在 {span(tested.map((y) => y.rate))} 之間，模型只估 {span(tested.map((y) => y.model))}，平均每年差 {d.ml.gap} 個百分點。</p></figcaption>
           <div class="cols" aria-hidden="true">{tested.map((y) => <div><span class="plot"><u style={`height:${y.rate}%`}></u><s style={`bottom:${y.model}%`}></s><b style={`bottom:${Math.max(y.rate, y.model) + 2}%`}>{r0(y.rate)}</b></span><span><i class="cc">20</i>{String(y.y).slice(2)}</span></div>)}</div>
           <p class="axis" aria-hidden="true">2017～2026 年，單位 %</p>
         </figure>

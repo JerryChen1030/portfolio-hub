@@ -9,10 +9,12 @@ const today = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Taipei' }
 const near = (p) => { if (!p.x) return false; const [y, m = 12, d] = p.x.split('-').map(Number), [a, b, c] = today.split('-').map(Number), n = (y - a) * 12 + m - b; return (n > 0 || (n === 0 && (d || 31) >= c)) && n <= 18; };
 const soon = (p) => !p.ar && near(p);
 const past = (p) => !!p.x && p.x < today.slice(0, p.x.length);
-// 期限過了、又不會自動延長的，不再顯示「現行」
-const state = (p) => p.st === '現行' && past(p) && p.ar !== 1 ? '期限已過，現況待查' : p.st + (p.st === '運作中' ? '（依官方頁）' : '');
+// 期限過了、又不會自動延長的，不再顯示「現行」。卡片與下載檔（datasets.ts）共用這兩支
+export const state =(p) => p.st === '現行' && past(p) && p.ar !== 1 ? '期限已過，現況待查' : p.st + (p.st === '運作中' ? '（依官方頁）' : '');
 const live = (p) => /^(現行|運作中)/.test(state(p));
 const BASIS = { 甲: '在載明的期限內', 乙: '條文寫明由一方通知才終止，或會自動延長；沒有查到終止' };
+/** 「現行」「運作中」的依據；其他現況回傳空字串 */
+export const basis = (p) => (p.b && live(p) ? p.w || BASIS[past(p) ? '乙' : p.b] : '');
 
 /** h：apec.js 的小工具；h.zn 英文名轉中文，h.sel() 目前選的經濟體（英文名），h.tr 時間段與排序，h.cat() 只列的類別。回傳重畫函式。 */
 export function mou({ $, el, add, go, zn, sel, tr, cat = () => '', dropCat = () => {} }) {
@@ -46,7 +48,7 @@ export function mou({ $, el, add, go, zn, sel, tr, cat = () => '', dropCat = () 
     p.e.forEach(([d, t, u, k]) => { const a = el('a', '', t); go(a, u); a.setAttribute('aria-label', `${d} ${t}，來源：${k}`); add(ev, add(el('li'), el('span', 'n', d.replaceAll('-', '/')), a, el('span', 'sub', k))); });
     const more = add(el('details', 'mou-d'), el('summary', '', `說明與來源（${p.e.length + (p.q || []).length} 個連結）`));
     if (p.n) more.append(el('p', '', p.n));
-    if (p.b && live(p)) more.append(el('p', 'sub', `現況依據：${p.w || BASIS[past(p) ? '乙' : p.b]}。`));
+    if (basis(p)) more.append(el('p', 'sub', `現況依據：${basis(p)}。`));
     more.append(ev);
     if (p.q) more.append(refs('條文與佐證：', p.q));
     add(li, hd, el('p', '', p.t), el('p', 'mou-t', term(p)), more);

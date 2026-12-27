@@ -48,7 +48,7 @@ const held = (m: { y: string; w: string }) => {
         <ol class="next">{d.next.map((x) => <li data-day={/^\d/.test(x.d) ? x.d.split('～')[0] : undefined}><b>{x.d}</b><a href={x.u}>{x.t}</a><span>{x.s}</span></li>)}</ol>
       </section>
 
-      <section>
+      <section id="economies">
         <h2>21 個經濟體專頁</h2>
         <p class="sub">每個經濟體一頁：提案與聯署、合作對象、會談、協議、法規與勞務備忘錄。依 APEC 順序排列。</p>
         <ul class="ecos">{cases.en.map((n, i) => <li><a href={pageOf(n)}>{cases.e[i]}</a></li>)}</ul>

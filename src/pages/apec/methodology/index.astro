@@ -8,12 +8,14 @@ import feed from '../../../data/feed-events.json';
 import mou from '../../../data/apec-mou.json';
 import insights from '../../../data/apec-insights.json';
 import hrdwgData from '../../../data/apec-hrdwg.json';
-import { ISSUES, total, hrdwg, crossCount, recentHrdwg } from '../../../lib/apec-cases';
+import { ISSUES, total, hrdwg, crossCount } from '../../../lib/apec-cases';
 import { METHOD } from '../../../lib/apec-counts.js';
 import { memoStatus } from '../../../lib/apec-findings.js';
 import { bridgeStats, talkHref, memoHref, caseUrl } from '../../../lib/apec-bridges.js';
 import { topicPage } from '../../../lib/apec-topics.js';
 
+// 分類一致率量測當時那一批的件數。是量測值，不跟著資料重算
+const MEASURED = { candidates: 491, hrdwg: 134 };
 const B = bridgeStats({ cases, feed, mou, insights });
 const classified = cases.c.length - B.none.cases.length;
 const school = cases.c.filter((r) => r[8].includes(4)), schoolAi = school.filter((r) => r[8].includes(1)).length;
@@ -38,7 +40,7 @@ const tor = 'https://www.apec.org/docs/default-source/groups/hrd/2026/tor-for-hr
       <ul class="dot">
         <li>案件全部來自 APEC 專案資料庫。議題與分組是本站依案名判斷的。</li>
         <li>會談、協議、法規與備忘錄，每一筆都附原始連結與來源類型。</li>
-        <li>沒有收錄，不代表沒有發生。各經濟體公開程度不同，本站不拿件數排名經濟體。</li>
+        <li>沒有收錄，不代表沒有發生。各經濟體公開程度不同；清單依件數排序只供查找，不代表表現高低。</li>
       </ul>
       <nav class="jump" aria-label="本頁內容"><a href="#scope">收錄標準</a><a href="#sources">來源分級</a><a href="#agreement">分類一致率</a><a href="#naming">命名原則</a><a href="#count">提案與聯署怎麼算</a><a href="#gaps">已知缺口</a><a href="#bridge">分類對照</a></nav>
 
@@ -52,7 +54,7 @@ const tor = 'https://www.apec.org/docs/default-source/groups/hrd/2026/tor-for-hr
         <h3>政府間勞務備忘錄</h3>
         <p>政府之間的勞工派遣、技能訓練、移工保護與社會保險協議，不限年份，含歷次續約與已失效的。</p>
         <h3>政策指引與承諾</h3>
-        <p>政策指引取自<a href="/apec/">小組首頁</a>列出的 APEC 領袖與部長會議文件。<a href="/apec/insights/#follow">{insights.commitments.length} 項承諾</a>從 2010～2024 年的文件裡挑：和人力資源、就業、教育、婦女、身心障礙、數位技能或包容成長有關，而且在公開文件裡找得到英文原句。不是全部承諾。</p>
+        <p>政策指引取自<a href="/apec/">小組首頁</a>列出的 APEC 領袖與部長會議文件。<a href="/apec/insights/#follow">{insights.commitments.length} 項承諾</a>從 {Math.min(...insights.commitments.map((c) => c.y))}～{Math.max(...insights.commitments.map((c) => c.y))} 年的文件裡挑：和人力資源、就業、教育、婦女、身心障礙、數位技能或包容成長有關，而且在公開文件裡找得到英文原句。不是全部承諾。</p>
         <h3>小組與三個分組</h3>
         <p>全部取自 APEC 官網、APEC 專案資料庫與各經濟體公開的會議報告，{slash(hrdwgData.at)} 逐項開啟原文，再由另一位查核員重新核對。主持單位以官方小組頁為準，該頁標示 2026 年 7 月更新。原始文件列在<a href="/apec/">小組首頁</a>最下方。</p>
       </section>
@@ -81,9 +83,10 @@ const tor = 'https://www.apec.org/docs/default-source/groups/hrd/2026/tor-for-hr
       <section id="agreement">
         <h2>兩個模型分類的一致率</h2>
         <p>kappa 是扣掉碰巧一致以後的一致程度，1 是完全一致。</p>
+        <p>下面是量測當時那一批的數字，是量測值，不隨網站更新變動。</p>
         <ul class="dot">
-          <li><b>案件的主要議題：</b>491 件候選由兩個模型各自分類，一致 88%（kappa 0.86）。</li>
-          <li><b>HRDWG 案件的分組：</b>2022 年起的 {recentHrdwg} 件，一致 90%（kappa 0.85）。</li>
+          <li><b>案件的主要議題：</b>量測批次是收錄前的 {MEASURED.candidates} 件候選案件（不是站上現在的件數），兩個模型各自分類，一致 88%（kappa 0.86）。</li>
+          <li><b>HRDWG 案件的分組：</b>量測批次是當時 2022 年起的 {MEASURED.hrdwg} 件 HRDWG 案件，一致 90%（kappa 0.85）。</li>
           <li>不一致的再逐件裁定。案頁或會議紀錄寫明分組的，以官方文件為準。官方資料庫沒有議題與分組這兩欄。2021 年以前的案件沒有分類。</li>
           <li><b>會談與備忘錄沒有做過一致率統計。</b>會談的主題與形式由兩個模型各自分類，不一致的再由第三個裁定。</li>
         </ul>
@@ -98,7 +101,7 @@ const tor = 'https://www.apec.org/docs/default-source/groups/hrd/2026/tor-for-hr
       <section id="count">
         <h2>提案與聯署怎麼算</h2>
         <p>{METHOD}</p>
-        <p>聯署名單合併同一案在同一年送出的各版文件，所以可能比單看一頁官方資料多。</p>
+        <p>資料取自 <a href="https://pdb.apec.org/">APEC 專案資料庫</a>，{cases.at.replace(/^(\d+)-(\d+)-(\d+)$/, '$1 年 $2 月 $3 日')} 逐件對過官方頁。聯署名單合併同一案在同一年送出的各版文件，所以可能比單看一頁官方資料多。</p>
         <p>申請 APEC 經費的概念文件，2025 年以前要 6 個以上共同發起，2026～2029 年的<a href={tor}>職權範圍</a>改為 4 個，兩個時期的聯署數不宜直接比較。</p>
         <p>沒有列名不等於拒絕，可能沒被邀請或沒趕上；提案數多寡也不代表關係好壞。</p>
       </section>
@@ -117,13 +120,17 @@ const tor = 'https://www.apec.org/docs/default-source/groups/hrd/2026/tor-for-hr
         <h3>會談、協議與法規</h3>
         <ul class="dot">
           <li>各地官網公開程度不同，沒有列出不代表沒有發生，筆數多寡也不代表關係好壞。</li>
-          <li>各經濟體的收錄密度不一。{Object.keys(feed.gaps).length} 個經濟體有另外記下的缺口，寫在<a href="/apec/">各經濟體專頁</a>。</li>
+          <li>各經濟體的收錄密度不一。{Object.keys(feed.gaps).length} 個經濟體有另外記下的缺口，寫在<a href="/apec/#economies">各經濟體專頁</a>。</li>
         </ul>
         <h3>政府間勞務備忘錄</h3>
         <ul class="dot">
           <li>{S.n} 份中有 {S.unknown} 份現況未載明：公開來源沒有查到足以判斷的資料，不代表已失效。</li>
-          <li>另記下 {mou.gaps.length} 項已知缺口，逐項列在<a href="/apec/bilateral/#mou">備忘錄清單</a>下方，「現行」「運作中」怎麼判斷也寫在那裡。</li>
+          <li>另記下 {mou.gaps.length} 項已知缺口，列在下面；「現行」「運作中」怎麼判斷寫在<a href="/apec/bilateral/#mou">備忘錄清單</a>下方。</li>
         </ul>
+        <details>
+          <summary>備忘錄的 {mou.gaps.length} 項已知缺口</summary>
+          <ul class="dot" data-gaps>{mou.gaps.map(([who, text]) => <li><b>{who}</b>：{text}</li>)}</ul>
+        </details>
         <h3>承諾與案件分析</h3>
         <ul class="dot"><li>承諾的判定靠公開文件，多半是 APEC 自己寫的；「找不到」不代表沒有做。分析的限制與算法見<a href="/apec/insights/#limits">案件與承諾分析</a>。</li></ul>
       </section>

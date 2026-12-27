@@ -20,9 +20,10 @@ export function homeFindings(cases, names) {
   const forums = new Set(rows.filter((r) => r[1] > 0).map((r) => r[1])).size;
   const issues = byIssue(cases, names), top = Math.max(...issues.map((x) => x.n)), first = issues.filter((x) => x.n === top);
   const wide = issues.filter((x) => x.n >= 20).sort((a, b) => a.h / a.n - b.h / b.n || b.n - a.n)[0];
+  const sorted = rows.filter((r) => r[8].length).length, rest = n - sorted;
   const out = [
     `${periodText(cases)}，本站收錄 ${n} 件與人力有關的 APEC 案件：人力資源發展工作小組（HRDWG）${h} 件（${pct(h, n)}），另外 ${forums} 個論壇 ${n - h} 件。`,
-    `同一批案件分十類議題，件數最多的是${quoted(first.map((x) => x.name))}：${top} 件，占 ${n} 件的 ${pct(top, n)}。一件案子最多歸兩類。`,
+    `同一批案件裡，${sorted} 件歸入本站的 ${names.length} 類議題（一件最多兩類）${rest ? `，另有 ${rest} 件不屬於這 ${names.length} 類` : ''}。件數最多的是${quoted(first.map((x) => x.name))}：${top} 件，占 ${n} 件的 ${pct(top, n)}。`,
   ];
   if (wide) out.push(`「${wide.name}」的 ${wide.n} 件裡，HRDWG 有 ${wide.h} 件（${pct(wide.h, wide.n)}），其餘 ${wide.n - wide.h} 件在其他論壇。`);
   return out;
@@ -42,21 +43,21 @@ export function projectFindings(cases, names) {
   ];
 }
 
-/** 有聯署往來的經濟體配對：any 至少一邊聯署過對方的案，both 兩邊都聯署過 */
-export function reciprocity(rows) {
+/** 有聯署往來的經濟體配對：any 至少一邊聯署過對方的案，both 兩邊都聯署過。size 是經濟體數 */
+export function reciprocity(rows, size) {
   const to = new Set();
   for (const r of rows) for (const p of r[5]) for (const c of r[6]) if (p !== c) to.add(`${p}>${c}`);
   let any = 0, both = 0;
-  for (let a = 0; a < 21; a++) for (let b = a + 1; b < 21; b++) {
+  for (let a = 0; a < size; a++) for (let b = a + 1; b < size; b++) {
     const x = to.has(`${a}>${b}`), y = to.has(`${b}>${a}`);
     any += x || y; both += x && y;
   }
-  return { any, both, all: 210 };
+  return { any, both, all: (size * (size - 1)) / 2 };
 }
 
 export function economyFindings(cases) {
   const rows = inPeriod(cases.c), of = (col) => new Set(rows.flatMap((r) => r[col])).size;
-  const hr = rows.filter((r) => r[1] === 0), co = signed(cases.c), mid = median(co.map((r) => r[6].length)), R = reciprocity(co), total = cases.e.length;
+  const hr = rows.filter((r) => r[1] === 0), co = signed(cases.c), mid = median(co.map((r) => r[6].length)), total = cases.e.length, R = reciprocity(co, total);
   return [
     `${periodText(cases)}，${total} 個經濟體中有 ${of(5)} 個提過案、${of(6)} 個聯署過案（所有收錄的論壇，共 ${rows.length} 件）。`,
     `同一期間 HRDWG 的 ${hr.length} 件裡，${co.length} 件列有聯署方（${pct(co.length, hr.length)}）；這 ${co.length} 件的聯署經濟體數，中位數是 ${mid} 個。`,
@@ -76,10 +77,12 @@ export function bilateralFindings({ feed, mou }) {
   const S = memoStatus(mou), E = feed.events, k = (x) => E.filter((v) => v.k === x).length;
   const cats = new Map();
   for (const p of mou.pacts) for (const c of p.c || []) cats.set(c, (cats.get(c) || 0) + 1);
-  const top = [...cats].sort((a, b) => b[1] - a[1]).slice(0, 2), none = mou.pacts.filter((p) => !(p.c || []).length).length;
+  // 取前兩名；第二名並列的一起列
+  const ranked = [...cats].sort((a, b) => b[1] - a[1]), cut = ranked[1]?.[1] ?? 0, top = ranked.filter((x) => x[1] >= cut);
+  const none = mou.pacts.filter((p) => !(p.c || []).length).length, since = Math.min(...E.map((v) => +v.d.slice(0, 4)));
   return [
     `政府間勞務備忘錄收錄 ${S.n} 份（${day(mou.checked)} 核對）：現行或運作中 ${S.live} 份（${pct(S.live, S.n)}），現況未載明 ${S.unknown} 份（${pct(S.unknown, S.n)}），其他 ${S.other} 份。現況未載明不代表已失效。`,
-    `會談、協議與法規收錄 ${E.length} 筆（2016 年起到 ${day(feed.checked)}，含各層級）：會談 ${k(0)}、協議 ${k(1)}、法規與政策 ${k(2)}。`,
+    `會談、協議與法規收錄 ${E.length} 筆（${since} 年起到 ${day(feed.checked)}，含各層級）：會談 ${k(0)}、協議 ${k(1)}、法規與政策 ${k(2)}。`,
     `${S.n} 份備忘錄裡，${top.map(([c, n]) => `類別列「${c}」的 ${n} 份（${pct(n, S.n)}）`).join('、')}；一份可以有多個類別，${none} 份沒有類別。`,
   ];
 }
@@ -90,10 +93,11 @@ export function insightFindings(d, now) {
   const all = (g) => C.filter((c) => c.g[0] === g && c.g[1] === g).length, split = C.filter((c) => c.g[0] !== c.g[1]).length;
   const none = d.grades.indexOf('找不到公開後續');
   const level = (t) => (t.endsWith('以上') ? `${t.replace(/\s*以上$/, '')} 個以上` : `${t} 個`);
+  const made = C.map((c) => +c.y);
   return [
-    `${n.years.join('～')} 年的 ${n.n.toLocaleString('en-US')} 件概念文件（${n.forums} 個論壇），獲原則核定的占 ${n.rate}%。分級來看，聯署 ${level(lo.t)}的核定 ${lo.rate}%，聯署 ${level(hi.t)}的 ${hi.rate}%（實際比例，沒有校正）。`,
-    `挑出來查的 ${C.length} 項人力資源承諾（2010～2024 年），兩輪查核都判「達成」的 ${all(0)} 項、都判「找不到公開後續」的 ${all(none)} 項，兩輪判定不同的 ${split} 項。`,
-    `2022 年起與人力有關的 ${now.cases} 件案件：有收錄雙邊勞動文件的 ${now.yes.n} 組經濟體，平均互相聯署 ${now.yes.mean} 件；沒有收錄到的 ${now.no.n} 組，平均 ${now.no.mean} 件。這只是描述差異，不代表簽了文件就會互相聯署。`,
+    `${n.years.join('～')} 年的 ${n.n.toLocaleString('en-US')} 件概念文件（${n.forums} 個論壇），獲原則核定的占 ${n.rate}%。分級來看，聯署 ${level(lo.t)}的核定 ${lo.rate}%，聯署 ${level(hi.t)}的 ${hi.rate}%（實際比例，沒有校正）。這不代表因果。`,
+    `挑出來查的 ${C.length} 項人力資源承諾（${Math.min(...made)}～${Math.max(...made)} 年），兩輪查核都判「達成」的 ${all(0)} 項、都判「找不到公開後續」的 ${all(none)} 項，兩輪判定不同的 ${split} 項。`,
+    `${DEFAULT_FROM} 年起與人力有關的 ${now.cases} 件案件：有收錄雙邊勞動文件的 ${now.yes.n} 組經濟體，平均互相聯署 ${now.yes.mean} 件；沒有收錄到的 ${now.no.n} 組，平均 ${now.no.mean} 件。這只是描述差異，不代表簽了文件就會互相聯署。`,
   ];
 }
 
@@ -117,8 +121,8 @@ export function flowTitle(cases, names) {
 }
 
 /** 提案與聯署對照表；rows 是目前年份、HRDWG 且有列聯署方的案 */
-export function reciprocityTitle(rows) {
-  const R = reciprocity(rows);
+export function reciprocityTitle(rows, size) {
+  const R = reciprocity(rows, size);
   return R.any ? `提案與聯署對照表：${R.any} 組有聯署往來，${R.both} 組是雙向` : '提案與聯署對照表';
 }
 
