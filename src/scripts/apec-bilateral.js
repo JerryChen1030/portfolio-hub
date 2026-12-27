@@ -1,7 +1,9 @@
 // /apec/bilateral/ 的互動：會談、協議、法規與勞務備忘錄。資料隨程式打包，不連外；連結只接受 https。
 import cosponsor from "../data/apec-cosponsor.json";
 import events_ from "../data/feed-events.json";
+import pacts_ from "../data/apec-mou.json";
 import { mou, mouNames } from "./apec-mou.js";
+import { relation, shape } from "./apec-charts.js";
 const D={e:cosponsor.e,tw:cosponsor.tw,ev:events_},YN=Math.max(2026,...events_.events.map(v=>+v.d.slice(0,4)),+new Date().toLocaleDateString("en-CA",{timeZone:"Asia/Taipei"}).slice(0,4));
 const go=(a,u)=>{if(u.startsWith("https://"))a.href=u};
 const $=i=>document.getElementById(i),el=(t,c,x)=>{const n=document.createElement(t);if(c)n.className=c;if(x!=null)n.textContent=x;return n},add=(p,...k)=>(p.append(...k),p);
@@ -25,3 +27,4 @@ function events(){const i=sel,en=D.e[i][1],L0=wide?EV.filter(v=>+v.d.slice(0,4)>
  B.replaceChildren(hd,chips,tl,g)}
 const S=$("eco");{const o=el("option","","全部 21 個");o.value="";S.append(o)}D.e.forEach((e,i)=>{const o=el("option","",e[0]);o.value=i;S.append(o)});S.onchange=()=>{wide=S.value==="";if(!wide)sel=+S.value;events();drawMou()};
 events();drawMou();
+{const d={eco:D.e,names:{...D.ev.names,...mouNames},themes:TP,events:shape.events(EV),pacts:shape.pacts(pacts_.pacts)};relation("web",true,d);relation("nations",false,d)}

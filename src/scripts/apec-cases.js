@@ -1,4 +1,5 @@
 // /apec/projects/：查 APEC 案件。資料另外下載，條件寫進網址，可以轉傳。
+import{flow,shape}from"./apec-charts.js";
 const $=i=>document.getElementById(i),el=(t,c,x)=>{const n=document.createElement(t);if(c)n.className=c;if(x!=null)n.textContent=x;return n};
 const ST=["未獲原則核定","已獲原則核定","執行中","已完成","已撤案","核定後撤銷","狀態未載明"],NET=["","CBN","LSPN","EDNET","跨分組"],K=["q","i","fo","e","r","s","y"],DEF={fo:"h",y:"2022"},STEP=30;
 const D=(await import("../data/apec-cases.json")).default,IS=[...$("i").options].slice(1).map(o=>o.textContent);
@@ -22,3 +23,4 @@ $("f").addEventListener("reset",()=>setTimeout(()=>{shown=STEP;draw()}));
 $("more").onclick=()=>{shown+=STEP;draw(false)};
 document.querySelectorAll("#mx button").forEach(b=>b.onclick=()=>{$("f").reset();$("i").value=b.dataset.i;$("fo").value=b.dataset.f;shown=STEP;setTimeout(()=>{draw();$("cases").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})})});
 draw(false);
+flow({eco:D.e,forums:D.f,issues:IS,cases:shape.cases(D.c)});
