@@ -7,7 +7,7 @@ the corrected date survives a rebuild:
   {"<normalized url>": {"date": "2026-11-04", "via": "jsonld"}}       the page (or its address) states the day it was published
   {"<normalized url>": {"kind": "captured", "via": "none"}}           no date found anywhere: the site shows it as 收錄日
   {... "via": "none", "again": true}                                  the page did not answer or could not be read; it is asked again for a week after the link came in
-  {... "via": "none", "refused": true}                                the site or its robots.txt said no; asked again only with --refused (another machine may be let in)
+  {... "via": "none", "refused": true}                                the site or its robots.txt said no, or the page is gone (404, 410); asked again only with --refused (another machine may be let in)
 
 Where a date is taken from, in this order: released ("Publicly Released: ..."), label (the one date next to 發布日期, 등록일,
 Publication date ...), jsonld (datePublished), meta (article:published_time and
@@ -275,9 +275,6 @@ def fetch_all(urls, cache, until=float("inf")):
     return idx
 
 
-REFUSED = (401, 403, 406, "robots")
-
-
 def silent(st):
     """The page did not answer this time, or was not asked for (host-skip). A refusal (401, 403, 406, robots) is an answer."""
     return st != "robots" and (not isinstance(st, int) or st == 429 or st >= 500)
@@ -330,7 +327,7 @@ def main(argv=None):
         elif len(w) == 10 and have and w < have:
             known[k] = {"date": w, "via": "weekly"}
         else:                                               # an entry with a year or a month keeps it unmarked, see feed_fix.py
-            known[k] = {"kind": "captured", "via": "none"} | ({"again": True} if silent(st) else {"refused": True} if st in REFUSED else {})
+            known[k] = {"kind": "captured", "via": "none"} | ({"again": True} if silent(st) else {} if st == 200 else {"refused": True})
         if st != 200:
             print(f"  {st}: {u}")
         known[k]["for"] = [e["title"]]                      # the content this date belongs to, see feed_fix.py

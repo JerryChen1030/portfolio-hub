@@ -194,6 +194,12 @@ class DailyRun(unittest.TestCase):
         self.assertEqual(self.go(copy.deepcopy(known), self.PAGE)[0], [])
         self.assertEqual(self.go(known, self.PAGE, "--refused")[1]["https://h1.example/x"]["date"], "2026-12-20")
 
+    def test_a_page_that_is_gone_is_marked_too(self):
+        for code in (404, 410):
+            def gone(url):
+                raise urllib.error.HTTPError(url, code, "", {}, None)
+            self.assertEqual(self.go({}, gone)[1]["https://h1.example/x"], {"kind": "captured", "via": "none", "refused": True, "for": ["標題1"]})
+
     def test_a_refusal_is_an_answer(self):
         self.assertEqual([source_dates.silent(s) for s in (200, 403, 404, "robots", 429, 503, "TimeoutError", "host-skip")], [False] * 4 + [True] * 4)
 
@@ -220,7 +226,7 @@ import json, os, shutil, subprocess, sys
 from pathlib import Path
 S, a = Path(os.environ["SIM"]), sys.argv[1:]
 with open(S / "log", "a", encoding="utf-8") as f:
-    f.write("gh " + " ".join(a[:3]) + "\n")
+    f.write("gh " + " ".join([*a[:2], a[-1]] if a[1] == "edit" else a[:3]) + "\n")
 prs = json.loads((S / "prs").read_text())
 if a[:2] == ["pr", "list"]:
     rows = [p for p in prs if "all" in a or p["state"] == "OPEN"]
@@ -229,10 +235,15 @@ if a[:2] == ["pr", "list"]:
     for p in rows:
         auto = p["headRefName"].startswith("auto/")
         if not p["isCrossRepository"] and auto == ("all" in a):
-            print(p["headRefName"], p["state"], p["number"], p["headRefOid"]) if auto else print(*[f["path"] for f in p["files"]], sep="\n")
+            print(p["headRefName"], "SUPERSEDED" if p["state"] == "CLOSED" and {"name": "superseded"} in p["labels"] else p["state"], p["number"]) if auto else print(*[f["path"] for f in p["files"]], sep="\n")
 elif a[:2] == ["pr", "create"]:
     head = (S / "pushed").read_text().split()
-    prs.append({"headRefName": a[a.index("--head") + 1], "state": "OPEN", "number": 50, "headRefOid": head[0], "isCrossRepository": False, "files": []})
+    prs.append({"headRefName": a[a.index("--head") + 1], "state": "OPEN", "number": 50, "headRefOid": head[0], "isCrossRepository": False, "files": [], "labels": []})
+    (S / "prs").write_text(json.dumps(prs))
+elif a[:2] in (["pr", "edit"], ["pr", "close"]):
+    for p in prs:
+        if str(p["number"]) == a[2]:
+            p.update({"labels": [{"name": a[-1]}]} if a[1] == "edit" else {"state": "CLOSED"})
     (S / "prs").write_text(json.dumps(prs))
 elif a[:2] == ["pr", "merge"] and (S / "no_merge").exists():
     sys.exit(1)
@@ -269,7 +280,7 @@ class Script(unittest.TestCase):
         (seed / "tools/dates_daily.sh").write_bytes((T / "dates_daily.sh").read_bytes().replace(b"\r\n", b"\n"))
         (seed / "tools/source_dates.py").write_text(cls.SOURCE)
         (seed / "tools/feed_fix.py").write_text("import pathlib, sys\npathlib.Path(sys.argv[2]).write_text('{}')\n")
-        (seed / "tools/check_feed.py").write_text("")
+        (seed / "tools/check_feed.py").write_text("import pathlib, sys\nsys.exit('bad' in pathlib.Path(sys.argv[1]).read_text())\n")
         (seed / "tools/tests/test_x.py").write_text("import unittest\n\n\nclass X(unittest.TestCase):\n    def test(self):\n        pass\n")
         (seed / ".gitignore").write_text("__pycache__/\n")
         cls.git(seed, "add", "-A")
@@ -307,7 +318,7 @@ class Script(unittest.TestCase):
             (sim / "edit/tools/source_dates.py").write_text(self.SOURCE + change)
             self.git(sim / "edit", "commit", "-qam", "two")
             self.git(sim / "origin.git", "fetch", "-q", str(sim / "edit"), "main:main")
-        (sim / "prs").write_text(json.dumps([{"headRefName": b, "state": st, "number": 40 + i, "headRefOid": head, "isCrossRepository": bool(more and more[0]),
+        (sim / "prs").write_text(json.dumps([{"headRefName": b, "state": "CLOSED" if st == "SUPERSEDED" else st, "number": 40 + i, "headRefOid": head, "isCrossRepository": bool(more and more[0]), "labels": [{"name": "superseded"}] if st == "SUPERSEDED" else [],
                                               "files": [{"path": p} for p in more[1:]]} for i, (b, st, *more) in enumerate(prs)]))
         if no_merge:
             (sim / "no_merge").touch()
@@ -316,28 +327,37 @@ class Script(unittest.TestCase):
         r = subprocess.run([bash, "-c", 'b="$1"; if command -v cygpath >/dev/null; then b="$(cygpath "$b")"; fi; PATH="$b:$PATH"; exec bash tools/dates_daily.sh', "x", (self.root / "bin").as_posix()],
                            cwd=sim / "work", env=env, capture_output=True, text=True, encoding="utf-8", errors="replace")
         log = (sim / "log").read_text(encoding="utf-8").splitlines()
-        return r.returncode, [re.sub(r"^gh pr ", "", x).split(" ")[0] + " " + x.split()[-1] for x in log if re.match("push|gh pr (merge|edit)", x)], r.stdout + r.stderr
+        return r.returncode, [re.sub(r"^gh pr ", "", x).split(" ")[0] + " " + x.split()[-1] for x in log if re.match("push|gh pr (merge|edit|close)", x)], r.stdout + r.stderr
 
     def check(self, want, *a, **k):
         code, did, out = self.go(*a, **k)
         self.assertEqual((code, did), want, out)
 
     def test_automatic_merging_off_leaves_it_to_the_owner(self):
-        self.check((0, [f"push auto/dates-{self.day}", "edit 50"]), "off")
+        self.check((0, [f"push auto/dates-{self.day}", "edit needs-owner"]), "off")
 
     def test_automatic_merging_on_merges(self):
         self.check((0, [f"push auto/dates-{self.day}", "merge 50"]), "on")
         self.check((0, [f"push auto/dates-{self.day}-2", "merge 50"]), "on", (f"auto/dates-{self.day}", "MERGED"))
-        self.check((1, [f"push auto/dates-{self.day}", "merge 50", "edit 50"]), "on", no_merge=True)
+        self.check((1, [f"push auto/dates-{self.day}", "merge 50"]), "on", no_merge=True)
 
-    def test_an_open_dates_pr_waits_or_is_merged_first(self):
+    def test_an_open_dates_pr_waits_or_is_made_again(self):
         pr, b = ("auto/dates-20261201", "OPEN"), ["auto/dates-20261201"]
         self.check((0, []), "off", pr, branches=b)
-        self.check((0, ["merge 40"]), "on", pr, branches=b)
-        self.check((1, ["merge 40", "edit 40"]), "on", pr, branches=b, no_merge=True)
+        again = ["edit superseded", "close 40"]
+        self.check((0, [*again, f"push auto/dates-{self.day}", "merge 50"]), "on", pr, branches=b)
+        # made this morning, then the VM came in first and was merged: the next run does it again under a new name
+        mine, vm = f"auto/dates-{self.day}", f"auto/vm-{self.day}"
+        self.check((0, []), "on", (mine, "OPEN"), (vm, "OPEN"), branches=[mine, vm])
+        self.check((0, [*again, f"push {mine}-2", "merge 50"]), "on", (mine, "OPEN"), (vm, "MERGED"), branches=[mine, vm])
 
     def test_closed_today_is_a_no(self):
         self.check((0, []), "on", (f"auto/dates-{self.day}", "CLOSED"))
+        self.check((0, [f"push auto/dates-{self.day}-2", "merge 50"]), "on", (f"auto/dates-{self.day}", "SUPERSEDED"))
+
+    def test_a_feed_that_fails_its_check_is_not_pushed(self):
+        for n in ("muse", "vm"):
+            self.check((1, []), "on", change=f"pathlib.Path('src/data/feed-{n}.json').write_text('bad')\n")
 
     def test_another_file_changed_means_nothing_is_pushed(self):
         self.check((1, []), "on", change="pathlib.Path('tools/other.py').write_text('x')\n")
@@ -348,13 +368,13 @@ class Script(unittest.TestCase):
         self.check((0, [f"push auto/dates-{self.day}", "merge 50"]), "on", (vm, "MERGED"), branches=[vm])
         # it arrives while the pages are being read
         late = f"import os, subprocess\nsubprocess.run([os.environ['REAL_GIT'], '--git-dir', os.environ['SIM'] + '/origin.git', 'branch', '-f', '{vm}', 'main'], check=True)\n"
-        self.check((0, [f"push auto/dates-{self.day}"]), "on", change=late)
+        self.check((0, []), "on", change=late)
 
     def test_forks_do_not_count_and_a_pr_made_by_hand_does(self):
         mine = [f"push auto/dates-{self.day}", "merge 50"]
         self.check((0, mine), "on", ("auto/dates-x", "OPEN", True), (f"auto/dates-{self.day}", "CLOSED", True), ("patch-1", "OPEN", True, "src/data/feed-vm.json"))
         self.check((0, mine), "on", ("claude/x", "OPEN", False, "README.md"))
-        self.check((0, [mine[0], "edit 50"]), "on", ("claude/x", "OPEN", False, "README.md", "src/data/feed-vm.json"))
+        self.check((0, [mine[0], "edit needs-owner"]), "on", ("claude/x", "OPEN", False, "README.md", "src/data/feed-vm.json"))
 
 
 class Workflow(unittest.TestCase):
