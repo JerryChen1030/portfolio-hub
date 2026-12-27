@@ -7,6 +7,10 @@ import data from '../../data/due-diligence.json';
 const FORCE = { law: '有拘束力', soon: '已通過，義務還沒開始', soft: '沒有拘束力', draft: '草案或談判中' } as Record<string, string>;
 const places = [...new Set(data.items.map((i) => i.p))];
 const n = (k: string) => data.items.filter((i) => i.f === k).length;
+// 臺灣份數多，依分組顯示、細節收合；分組順序就是資料裡出現的順序。
+const groups = [...new Set(data.items.filter((i) => i.p === '臺灣').map((i) => i.g))];
+const inGroup = (g?: string) => data.items.filter((i) => i.p === '臺灣' && i.g === g);
+const lang = (s: string) => (/[\u4e00-\u9fff]/.test(s) ? 'zh-Hant' : 'en');
 const day = (d: string) => d.split('-').map((x, k) => +x + ['年', '月', '日'][k]).join('').replace('年', ' 年 ').replace('月', ' 月 ').replace('日', ' 日').trim();
 ---
 <BaseLayout title="企業人權與盡職調查：國際準則、各國法律與臺灣現況" description={`${data.items.length} 份企業人權與盡職調查文書的現況：有沒有拘束力、適用哪些企業、要求什麼、走到哪一步，逐筆附官方原文連結。`} hasSample={false}>
@@ -38,7 +42,33 @@ const day = (d: string) => d.split('-').map((x, k) => +x + ['年', '月', '日']
       {places.map((p) => (
         <section class="dd-place">
           <h2>{p}</h2>
-          {data.items.filter((i) => i.p === p).map((i) => (
+          {p === '臺灣' ? (
+            <>
+              <p class="dd-hint">依主題分組，點開每一列看現況、適用對象、要求與官方原文。臺灣部分查證日期 {day(data.tw_as_of)}。</p>
+              {groups.map((g) => (
+                <div class="dd-group">
+                  <h3>{g}（<span class="dd-count">{inGroup(g).length}</span> 份）</h3>
+                  {inGroup(g).map((i) => (
+                    <details class="dd-item" data-f={i.f}>
+                      <summary>
+                        <span class="dd-name">{i.n}</span>
+                        <span class="dd-force"><i class={i.f}></i>{FORCE[i.f]}</span>
+                        <span class="dd-key">{i.k}</span>
+                      </summary>
+                      <p class="dd-orig">{i.b}・{i.y}{i.o && i.o !== i.n && <>・<span lang={lang(i.o)}>{i.o}</span></>}</p>
+                      <dl>
+                        <div><dt>現況</dt><dd>{i.s}</dd></div>
+                        <div><dt>適用對象</dt><dd>{i.w}</dd></div>
+                        <div><dt>要求</dt><dd>{i.r}</dd></div>
+                        <div><dt>和勞動標準的關係</dt><dd>{i.i}</dd></div>
+                      </dl>
+                      <p class="dd-src"><a class="more-link" href={i.u} rel="noopener">開啟官方原文<span class="dd-sr">：{i.n}</span></a></p>
+                    </details>
+                  ))}
+                </div>
+              ))}
+            </>
+          ) : data.items.filter((i) => i.p === p).map((i) => (
             <article class="dd-item" data-f={i.f}>
               <header><h3><a href={i.u} rel="noopener">{i.n}</a></h3><p class="dd-force"><i class={i.f}></i>{FORCE[i.f]}</p></header>
               <p class="dd-orig">{i.b}・{i.y}・<span lang="en">{i.o}</span></p>
@@ -86,9 +116,24 @@ const day = (d: string) => d.split('-').map((x, k) => +x + ['年', '月', '日']
   .dd-item dl { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .7rem 2rem; font-size: .96rem; line-height: 1.65; }
   .dd-item dt { font-size: .82rem; color: var(--muted); }
   .dd-item dd { margin: 0; }
+  .dd-hint { margin: .7rem 0 0; font-size: .9rem; color: var(--muted); }
+  .dd-group { margin-top: 1.4rem; }
+  .dd-group > h3 { margin: 0; padding: .4rem 0; font-size: 1.08rem; color: var(--fg-strong); border-bottom: 1px solid var(--rule); }
+  details.dd-item { padding: 0; overflow-wrap: anywhere; }
+  details.dd-item summary { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: .15rem 1rem; min-height: 44px; padding: .75rem 0 .75rem 1.3rem; position: relative; cursor: pointer; list-style: none; }
+  details.dd-item summary::-webkit-details-marker { display: none; }
+  details.dd-item summary::before { content: '▸'; position: absolute; left: 0; top: .75rem; color: var(--muted); }
+  details.dd-item[open] > summary::before { content: '▾'; }
+  .dd-name { font-weight: 700; color: var(--fg-strong); line-height: 1.5; }
+  .dd-key { grid-column: 1 / -1; font-size: .92rem; line-height: 1.6; color: var(--soft); }
+  details.dd-item > :not(summary) { margin-left: 1.3rem; }
+  details.dd-item .dd-orig { margin-top: 0; }
+  .dd-src { margin-top: .3rem; margin-bottom: .9rem; }
+  .dd-src a { display: inline-flex; align-items: center; min-height: 44px; margin-top: 0; }
+  .dd-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .dd-note { margin: .7rem 0 0; font-size: .85rem; color: var(--seal); }
   .ilo-foot { font-size: .88rem; color: var(--muted); margin-top: 1.4rem; }
-  @media (max-width: 700px) { .dd-item dl { grid-template-columns: minmax(0, 1fr); } .dd-next li { grid-template-columns: 1fr; gap: 0; } }
+  @media (max-width: 700px) { details.dd-item summary { grid-template-columns: minmax(0, 1fr); } .dd-item dl{ grid-template-columns: minmax(0, 1fr); } .dd-next li { grid-template-columns: 1fr; gap: 0; } }
 </style>
 
 <script>
@@ -96,6 +141,11 @@ const day = (d: string) => d.split('-').map((x, k) => +x + ['年', '月', '日']
   buttons.forEach((b) => b.addEventListener('click', () => {
     buttons.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
     document.querySelectorAll<HTMLElement>('.dd-item').forEach((i) => { i.hidden = !!b.dataset.f && i.dataset.f !== b.dataset.f; });
+    document.querySelectorAll<HTMLElement>('.dd-group').forEach((g) => {
+      const shown = g.querySelectorAll('.dd-item:not([hidden])').length;
+      g.hidden = !shown;
+      g.querySelector('.dd-count')!.textContent = String(shown);
+    });
     document.querySelectorAll<HTMLElement>('.dd-place').forEach((s) => { s.hidden = !s.querySelector('.dd-item:not([hidden])'); });
   }));
 </script>

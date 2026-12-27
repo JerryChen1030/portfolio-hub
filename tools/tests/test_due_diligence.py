@@ -1,0 +1,47 @@
+"""Data checks for the Taiwan rows of src/data/due-diligence.json (W-0467)."""
+import json
+import re
+import unittest
+from pathlib import Path
+
+DATA = Path(__file__).resolve().parents[2] / "src" / "data" / "due-diligence.json"
+FORCES = {"law", "soon", "soft", "draft"}
+FIELDS = ("g", "n", "b", "f", "y", "w", "k", "r", "s", "i", "u")
+# 民國年是 100 到 129 這種三位數接「年」；本頁給各國讀者看，一律用西元。
+ROC_YEAR = re.compile(r"民國|(?<![\d,.])1[0-2]\d\s*(?:年|學年)")
+
+
+class TaiwanRows(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        data = json.loads(DATA.read_text(encoding="utf-8"))
+        cls.rows = [i for i in data["items"] if i["p"] == "臺灣"]
+
+    def test_fields_present(self):
+        self.assertTrue(self.rows)
+        for row in self.rows:
+            for key in FIELDS:
+                self.assertTrue(row.get(key), f"{row.get('n')}: 缺 {key}")
+
+    def test_url_is_https(self):
+        for row in self.rows:
+            self.assertTrue(row["u"].startswith("https://"), row["n"])
+
+    def test_force_is_known(self):
+        for row in self.rows:
+            self.assertIn(row["f"], FORCES, row["n"])
+
+    def test_wording_for_international_readers(self):
+        for row in self.rows:
+            text = " ".join(str(v) for k, v in row.items() if k != "u")
+            self.assertIsNone(ROC_YEAR.search(text), f"{row['n']}: 用了民國年")
+            for word in ("我國", "本部", "國內"):
+                self.assertNotIn(word, text, f"{row['n']}: 用了「{word}」")
+
+    def test_names_are_unique(self):
+        names = [row["n"] for row in self.rows]
+        self.assertEqual(len(names), len(set(names)))
+
+
+if __name__ == "__main__":
+    unittest.main()
