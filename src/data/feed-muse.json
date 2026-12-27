@@ -5371,6 +5371,20 @@
   "url": "https://www.consilium.europa.eu/en/press/press-releases/2026/10/19/council-greenlights-measures-to-protect-workers-from-exposure-to-hazardous-substances/"
  },
  {
+  "id": "m175",
+  "kind": "news",
+  "line": "intl",
+  "tags": [
+   "職業訓練與技能"
+  ],
+  "doc_type": "新聞",
+  "date": "2026-10-19",
+  "source": "voctech.org",
+  "title": "東南亞技職教育訓練中心召開第37屆理事會，發布技職機構綠色教育準備度架構",
+  "summary": "東南亞教育部長組織技職教育訓練中心於10月13日在汶萊召開第37屆理事會，由汶萊教育部長主持開幕。會中發布「綠色教育準備度指數（GERI）架構與技職機構評估工具」，供區域技職機構評估綠色轉型準備程度。10月14日另以「創新、包容與夥伴關係引領雙軸轉型」為主題舉辦分享會。",
+  "url": "https://voctech.org/seameo-voctech-commences-its-37th-governing-board-meeting/"
+ },
+ {
   "id": "m133",
   "kind": "news",
   "line": "tw",
@@ -5747,20 +5761,6 @@
   "title": "勞團催提高勞工退休金雇主提繳率，臺灣勞動部稱審慎研議",
   "summary": "五一行動聯盟10/13赴政院、立院要求將勞工退休金雇主最低提繳率自6%調高並優先排審（立委已提約17案）。臺灣勞動部回應以開放態度審慎評估、持續蒐集意見，並稱7月底勞工自提比率逾2成。",
   "url": "https://udn.com/news/story/7238/9811786"
- },
- {
-  "id": "m175",
-  "kind": "news",
-  "line": "intl",
-  "tags": [
-   "職業訓練與技能"
-  ],
-  "doc_type": "新聞",
-  "date": "2026-10-13",
-  "source": "voctech.org",
-  "title": "東南亞技職教育訓練中心召開第37屆理事會，發布技職機構綠色教育準備度架構",
-  "summary": "東南亞教育部長組織技職教育訓練中心於10月13日在汶萊召開第37屆理事會，由汶萊教育部長主持開幕。會中發布「綠色教育準備度指數（GERI）架構與技職機構評估工具」，供區域技職機構評估綠色轉型準備程度。10月14日另以「創新、包容與夥伴關係引領雙軸轉型」為主題舉辦分享會。",
-  "url": "https://voctech.org/seameo-voctech-commences-its-37th-governing-board-meeting/"
  },
  {
   "id": "m182",
