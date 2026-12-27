@@ -74,13 +74,14 @@ tools/
 ├── events_skip.json        # 擁有者不要的事件網址（手動維護，[{"u": 網址, "reason": 文字}]）；import_events.py 與 check_events.py 都讀
 ├── auto_muse_feed.py       # feed-auto 排程用：以原文網址對應，重建 feed-muse.json
 ├── check_feed.py           # 自動 feed PR 的內容檢查（例外清單 feed_exceptions.json）
+├── dates_daily.sh          # feed-auto 最後一步：查 muse、vm 新連結的原文刊登日並套用更正，另開 auto/dates-<日期>
 ├── feed_gate.sh            # 自動 feed 分支的合併閘門（FEED_AUTOMERGE=on 才自動合併，否則等站主）
 ├── content_path_guard.mjs  # 路徑守門：claude/duet-*、claude/muse-* 只能改文章檔；auto/* 只能改自己的 feed 檔
 └── tests/                  # feed 檢查、Muse 自動匯入、時間段與排序的測試（python3 -m unittest discover -s tools/tests；其中一支會呼叫 node --test）
 .github/workflows/
 ├── content-check.yml       # PR 檢查：路徑守門、tools/tests、npm run build
 ├── article-auto.yml        # 文章 PR：只改四類文章檔、content-check 通過、沒有金鑰與個資樣式就自動合併（tools/article_gate.sh）
-└── feed-auto.yml           # 每天兩次排程：拉 Muse 匯出推 auto/muse-<日期>，並對 auto/vm-<日期>、auto/events-<日期> 跑閘門
+└── feed-auto.yml           # 每天兩次排程：拉 Muse 匯出推 auto/muse-<日期>，並對 auto/vm-<日期>、auto/events-<日期> 跑閘門，最後跑 dates_daily.sh
 content/inbox/drafts/       # 尚未上線的草稿（見 content/inbox/README.md）
 ```
 

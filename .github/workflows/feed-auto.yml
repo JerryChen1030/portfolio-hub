@@ -5,7 +5,8 @@ name: feed-auto
 #   push auto/muse-<YYYYMMDD>.
 # - vm: the VM pushes auto/vm-<YYYYMMDD> with its deploy key; this workflow only gates it.
 # - events: the owner's PC pushes auto/events-<YYYYMMDD> with what the VM found for the /apec/ page (W-0460-03); gated here.
-# All of them then go through tools/feed_gate.sh. Scheduled runs always use main's copy of this
+# - dates: after the three gates, tools/dates_daily.sh reads when the original articles were published and corrects the entries (W-0460-16).
+# The first three go through tools/feed_gate.sh. Scheduled runs always use main's copy of this
 # file and of the gate, so a pushed branch cannot change the rules it is checked by.
 # Automatic merging needs the repo variable FEED_AUTOMERGE=on; until then every PR waits for the owner.
 
@@ -27,7 +28,7 @@ concurrency:
 jobs:
   feed:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 40
     env:
       GH_TOKEN: ${{ github.token }}
       FEED_AUTOMERGE: ${{ vars.FEED_AUTOMERGE }}
@@ -128,6 +129,12 @@ jobs:
           else
             echo "no $B today"
           fi
+
+      # Last, on main as the gates left it. Its failure turns the run red but cannot touch what was merged above.
+      - name: Dates - read the publication dates of new links and correct the entries
+        if: always()
+        timeout-minutes: 18
+        run: bash tools/dates_daily.sh
 
       # The list is the only way the owner hears about held items, so a failure must turn the run red - but only here,
       # after both feeds had their chance.
