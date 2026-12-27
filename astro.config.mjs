@@ -5,6 +5,7 @@ import { unified } from '@astrojs/markdown-remark';
 
 // 建置後寫出 Cloudflare 讀的 dist/_headers：安全標頭與快取（W-0464）。
 // 網頁內嵌的兩小段佈景主題程式用內容雜湊放行，其他內嵌程式一律不能執行。
+// application/ld+json 是結構化資料、不會執行，不列雜湊（列了每頁多一筆，標頭會超過長度上限）。
 const headers = {
   name: 'headers',
   hooks: {
@@ -12,7 +13,7 @@ const headers = {
       const inline = new Set();
       for (const f of await readdir(dir, { recursive: true })) {
         if (!f.endsWith('.html')) continue;
-        for (const [, code] of (await readFile(new URL(f.replaceAll('\\', '/'), dir), 'utf8')).matchAll(/<script(?![^>]*\ssrc=)[^>]*>([\s\S]*?)<\/script>/g)) inline.add(`'sha256-${createHash('sha256').update(code).digest('base64')}'`);
+        for (const [, code] of (await readFile(new URL(f.replaceAll('\\', '/'), dir), 'utf8')).matchAll(/<script(?![^>]*(?:\ssrc=|application\/ld\+json))[^>]*>([\s\S]*?)<\/script>/g)) inline.add(`'sha256-${createHash('sha256').update(code).digest('base64')}'`);
       }
       const csp = `default-src 'self'; script-src 'self' ${[...inline].sort().join(' ')}; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'`;
       const year = 'Cache-Control: public, max-age=31536000, immutable';

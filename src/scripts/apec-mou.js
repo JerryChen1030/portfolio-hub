@@ -1,5 +1,6 @@
 // /apec/ 的「勞務備忘錄」區塊：對照表加清單。資料在 src/data/apec-mou.json，建置時由 src/lib/apec.ts 檢查。
 import data from '../data/apec-mou.json';
+import { sortItems } from '../lib/daterange.js';
 export const mouNames = data.names;
 const P = data.pacts, LIM = 8;
 const last = (p) => p.e.filter((e) => e[0] <= today).map((e) => e[0]).pop() || p.e[0][0];
@@ -9,15 +10,16 @@ const near = (p) => { if (!p.x) return false; const [y, m = 12, d] = p.x.split('
 const soon = (p) => !p.ar && near(p);
 const past = (p) => !!p.x && p.x < today.slice(0, p.x.length);
 // 期限過了、又不會自動延長的，不再顯示「現行」
-const state = (p) => p.st === '現行' && past(p) && p.ar !== 1 ? '期限已過，現況待查' : p.st + (p.b === '丙' ? '（依官方頁）' : '');
-const BASIS = { 甲: '在載明的期限內', 乙: '條文寫明由一方通知終止，或會自動延長；沒有查到終止' };
+const state = (p) => p.st === '現行' && past(p) && p.ar !== 1 ? '期限已過，現況待查' : p.st + (p.st === '運作中' ? '（依官方頁）' : '');
+const live = (p) => /^(現行|運作中)/.test(state(p));
+const BASIS = { 甲: '在載明的期限內', 乙: '條文寫明由一方通知才終止，或會自動延長；沒有查到終止' };
 
-/** h：apec.js 的小工具；h.zn 英文名轉中文，h.sel() 目前選的經濟體（英文名）。回傳重畫函式。 */
-export function mou({ $, el, add, go, zn, sel }) {
+/** h：apec.js 的小工具；h.zn 英文名轉中文，h.sel() 目前選的經濟體（英文名），h.tr 時間段與排序。回傳重畫函式。 */
+export function mou({ $, el, add, go, zn, sel, tr }) {
   let mode = sel() ? 'sel' : 'all', cell = null;
-  const modes = [['sel', ''], ['soon', '一年半內到期'], ['mu', '雙向協定'], ['all', '全部']];
+  const modes = [['sel', ''], ['soon', '一年半內到期'], ['on', '現行'], ['run', '運作中'], ['mu', '雙向協定'], ['all', '全部']];
   const has = (p, n) => p.r === n || p.s === n;
-  const pick = () => cell ? P.filter((p) => p.r === cell[0] && p.s === cell[1]) : mode === 'all' ? P : mode === 'soon' ? P.filter(soon) : mode === 'mu' ? P.filter((p) => p.mu) : P.filter((p) => has(p, sel()));
+  const pick = () => cell ? P.filter((p) => p.r === cell[0] && p.s === cell[1]) : mode === 'all' ? P : mode === 'soon' ? P.filter(soon) : mode === 'on' || mode === 'run' ? P.filter((p) => state(p).startsWith(mode === 'on' ? '現行' : '運作中')) : mode === 'mu' ? P.filter((p) => p.mu) : P.filter((p) => has(p, sel()));
 
   const sl = (d) => d.length === 4 ? `${d} 年` : d.replaceAll('-', '/');
   // 效期一行：ef 生效日、tm 期限、rn 延長規定、x 到期日、xc 到期日是推算的
@@ -28,21 +30,23 @@ export function mou({ $, el, add, go, zn, sel }) {
   const refs = (h, Q) => { const q = el('p', 'sub mou-q', h); Q.forEach(([t, u, k], i) => { const a = el('a', '', t); go(a, u); add(q, i ? '、' : '', a, `（${k}）`); }); return q; };
   function card(p) {
     const li = el('li', 'mou'), hd = el('div', 'mou-h'), ev = el('ol', 'mou-e');
-    add(hd, el('b', '', p.mu ? `${zn(p.r)}、${zn(p.s)}` : `${zn(p.s)} → ${zn(p.r)}`), el('span', 'tag', p.p), el('span', 'st' + (state(p).startsWith('現行') ? ' on' : ''), state(p)));
+    add(hd, el('b', '', p.mu ? `${zn(p.r)}、${zn(p.s)}` : `${zn(p.s)} → ${zn(p.r)}`), el('span', 'tag', p.p), el('span', 'st' + (live(p) ? ' on' : ''), state(p)));
     p.e.forEach(([d, t, u, k]) => { const a = el('a', '', t); go(a, u); a.setAttribute('aria-label', `${d} ${t}，來源：${k}`); add(ev, add(el('li'), el('span', 'n', d.replaceAll('-', '/')), a, el('span', 'sub', k))); });
     const more = add(el('details', 'mou-d'), el('summary', '', `說明與來源（${p.e.length + (p.q || []).length} 個連結）`));
     if (p.n) more.append(el('p', '', p.n));
-    if (p.b && state(p).startsWith('現行')) more.append(el('p', 'sub', `現況依據：${p.w || BASIS[p.b]}。`));
+    if (p.b && live(p)) more.append(el('p', 'sub', `現況依據：${p.w || BASIS[past(p) ? '乙' : p.b]}。`));
     more.append(ev);
     if (p.q) more.append(refs('條文與佐證：', p.q));
     add(li, hd, el('p', '', p.t), el('p', 'mou-t', term(p)), more);
     return li;
   }
   function list() {
-    const L = pick().slice().sort((a, b) => mode === 'soon' && !cell ? (a.x < b.x ? -1 : 1) : last(a) < last(b) ? 1 : -1), u = el('ul', 'mous'), box = $('mou-list');
+    // 任一個時間點落在時間段內就列入。「一年半內到期」固定依到期日由近到遠。
+    const inRange = pick().filter((p) => p.e.some((e) => tr.match(e[0])));
+    const L = mode === 'soon' && !cell ? sortItems(inRange, 'old', (p) => p.x) : sortItems(inRange, tr.sort(), last), u = el('ul', 'mous'), box = $('mou-list');
     $('mou-c').textContent = cell ? `${zn(cell[1])}派遣到${zn(cell[0])}：${L.length} 份` : `${mode === 'sel' ? zn(sel()) : modes.find((m) => m[0] === mode)[1]}：${L.length} 份${mode === 'sel' && L.some((p) => p.mu) ? `，含雙向 ${L.filter((p) => p.mu).length} 份` : ''}`;
     L.forEach((p, i) => { const c = card(p); c.hidden = i >= LIM; u.append(c); });
-    box.replaceChildren(L.length ? u : el('p', 'sub', '目前沒有收錄，不代表沒有簽過。'));
+    box.replaceChildren(L.length ? u : el('p', 'sub', `${tr.own() ? '這個時間段' : '目前'}沒有收錄，不代表沒有簽過。`));
     if (L.length > LIM) { const m = el('button', 'more-btn', `再看 ${L.length - LIM} 份`); m.type = 'button'; m.onclick = () => { u.querySelectorAll('li').forEach((x) => { x.hidden = false; }); m.remove(); }; box.append(m); }
     const notes = data.notes.filter((n) => L.some((p) => p.r === n.r && p.p === n.p));
     if (notes.length) { const d = add(el('details', 'mou-d'), el('summary', '', `共用註記（${notes.length}）`)); notes.forEach((n) => add(d, el('p', '', `${zn(n.r)}${n.p}：${n.t}`), refs('來源：', n.q))); box.append(d); }
@@ -67,7 +71,8 @@ export function mou({ $, el, add, go, zn, sel }) {
     const rest = S.length - 16;
     if (rest > 0) { const m = el('button', 'more-btn', `再看 ${rest} 列`); m.type = 'button'; m.onclick = () => { bd.querySelectorAll('tr').forEach((t) => { t.hidden = false; }); m.remove(); }; $('mou-more').replaceChildren(m); }
   }
-  $('mou-n').textContent = `${P.length} 份協議、${P.reduce((n, p) => n + p.e.length, 0)} 個時間點，${P.filter((p) => p.tm || p.x).length} 份查到期限規定，${data.checked.replaceAll('-', '/')} 查證`;
+  const NOTERM = '條文沒有寫明期限', num = (s) => P.filter((p) => state(p).startsWith(s)).length;
+  $('mou-n').textContent = `${P.length} 份協議、${P.reduce((n, p) => n + p.e.length, 0)} 個時間點，${P.filter((p) => p.x || (p.tm && p.tm !== NOTERM)).length} 份查到期限規定，${P.filter((p) => p.tm === NOTERM).length} 份條文沒有寫期限；現行 ${num('現行')} 份、運作中（依官方頁）${num('運作中')} 份、現況未載明 ${num('現況未載明')} 份，${data.checked.replaceAll('-', '/')} 查證`;
   modes.forEach(([k, t]) => { const b = el('button', '', t); b.type = 'button'; b.dataset.m = k; b.onclick = () => { mode = k; cell = null; list(); }; $('mou-seg').append(b); });
   data.gaps.forEach(([w, t]) => $('mou-gap').append(add(el('li'), el('b', '', w), `：${t}`)));
   table();

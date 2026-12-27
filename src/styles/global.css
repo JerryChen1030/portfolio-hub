@@ -222,3 +222,24 @@ footer.site a { color: var(--link); }
 .find { width: 100%; font: inherit; font-size: .95rem; color: var(--fg-strong); background: var(--raise); border: 1px solid var(--rule); border-radius: 8px; padding: .45rem .8rem; min-height: 44px; margin-bottom: 1.4rem; }
 .find::placeholder { color: var(--muted); }
 .more-btn { display: block; width: 100%; margin: 2rem 0; padding: .7rem; min-height: 44px; background: var(--raise); color: var(--link); border: 1px solid var(--rule); border-radius: 8px; cursor: pointer; }
+
+/* 時間段與排序（src/components/TimeRange.astro） */
+.tr { border: 0; padding: 0; margin: 0 0 1.9rem; min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: .6rem; }
+.tr legend { padding: 0; margin-bottom: .6rem; font-size: .95rem; font-weight: 700; color: var(--fg-strong); }
+.tr-quick { display: flex; flex-wrap: wrap; gap: .35rem; }
+.tr button { font: inherit; font-size: .88rem; line-height: 1.4; min-height: 44px; min-width: 44px; padding: .2rem .8rem; color: var(--soft); background: var(--raise); border: 1px solid var(--rule); border-radius: 999px; cursor: pointer; }
+.tr button[aria-pressed="true"] { color: var(--fg-strong); border-color: var(--fg-strong); font-weight: 700; }
+.tr-clear { justify-self: start; }
+.tr-fields { display: flex; flex-wrap: wrap; gap: .6rem; }
+.tr label { display: grid; gap: .2rem; flex: 1 1 10rem; max-width: 18rem; min-width: 0; font-size: .85rem; color: var(--soft); }
+.tr input, .tr select { font: inherit; font-size: 1rem; width: 100%; min-width: 0; min-height: 44px; padding: .3rem .5rem; color: var(--fg-strong); background: var(--raise); border: 1px solid var(--rule); border-radius: 8px; }
+.tr .tr-line, .tr .tr-hint { margin: 0; font-size: .85rem; line-height: 1.6; color: var(--soft); }
+.feed-unsure { margin: 2.6rem 0 -1.4rem; padding: .7rem .9rem; border: 1px dashed var(--rule); border-radius: 8px; color: var(--soft); font-size: .92rem; line-height: 1.6; }
+.lrail .tr label { flex-basis: 100%; }
+/* 工具條目的日期平常不顯示；依星數排時沒有日期標題，改在每則裡標。 */
+.item .meta .when { display: none; }
+.feed.bystars .item .meta .when { display: inline; }
+@media (max-width: 960px) {
+  .lrail .opt, .lrail .chip, .active button { min-height: 44px; }
+  .lrail summary { min-height: 44px; line-height: 44px; }
+}

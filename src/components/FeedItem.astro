@@ -1,6 +1,7 @@
 ---
 import type { Entry } from '../lib/entries';
-import { entryHref, entryDate, isArxiv } from '../lib/entries';
+import { entryHref, entryDate, isArxiv, toolDate } from '../lib/entries';
+import { starCount } from '../lib/daterange.js';
 import Kicker from './Kicker.astro';
 import Cover from './Cover.astro';
 
@@ -12,7 +13,8 @@ const external = /^https?:/.test(href);
 const showCover = e.kind !== 'paper' && e.kind !== 'tool';
 ---
 <li class={`item ${e.line}${showCover ? '' : ' nocover'}`} id={e.id}
-  data-line={e.line} data-tags={e.tags.join('|')} data-region={e.region ?? ''} data-dt={e.doc_type} data-day={e.date}>
+  data-line={e.line} data-tags={e.tags.join('|')} data-region={e.region ?? ''} data-dt={e.doc_type} data-day={e.date}
+  data-stars={e.kind === 'tool' ? starCount(e.note) : undefined} data-cap={e.dateKind === 'captured' ? '1' : undefined}>
   <div>
     <Kicker entry={e} linkTags />
     <a class="title" href={href} {...(external ? { rel: 'noopener' } : {})}>{e.title}</a>
@@ -22,7 +24,7 @@ const showCover = e.kind !== 'paper' && e.kind !== 'tool';
     {e.judge && <p class="judge"><span class="seal" aria-label="站主判斷">評</span><span>{e.judge}</span></p>}
     <div class="meta">
       <span>{e.source}</span>
-      {(e.dateKind === 'captured' || isArxiv(e)) && <span>{entryDate(e)}</span>}
+      {e.kind === 'tool' ? <span class={e.dateKind === 'captured' ? undefined : 'when'}>{toolDate(e)}</span> : (e.dateKind === 'captured' || isArxiv(e)) && <span>{entryDate(e)}</span>}
       {e.region && <span>{e.region}</span>}
       <span>{e.doc_type}</span>
       {e.note && <span>{e.note}</span>}

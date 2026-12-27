@@ -2,6 +2,7 @@
 // OECD 勞動相關出版品目錄。版面與篩選沿用清單頁（feed.js），條目另用 OecdItem。
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import RightRail from '../../../components/RightRail.astro';
+import TimeRange from '../../../components/TimeRange.astro';
 import OecdItem from '../../../components/OecdItem.astro';
 import { ALL_TAGS } from '../../../data/taxonomy';
 import { FIRST } from '../../../lib/lists';
@@ -10,7 +11,6 @@ import { OECD, OECD_INPUT, OECD_REMOVED, OECD_UPDATED, oecdDay, oecdRest } from 
 // 一千以上的數字都加逗號，和篩選後的「共 N 則」寫法一致。
 const nf = (n: number) => n.toLocaleString('en-US');
 const n = (f: (e: (typeof OECD)[number]) => boolean) => OECD.filter(f).length;
-const years = [...new Set(OECD.map((e) => e.date.slice(0, 4)))].sort().reverse();
 const types = [...new Set(OECD.map((e) => e.type))].sort((a, b) => n((e) => e.type === b) - n((e) => e.type === a));
 const tags = ALL_TAGS.filter((t) => n((e) => e.tags.includes(t.name)) > 0);
 const more = OECD.length > FIRST ? `/data/${(await oecdRest()).name}.json` : undefined;
@@ -26,14 +26,9 @@ const intro = `OECD 網站上標為勞動相關的出版品與統計資料集，
   <div class="page">
     <aside class="lrail" id="lrail" aria-label="篩選">
       <input type="search" class="find" id="find" placeholder="搜尋中文或原文標題" aria-label="搜尋這份目錄" autocomplete="off" />
-      <button type="button" class="filter-toggle" id="filterToggle" aria-expanded="false" aria-controls="lrailInner">篩選條件</button>
+      <button type="button" class="filter-toggle" id="filterToggle" aria-expanded="false" aria-controls="lrailInner">篩選、時間與排序</button>
       <div class="lrail-inner" id="lrailInner">
-        <div class="rail-sec">
-          <h2 class="rail-h">年份</h2>
-          <div class="chips">
-            {years.map((v) => <button type="button" class="chip" data-k="year" data-v={v} aria-pressed="false">{v}<span class="n">{n((e) => e.date.startsWith(v))}</span></button>)}
-          </div>
-        </div>
+        <TimeRange anchor={OECD[0].date} firstYear={Number(OECD.at(-1)!.date.slice(0, 4))} text={`時間段：全部（${OECD.at(-1)!.date.slice(0, 4)} 到 ${OECD[0].date.slice(0, 4)} 年）`} />
         <div class="rail-sec">
           <h2 class="rail-h">類型</h2>
           <div class="chips">
