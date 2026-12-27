@@ -1,6 +1,8 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ApecTabs from '../../components/ApecTabs.astro';
+import TimeRange from '../../components/TimeRange.astro';
+import { sortItems } from '../../lib/daterange.js';
 import d from '../../data/apec-hrdwg.json';
 import { ISSUES, NETS, cols, matrix, hrdwg, crossCount, otherForums, forums } from '../../lib/apec-cases';
 
@@ -14,6 +16,12 @@ const links = ISSUES.map(([n], i) => {
   return { n, i: i + 1, nets: c.filter((x) => x.k[0] === 'n').sort((a, b) => b.v - a.v), out: c.filter((x) => x.k[0] === 'f' && x.k !== 'fx').sort((a, b) => b.v - a.v).slice(0, 4) };
 });
 const href = (i: number, k: string) => `/apec/projects/?i=${i}&fo=${k}`;
+// 清單預設最新在前。年會用會期起訖比對時間段（w 欄開頭，例如 9/16～20）。
+const newest = <T,>(list: T[], date: (x: T) => string): T[] => sortItems(list, 'new', date);
+const held = (m: { y: string; w: string }) => {
+  const x = /^(\d+)\/(\d+)～(?:(\d+)\/)?(\d+)/.exec(m.w);
+  return x ? `${m.y}-${x[1]}-${x[2]}..${m.y}-${x[3] ?? x[1]}-${x[4]}` : m.y;
+};
 ---
 <BaseLayout title="APEC 人力資源發展工作小組：三個分組、政策指引與合作論壇" description="一頁掌握 APEC 人力資源發展工作小組（HRDWG）：治理與報告架構，三個分組（能力建構、勞動與社會保障、教育）的職掌，領袖與部長會議的政策指引，以及各議題在不同論壇的分布。每項都附官方連結。" hasSample={false}>
   <div class="page wide">
@@ -23,6 +31,7 @@ const href = (i: number, k: string) => `/apec/projects/?i=${i}&fo=${k}`;
         <p>人力資源發展工作小組（HRDWG）底下有三個分組，議題常常彼此重疊，也和婦女、中小企業、衛生等論壇交會。這一頁整理各分組的職掌、領袖與部長會議的政策指引，以及各議題在不同論壇的分布，每項都附官方連結。</p>
       </header>
       <ApecTabs at="home" />
+      <TimeRange anchor={d.at} note="套用到各分組的公開成果、政策指引與年會重點；接下來的日程不受影響。" />
 
       <section>
         <h2>接下來的日程</h2>
@@ -44,7 +53,8 @@ const href = (i: number, k: string) => `/apec/projects/?i=${i}&fo=${k}`;
                 <div><dt>常合作</dt><dd><a href={n.wu}>{n.with_}</a></dd></div>
               </dl>
               <h4>公開成果</h4>
-              <ul>{n.out.map((o) => <li><a href={o.u}>{o.t}</a><span>{o.y}</span></li>)}</ul>
+              <ul data-list={n.k}>{newest(n.out, (o) => o.y).map((o) => <li data-date={o.y}><a href={o.u}>{o.t}</a><span>{o.y}</span></li>)}</ul>
+              <p class="sub" data-empty={n.k} hidden>這個時間段沒有公開成果。</p>
               <p><a class="go" href={`/apec/projects/?fo=n${n.f}`}>看 {n.k} 2022 年以來的案件</a></p>
             </article>
           ))}
@@ -75,8 +85,8 @@ const href = (i: number, k: string) => `/apec/projects/?i=${i}&fo=${k}`;
         <div class="scroll" tabindex="0" role="region" aria-label="領袖與部長會議政策指引">
           <table class="tb">
             <thead><tr><th scope="col">時間</th><th scope="col">文件</th><th scope="col">指引內容</th><th scope="col">對應分組</th></tr></thead>
-            <tbody>{d.tasks.map((t) => (
-              <tr>
+            <tbody data-list="tasks">{newest(d.tasks, (t) => t.d).map((t) => (
+              <tr data-date={t.d}>
                 <td class="nw">{t.d}<br /><span>{t.by}</span></td>
                 <td><a href={t.u}>{t.t}</a><br /><span>{t.p}</span></td>
                 <td>{t.s}</td>
@@ -84,6 +94,7 @@ const href = (i: number, k: string) => `/apec/projects/?i=${i}&fo=${k}`;
               </tr>))}</tbody>
           </table>
         </div>
+        <p class="sub" data-empty="tasks" hidden>這個時間段沒有政策指引。</p>
       </section>
 
       <section>
@@ -91,10 +102,11 @@ const href = (i: number, k: string) => `/apec/projects/?i=${i}&fo=${k}`;
         <div class="scroll" tabindex="0" role="region" aria-label="近五年年會">
           <table class="tb">
             <thead><tr><th scope="col">年會</th><th scope="col">HRDWG 大會</th><th scope="col">CBN 能力建構</th><th scope="col">LSPN 勞動與社會保障</th><th scope="col">EDNET 教育</th></tr></thead>
-            <tbody>{d.meets.map((m) => (
-              <tr><td><a href={m.u}>{m.y}</a><br /><span>{m.w}</span></td><td>{m.h}{'u2' in m && m.u2 ? <>（<a href={m.u2 as string}>聲明</a>）</> : null}</td><td>{m.c}</td><td>{m.l}</td><td>{m.e}</td></tr>))}</tbody>
+            <tbody data-list="meets">{newest(d.meets, held).map((m) => (
+              <tr data-date={held(m)}><td><a href={m.u}>{m.y}</a><br /><span>{m.w}</span></td><td>{m.h}{'u2' in m && m.u2 ? <>（<a href={m.u2 as string}>聲明</a>）</> : null}</td><td>{m.c}</td><td>{m.l}</td><td>{m.e}</td></tr>))}</tbody>
           </table>
         </div>
+        <p class="sub" data-empty="meets" hidden>這個時間段沒有年會紀錄。</p>
       </section>
 
       <section>
@@ -111,6 +123,18 @@ const href = (i: number, k: string) => `/apec/projects/?i=${i}&fo=${k}`;
     </div>
   </div>
   <script>import '../../scripts/apec-days.js';</script>
+  <script>
+    import { timeRange, domList } from '../../scripts/time-range.js';
+    const tr = timeRange(() => { draw(); tr!.save(); })!;
+    const lists = [...document.querySelectorAll<HTMLElement>('[data-list]')].map((box) => ({ key: box.dataset.list!, run: domList(tr, box, document.querySelector(`[data-empty="${box.dataset.list}"]`)) }));
+    function draw() {
+      const shown = lists.map((l) => ({ key: l.key, dates: l.run() }));
+      const n = (key: string) => shown.find((s) => s.key === key)!.dates.length;
+      const all = shown.flatMap((s) => s.dates);
+      tr.note(all, false, `公開成果 ${all.length - n('tasks') - n('meets')} 筆、政策指引 ${n('tasks')} 筆、年會 ${n('meets')} 筆`);
+    }
+    draw();
+  </script>
 </BaseLayout>
 
 <style>

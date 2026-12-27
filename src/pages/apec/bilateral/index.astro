@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import ApecTabs from '../../../components/ApecTabs.astro';
+import TimeRange from '../../../components/TimeRange.astro';
 import '../../../styles/apec.css';
 import '../../../styles/apec-charts.css';
 import cosponsor from '../../../data/apec-cosponsor.json';
@@ -22,16 +23,17 @@ const two = mou.pacts.filter((p) => 'mu' in p && p.mu).length;
       </header>
       <ApecTabs at="bilateral" />
 <section class="ac" id="web">
- <div class="ac-row"><div><h2>經濟體往來圖</h2><p class="sub">只看 21 個經濟體，位置固定，線一樣粗：有線就是有會談、協議或備忘錄，不分層級。<span id="web-n"></span></p></div><div class="ac-seg" id="web-year" role="group" aria-label="年份"></div></div>
+ <div class="ac-row"><div><h2>經濟體往來圖</h2><p class="sub">只看 21 個經濟體，位置固定，線一樣粗：有線就是有會談、協議或備忘錄，不分層級。年份用這張圖自己的按鈕選，不跟清單的時間段。<span id="web-n"></span></p></div><div class="ac-seg" id="web-year" role="group" aria-label="年份"></div></div>
  <div class="ac-chips" id="web-chips" role="group" aria-label="文件類型"></div>
  <div class="ac-two"><div class="ac-box ring" id="web-box"></div><div class="ac-side" id="web-side" aria-live="polite"></div></div>
 </section>
 <section>
  <label class="eco">選一個經濟體<select id="eco"></select></label>
+ <TimeRange anchor={events.checked} text="時間段：全部（會談與協議從 2016 年起）" note="套用到下面的會談、協議、法規清單和下方的勞務備忘錄清單；時間軸、對照表與關係圖是全部期間。備忘錄只要有一個時間點（簽署、續約、到期等）落在時間段內就列入，依最近一個時間點排序。" />
  <div id="evsec"></div>
 </section>
 <section class="ac" id="nations">
- <div class="ac-row"><div><h2>國與國關係圖</h2><p class="sub">連非 APEC 國家與國際組織都在內。藍點是 APEC 經濟體，線越粗文件越多，用滑鼠可以拖動，不分層級。<span id="nations-n"></span></p></div><div class="ac-seg" id="nations-year" role="group" aria-label="年份"></div></div>
+ <div class="ac-row"><div><h2>國與國關係圖</h2><p class="sub">連非 APEC 國家與國際組織都在內。藍點是 APEC 經濟體，線越粗文件越多，用滑鼠可以拖動，不分層級。年份用這張圖自己的按鈕選，不跟清單的時間段。<span id="nations-n"></span></p></div><div class="ac-seg" id="nations-year" role="group" aria-label="年份"></div></div>
  <div class="ac-chips" id="nations-chips" role="group" aria-label="主題"></div>
  <div class="ac-two"><div class="ac-box" id="nations-box"></div><div class="ac-side" id="nations-side" aria-live="polite"></div></div>
  <p class="sub">沒有連線不代表沒有往來，可能是還沒查到。四方以上的多邊會議不畫進這兩張關係圖。</p>
@@ -39,7 +41,7 @@ const two = mou.pacts.filter((p) => 'mu' in p && p.mu).length;
 <section id="mou">
  <div class="head"><div><h2>政府間勞務備忘錄</h2><p class="sub">政府之間的勞工派遣、技能訓練、移工保護與社會保險協議，含歷次續約與已失效的。<span id="mou-n"></span>。</p></div></div>
  <div class="mou2">
-  <div><p class="sub">直欄是接收方，橫列是派遣方，數字是份數。點數字只看那一組。只有一份的接收方列在清單裡。另有 {two} 份是雙方互惠的協定，分不出派遣方與接收方，不算進格子，只在雙方的橫列標「雙向」和份數。</p>
+  <div><p class="sub">直欄是接收方，橫列是派遣方，數字是全部期間的份數。點數字只看那一組。只有一份的接收方列在清單裡。另有 {two} 份是雙方互惠的協定，分不出派遣方與接收方，不算進格子，只在雙方的橫列標「雙向」和份數。</p>
    <div class="scroll" tabindex="0" role="region" aria-label="派遣方與接收方對照表"><table class="mx" id="mou-mx"></table></div><div id="mou-more"></div></div>
   <div><div class="seg" id="mou-seg" role="group" aria-label="篩選備忘錄"></div><h3 id="mou-c" aria-live="polite"></h3><div id="mou-list"></div></div>
  </div>

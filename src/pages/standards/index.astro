@@ -3,6 +3,8 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import data from '../../data/ilo_instruments.json';
 import { STATUS, TYPE, CAT, standardHref } from '../../lib/ilo';
 import StandardsTabs from '../../components/StandardsTabs.astro';
+import TimeRange from '../../components/TimeRange.astro';
+import { sortItems } from '../../lib/daterange.js';
 
 type Inst = { code: string; type: string; category: string; year: string; title: string; subject: string;
   subcategory: string; status: string; note: string; url: string };
@@ -13,6 +15,8 @@ const upToDate = list.filter((i) => i.status === 'Up-to-date instrument').length
 const subjects = [...new Set(list.map((i) => i.subject))].sort((a, b) => parseInt(a) - parseInt(b));
 const statuses = Object.keys(STATUS).filter((s) => list.some((i) => i.status === s));
 const isFund = (i: Inst) => i.category === 'Fundamental' || i.note.includes('Fundamental');
+// 表格預設最新在前；data-i 記住原本的編號順序，讀者可以切回去。
+const rows = sortItems(list.map((x, no) => ({ ...x, no })), 'new', (x) => x.year);
 ---
 <BaseLayout title="ILO 國際勞動標準：公約、建議書與議定書全文" description={`ILO 全部 ${list.length} 項編號文書（公約、建議書、議定書），可依類型、主題與現行狀態篩選，每列連到站內全文頁與 NORMLEX 原頁。`} hasSample={false}>
   <div class="page wide">
@@ -32,13 +36,14 @@ const isFund = (i: Inst) => i.category === 'Fundamental' || i.note.includes('Fun
         <label class="ilo-core"><input id="ilo-core" type="checkbox" />只看企業盡職調查要對照的基本公約（{list.filter(isFund).length}）</label>
         <span id="ilo-count" class="ilo-count" aria-live="polite">共 {list.length} 項</span>
       </div>
+      <TimeRange anchor={data.as_of} text="時間段：全部通過年份" sorts={[['new', '最新在前'], ['old', '最舊在前'], ['code', '依編號']]} note="文書只標通過年份。" />
 
       <div class="ilo-scroll">
         <table class="ilo-table">
           <thead><tr><th>編號</th><th>年</th><th>名稱</th><th>主題</th><th>狀態</th></tr></thead>
           <tbody>
-            {list.map((i) => (
-              <tr data-core={isFund(i) ? 1 : undefined} data-type={i.type} data-subj={i.subject} data-status={i.status}
+            {rows.map((i) => (
+              <tr data-i={i.no} data-date={i.year} data-core={isFund(i) ? 1 : undefined} data-type={i.type} data-subj={i.subject} data-status={i.status}
                   data-q={[i.code, i.title, i.subject, i.subcategory, i.year].join(' ').toLowerCase()}>
                 <td class="code">{i.code}</td>
                 <td class="yr">{i.year}</td>
@@ -97,6 +102,8 @@ const isFund = (i: Inst) => i.category === 'Fundamental' || i.note.includes('Fun
 </style>
 
 <script>
+  import { sortItems } from '../../lib/daterange.js';
+  import { timeRange } from '../../scripts/time-range.js';
   const q = document.getElementById('ilo-q') as HTMLInputElement;
   const ty = document.getElementById('ilo-type') as HTMLSelectElement;
   const su = document.getElementById('ilo-subj') as HTMLSelectElement;
@@ -110,12 +117,21 @@ const isFund = (i: Inst) => i.category === 'Fundamental' || i.note.includes('Fun
     let shown = 0;
     for (const r of rows) {
       const ok = (!core.checked || !!r.dataset.core) && (!ty.value || r.dataset.type === ty.value) && (!su.value || r.dataset.subj === su.value)
-        && (!st.value || r.dataset.status === st.value) && (!term || (r.dataset.q ?? '').includes(term));
+        && (!st.value || r.dataset.status === st.value) && (!term || (r.dataset.q ?? '').includes(term)) && tr.match(r.dataset.date!);
       r.hidden = !ok;
       if (ok) shown++;
     }
     count.textContent = shown === rows.length ? `共 ${rows.length} 項` : `顯示 ${shown}／${rows.length} 項`;
+    tr.note(rows.filter((r) => !r.hidden).map((r) => r.dataset.date!));
   };
+  // 依編號＝原本的次序（data-i）；依年份時，同一年維持編號次序。
+  const byCode = [...rows].sort((a, b) => Number(a.dataset.i) - Number(b.dataset.i));
+  const order = () => {
+    const sorted: HTMLTableRowElement[] = tr.sort() === 'code' ? byCode : sortItems(byCode, tr.sort(), (r: HTMLTableRowElement) => r.dataset.date!);
+    sorted.forEach((r) => r.parentElement!.append(r));
+  };
+  const tr = timeRange(() => { order(); apply(); tr.save(); })!;
   [q, ty, su, st, core].forEach((el) => el.addEventListener(el === q ? 'input' : 'change', apply));
-  if (core.checked) apply();
+  order();
+  apply();
 </script>

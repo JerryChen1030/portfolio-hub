@@ -1,6 +1,8 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import ApecTabs from '../../../components/ApecTabs.astro';
+import TimeRange from '../../../components/TimeRange.astro';
+import cosponsor from '../../../data/apec-cosponsor.json';
 import '../../../styles/apec.css';
 import '../../../styles/apec-charts.css';
 ---
@@ -15,21 +17,23 @@ import '../../../styles/apec-charts.css';
 <section>
  <div class="head"><div><h2>點一個經濟體，看它參與了什麼</h2><p class="sub">數字是聯署案數，不含自己提的案。沒有列名不等於拒絕，可能沒被邀請或沒趕上。</p></div>
  <div class="ctl"><div class="seg" role="group" aria-label="年份"><button type="button" data-y="2022" id="y-5" aria-pressed="true">近五年</button><button type="button" data-y="2017" id="y-10" aria-pressed="false">近十年</button><button type="button" data-y="2006" id="y-all" aria-pressed="false">2006 年起</button></div><div class="seg" role="group" aria-label="排列方式"><button type="button" id="s-az" aria-pressed="true">APEC 順序</button><button type="button" id="s-n" aria-pressed="false">依聯署數</button></div></div></div>
- <div class="grid" id="grid"></div><div class="panel" id="panel" aria-live="polite"></div>
+ <div class="grid" id="grid"></div>
+ <div class="eco-time"><TimeRange anchor={cosponsor.at.slice(0, 10)} text="案件清單跟上面的年份按鈕" all="2006-01-01" title="案件清單的時間段與排序" note="只改下面的案件清單，方格數字與圖表不跟著變。案件只標提出年份。" /></div>
+ <div class="panel" id="panel" aria-live="polite"></div>
 </section>
 <section class="ac" id="net" hidden>
  <div class="ac-row"><div><h2>圓環圖：<span id="net-h"></span>和誰互動</h2><p class="sub" id="net-s"></p></div><div class="ac-seg" id="net-m" role="group" aria-label="互動類型"></div></div>
  <div class="ac-two"><div class="ac-box" id="net-box"></div><div class="ac-side" id="net-side" aria-live="polite"></div></div>
 </section>
 <section class="ac" id="bars">
- <div><h2>直條圖：<span id="bars-h"></span>的聯署變化</h2><p class="sub">選了經濟體，前兩張會換成它的數字；第三張固定是全部案件。</p></div>
+ <div><h2>直條圖：<span id="bars-h"></span>的聯署變化</h2><p class="sub">選了經濟體，前兩張會換成它的數字；第三張固定是全部案件。圖跟上面的年份按鈕（長期比較與經費案件固定），不跟案件清單的時間段。</p></div>
  <div class="ac-bars"><div><h3 id="b-year-h"></h3><div class="ac-cols" id="b-year"></div></div>
   <div><h3 id="b-long-h"></h3><div class="ac-cols" id="b-long"></div></div>
   <div><h3>近五年申請經費的案件：幾個經濟體聯署</h3><div class="ac-key" id="b-key"></div><div class="ac-cols short" id="b-hist"></div></div></div>
  <p class="sub" id="b-note"></p>
 </section>
 <section>
- <div class="head"><div><h2>提案與聯署對照表</h2><p class="sub">橫列是提案方，直欄是聯署方，格子裡是案數，顏色越深越多。<span id="none"></span></p></div></div>
+ <div class="head"><div><h2>提案與聯署對照表</h2><p class="sub">橫列是提案方，直欄是聯署方，格子裡是案數，顏色越深越多。跟上面的年份按鈕，不跟案件清單的時間段。<span id="none"></span></p></div></div>
  <div class="scroll" tabindex="0" role="region" aria-label="提案方與聯署方對照表"><table class="mx" id="mx"></table></div>
  <p class="sub" style="margin-top:8px">只反映 HRDWG 提案上的公開聯署，看不出雙邊會談、私下協調，也不代表雙方關係好壞。提案多的經濟體，格子數字自然較大。</p>
 </section>

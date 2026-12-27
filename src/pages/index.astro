@@ -80,7 +80,7 @@ const topTools = [...ofKind('tool')].sort((a, b) => stars(b.note) - stars(a.note
         </section>
       </div>
 
-      <div class="sec"><h2>每日動態</h2><p>最近 {RECENT_DAYS} 天，最新在上。左側可以依主題線、議題、地區、文件類型篩選。</p></div>
+      <div class="sec"><h2>每日動態</h2><p>最近 {RECENT_DAYS} 天，最新在上。篩選區可以選時間段與排序，也可以依主題線、議題、地區、文件類型篩選。</p></div>
       <FeedList list="home" />
       {older > 0 && <p><a class="more-link" href="/archive/">看更早的 {older} 則動態（依月份）</a></p>}
     </div>

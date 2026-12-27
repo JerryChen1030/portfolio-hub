@@ -1,0 +1,30 @@
+---
+// 時間段快選、自訂起訖日與排序。沒有 JavaScript 時整塊不顯示；行為在 src/scripts/time-range.js。
+import { slash } from '../lib/daterange.js';
+
+interface Props {
+  anchor: string;            // 資料最新一天（YYYY-MM-DD），快選往回算的基準
+  text?: string;             // 沒選時間段時的說明
+  def?: string;              // 沒選時間段時實際套用的起日
+  all?: string;              // 「全部」要寫入的起日（頁面預設不是全部資料時才需要）
+  sorts?: [string, string][];
+  title?: string;
+  note?: string;
+}
+const { anchor, text = '時間段：全部', def, all, sorts = [['new', '最新在前'], ['old', '最舊在前']], title = '時間段與排序', note } = Astro.props;
+const quick = [['7', '近 7 天'], ['30', '近 30 天'], ['90', '近 90 天'], ['year', '今年'], ['all', '全部']];
+---
+<fieldset class="tr" data-tr data-anchor={anchor} data-def-text={text} data-def-from={def} data-all-from={all} hidden>
+  <legend>{title}</legend>
+  <div class="tr-quick" role="group" aria-label="時間段快選">
+    {quick.map(([v, n]) => <button type="button" data-preset={v} aria-pressed="false">{n}</button>)}
+  </div>
+  <div class="tr-fields">
+    <label>從<input type="date" name="from" min="1900-01-01" max="2100-12-31" aria-label="起日（從）" /></label>
+    <label>到<input type="date" name="to" min="1900-01-01" max="2100-12-31" aria-label="訖日（到）" /></label>
+    <label>排序<select aria-label="排序方式">{sorts.map(([v, n]) => <option value={v}>{n}</option>)}</select></label>
+  </div>
+  <p class="tr-line" aria-live="polite">{text}。</p>
+  <p class="tr-hint">快選從資料最新一天（{slash(anchor)}）往回算。{note}</p>
+  <button type="button" class="tr-clear" hidden>清除時間段與排序</button>
+</fieldset>

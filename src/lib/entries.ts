@@ -102,6 +102,9 @@ export function dayLabel(date: string): string {
   if (p.length === 2) return `${p[0]} 年 ${p[1]} 月`;
   return `${p[0]} 年`;
 }
+// 清單的日期標題：和資料最新一天不同年的日期要寫出年份，跨年瀏覽才不會混淆。
+export const headingLabel = (date: string, anchor: string) =>
+  date.length === 10 && date.slice(0, 4) !== anchor.slice(0, 4) ? `${date.slice(0, 4)} 年 ${dayLabel(date)}` : dayLabel(date);
 export function shortDate(date: string): string {
   const p = date.split('-').map(Number);
   if (p.length === 3) return `${p[1]} 月 ${p[2]} 日`;
