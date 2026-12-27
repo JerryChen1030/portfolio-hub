@@ -19,7 +19,7 @@ const roundText = [
   ['正式主機上七項全過', '到正式主機補量延遲：一半的回應在 2.39 秒內，95% 在 5.74 秒內，180 次全部成功。'],
 ];
 ---
-<BaseLayout title="AI 模型與工具實測：22 項測試的結論與數據" description="新聞摘要、報告翻譯、文件處理與資料查詢用到的 AI 模型和工具，二十二項實測的結論、圖表、測試條件與硬體規格。" hasSample={false}>
+<BaseLayout title="AI 模型與工具實測：29 項測試的結論與數據" description="新聞摘要、報告翻譯、文件處理與資料查詢用到的 AI 模型和工具，二十九項實測的結論、圖表、測試條件與硬體規格。" hasSample={false}>
   <div class="page wide">
     <div class="col ev" id="main">
       <header class="page-head">
@@ -31,13 +31,14 @@ const roundText = [
 
       <section id="overview" class="view top">
         <p>我用 AI 處理每天的公開新聞、外文報告翻譯、文件整理和資料查詢。每換一個模型或工具，都先出題實測，再決定用不用。沒通過的也一併列出。</p>
-        <div class="nums"><p><strong>22</strong>項測試</p><p><strong>{d.weights}</strong>個 AI 同題比較</p><p><strong>8,043</strong>頁報告</p></div>
+        <div class="nums"><p><strong>29</strong>項測試</p><p><strong>{d.weights}</strong>個 AI 同題比較</p><p><strong>8,043</strong>頁報告</p></div>
         <section class="blk ok"><h2><span class="st ok"></span>可以採用</h2><ul><li><a href="#models"><b>自架摘要模型</b><span>Qwen3-4B，和同系列 30B 級同分</span></a></li><li><a href="#layout"><b>PDF 版面修復</b><span>小字 9,273 處剩 184 處</span></a></li><li><a href="#ocr"><b>掃描檔文字辨識</b><span>清晰頁面正確率 97.3%</span></a></li><li><a href="#xlang"><b>用中文找外文原文</b><span>138 題找到 136 題</span></a></li></ul></section>
         <section class="blk mid"><h2><span class="st mid"></span>要搭配查核</h2><ul><li><a href="#news"><b>免費模型寫新聞</b><span>兩個模型查核，21 篇錯稿找出 17 篇</span></a></li><li><a href="#trans"><b>自架翻譯模型</b><span>每小時 4,659 段，沒有漏數字</span></a></li><li><a href="#numeric"><b>自動檢查譯文數字</b><span>人工改錯的 50 段全部找到</span></a></li></ul></section>
         <section class="blk no"><h2><span class="st no"></span>還不能取代人</h2><ul><li><a href="#ground"><b>判斷內容有沒有根據</b><span>字詞比對只有 62.5% 正確</span></a></li><li><a href="#assist"><b>開源 AI 助手</b><span>兩套都沒通過安全門檻</span></a></li></ul></section>
         <section class="blk"><h2>目前的流程</h2>
           <ol class="flow"><li><b>模型寫稿</b>摘要與翻譯</li><li><b>兩個模型查核</b>對照原文，標記疑點</li><li><b>人工確認</b>引用以原文為準</li></ol>
         </section>
+        <section class="blk"><h2>翻譯、文件與搜尋工具的 11 項評測</h2><p>共 39 次評測，本頁精選 11 筆。每一筆都列出測什麼、為什麼測、怎麼測、結果數字、採用決定和限制。</p><p class="picks"><a href="#trans">自架翻譯模型</a><a href="#bigmt">30B 對 7B</a><a href="#glimmer">Glimmer 翻譯</a><a href="#pipe">翻譯流程</a><a href="#paid">付費翻譯模型</a><a href="#ocr">繁中掃描辨識</a><a href="#ocr3">三套辨識工具</a><a href="#layout">PDF 版面修復</a><a href="#leaks">機密掃描</a><a href="#hybrid">混合搜尋</a><a href="#grab">網頁正文</a></p></section>
         <p class="note">2026 年 10 月到 12 月的結果。題目不多，大多只測一次，AI 更新後可能就不一樣。</p>
       </section>
 
@@ -124,6 +125,18 @@ const roundText = [
         <p>測試頁有 71 個數字，全部正確。每頁約 7 秒，安裝只要 85 MB，不需要顯示卡。</p>
         <p>題目是自製的兩頁 300 dpi 掃描檔，屬於理想狀況。歪斜、模糊或手寫的文件還沒有測。</p>
         </T>
+        <T id="bigmt" t="翻譯模型要不要換成更大的版本？" a="目前不換。同時送四段時快 15%，品質幾乎一樣。" r="" tags="30B 對 7B・同題 60 段・500 段試跑" st="不換" s="" d="2026-12-20" by="Muse" cond="測試條件：Colab 的 L4 顯示卡，llama.cpp、Q4_K_M 量化、溫度 0。30B 版的檔案 19.5 GB，占用顯示卡記憶體 19,224 MiB。500 段試跑的自動檢查有 408 段通過，沒過的 92 段幾乎都卡在數字檢查，抽查發現主因是 billion、million 的換算被誤判。">
+        <figure><p>同時送四段時，每小時翻譯的段數</p><span class="hb"><span class=""><em>30B 版</em><span class="t"><i style="width:100.0%"></i></span><strong>5,360 段</strong></span><span class=""><em>7B 版（現用）</em><span class="t"><i style="width:86.9%"></i></span><strong>4,659 段</strong></span></span></figure>
+        </T>
+        <T id="glimmer" t="Glimmer 能接手翻譯嗎？" a="自動檢查過關，但速度不夠，也還沒人工抽查，先留在試行。" r="" tags="30B 開源模型・60 段・L4 顯示卡" st="試行" s="mid" d="2026-12-19" by="Muse" cond="測試條件：Colab 的 L4 顯示卡，llama.cpp 開發版，官方 INT4 量化檔，溫度 0，低度思考。每秒約 15.2 到 15.3 個 token，平均每段 6.21 秒。前兩次安裝太慢而中止，第三次才成功。">
+        <figure><p>每小時翻譯的段數</p><span class="hb"><span class=""><em>當時的流程</em><span class="t"><i style="width:100.0%"></i></span><strong>約 1,520 段</strong></span><span class="x"><em>Glimmer</em><span class="t"><i style="width:38.2%"></i></span><strong>約 580 段</strong></span></span></figure>
+        </T>
+        <T id="pipe" t="翻譯流程怎麼安排最省？" a="翻譯前先照 PDF 切好段落，每段只翻一次。翻完才回頭對，反而更慢。" r="" tags="11 份報告・740 段・三頁排版對照" st="下一批採用" s="mid" d="2026-12-02" by="Muse" cond="測試條件：每個服務送同一段約 1,100 個字元的英文三次。OpenRouter 的三個免費模型各成功 1、1、0 次。排版對照用三頁樣本，同一個翻譯引擎計量。翻完才回頭對，是因為兩邊的段落切法不同，大多對不上，得重翻。">
+        <figure><p>三頁樣本，兩種排版做法花的時間</p><span class="hb"><span class=""><em>直接翻 PDF</em><span class="t"><i style="width:25.2%"></i></span><strong>51 秒</strong></span><span class="x"><em>先翻好再對回去</em><span class="t"><i style="width:100.0%"></i></span><strong>202 秒</strong></span></span></figure>
+        </T>
+        <T id="ocr3" t="真實掃描檔，三套辨識工具比一比" a="OCRmyPDF。關鍵編號全對，順序沒亂，也最快。" r="" tags="OCRmyPDF・RapidOCR・Docling・28 個編號" st="建議" s="mid" d="2026-12-25" by="Muse" cond="測試條件：一份 9 頁的印尼文掃描檔，前 2 頁三套同頁對照。安裝大小：OCRmyPDF 85 MB、RapidOCR 640 MB、Docling 6.6 GB。PaddleOCR 先前單頁超過 2 分 44 秒還沒跑完，這次沒有重跑。">
+        <figure><p>28 個關鍵編號，認對幾個</p><span class="hb"><span class=""><em>OCRmyPDF</em><span class="t"><i style="width:100.0%"></i></span><strong>28 個，順序正常</strong></span><span class="x"><em>Docling</em><span class="t"><i style="width:100.0%"></i></span><strong>28 個，順序錯亂</strong></span><span class="x"><em>RapidOCR</em><span class="t"><i style="width:89.3%"></i></span><strong>25 個，字會黏連</strong></span></span></figure>
+        </T>
       </section>
 
       <section id="g-check" class="view group">
@@ -144,6 +157,9 @@ const roundText = [
         <figure><div><p>藏有金鑰、路徑或個資的 100 份，全部攔下</p><span class="u" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div><div><p>乾淨的 100 份，沒有誤擋</p><span class="u" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div><figcaption><span><i></i>判斷正確</span><span><i class="x"></i>判斷錯誤</span></figcaption></figure>
         <p>機密有三種藏法：直接寫出、拆成兩行、base64 編碼。掃描一份約 1 毫秒。</p>
         <p>假資料的格式和規則是同一套，所以滿分不代表實際環境。沒列進規則的格式仍可能漏掉。</p>
+        </T>
+        <T id="leaks" t="多裝一套機密掃描，有用嗎？" a="有用。兩套各抓到對方漏掉的。" r="" tags="Gitleaks 8.30.1・222 條規則・7 類案例" st="試行" s="mid" d="2026-12-18" by="Muse" cond="測試條件：測試用的金鑰都是合成的，跑完就刪除。報告只列規則類別、檔名和行號，不顯示內容。這裡的原本那套是 Muse 使用的掃描，和上一項測的不是同一套。表格只列 7 類裡的 4 類；另有一類兩套都沒抓到。">
+        <div class="scroll"><table class="full"><thead><tr><th>測試案例</th><th>Gitleaks</th><th>原本那套</th></tr></thead><tbody><tr><td>GitHub 金鑰</td><td>抓到</td><td>抓到</td></tr><tr><td>Google 金鑰</td><td>抓到</td><td>抓到</td></tr><tr><td>Stripe 金鑰</td><td>抓到</td><td>漏掉</td></tr><tr><td>AWS 金鑰</td><td>漏掉</td><td>抓到</td></tr></tbody></table></div>
         </T>
       </section>
 
@@ -172,6 +188,12 @@ const roundText = [
         <Fragment slot="tech">
         <div class="scroll"><table class="full"><thead><tr><th>模型</th><th class="r">四項排序指標</th><th class="r">速度</th><th class="r">顯示卡記憶體</th><th>授權</th></tr></thead><tbody><tr><td><b>bge-m3</b></td><td class="r">基準</td><td class="r">沒有在同一台量</td><td class="r">沒有在同一台量</td><td>MIT</td></tr><tr><td>gte-multilingual-base</td><td class="r">四項都較差</td><td class="r">每秒 5.23 段</td><td class="r">1,608 MB</td><td>Apache-2.0</td></tr><tr><td>multilingual-e5-small</td><td class="r">四項都較差，差距最大</td><td class="r">每秒 33.2 段</td><td class="r">574 MB</td><td>MIT</td></tr></tbody></table></div>
         </Fragment>
+        </T>
+        <T id="hybrid" t="兩個字的中文詞，為什麼會查不到？" a="原本的索引至少要三個字。兩個字的詞改用逐筆比對，再加上語意搜尋，12 題都有結果。" r="" tags="關鍵字＋語意・348 筆・12 題" st="已採用" s="ok" d="2026-12-20" by="Muse" cond="測試條件：全文索引用 SQLite FTS5 的三字切分，兩個字的詞改用逐筆比對。語意索引用 gemini-embedding-001，768 維。兩份排名用 RRF（依名次合併成一份的算法）合併。">
+        <figure><p>看板有語意索引的筆數，總共 348 筆</p><span class="hb"><span class="x"><em>改善前</em><span class="t"><i style="width:28.7%"></i></span><strong>100 筆</strong></span><span class=""><em>改善後</em><span class="t"><i style="width:100.0%"></i></span><strong>348 筆</strong></span></span></figure>
+        </T>
+        <T id="grab" t="免費工具能不能抓出網頁正文？" a="適合先拿來抓正文，但新聞列表的連結常抓不齊。" r="" tags="Trafilatura 2.4.0・12 個網站" st="試行" s="mid" d="2026-12-18" by="Muse" cond="測試條件：每個網站一頁，先下載網頁，再用程式取出正文和連結。部分政府網站會擋自動程式，或要執行網頁程式才有內容。">
+        <figure><p>抓到的正文字元數（12 個網站中的 4 個）</p><span class="hb"><span class=""><em>Simon Willison 部落格</em><span class="t"><i style="width:100.0%"></i></span><strong>18,979</strong></span><span class=""><em>APEC 出版品</em><span class="t"><i style="width:48.5%"></i></span><strong>9,210</strong></span><span class=""><em>國際勞工組織新聞</em><span class="t"><i style="width:31.5%"></i></span><strong>5,985</strong></span><span class="x"><em>OECD</em><span class="t"><i style="width:0.0%"></i></span><strong>0</strong></span></span></figure>
         </T>
       </section>
 
@@ -270,7 +292,7 @@ const roundText = [
         </tbody></table></div>
         <p>免費主機用 Oracle Cloud 的<a href="https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier_topic-Always_Free_Resources.htm">永久免費額度</a>，規格選 VM.Standard.A1.Flex。短期測試機用新帳號 <a href="https://www.oracle.com/cloud/free/">US$300、30 天的試用額度</a>。顯示卡用 <a href="https://colab.research.google.com/signup">Google Colab</a>，測 30B 翻譯模型那次花了約 US$0.27。線上模型用各家的免費額度，包括 Google、Groq、Cloudflare 和 OpenRouter。</p>
         <h3>AI 代理的分工</h3>
-        <p>Claude Code 執行大部分的測試並核對數字。Muse 負責翻譯、版面和文字辨識。Grok Bot 在 11 月初出題、掃描新模型，並複審 Claude 的報告。測試項目、人工抽查和最後的取捨由我決定。</p>
+        <p>Claude Code 執行大部分的測試並核對數字。Muse 負責翻譯、版面、文字辨識，以及第二套機密掃描、混合搜尋和網頁抓取。Grok Bot 在 11 月初出題、掃描新模型，並複審 Claude 的報告。測試項目、人工抽查和最後的取捨由我決定。</p>
         <h3>結果的限制</h3>
         <p>題數不多，差兩三題不代表有高下。大部分只跑一次，沒有量過重跑的波動。評分多由 AI 執行，抽兩題換評分員重評，98.1% 的判定相同。沒有測多人同時使用、長時間滿載和耗電量。</p>
         <details class="tech"><summary><b>技術細節</b><span>軟體版本・量測方式・未測項目</span></summary>

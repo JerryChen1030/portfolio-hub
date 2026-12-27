@@ -132,3 +132,8 @@
 .ev #models .tech .api { --c: var(--soft); } .ev #models .tech .key i.api { background: var(--soft); } .ev #models .tech .dumb .t b.on { border-color: var(--soft); }
 .ev .hb:has(em) > span { grid-template-columns: 11.5em minmax(0, 1fr) 9.5em; }
 @media (max-width: 620px) { .ev .hb:has(em) > span { grid-template-columns: minmax(0, 1fr) auto; } }
+.ev .six { margin: 16px 0 0; border-top: 1px solid var(--line); }
+.ev .six div { display: grid; grid-template-columns: 6em minmax(0, 1fr); gap: 4px 16px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.ev .six dt { color: var(--fg-strong); font-weight: 600; } .ev .six dd { margin: 0; }
+.ev .picks { display: flex; flex-wrap: wrap; gap: 8px; } .ev .picks a { background: var(--bg); border-radius: 8px; padding: 8px 14px; text-decoration: none; }
+@media (max-width: 560px) { .ev .six div { grid-template-columns: minmax(0, 1fr); } }
