@@ -64,7 +64,7 @@ export function tieMatrix({ zh, en, docs }) {
     const cs = K.c.filter((r) => (r[3].includes(i) && r[4].includes(j)) || (r[3].includes(j) && r[4].includes(i)));
     if (cs.length) out.push(add(el('details'), el('summary', '', `看對方聯署的 ${cs.length} 案`), add(el('ul', 'docs'), ...cs.map((r) => {
       const [p, k] = r[3].includes(i) && r[4].includes(j) ? [i, j] : [j, i];
-      return add(el('li'), el('span', 'sub', r[0]), add(el('div'), add(el('p'), link(r[1], `https://pdb.apec.org/Lists/${r[2][0] === 'p' ? 'Proposals' : 'Concept%20Notes'}/DispForm.aspx?ID=${r[2].slice(1)}`)), el('p', 'sub', `${zh[p]}提案，${zh[k]}聯署・${STATE[r[5]]}`)));
+      return add(el('li'), el('span', 'sub', r[0]), add(el('div'), add(el('p'), link(r[1], `https://pdb.apec.org/Lists/${r[2][0] === 'p' ? 'Proposals' : 'Concept%20Notes'}/DispForm.aspx?ID=${Number(r[2].slice(1))}`)), el('p', 'sub', `${zh[p]}提案，${zh[k]}聯署・${STATE[r[5]]}`)));
     }))));
     out.push(button('ac-btn', () => { S.pair = null; draw(true); }, S.eco >= 0 ? `回到${zh[S.eco]}` : '回到全部'));
     return out;
