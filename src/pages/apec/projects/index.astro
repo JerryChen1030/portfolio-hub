@@ -87,6 +87,8 @@ const STATES = ['未獲原則核定', '已獲原則核定', '執行中', '已完
   <script>
     import '../../../scripts/apec-fold.js';
     import '../../../scripts/apec-cases.js';
+    import { scrollHint } from '../../../scripts/scroll-hint.js';
+    scrollHint(document.querySelector('.scroll:has(> #mx)'));
   </script>
 </BaseLayout>
 
