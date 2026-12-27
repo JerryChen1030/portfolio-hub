@@ -17,6 +17,8 @@ Both files must exist: without them an importer would write every corrected erro
 A Muse item whose link is not in feed_dates.json yet has only the day it was collected; it is marked "captured" until source_dates.py has run.
 A year or a month (2017, 2026-11) is when the document came out, never a day of collection, and is not marked.
 A summary that starts with "<source> 12月8日報導" where that is the day the item was collected follows the corrected date.
+A summary that starts with "12月3日，" where the article came out more than a day before that, and nothing says the event was still to come,
+has the month of the daily brief instead of its own: the day is taken away, the right month is not guessed, and the entry is listed in "warnings".
 
 Nothing here removes an entry. A link is changed only when it is dead and the rule gives "link": the same document at another official address.
 apply() gives the same result when it is run again.
@@ -25,6 +27,7 @@ Usage: python -I tools/feed_fix.py [--check] [--report <out.json>]
   applies everything to the feed files as they are (no importer input needed); --check writes nothing and exits 1 when a file would change.
 """
 import argparse
+import datetime as dt
 import json
 import re
 import sys
@@ -42,6 +45,11 @@ FIELDS = {"title", "summary", "source", "region", *CATEGORY}                   #
 
 
 LEAD_DAY = re.compile(r"^([^。]{0,45}?)(?:於 ?)?(?:20[0-9]{2}年)?(1[0-2]|[1-9])月([0-9]{1,2})日(?:更新)?(報導|發布|公布|更新|發表|刊出|刊登)")
+
+
+LATE_DAY = re.compile(r"^\s*((1[0-2]|0?[1-9])\s*月\s*(3[01]|[12][0-9]|0?[1-9])\s*日)\s*[，,]\s*")
+# said of something still to come. "，將…移入" after what was decided only moves the object forward, so a 將 behind a comma counts before a verb or a day only
+TO_COME = re.compile(r"^將|(?<!，)將|，將(?:於|在|自|從|舉|召|開|實施|施行|生效|上路|啟|辦|推出|公布|發布)|預定|預計|預告|(?<![模虛比])擬|計畫於|[起始](?:施行|實施|適用)|生效|上路|即將")
 
 
 def load(path):
@@ -73,6 +81,26 @@ def follow_date(e, was):
         known = e.get("dateKind") != "captured" and len(e["date"]) == 10
         day = f"{int(e['date'][5:7])}月{int(e['date'][8:])}日" if known and m[4] not in ("報導", "更新") else ""
         e["summary"] = m[1].rstrip() + day + m[4] + e["summary"][m.end():]
+
+
+def drop_late_day(e):
+    """The day a summary starts with ("12月3日，"), taken away when the article was published more than a day before it. Returns that day, or ""."""
+    m = LATE_DAY.match(e.get("summary") or "")
+    if not m or len(e["date"]) != 10 or TO_COME.search(e["summary"][m.end():].split("。")[0]):
+        return ""
+    out, days = dt.date.fromisoformat(e["date"]), {}
+    for y in (out.year - 1, out.year, out.year + 1):
+        try:
+            days[y] = (dt.date(y, int(m[2]), int(m[3])) - out).days
+        except ValueError:                      # 2月29日
+            continue
+    if -92 <= days.get(out.year - 1, -999) <= 0:
+        return ""                               # published in January about something in December
+    late = days.get(out.year, 0) > 1 or (days.get(out.year, 0) < -183 and 1 < days.get(out.year + 1, 0) <= 92)
+    if not late:
+        return ""
+    e["summary"] = e["summary"][m.end():]
+    return m[1]
 
 
 def lead_differs(e):
@@ -117,6 +145,9 @@ def apply(entries, fixes=None, dates=None):
             e["dateKind"] = "captured"
         if day and "summary" not in fix:
             follow_date(e, was)
+        gone = drop_late_day(e) if day and day.get("date") and "summary" not in fix else ""
+        if gone:
+            warn.append({"id": e["id"], "title": e["title"], "what": "摘要開頭的日期晚於刊登日，已拿掉", "was": gone})
         why = summary_problem(e) if "summary" not in fix else ""
         if why:
             held.append({"id": e["id"], "url": e.get("url"), "title": e["title"], "why": why, "summary": e["summary"]})
