@@ -32,7 +32,7 @@ const roundText = [
       <section id="overview" class="view top">
         <p>我用 AI 處理每天的公開新聞、外文報告翻譯、文件整理和資料查詢。每換一個模型或工具，都先出題實測，再決定用不用。沒通過的也一併列出。</p>
         <div class="nums"><p><strong>22</strong>項測試</p><p><strong>{d.weights}</strong>個 AI 同題比較</p><p><strong>8,043</strong>頁報告</p></div>
-        <section class="blk ok"><h2><span class="st ok"></span>可以採用</h2><ul><li><a href="#models"><b>自架摘要模型</b><span>Qwen3-4B，和 30B 級同分</span></a></li><li><a href="#layout"><b>PDF 版面修復</b><span>小字 9,273 處剩 184 處</span></a></li><li><a href="#ocr"><b>掃描檔文字辨識</b><span>清晰頁面正確率 97.3%</span></a></li><li><a href="#xlang"><b>用中文找外文原文</b><span>138 題找到 136 題</span></a></li></ul></section>
+        <section class="blk ok"><h2><span class="st ok"></span>可以採用</h2><ul><li><a href="#models"><b>自架摘要模型</b><span>Qwen3-4B，和同系列 30B 級同分</span></a></li><li><a href="#layout"><b>PDF 版面修復</b><span>小字 9,273 處剩 184 處</span></a></li><li><a href="#ocr"><b>掃描檔文字辨識</b><span>清晰頁面正確率 97.3%</span></a></li><li><a href="#xlang"><b>用中文找外文原文</b><span>138 題找到 136 題</span></a></li></ul></section>
         <section class="blk mid"><h2><span class="st mid"></span>要搭配查核</h2><ul><li><a href="#news"><b>免費模型寫新聞</b><span>兩個模型查核，21 篇錯稿找出 17 篇</span></a></li><li><a href="#trans"><b>自架翻譯模型</b><span>每小時 4,659 段，沒有漏數字</span></a></li><li><a href="#numeric"><b>自動檢查譯文數字</b><span>人工改錯的 50 段全部找到</span></a></li></ul></section>
         <section class="blk no"><h2><span class="st no"></span>還不能取代人</h2><ul><li><a href="#ground"><b>判斷內容有沒有根據</b><span>字詞比對只有 62.5% 正確</span></a></li><li><a href="#assist"><b>開源 AI 助手</b><span>兩套都沒通過安全門檻</span></a></li></ul></section>
         <section class="blk"><h2>目前的流程</h2>
@@ -91,7 +91,7 @@ const roundText = [
 
       <section id="g-doc" class="view group">
         <T id="trans" t="自己架設翻譯模型，選哪一個？" a="Hy-MT3-7B。速度快、沒有漏數字，檔案只有 30B 版的四分之一。" r="大量文件先用 7B 版翻譯，掌握內容之後，引用的段落再對照原文。" tags="4 個開源模型・L4 顯示卡・Q4_K_M 量化・4 路並行" st="推薦" s="ok" d="2026-12-20" by="Muse" cond="測試條件：同樣 60 段公開文件，Colab 的 L4 顯示卡，llama.cpp、Q4_K_M 量化、溫度 0、同時 4 個請求，各跑一次。相似度是和既有譯文比，既有譯文不是標準答案，分數只能看差距。30B 是另一輪跑的，用同一批題目。">
-        <figure><p>每小時翻譯的段數</p><span class="hb"><span class=""><em>Hy-MT3-30B-A3B</em><span class="t"><i style="width:89.3%"></i></span><strong>5,360 段</strong></span><span class=""><em>Hy-MT3-7B</em><span class="t"><i style="width:77.7%"></i></span><strong>4,659 段</strong></span><span class="x"><em>TranslateGemma-12B</em><span class="t"><i style="width:49.2%"></i></span><strong>2,952 段，漏 3 段</strong></span><span class=""><em>Index-Translate-9B</em><span class="t"><i style="width:40.6%"></i></span><strong>2,436 段</strong></span></span><figcaption><span><i></i>沒有發現漏數字</span><span><i class="x"></i>有段落漏掉數字</span></figcaption></figure>
+        <figure><p>每小時翻譯的段數</p><span class="hb"><span class=""><em>Hy-MT3-30B-A3B</em><span class="t"><i style="width:89.3%"></i></span><strong>5,360 段</strong></span><span class=""><em>Hy-MT3-7B</em><span class="t"><i style="width:77.7%"></i></span><strong>4,659 段</strong></span><span class="x"><em>TranslateGemma-12B</em><span class="t"><i style="width:49.2%"></i></span><strong>2,952 段，漏 3 段</strong></span><span class=""><em>Index-Translate-9B</em><span class="t"><i style="width:40.6%"></i></span><strong>2,436 段</strong></span></span><figcaption><span><i></i>沒有發現漏數字（Index-Translate-9B 沒有逐段核對）</span><span><i class="x"></i>有段落漏掉數字</span></figcaption></figure>
         <p>用 Google Colab 的 NVIDIA L4 顯示卡，測 60 段公開報告。30B 版快 15%，但模型檔 19.5 GB，要占用 19 GB 的顯示卡記憶體。7B 版只有 5.15 GB。</p>
         <p>這次比的是速度和數字保留。譯文是否通順，還沒有人工逐段評過。</p>
         <Fragment slot="tech">
@@ -166,7 +166,7 @@ const roundText = [
         <p>速度在 NVIDIA MX450 筆電顯示卡上量，每題 50 段，取中位數。Qwen3 的輸入上限有一部分被指令範本占用，看到的文件內容比較少，可能吃虧。逐題比較：Qwen3 較好 4 題、較差 15 題、相同 21 題。</p>
         </Fragment>
         </T>
-        <T id="embed" t="做語意搜尋，向量模型選哪一個？" a="bge-m3。另外兩個比較小、比較快，但排序都變差。" r="文件只需要轉一次向量，速度不是重點，先選準的。" tags="3 個模型・250 個排序單位・筆電顯示卡" st="已採用" s="ok" d="2026-10-20" by="Claude Code" cond="測試條件：中文政策文件，題目和文件是內部資料，所以只公布比較結果。只換向量模型，其他步驟不變。沒有測更大的模型，也沒有測 2026 年下半年才推出的模型。">
+        <T id="embed" t="做語意搜尋，向量模型選哪一個？" a="bge-m3。另外兩個比較小，但排序都變差。" r="文件只需要轉一次向量，速度不是重點，先選準的。" tags="3 個模型・250 個排序單位・筆電顯示卡" st="已採用" s="ok" d="2026-10-20" by="Claude Code" cond="測試條件：中文政策文件，題目和文件是內部資料，所以只公布比較結果。只換向量模型，其他步驟不變。沒有測更大的模型，也沒有測 2026 年下半年才推出的模型。">
         <figure><p>每秒能處理幾段文字</p><span class="hb"><span class=""><em>multilingual-e5-small</em><span class="t"><i style="width:100.0%"></i></span><strong>33.2 段</strong></span><span class=""><em>gte-multilingual-base</em><span class="t"><i style="width:15.8%"></i></span><strong>5.2 段</strong></span></span></figure>
         <p>multilingual-e5-small 快了六倍，但四項排序指標全部退步，而且退得最多。gte-multilingual-base 退得少一些，同樣四項都沒有贏過 bge-m3。</p>
         <Fragment slot="tech">
