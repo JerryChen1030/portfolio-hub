@@ -10,7 +10,10 @@ export function timeRange(onChange, root = document.querySelector('[data-tr]')) 
   const sorts = [...sort.options].map((o) => o.value);
   // 資料只標年份的清單：兩格是年份選單，網址與比對仍用整年的起訖日。
   const yearly = 'yearly' in root.dataset;
-  const snap = (s) => (yearly ? wholeYears(s) : s);
+  // 網址帶了選單以外的年份時，收進選單的最早與最新年，畫面和實際篩選才會一致。
+  const span = yearly ? [...from.options].map((o) => o.value).filter(Boolean).sort() : [];
+  const fit = (d) => (d && (d.slice(0, 4) < span[0] ? span[0] + d.slice(4) : d.slice(0, 4) > span.at(-1) ? span.at(-1) + d.slice(4) : d));
+  const snap = (s) => { if (!yearly) return s; const w = wholeYears(s); return { ...w, from: fit(w.from), to: fit(w.to) }; };
   let state = snap(readState(new URLSearchParams(location.search), sorts)), wait = 0;
 
   const own = () => !!(state.from || state.to);
@@ -72,7 +75,7 @@ export function timeRange(onChange, root = document.querySelector('[data-tr]')) 
 
   paint(true); note(); root.hidden = false;
   return {
-    own, range, note, set, label, allFrom,
+    own, range, note, set, label, allFrom, anchor,
     sort: () => state.sort,
     sortLabel: () => (state.sort === sorts[0] ? '' : sort.selectedOptions[0].textContent),
     reset: () => { clearTimeout(wait); wait = 0; set({ from: '', to: '', sort: sorts[0] }); note(); },

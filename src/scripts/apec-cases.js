@@ -22,7 +22,7 @@ function draw(push=true){const h=hits();$("list").replaceChildren(...h.slice(0,s
  $("n").textContent=h.length?`共 ${h.length} 件${h.length>shown?`，先列 ${shown} 件`:""}`:"沒有符合的案件，請放寬條件。";
  tr.note(h.map(r=>String(r[0])));
  // 對照表的數字是 2022 年起；時間段一樣時才標出目前選的那一格。
- const R=tr.range(),same=R.from==="2022-01-01"&&(!R.to||R.to>="2026-12-31");
+ const R=tr.range(),same=R.from==="2022-01-01"&&(!R.to||R.to>=`${tr.anchor.slice(0,4)}-12-31`);
  document.querySelectorAll("#mx button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.i===$("i").value&&b.dataset.f===$("fo").value&&same));
  if(push){const p=new URLSearchParams();K.forEach(k=>{const v=$(k).value;if(v)p.set(k,v)});tr.params(p);history.replaceState(null,"",p.size?`?${p}`:location.pathname)}}
 new URLSearchParams(location.search).forEach((v,k)=>{if(K.includes(k)){$(k).value=v==="all"?"":v;if($(k).value==="undefined"||$(k).selectedIndex===-1)$(k).value=""}});

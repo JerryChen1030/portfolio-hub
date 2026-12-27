@@ -92,10 +92,11 @@ if (rail && feed && active) {
       try { await (wide ? loadFull() : load()); } catch {
         if (mine !== turn) return;
         feed.replaceChildren(); if (more) more.hidden = true;
+        rail.querySelectorAll('button[data-k] .n').forEach((n) => { n.textContent = ''; });
         const retry = Object.assign(document.createElement('button'), { type: 'button', textContent: '再試一次' });
         retry.addEventListener('click', () => go(S));
         active.replaceChildren(Object.assign(document.createElement('span'), { textContent: '載入失敗，請檢查網路後再試一次。' }), retry);
-        return;
+        return false;
       }
       if (mine !== turn) return;
     }
@@ -166,5 +167,5 @@ if (rail && feed && active) {
 
   const first = Object.fromEntries([...new URLSearchParams(location.search)].filter(([k, v]) => [...KEYS, 'q'].includes(k) && v && v !== 'all'));
   if (find && first.q) find.value = first.q;
-  if (Object.keys(first).length || tr?.own() || order() !== 'new') go(first).then(() => jump(true)); else { fold(); jump(); }
+  if (Object.keys(first).length || tr?.own() || order() !== 'new') go(first).then((done) => { if (done !== false) jump(true); }); else { fold(); jump(); }
 }
