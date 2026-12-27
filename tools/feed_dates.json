@@ -502,7 +502,7 @@
  "https://vdab.be/nieuws-voor-de-pers/limburg/vdab-leidt-waalse-werkzoekenden-op-voor-limburgse-knelpuntberoepen": {"date": "2026-12-11", "via": "page", "for": ["VDAB為林堡缺工職業培訓瓦隆求職者"]},
  "https://vip.udn.com/vip/story/122863/9864168": {"date": "2026-11-09", "via": "jsonld", "for": ["勞退提繳率該拉高？學者憂再加碼恐讓加薪更難"]},
  "https://vlaanderen.be/werken/veranderen-van-werk/loopbaankrediet/loopbaankrediet-voor-burgers": {"kind": "captured", "via": "none", "for": ["佛蘭德斯職涯學分2027年1月起取代舊支票"]},
- "https://voctech.org/seameo-voctech-commences-its-37th-governing-board-meeting": {"date": "2026-10-13", "via": "weekly", "for": ["東南亞技職教育訓練中心召開第37屆理事會，發布技職機構綠色教育準備度架構"]},
+ "https://voctech.org/seameo-voctech-commences-its-37th-governing-board-meeting": {"date": "2026-10-19", "via": "meta", "for": ["東南亞技職教育訓練中心召開第37屆理事會，發布技職機構綠色教育準備度架構"]},
  "https://vocus.cc/article/6b2c49a3fd89780001dc9a60": {"date": "2026-12-24", "via": "jsonld", "for": ["就業保險法修正元旦施行，失業給付等待期縮為7天"]},
  "https://wda.gov.tw/News_Content.aspx?n=31&s=18872": {"date": "2026-03-05", "via": "label", "for": ["台灣雇主支持身障員工試辦年補助最高30萬元"]},
  "https://webtv.un.org/en/asset/k1t/k1tfk76lku": {"date": "2026-12-01", "via": "page", "for": ["逾九成國家已有保障身障權利的法律"]},
