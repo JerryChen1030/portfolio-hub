@@ -65,7 +65,8 @@ export function flow({ eco, forums, issues, cases: K }) {
     svg?.classList.toggle('dim', !!pick); F.forEach((f) => f.e?.classList.toggle('on', !!pick && same(f)));
     nodes.forEach((n) => { n.g.classList.toggle('on', F.some((f) => f[n.key] === n.v && same(f) && pick)); n.g.classList.toggle('me', !!pick && pick[n.key] === n.v); });
     const B = $('flow-side'), sel = F.filter(same);
-    if (!pick) { const q = issues.map((t, i) => [t, sum((f) => f.i === i), () => choose({ i })]).sort((a, b) => b[1] - a[1]); B.replaceChildren(el('h3', '', '各議題的案件數'), el('p', 'sub', '一件案子最多歸兩個議題。點一列看有哪些論壇。'), rows(q)); return; }
+    B.setAttribute('aria-live', pick ? 'polite' : 'off');// 預設清單很長，讀屏不必整串重唸
+    if (!pick) { const q = issues.map((t, i) => [t, sum((f) => f.i === i), () => choose({ i })]).sort((a, b) => b[1] - a[1]); B.replaceChildren(el('h3', '', '各議題的案件數'), el('p', 'sub', '一件案子最多歸兩個議題。點一列看有哪些論壇。'), rows(q), el('h3', '', '從分組或論壇看'), add(el('ul', 'ac-pick'), ...col.map((_, j) => { const b = el('button', 'ac-btn', `${name(j)} ${unique(j)} 件`); b.type = 'button'; b.onclick = () => choose({ j }); return add(el('li'), b); }))); return; }
     if (pick.i != null && pick.j != null) { const q = [...sel[0].q].sort((a, b) => b[0] - a[0]); B.replaceChildren(el('h3', '', `${issues[pick.i]}・${name(pick.j)}：${q.length} 件`), docs(q, caseRow), back(`回到${issues[pick.i]}`, () => choose({ i: pick.i })), back('看全部', () => choose(null))); return; }
     const byI = pick.i != null, q = [...sel].sort((a, b) => b.q.length - a.q.length).map((f) => [byI ? name(f.j) + (f.j !== 13 && f.j !== 3 && f.j > 3 ? ' ' + col[f.j][1] : '') : issues[f.i], f.q.length, () => choose({ i: f.i, j: f.j })]);
     const outs = byI ? new Set(K.filter((r) => r[6].includes(pick.i + 1) && r[1]).map((r) => r[1])).size : 0;
@@ -165,11 +166,13 @@ export function relation(id, { eco, names, themes, docs: ties }) {
   function show() {
     const f = pick && N.find((n) => n.id === pick); S?.classList.toggle('focus', !!(f || line)); box.classList.toggle('focus', !!(f || line));
     if (S) { N.forEach((n) => { n.g.classList.toggle('on', f ? n === f || f.nb.has(n.id) : !!line && (line.a === n || line.b === n)); n.g.classList.toggle('me', n === f); }); L.forEach((l) => l.e.classList.toggle('on', f ? l.a === f || l.b === f : l === line)); }
+    side.setAttribute('aria-live', 'polite');
     if (line) { const q = [...line.q].sort((x, y) => (x.d < y.d ? 1 : -1)); side.replaceChildren(el('h3', '', `${zn(line.a.id)}與${zn(line.b.id)}：${q.length} 筆`), docs(q, (d) => add(el('li'), el('p', 'sub n', d.d.replaceAll('-', '/')), add(el('p'), link(d.t, d.u)), el('p', 'sub', (d.mu ? '' : `${zn(d.a[0])} → ${zn(d.a[1])}・`) + d.k))), back('返回', () => { pick = prev; line = prev = null; show(); })); return; }
     if (f) { const q = L.filter((l) => l.a === f || l.b === f).sort((x, y) => y.q.length - x.q.length); side.replaceChildren(el('h3', '', `${zn(f.id)}：${q.length} 個對象`), el('p', 'sub', q.length ? '數字是筆數，點一列看文件。' : '這個條件下沒有收錄。'), rows(q.map((l) => [zn((l.a === f ? l.b : l.a).id), l.q.length, () => { prev = f.id; line = l; pick = null; show(); }])), back('看全部', () => { pick = null; show(); })); return; }
     // 不做「對象最多的」排行：各地收錄深度不同，不能比。名單固定順序：APEC 經濟體照 APEC 順序，其餘照英文名
     const at = (n) => (isEco.has(n.id) ? isEco.get(n.id) : eco.length);
     const list = [...N].sort((a, b) => at(a) - at(b) || (a.id < b.id ? -1 : 1)).map((n) => { const b = el('button', 'ac-btn', zn(n.id)); b.type = 'button'; b.onclick = () => { pick = n.id; show(); }; return add(el('li'), b); });
+    side.setAttribute('aria-live', 'off');// 名單很長，讀屏不必整串重唸
     side.replaceChildren(el('h3', '', '選一個看往來對象'), el('p', 'sub', '點名稱，或點圖上的圓點。APEC 經濟體在前，照 APEC 順序。'), add(el('ul', 'ac-pick'), ...list));
   }
   function all() {

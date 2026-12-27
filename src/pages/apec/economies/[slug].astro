@@ -76,7 +76,7 @@ const ld = JSON.stringify({
         {E.topics.length > 0 && (
           <div class="issues" data-topics>
             <span class="sub">依議題（一件最多歸兩個）：</span>
-            <ul>{E.topics.map(([k, n]) => <li><a href={topicPage(k)}>{ISSUES[k][0]}</a> <span class="n">{n}</span> 件</li>)}</ul>
+            <ul>{E.topics.map(([k, n]) => <li><a href={topicPage(k)}>{ISSUES[k][0]}</a> <a class="n" href={`/apec/projects/?e=${E.i}&i=${k + 1}#cases`} aria-label={`${E.zh}在${ISSUES[k][0]}的 ${n} 件`}>{n} 件</a></li>)}</ul>
           </div>)}
         {E.total ? (
           <Fragment>
