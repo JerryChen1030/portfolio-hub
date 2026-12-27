@@ -428,7 +428,8 @@
    "links": [
     "https://fw.wda.gov.tw/wda-employer/home/hcw",
     "https://www.ey.gov.tw/Page/9277F759E41CCD91/472c4eba-b7c3-4a7d-8b39-e482e5a1548d",
-    "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=M0050061"
+    "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=M0050061",
+    "https://www.ilo.org/resource/ilos-2016-general-principles-and-operational-guidelines-fair-recruitment"
    ]
   },
   {
@@ -485,7 +486,8 @@
    "u": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0090028",
    "q": 1,
    "links": [
-    "https://law.moj.gov.tw/ENG/LawClass/LawAll.aspx?pcode=N0090028"
+    "https://law.moj.gov.tw/ENG/LawClass/LawAll.aspx?pcode=N0090028",
+    "https://www.ilo.org/resource/ilos-2016-general-principles-and-operational-guidelines-fair-recruitment"
    ]
   },
   {
@@ -1456,7 +1458,7 @@
    "k": "承諾禁強迫勞動產品輸入、禁扣證件、處理招募費與結社權。",
    "r": "臺灣承諾循審議程序採認美國關稅法第 307 條認定的強迫勞動產品禁止輸入、禁止扣留勞工身分證件、3 年內處理製造業及漁撈業移工招募費問題、5 年內逐步提升勞工結社權。",
    "s": "2026-02-12（美東時間）簽署；2026-12-27 查閱時未查到已送立法院的紀錄，尚未生效",
-   "i": "把 ILO 強迫勞動與結社權議題納入貿易承諾",
+   "i": "以接軌國際勞動規範為由，把強迫勞動與結社權議題納入貿易承諾",
    "u": "https://www.ey.gov.tw/Page/9277F759E41CCD91/472c4eba-b7c3-4a7d-8b39-e482e5a1548d",
    "q": 1
   },
@@ -1464,7 +1466,7 @@
    "p": "臺灣",
    "g": "貿易協定中的勞動條款",
    "n": "紐西蘭與臺澎金馬個別關稅領域經濟合作協定（貿易與勞工）",
-   "o": "Agreement between New Zealand and the Separate Customs Territory of Taiwan, Penghu, Kinmen and Matsu on Economic Cooperation (ANZTEC)",
+   "o": "Agreement between New Zealand and the Separate Customs Territory of Taiwan, Penghu, Kinmen, and Matsu on Economic Cooperation (ANZTEC)",
    "b": "經濟部、勞動部",
    "f": "law",
    "y": "2013",
@@ -1472,7 +1474,7 @@
    "k": "雙方承認核心勞動權利，不得降低勞動標準招商。",
    "r": "雙方遵守各自勞動法制，承認國際基本勞動原則與權利（籌組工會、集體協商、禁止奴工與童工、禁止就業歧視），不得為促進貿易或投資而降低勞動法制標準；設貿易與勞工委員會。",
    "s": "2013-07-10 簽署、2013-12-01 生效；2025-08-06 舉行第 12 屆貿易與勞工委員會",
-   "i": "承諾涵蓋結社、集體協商、禁強迫勞動與童工、禁止歧視",
+   "i": "承諾涵蓋籌組工會、集體協商、禁止奴工與童工、禁止就業歧視",
    "u": "https://fta.trade.gov.tw/fta_newzealand.aspx",
    "q": 1,
    "links": [
@@ -1483,7 +1485,7 @@
    "p": "臺灣",
    "g": "貿易協定中的勞動條款",
    "n": "臺英提升貿易夥伴關係：投資協議（勞動條款）",
-   "o": "UK–Taiwan Enhanced Trade Partnership: Arrangement on Investment",
+   "o": "Investment pillar of the UK-Taiwan ETP",
    "b": "行政院經貿談判辦公室（勞動部參與）",
    "f": "soft",
    "y": "2025",
