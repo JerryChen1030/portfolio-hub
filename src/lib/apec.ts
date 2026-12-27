@@ -26,7 +26,7 @@ export function checkEvents(feed: Feed, economies: string[]): void {
 }
 
 // 建置時檢查 apec-mou.json（勞務備忘錄，人工核對後更新）：名稱、日期、連結、重複。
-interface Pacts { checked: string; names: Record<string, string>; gaps: string[][]; notes: { r: string; p: string; t: string; q: string[][] }[]; pacts: { r: string; s: string; p: string; st: string; b?: string; w?: string; t: string; n?: string; e: string[][]; ef?: string; tm?: string; rn?: string; ar?: number; x?: string; xc?: number; xb?: string; q?: string[][] }[] }
+interface Pacts { checked: string; names: Record<string, string>; gaps: [string, string, string[][]?][]; notes: { r: string; p: string; t: string; q: string[][] }[]; pacts: { r: string; s: string; p: string; st: string; b?: string; w?: string; t: string; n?: string; e: string[][]; ef?: string; tm?: string; rn?: string; ar?: number; x?: string; xc?: number; xb?: string; q?: string[][] }[] }
 const PACT_STATES = ['現行', '運作中', '現況未載明', '已簽、尚未生效', '洽商中', '已屆滿、洽簽新約', '已失效'];
 
 export function checkPacts(data: Pacts, names: string[]): void {

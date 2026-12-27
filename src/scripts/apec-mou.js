@@ -72,7 +72,7 @@ export function mou({ $, el, add, go, zn, sel, tr }) {
     if (rest > 0) { const m = el('button', 'more-btn', `再看 ${rest} 列`); m.type = 'button'; m.onclick = () => { bd.querySelectorAll('tr').forEach((t) => { t.hidden = false; }); m.remove(); }; $('mou-more').replaceChildren(m); }
   }
   const NOTERM = '條文沒有寫明期限', num = (s) => P.filter((p) => state(p).startsWith(s)).length;
-  $('mou-n').textContent = `${P.length} 份協議、${P.reduce((n, p) => n + p.e.length, 0)} 個時間點，${P.filter((p) => p.x || (p.tm && p.tm !== NOTERM)).length} 份查到期限，${P.filter((p) => p.tm === NOTERM).length} 份條文沒有寫期限；現行 ${num('現行')} 份、運作中（依官方頁）${num('運作中')} 份、現況未載明 ${num('現況未載明')} 份，${data.checked.replaceAll('-', '/')} 查證`;
+  $('mou-n').textContent = `${P.length} 份協議、${P.reduce((n, p) => n + p.e.length, 0)} 個時間點，${P.filter((p) => p.x || (p.tm && p.tm !== NOTERM)).length} 份查到期限規定，${P.filter((p) => p.tm === NOTERM).length} 份條文沒有寫期限；現行 ${num('現行')} 份、運作中（依官方頁）${num('運作中')} 份、現況未載明 ${num('現況未載明')} 份，${data.checked.replaceAll('-', '/')} 查證`;
   modes.forEach(([k, t]) => { const b = el('button', '', t); b.type = 'button'; b.dataset.m = k; b.onclick = () => { mode = k; cell = null; list(); }; $('mou-seg').append(b); });
   data.gaps.forEach(([w, t]) => $('mou-gap').append(add(el('li'), el('b', '', w), `：${t}`)));
   table();

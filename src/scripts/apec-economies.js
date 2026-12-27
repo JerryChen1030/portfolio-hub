@@ -31,7 +31,7 @@ function panel(){const i=sel,all=i<0?inPeriod(ALL,P0):involved(ALL,i,P0),pool=si
  else{const lab=el("label","vs","對照另一個經濟體"),S=el("select");S.id="vs";
   [[-1,"不對照"],...D.e.map((e,k)=>[k,e[0]]).filter(x=>x[0]!==i)].forEach(([v,n])=>{const o=el("option","",n);o.value=v;S.append(o)});S.value=vs;S.onchange=()=>{vs=+S.value;panel();charts(sel,P0,vs);keep();$("vs").focus()};
   add(L,el("p","",`${PL[P0]}${proposalText(N[i])}。`),el("p","",`${cosignText(N[i])}。`));if(coverage(P0))L.append(el("p","sub",coverage(P0)+"。"));add(L,add(lab,S));if(vs>=0)L.append(el("p","",`${pair(vs,i)}；${pair(i,vs)}。`));
-  const T={};pool.filter(r=>r[5].includes(i)||r[6].includes(i)).forEach(r=>(r[15]||[]).forEach(t=>T[t]=(T[t]||0)+1));const tp=el("div"),tg=el("div","tags"),top=Object.entries(T).sort((a,b)=>b[1]-a[1]).slice(0,5);
+  const T={};pool.filter(r=>r[5].includes(i)||r[6].includes(i)).forEach(r=>(r[16]||[]).forEach(t=>T[t]=(T[t]||0)+1));const tp=el("div"),tg=el("div","tags"),top=Object.entries(T).sort((a,b)=>b[1]-a[1]).slice(0,5);
   top.forEach(([t,n])=>tg.append(el("span","",`${t} ${n}`)));add(tp,el("h3","","官方頁標示的主題"),top.length?tg:el("p","sub","除人力資源發展外，沒有標示其他主題"),el("p","sub","只看 HRDWG 有列聯署方的案。多數案件沒有標示，只能參考。"));L.append(tp)}
  const R=el("div"),u=el("ul","cases");
  // 選了時間段就從全部年份找，不被上面的年份按鈕默默切掉。
