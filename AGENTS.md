@@ -28,6 +28,8 @@ src/
 ├── lib/lists.ts            # 每份清單的條目與分批檔（首頁、各分頁、每個議題、每個月份）
 ├── lib/entries.ts          # 讀取與建置時檢查 entries.json；日期格式、連結規則
 ├── lib/ilo.ts              # ILO 清單頁與文書頁共用的狀態／類型對照與網址規則
+├── lib/daterange.js        # 時間段比對與排序的純函式（三種日期精度、網址參數 from、to、sort）
+├── scripts/time-range.js   # 時間段與排序控制項的行為，各清單頁共用
 ├── content/
 │   ├── note/*.md           # 站主長篇筆記，對應 entries.json 裡 note_slug 相同的條目
 │   ├── project/*.md        # 作品，顯示在「關於」頁
@@ -37,8 +39,9 @@ src/
 │   ├── BaseLayout.astro    # 報頭、導覽、亮暗切換、示例提示列、頁尾
 │   └── ListPage.astro      # 分頁共用：頁首＋左欄篩選＋清單＋右欄探索
 ├── components/
-│   ├── FilterRail.astro    # 左欄篩選（主題線、議題、地區、文件類型）
-│   ├── FeedList.astro      # 依日期分組清單，網頁裡只有前 50 則；其餘在 /data/<清單>.<雜湊>.json，由 src/scripts/feed.js 載入、篩選、搜尋（網址參數 ?line=&tag=&region=&dt=&q=）
+│   ├── FilterRail.astro    # 左欄篩選（時間段與排序、主題線、議題、地區、文件類型）
+│   ├── TimeRange.astro     # 時間段快選、自訂起訖日、排序（清單頁、APEC 四頁、ILO 清單共用）；資料只標年份的頁（APEC 案件與經濟體、ILO 清單）填 firstYear，改用年份快選與年份選單。主要清單頁把只知年或月、不確定是否在時間段內的條目排在最後，不算進總則數
+│   ├── FeedList.astro      # 依日期分組清單，網頁裡只有前 50 則；其餘在 /data/<清單>.<雜湊>.json，由 src/scripts/feed.js 載入、篩選、排序、搜尋（網址參數 ?line=&tag=&region=&dt=&q=&from=&to=&sort=）；首頁選了時間段時改下載全部動態 /data/all.<雜湊>.json
 │   ├── FeedItem.astro      # 單則條目：摘要、為什麼重要、評、出處、看原文、配圖
 │   ├── Cover.astro         # 配圖；沒有圖片時畫主題色示意圖
 │   ├── Kicker.astro        # 主題線＋議題標籤
@@ -70,7 +73,7 @@ tools/
 ├── check_feed.py           # 自動 feed PR 的內容檢查（例外清單 feed_exceptions.json）
 ├── feed_gate.sh            # 自動 feed 分支的合併閘門（FEED_AUTOMERGE=on 才自動合併，否則等站主）
 ├── content_path_guard.mjs  # 路徑守門：claude/duet-*、claude/muse-* 只能改文章檔；auto/* 只能改自己的 feed 檔
-└── tests/                  # feed 檢查與 Muse 自動匯入的測試（python3 -m unittest discover -s tools/tests）
+└── tests/                  # feed 檢查、Muse 自動匯入、時間段與排序的測試（python3 -m unittest discover -s tools/tests；其中一支會呼叫 node --test）
 .github/workflows/
 ├── content-check.yml       # PR 檢查：路徑守門、tools/tests、npm run build
 ├── article-auto.yml        # 文章 PR：只改四類文章檔、content-check 通過、沒有金鑰與個資樣式就自動合併（tools/article_gate.sh）

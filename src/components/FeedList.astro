@@ -1,8 +1,9 @@
 ---
 // 依日期分組的條目清單。網頁裡只有前 FIRST 則，其餘由 src/scripts/feed.js 在捲動、篩選或搜尋時載入。
+// 首頁另外有「全部動態」檔，讀者選了時間段才下載。
 import type { Entry } from '../lib/entries';
-import { dayLabel } from '../lib/entries';
-import { FIRST, LISTS, rest } from '../lib/lists';
+import { headingLabel } from '../lib/entries';
+import { FIRST, LISTS, anchorOf, rest } from '../lib/lists';
 import FeedItem from './FeedItem.astro';
 
 interface Props { list: string }
@@ -10,6 +11,7 @@ const { list } = Astro.props;
 const entries = LISTS[list];
 const Day = list === 'home' ? 'h3' : 'h2'; // 首頁的清單在「每日動態」這個 h2 底下
 const more = entries.length > FIRST ? `/data/${(await rest(list)).name}.json` : undefined;
+const all = list === 'home' && LISTS.all.length > entries.length ? `/data/${(await rest('all')).name}.json` : undefined;
 const days: { date: string; items: Entry[] }[] = [];
 for (const e of entries.slice(0, FIRST)) {
   const last = days[days.length - 1];
@@ -17,16 +19,16 @@ for (const e of entries.slice(0, FIRST)) {
 }
 ---
 <div class="active" id="active" aria-live="polite"><span>共 {entries.length} 則</span></div>
-<div class="feed" id="feed" data-more={more}>
+<div class="feed" id="feed" data-more={more} data-all={all}>
   {days.map((d) => (
     <section class="day-group" data-day={d.date}>
-      <Day class="day">{dayLabel(d.date)}<small>{entries.filter((e) => e.date === d.date).length} 則</small></Day>
+      <Day class="day">{headingLabel(d.date, anchorOf(list))}<small>{entries.filter((e) => e.date === d.date).length} 則</small></Day>
       <ol>{d.items.map((e) => <FeedItem entry={e} />)}</ol>
     </section>
   ))}
 </div>
 <p class="empty" id="emptyMsg" hidden={entries.length > 0}>{entries.length ? '這個組合目前沒有條目，試著清除一個篩選或換個關鍵字。' : '這裡還沒有條目。'}</p>
-{more && <button class="more-btn" id="more" type="button">載入更多（還有 {entries.length - FIRST} 則）</button>}
+{(more || all) && <button class="more-btn" id="more" type="button" hidden={!more}>載入更多（還有 {entries.length - FIRST} 則）</button>}
 {more && <noscript><p class="empty">這裡顯示最新 {FIRST} 則；看全部需要開啟 JavaScript。</p></noscript>}
 
 <script>
