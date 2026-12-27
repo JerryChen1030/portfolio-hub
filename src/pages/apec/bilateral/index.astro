@@ -45,7 +45,7 @@ const two = mou.pacts.filter((p) => 'mu' in p && p.mu).length;
    <div class="scroll" tabindex="0" role="region" aria-label="派遣方與接收方對照表"><table class="mx" id="mou-mx"></table></div><div id="mou-more"></div></div>
   <div><div class="seg" id="mou-seg" role="group" aria-label="篩選備忘錄"></div><h3 id="mou-c" aria-live="polite"></h3><div id="mou-list"></div></div>
  </div>
- <details><summary>已知資料缺口與覆蓋範圍</summary><ul id="mou-gap"></ul><p class="sub">每一份都用同一套規則判斷。標「現行」要先確定已生效或已開始實施，再符合下面任一項：在條文或官方頁載明的期限內；條文寫明由一方通知終止或會自動延長，而且沒有查到終止；官方單位的網頁仍把這份協議或這項合作列為運作中。最後一項在卡片上標「依官方頁」，只代表合作還在進行，不代表已證實文件仍在效期內。其餘標「現況未載明」，包括已簽署但查不到生效日的。「依條文推算」指官方沒有公布到期日，由生效日加期限算出；會自動延長的，寫的是這一期的到期日，不列入「一年半內到期」。</p></details>
+ <details><summary>已知資料缺口與覆蓋範圍</summary><ul id="mou-gap"></ul><p class="sub">每一份都用同一套規則判斷。標「現行」要先確定已生效，再符合下面任一項：在條文或官方頁載明的期限內；條文寫明由一方通知才終止，或會自動延長，而且沒有查到終止。標「運作中（依官方頁）」的，是官方單位的網頁仍把這份協議或這項合作列為運作中，只代表合作還在進行，不代表已證實文件仍在效期內。其餘標「現況未載明」，包括已簽署但查不到生效日的。「依條文推算」指官方沒有公布到期日，由生效日加期限算出；查不到生效日、改從簽署日算的，卡片會寫明。會自動延長的，寫的是這一期的到期日，不列入「一年半內到期」。</p></details>
 </section>
 <section class="method">
  <h2>方法論與資料說明</h2>

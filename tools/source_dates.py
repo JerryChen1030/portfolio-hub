@@ -7,8 +7,12 @@ the corrected date survives a rebuild:
   {"<normalized url>": {"date": "2026-11-04", "via": "jsonld"}}       the page (or its address) states the day it was published
   {"<normalized url>": {"kind": "captured", "via": "none"}}           no date found anywhere: the site shows it as 收錄日
 
-Where a date is taken from, in this order: url (/2026/11/04/ or 20261104 in the address), jsonld (datePublished), meta
-(article:published_time and similar), page (the line under the headline, a date next to 發布日期, 등록일, Published ..., or <time>).
+Where a date is taken from, in this order: released ("Publicly Released: ..."), label (the one date next to 發布日期, 등록일,
+Publication date ...), jsonld (datePublished), meta (article:published_time and
+similar), url (/2026/11/04/ or 20261104 in the address), page (the line under the headline, a date next to 發布日期, 등록일,
+Published ..., or <time>). An address often holds the day the text was filed: when the page says a day one or two later, the page is right.
+A time stamp in UTC is moved to the place of publication (site_zone()).
+The page of an event tells when the event was announced, not when anything was published, so it is not used.
 A date after the day the site first had the item (git history) is an update or an event, and is not used.
 When no page date is found and the weekly report has the same link with an earlier full date, that date is used (via: weekly).
 
@@ -41,10 +45,16 @@ from check_feed import norm_url, taipei_today  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 DATES = ROOT / "tools" / "feed_dates.json"
-UA = "Mozilla/5.0 (compatible; portfolio-hub-importer)"
+UA = "Mozilla/5.0 (compatible; link-check)"
 MON = {m: i for i, m in enumerate("jan feb mar apr may jun jul aug sep oct nov dec".split(), 1)}
 MONTH = r"(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.?"
-ZONE = {"tw": 8, "hk": 8, "mo": 8, "cn": 8, "sg": 8, "my": 8, "ph": 8, "kr": 9, "jp": 9, "vn": 7, "th": 7, "id": 7}
+# hours ahead of UTC where the site is published; an hour of summer time is ignored
+ZONE = {"tw": 8, "hk": 8, "mo": 8, "cn": 8, "sg": 8, "my": 8, "ph": 8, "kr": 9, "jp": 9, "vn": 7, "th": 7, "id": 7, "in": 5.5, "bd": 6, "au": 10, "nz": 12, "uk": 0, "ie": 0, "pt": 0,
+        "ca": -5, "gov": -5, "mil": -5, "pe": -5, "cl": -4, "br": -3, "mx": -6,
+        **dict.fromkeys("eu de fr be nl ch at it es se no dk pl cz".split(), 1), "fi": 2}
+HOST_ZONE = {"weforum.org": 1, "ilo.org": 1, "oecd.org": 1, "unesco.org": 1, "iom.int": 1, "who.int": 1, "newerakorea.com": 9, "asean.org": 7, "adb.org": 8, "scmp.com": 8, "straitstimes.com": 8, "channelnewsasia.com": 8,
+             "bernama.com": 8, "brookings.edu": -5, "worldbank.org": -5, "imf.org": -5}
+LANG_ZONE = {"ko": 9, "ja": 9, "zh": 8, "vi": 7, "th": 7, "id": 7, "ms": 8, "de": 1, "it": 1, "nl": 1, "pl": 1, "sv": 1, "da": 1, "nb": 1, "no": 1, "fi": 2}
 META = ("article:published_time", "og:article:published_time", "og:published_time", "datepublished", "pubdate", "publishdate", "publish-date", "publish_date",
         "publication_date", "dc.date.issued", "dcterms.issued", "dc.date.created", "dcterms.created", "dcterms.date", "dc.date", "parsely-pub-date", "sailthru.date",
         "citation_publication_date", "citation_online_date", "article.published", "date")
@@ -87,7 +97,8 @@ def parse(s, zone=None):
 
 def from_url(url):
     p = urlsplit(url).path
-    m = (re.search(r"/((?:20)\d\d)/(\d\d?)/(\d\d?)(?:/|$|[-_.])", p) or re.search(r"(?<!\d)(20\d\d)[-_](\d\d)[-_](\d\d)(?!\d)", p)
+    m = (re.search(r"/(20\d\d)([01]\d)/([0-3]\d)/", p)                                      # info.gov.hk: the number after it is the day before
+         or re.search(r"/((?:20)\d\d)/(\d\d?)/(\d\d?)(?:/|$|[-_.])", p) or re.search(r"(?<!\d)(20\d\d)[-_](\d\d)[-_](\d\d)(?!\d)", p)
          or re.search(r"(?<!\d)(20[12]\d)([01]\d)([0-3]\d)(?=\d{0,8}(?:\D|$))", p))
     return _day(*m.groups()) if m else None
 
@@ -97,15 +108,40 @@ def plain(page):
     return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", s)))
 
 
+def site_zone(page, url):
+    """Hours ahead of UTC at the place of publication: from the country domain, a known site, or the language of the page. None: not known."""
+    host = (urlsplit(url).hostname or "").lower()
+    known = next((z for h, z in HOST_ZONE.items() if host == h or host.endswith("." + h)), ZONE.get(host.rsplit(".", 1)[-1]))
+    m = re.search(r"(?is)<html\b[^>]*\blang\s*=\s*[\"']?([a-z]{2})", page[:5000])
+    return known if known is not None else LANG_ZONE.get(m[1].lower()) if m else None
+
+
+def stamp(s, zone):
+    """The day of a machine-readable date, in the zone of the site."""
+    m = re.search(r"((?:19|20)\d\d)-(\d\d)-(\d\d)[T ](\d\d):(\d\d)(?::\d\d(?:\.\d+)?)?\s*(Z|[+-]\d\d:?\d\d)(?!\d)", str(s))
+    if not m or zone is None or not _day(*m.groups()[:3]) or int(m[4]) > 23 or int(m[5]) > 59:
+        return parse(s, zone)
+    given = dt.datetime(*map(int, m.groups()[:5]))
+    local = given + dt.timedelta(hours=zone)
+    if local.date() == given.date() or not re.fullmatch(r"Z|[+-]00:?00", m[6]):          # its own offset: already the time of the place
+        return given.date()
+    return local.date()
+
+
 def candidates(page, url):
     """[(via, date), ...] in order of trust."""
-    host = (urlsplit(url).hostname or "").lower()
-    zone = ZONE.get(host.rsplit(".", 1)[-1])
-    out = [("url", from_url(url))]
+    if re.search(r"/events?/", urlsplit(url).path):
+        return []
+    zone, text = site_zone(page, url), plain(page)
+    m = re.search(r"Publicly Released:?\s*(.{0,24})", text)
+    out = [("released", parse(m[1]))] if m else []
+    said = {_day(d[3], d[2], d[1]) if (d := re.match(r"[^0-9]{0,5}(\d{1,2})/(\d{1,2})/(20\d\d)", x)) else parse(x, zone) for x in re.findall(LABEL + r"\s*[:：|]?\s*(.{0,24})", text)} - {None}
+    if len(said) == 1:                                                   # the page says in words when it was published, and says it once
+        out.append(("label", said.pop()))
     ld = " ".join(re.findall(r"(?is)<script[^>]*application/ld\+json[^>]*>(.*?)</script>", page))
     article = re.search(r'"@type"\s*:\s*\[?\s*"[A-Za-z]*(?:Article|Posting|Report)"', ld)
     for m in re.finditer(r'"datePublished"\s*:\s*"([^"]+)"', ld[article.start():] if article else ld):
-        out.append(("jsonld", parse(m[1], zone)))
+        out.append(("jsonld", stamp(m[1], zone)))
         break
     metas = {}
     for tag in re.findall(r"(?is)<meta\b[^>]*>", page):
@@ -114,10 +150,10 @@ def candidates(page, url):
         if k and v:
             metas.setdefault(k[1].lower(), v[1] or v[2] or "")
     for k in META:
-        if parse(metas.get(k, ""), zone):
-            out.append(("meta", parse(metas[k], zone)))
+        if parse(metas.get(k, "")):
+            out.append(("meta", stamp(metas[k], zone)))
             break
-    text = plain(page)
+    out.append(("url", from_url(url)))
     tail = page[page.lower().rfind("<h1"):] if "<h1" in page.lower() else ""
     if tail:                                                             # the date line under the headline
         out.append(("page", parse(plain(re.sub(r"(?is)^.*?</h1>", "", tail, count=1)[:4000])[:220], zone)))
@@ -131,7 +167,13 @@ def candidates(page, url):
         out.append(("page", _day(dmy[3], dmy[2], dmy[1]) if dmy else parse(m[1], zone)))
     m = re.search(r"(?is)<time\b[^>]*datetime\s*=\s*[\"']([^\"']+)", page)
     if m:
-        out.append(("page", parse(m[1], zone)))
+        out.append(("page", stamp(m[1], zone)))
+    urls = [(v, d) for v, d in out if v == "url" and d]
+    if urls and zone is None:                                            # UTC stamp, place not known: the address has the local day
+        out = [urls[0] if v in ("jsonld", "meta") and d and (urls[0][1] - d).days == 1 else (v, d) for v, d in out]
+    if urls:                                                             # filed late in the evening, published the next day
+        later = [d for v, d in out if v == "page" and d and 0 < (d - urls[0][1]).days <= 2]
+        out = [("page", later[0]) if x == urls[0] and later else x for x in out]
     return [(v, d) for v, d in out if d]
 
 
@@ -192,7 +234,7 @@ def fetch_all(urls, cache):
             rp = None
         for u in us:
             time.sleep(1.2)
-            if rp and not rp.can_fetch("portfolio-hub-importer", u):
+            if rp and not rp.can_fetch("link-check", u):
                 rec = {"st": "robots"}
             elif refused >= 4:
                 rec = {"st": "host-skip"}
@@ -255,6 +297,7 @@ def main(argv=None):
             known[k] = {"kind": "captured", "via": "none"}
         else:
             continue
+        known[k]["for"] = [e["title"]]                      # the content this date belongs to, see feed_fix.py
         count[known[k]["via"]] = count.get(known[k]["via"], 0) + 1
     save(known)
     print(f"source_dates: {len(feed)} links read, {count}")

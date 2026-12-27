@@ -1,0 +1,30 @@
+{
+ "note": "比較欄引到、又不是用 ILO 編號寫的文件。row 是同頁那一列的 n；沒有那一列的給官方頁 url 或 ILO 代號 code。generic 是泛指、不指特定文件的寫法。",
+ "refs": [
+  { "match": ["聯合國指導原則"], "row": "工商企業與人權指導原則（UNGPs）" },
+  { "match": ["ILO 基本權利宣言", "ILO 宣言", "ILO 基本權利", "職業安全衛生基本原則"], "row": "工作基本原則與權利宣言" },
+  { "match": ["歐盟指令"], "row": "歐盟企業永續盡職調查指令（CSDDD）" },
+  { "match": ["臺美對等貿易協定", "臺美協定"], "row": "臺美對等貿易協定（勞動承諾）" },
+  { "match": ["企業與人權國家行動計畫"], "row": "臺灣企業與人權國家行動計畫 2.0" },
+  { "match": ["基本公約"], "url": "https://www.ilo.org/global/standards/introduction-to-international-labour-standards/conventions-and-recommendations/lang--en/index.htm" },
+  { "match": ["工時、工資及僱傭關係相關標準"], "url": "https://www.ilo.org/global/standards/introduction-to-international-labour-standards/conventions-and-recommendations/lang--en/index.htm" },
+  { "match": ["強迫勞動 11 項指標", "強迫勞動指標"], "url": "https://www.ilo.org/publications/ilo-indicators-forced-labour-1" },
+  { "match": ["公平招募倡議"], "url": "https://www.ilo.org/topics-and-sectors/fair-recruitment/fair-recruitment-initiative" },
+  { "match": ["公平招募原則", "雇主付費原則"], "url": "https://www.ilo.org/resource/ilos-2016-general-principles-and-operational-guidelines-fair-recruitment" },
+  { "match": ["工資保護"], "code": "C095" },
+  { "match": ["工人住宿建議書", "住宿保障"], "code": "R115" },
+  { "match": ["身心障礙者權利公約"], "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=Y0000064" },
+  { "match": ["GRI 403"], "url": "https://www.globalreporting.org/standards/standards-development/topic-standard-for-occupational-health-and-safety-gri-403/" },
+  { "match": ["國家人權行動"], "url": "https://www.ey.gov.tw/hrtj/3919896EB434CA5" }
+ ],
+ "generic": [
+  "本身就是 ILO 條約",
+  "直接以 ILO 公約與建議書為內容",
+  "另立國際勞工標準",
+  "接軌國際勞動規範",
+  "的預防原則",
+  "子計畫",
+  "協定尚未生效",
+  "貿易協定常見的不降低勞動標準條款"
+ ]
+}

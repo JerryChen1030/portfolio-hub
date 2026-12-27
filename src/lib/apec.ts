@@ -26,8 +26,8 @@ export function checkEvents(feed: Feed, economies: string[]): void {
 }
 
 // 建置時檢查 apec-mou.json（勞務備忘錄，人工核對後更新）：名稱、日期、連結、重複。
-interface Pacts { checked: string; names: Record<string, string>; gaps: string[][]; notes: { r: string; p: string; t: string; q: string[][] }[]; pacts: { r: string; s: string; p: string; st: string; b?: string; w?: string; t: string; n?: string; e: string[][]; ef?: string; tm?: string; rn?: string; ar?: number; x?: string; xc?: number; xb?: string; q?: string[][] }[] }
-const PACT_STATES = ['現行', '現況未載明', '已簽、尚未生效', '洽商中', '已屆滿、洽簽新約', '已失效'];
+interface Pacts { checked: string; names: Record<string, string>; gaps: [string, string, string[][]?][]; notes: { r: string; p: string; t: string; q: string[][] }[]; pacts: { r: string; s: string; p: string; st: string; b?: string; w?: string; t: string; n?: string; e: string[][]; ef?: string; tm?: string; rn?: string; ar?: number; x?: string; xc?: number; xb?: string; q?: string[][] }[] }
+const PACT_STATES = ['現行', '運作中', '現況未載明', '已簽、尚未生效', '洽商中', '已屆滿、洽簽新約', '已失效'];
 
 export function checkPacts(data: Pacts, names: string[]): void {
   const known = new Set([...names, ...Object.keys(data.names)]);
@@ -44,8 +44,8 @@ export function checkPacts(data: Pacts, names: string[]): void {
     if ((p.x && !day.test(p.x)) || (p.ef && !day.test(p.ef))) bad('生效日或到期日格式錯誤');
     if (p.ef && p.x && p.ef >= p.x) bad('到期日早於生效日');
     if ((p.xc && (!p.x || !p.tm)) || (p.xb && !p.xc)) bad('推算的到期日要有期限');
-    // 現行的依據，每份都用同一套規則：甲＝在載明的期限內；乙＝條文寫明由一方通知終止或自動延長；丙＝官方頁仍列為運作中
-    if ((p.st === '現行') !== ['甲', '乙', '丙'].includes(p.b ?? '')) bad('現行要寫依據，其他現況不寫');
+    // 依據，每份都用同一套規則。現行：甲＝在載明的期限內；乙＝條文寫明由一方通知才終止或自動延長。運作中：丙＝官方頁仍列為運作中，不代表文件有效
+    if ((p.st === '現行') !== ['甲', '乙'].includes(p.b ?? '') || (p.st === '運作中') !== (p.b === '丙')) bad('現行要寫依據甲或乙，運作中要寫依據丙，其他現況不寫');
     if (p.b === '甲' && !(p.ef && p.x && p.x >= data.checked)) bad('依據甲要有生效日和還沒過的到期日');
     if (p.b === '乙' && !(p.ef && p.rn)) bad('依據乙要有生效日和終止或延長規定');
     if (p.b === '丙' && !(p.w && [...(p.q ?? []).map((x) => x[2]), ...p.e.map((x) => x[3])].includes('官方'))) bad('依據丙要寫明官方頁並附連結');

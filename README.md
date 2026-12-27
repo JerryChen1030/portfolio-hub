@@ -25,7 +25,21 @@
 
 條目資料在 `src/data/entries.json`，分類在 `src/data/taxonomy.ts`，本週短評與重點在 `src/data/edition.json`。欄位與規則見 `AGENTS.md`。標示「（示例）」的條目是版面示意，不是真實消息。
 
-`src/data/feed-muse.json`、`feed-vm.json`、`feed-weekly.json`、`feed-apec.json`、`feed-research.json` 是匯入線，由 `tools/` 的腳本產生，建置時與 `entries.json` 合併、同網址去重；不要手改。其中 muse 由 `.github/workflows/feed-auto.yml` 排程建分支 `auto/muse-<日期>` 更新；vm 由 VM 推 `auto/vm-<日期>`，該 workflow 只對它跑閘門。手改會被覆蓋。文章維護的範圍見 `CONTRIBUTING-CONTENT.md`。
+`src/data/feed-muse.json`、`feed-vm.json`、`feed-weekly.json`、`feed-apec.json`、`feed-research.json` 是匯入線，由 `tools/` 的腳本產生，建置時與 `entries.json` 合併、同網址去重；不要手改。其中 muse 由 `.github/workflows/feed-auto.yml` 排程建分支 `auto/muse-<日期>` 更新；vm 由 VM 推 `auto/vm-<日期>`，該 workflow 只對它跑閘門。手改會被覆蓋。更正寫進 `tools/feed_fixes.json`（文字）與 `tools/feed_dates.json`（日期），每次匯入最後由 `tools/feed_fix.py` 套用。
+
+**查原文刊登日（目前要手動跑，不在每日流程裡）**：新條目還沒查過日期時，網站標「收錄日」。在 repo 根目錄執行：
+
+```bash
+python -I tools/source_dates.py <repo 以外的暫存資料夾> --feed src/data/feed-muse.json   # 讀還沒查過的原文頁，寫入 tools/feed_dates.json；vm 改成 feed-vm.json
+python -I tools/feed_fix.py            # 套用到各匯入檔；加 --check 只檢查不寫
+python -m unittest discover -s tools/tests
+```
+
+跑完看 `git diff tools/feed_dates.json` 再提交。`feed_fix.py` 列出的 `stale` 是同一連結換了標題，舊更正沒有套用，要重讀原文再更新。
+
+`src/data/feed-events.json` 的 ILO 公約：批准登記未滿 12 個月標「已批准」，滿了改「已生效」；來源沒有直接寫生效日的，摘要寫明是推算。
+
+文章維護的範圍見 `CONTRIBUTING-CONTENT.md`。
 
 ## 本機開發
 
