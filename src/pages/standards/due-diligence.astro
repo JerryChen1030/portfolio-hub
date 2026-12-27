@@ -87,6 +87,7 @@ const day = (d: string) => d.split('-').map((x, k) => +x + ['年', '月', '日']
                 <div><dt>要求</dt><dd>{i.r}</dd></div>
                 <div><dt>和勞動標準的關係</dt><dd>{linked(i).map((s) => (s.href ? <a href={s.href} rel="noopener">{s.t}</a> : s.t))}</dd></div>
               </dl>
+              {i.links && <p class="dd-src">{i.links.map((href) => <a class="more-link" href={href} rel="noopener">{label[href]}<span class="dd-sr">：{i.n}</span></a>)}</p>}
               {!i.q && <p class="dd-note">官方網站擋自動程式，內容取自該站的搜尋摘要，引用前請開原文確認。</p>}
             </article>
           ))}
