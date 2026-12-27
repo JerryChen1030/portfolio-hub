@@ -30,6 +30,7 @@ from urllib.parse import urlsplit
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from check_feed import MAX_ADDED, item_findings, load_exceptions, norm_url, taipei_today  # noqa: E402
 from auto_muse_feed import clean_summary  # noqa: E402
+from feed_fix import write_feed  # noqa: E402
 import muse_classify  # noqa: E402
 import vm_classify  # noqa: E402
 
@@ -196,7 +197,7 @@ def main(argv=None):
     out, skipped, unclassified = build(Path(a.out_dir), cls, current, taipei_today(),
                                        json.loads(SKIP.read_text(encoding="utf-8")) if SKIP.exists() else {},
                                        load_exceptions(), classify if a.auto else None)
-    OUT.write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
+    write_feed(OUT, out)
     if a.report:
         Path(a.report).write_text(json.dumps({"added": len(out) - len(current), "unclassified": unclassified},
                                              ensure_ascii=False, indent=1), encoding="utf-8")

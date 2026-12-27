@@ -21,6 +21,9 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from feed_fix import write_feed  # noqa: E402
+
 ROOT = Path(__file__).resolve().parent.parent
 ZH = ROOT / 'tools' / 'apec_pubs_zh.json'
 OUT = ROOT / 'src' / 'data' / 'feed-apec.json'
@@ -172,7 +175,7 @@ def build(cache):
             e['summary'] = z['summary']
         feed.append(e)
     feed.sort(key=lambda e: e['date'], reverse=True)
-    OUT.write_text(json.dumps(feed, ensure_ascii=False, indent=1) + '\n', encoding='utf-8', newline='\n')
+    write_feed(OUT, feed)
     print(f'feed {len(feed)} 筆，缺中文對照 {missing} 筆 → {OUT.relative_to(ROOT)}')
 
 

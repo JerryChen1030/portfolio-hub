@@ -48,6 +48,7 @@ from urllib.parse import quote
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from check_feed import WORKNOTE, item_findings, norm_url, taipei_today  # noqa: E402
+from feed_fix import write_feed  # noqa: E402
 from import_hub_export import norm_date, short_source  # noqa: E402
 from muse_classify import classify as rule_class  # noqa: E402
 
@@ -273,7 +274,7 @@ def main(argv=None):
         return 2
     out, unclassified, skipped, self_classified = build(export, current, today, load_taxonomy(),
                                                          classes, skip, a.refresh, known)
-    OUT.write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
+    write_feed(OUT, out)
     rep = {"written": len(out), "unclassified": unclassified, "self_classified": self_classified,
            "skipped": len(skipped)}
     if a.report:

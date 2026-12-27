@@ -16757,7 +16757,7 @@
   "source": "arXiv cs.AI",
   "title": "Agent Board：機器專用看板與跨對話持久協調基底",
   "original_title": "The Agent Board: Kanban for Machines; Durable Coordination for Agents That Outlive the Conversation",
-  "summary": "現有 LLM harness 多為單線程且侷限於單次對話與單機，無法支撐長期跨系統協作。本文提出 Corvic harness 中的 Agent Board 協調底層，將任務表示為半結構化的看板表格，支援代理張貼、監聽與異步阻塞。透過專門的 Board Keeper 扮演中斷處理器，匹配事件並動態分派代理，大幅降低輪詢成本。",
+  "summary": "論文介紹開發者自家Corvic系統中的「代理看板」：把任務放在可長期保存、多個代理共用的表格，代理可張貼、監看任務，也可停下等待，不占用運算；另有管理代理把外部事件配對到等待中的任務。內容是開發者自述，不是第三方評測。",
   "note": "Tyler Hunt、Donald Nguyen、Gurbinder Gill",
   "url": "https://arxiv.org/abs/2611.04100"
  },
@@ -18630,7 +18630,7 @@
   "source": "arXiv cs.AI",
   "title": "工具格式化陷阱：扭曲輸出如何誤導Agent與驗證器",
   "original_title": "Who Verifies the Tools? How Warped Formatters Mislead Agents and Their Verifiers",
-  "summary": "研究發現即使工具計算正確，若輸出文字格式化遺漏搜尋上限、結果截斷或命名空間等關鍵資訊，會嚴重誤導Agent與驗證器。論文測試了修正格式化輸出對Agent判斷與驗證準確度的顯著改善，使無依據主張大幅下降。此外提供的審計Prompt在OpenClaw與Hermes等知名開源Agent系統中均成功揪出格式化缺陷。",
+  "summary": "工具計算正確，輸出文字卻漏寫搜尋上限、結果截斷或命名空間時，會誤導代理與驗證器。作者在自家的檢索系統測試，只把漏掉的資訊寫清楚，四類失敗中有三類的無依據主張就大幅減少；其中一項測試，驗證器由90次全部接受錯誤答案，變成90次全部拒絕。",
   "note": "William Jeffries",
   "url": "https://arxiv.org/abs/2610.32110"
  },
@@ -23681,7 +23681,7 @@
   "source": "arXiv cs.AI",
   "title": "ASIRF：情境相依敏感資訊遮罩的代理框架",
   "original_title": "ASIRF: An Agentic Framework for Context-Dependent Sensitive Information Redaction",
-  "summary": "代理框架依情境決定敏感資訊紅線／遮罩策略。",
+  "summary": "敏感資訊會隨領域與用途而不同，這個框架在執行時才從知識庫取出該領域的定義，不必重新訓練。以10個小型開放權重模型、8個資料集測試，在80種組合中有68種的召回率高於OpenAI Privacy Filter。",
   "note": "Sudha Priyadarshini、Mohamed Chahine Ghanem",
   "url": "https://arxiv.org/abs/2609.29191"
  },
@@ -24071,7 +24071,7 @@
   "source": "arXiv cs.DB",
   "title": "LLM 代理的圖記憶：查詢／寫入／擴展成本比較評估",
   "original_title": "Graph Memory for LLM Agents: At What Cost? A Comparative Evaluation of Query, Ingest, and Update Performance Across Graph Database Engines",
-  "summary": "比較圖結構記憶在查詢、寫入與擴展上的成本與效益，回答「圖記憶值不值得」。",
+  "summary": "作者用102萬個節點、合計534萬筆節點與關係資料的合成圖，拿自家Corvic引擎與7套圖資料庫比較，結論是沒有一套在所有查詢都最快。差距最大的是批次寫入，各引擎每秒5,000至430萬筆，相差三個數量級。屬開發者自述的評測。",
   "note": "Donald Nguyen、Gurbinder Gill、Hadi Ahmadi 等",
   "url": "https://arxiv.org/abs/2609.23315"
  },
