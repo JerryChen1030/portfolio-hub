@@ -49,7 +49,7 @@ class TaiwanRows(unittest.TestCase):
         # 「不適用」「一律」這類全稱說法最容易寫過頭：每一處都要在對照檔列出依據與本列掛出的網址。
         basis = json.loads(BASIS.read_text(encoding="utf-8"))
         for row in self.rows:
-            text = " ".join(row[key] for key in ("s", "k", "r"))
+            text = " ".join(row[key] for key in ("n", "w", "s", "k", "r", "i"))
             for word in sorted(set(UNIVERSAL.findall(text))):
                 entry = basis.get(row["n"], {}).get(word)
                 self.assertIsNotNone(entry, f"{row['n']}: 「{word}」沒有依據")

@@ -5,6 +5,12 @@
    "u": "https://www.fsc.gov.tw/ch/home.jsp?id=96&parentpath=0%2C2&mcustomize=news_view.jsp&dataserno=202606020002&dtable=News"
   }
  },
+ "人口販運防制法": {
+  "任何": {
+   "ref": "人口販運防制法第 31 條：處罰「使人從事勞動與報酬顯不相當之工作…者」，未限定行為人身分",
+   "u": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=D0080177"
+  }
+ },
  "就業服務法部分條文修正草案（禁止留置證件、收取保證金）": {
   "不算": {
    "ref": "就業服務法第 5 條修正說明：協助辦理事項與依法揭露證照，非屬留置",
@@ -30,6 +36,10 @@
   }
  },
  "工作場所性騷擾防治措施準則": {
+  "所有": {
+   "ref": "性別平等工作法第 13 條第 2 項：雇主知悉性騷擾時即應採取措施，未設人數門檻",
+   "u": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0030014"
+  },
   "不分": {
    "ref": "性別平等工作法第 13 條",
    "u": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0030014"
@@ -54,6 +64,30 @@
  "職場霸凌防治措施準則": {
   "各業": {
    "ref": "職業安全衛生法第 4 條（中央主管機關得指定僅適用部分規定）",
+   "u": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0060001"
+  }
+ },
+ "職業安全衛生法（職場霸凌專章、承攬與外送責任）": {
+  "各業": {
+   "ref": "職業安全衛生法第 4 條：「本法適用於各業」（中央主管機關得指定僅適用部分規定）",
+   "u": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0060001"
+  }
+ },
+ "執行職務遭受不法侵害預防指引（第五版）": {
+  "各業": {
+   "ref": "職業安全衛生法第 4 條：「本法適用於各業」（中央主管機關得指定僅適用部分規定）",
+   "u": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0060001"
+  }
+ },
+ "高氣溫作業熱危害預防指引": {
+  "所有": {
+   "ref": "指引第 2 點：「本指引適用事業單位所有工作者」",
+   "u": "https://laws.mol.gov.tw/FLAW/FLAWDAT0202.aspx?id=FL090703"
+  }
+ },
+ "職業安全衛生管理辦法": {
+  "各業": {
+   "ref": "職業安全衛生法第 4 條：「本法適用於各業」（中央主管機關得指定僅適用部分規定）",
    "u": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0060001"
   }
  },

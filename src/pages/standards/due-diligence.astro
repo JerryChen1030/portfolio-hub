@@ -2,6 +2,10 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import StandardsTabs from '../../components/StandardsTabs.astro';
 import data from '../../data/due-diligence.json';
+import ilo from '../../data/ilo_instruments.json';
+import cited from '../../data/due-diligence-refs.json';
+import linkLabels from '../../data/due-diligence-link-labels.json';
+import { linkify } from '../../lib/ddRefs.mjs';
 
 // 拘束力分四種，顏色與篩選都從這裡來。
 const FORCE = { law: '有拘束力', soon: '已通過，義務還沒開始', soft: '沒有拘束力', draft: '草案、談判中或尚未生效' } as Record<string, string>;
@@ -10,6 +14,10 @@ const n = (k: string) => data.items.filter((i) => i.f === k).length;
 // 臺灣份數多，依分組顯示、細節收合；分組順序就是資料裡出現的順序。
 const groups = [...new Set(data.items.filter((i) => i.p === '臺灣').map((i) => i.g))];
 const inGroup = (g?: string) => data.items.filter((i) => i.p === '臺灣' && i.g === g);
+// 比較欄引到的公約、指引等，建置時就接成靜態連結。
+const linked = (row: (typeof data.items)[number]) =>
+  linkify(row.i, { instruments: ilo.instruments, refs: cited.refs, items: data.items, self: data.items.indexOf(row) }).segments;
+const label = linkLabels as Record<string, string>;
 const lang = (s: string) => (/[\u4e00-\u9fff]/.test(s) ? 'zh-Hant' : 'en');
 const day = (d: string) => d.split('-').map((x, k) => +x + ['年', '月', '日'][k]).join('').replace('年', ' 年 ').replace('月', ' 月 ').replace('日', ' 日').trim();
 ---
@@ -50,7 +58,7 @@ const day = (d: string) => d.split('-').map((x, k) => +x + ['年', '月', '日']
                 <div class="dd-group">
                   <h3>{g}（<span class="dd-count">{inGroup(g).length}</span> 份）</h3>
                   {inGroup(g).map((i) => (
-                    <details class="dd-item" data-f={i.f}>
+                    <details class="dd-item" id={`dd-${data.items.indexOf(i)}`} data-f={i.f}>
                       <summary>
                         <span class="dd-name">{i.n}</span>
                         <span class="dd-force"><i class={i.f} aria-hidden="true"></i>{FORCE[i.f]}</span>
@@ -61,23 +69,23 @@ const day = (d: string) => d.split('-').map((x, k) => +x + ['年', '月', '日']
                         <div><dt>現況</dt><dd>{i.s}</dd></div>
                         <div><dt>適用對象</dt><dd>{i.w}</dd></div>
                         <div><dt>要求</dt><dd>{i.r}</dd></div>
-                        <div><dt>和勞動標準的關係</dt><dd>{i.i}</dd></div>
+                        <div><dt>和勞動標準的關係</dt><dd>{linked(i).map((s) => (s.href ? <a href={s.href} rel="noopener">{s.t}</a> : s.t))}</dd></div>
                       </dl>
-                      <p class="dd-src"><a class="more-link" href={i.u} rel="noopener">開啟官方原文<span class="dd-sr">：{i.n}</span></a>{(i.links ?? []).map((href, k, all) => <a class="more-link" href={href} rel="noopener">相關官方頁面{all.length > 1 ? ` ${k + 1}` : ''}<span class="dd-sr">：{i.n}</span></a>)}</p>
+                      <p class="dd-src"><a class="more-link" href={i.u} rel="noopener">開啟官方原文<span class="dd-sr">：{i.n}</span></a>{(i.links ?? []).map((href) => <a class="more-link" href={href} rel="noopener">{label[href]}<span class="dd-sr">：{i.n}</span></a>)}</p>
                     </details>
                   ))}
                 </div>
               ))}
             </>
           ) : data.items.filter((i) => i.p === p).map((i) => (
-            <article class="dd-item" data-f={i.f}>
+            <article class="dd-item" id={`dd-${data.items.indexOf(i)}`} data-f={i.f}>
               <header><h3><a href={i.u} rel="noopener">{i.n}</a></h3><p class="dd-force"><i class={i.f} aria-hidden="true"></i>{FORCE[i.f]}</p></header>
               <p class="dd-orig">{i.b}・{i.y}・<span lang="en">{i.o}</span></p>
               <dl>
                 <div><dt>現況</dt><dd>{i.s}</dd></div>
                 <div><dt>適用對象</dt><dd>{i.w}</dd></div>
                 <div><dt>要求</dt><dd>{i.r}</dd></div>
-                <div><dt>和勞動標準的關係</dt><dd>{i.i}</dd></div>
+                <div><dt>和勞動標準的關係</dt><dd>{linked(i).map((s) => (s.href ? <a href={s.href} rel="noopener">{s.t}</a> : s.t))}</dd></div>
               </dl>
               {!i.q && <p class="dd-note">官方網站擋自動程式，內容取自該站的搜尋摘要，引用前請開原文確認。</p>}
             </article>
@@ -117,6 +125,7 @@ const day = (d: string) => d.split('-').map((x, k) => +x + ['年', '月', '日']
   .dd-item dl { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .7rem 2rem; font-size: .96rem; line-height: 1.65; }
   .dd-item dt { font-size: .82rem; color: var(--muted); }
   .dd-item dd { margin: 0; }
+  .dd-item dd a { color: var(--link); text-decoration: underline; text-underline-offset: 3px; }
   .dd-hint { margin: .7rem 0 0; font-size: .9rem; color: var(--muted); }
   .dd-group { margin-top: 1.4rem; }
   .dd-group > h3 { margin: 0; padding: .4rem 0; font-size: 1.08rem; color: var(--fg-strong); border-bottom: 1px solid var(--rule); }
@@ -150,4 +159,14 @@ const day = (d: string) => d.split('-').map((x, k) => +x + ['年', '月', '日']
     });
     document.querySelectorAll<HTMLElement>('.dd-place').forEach((s) => { s.hidden = !s.querySelector('.dd-item:not([hidden])'); });
   }));
+
+  // 連到同頁某一列時：被篩掉就回到全部，臺灣那幾列順便展開。
+  const reveal = (hash: string) => {
+    const item = hash.startsWith('#dd-') ? document.getElementById(hash.slice(1)) : null;
+    if (!item) return;
+    if (item.hidden) buttons[0].click();
+    if (item instanceof HTMLDetailsElement) item.open = true;
+  };
+  document.querySelectorAll<HTMLAnchorElement>('.dd-item a[href^="#dd-"]').forEach((a) => a.addEventListener('click', () => reveal(a.hash)));
+  reveal(location.hash);
 </script>
