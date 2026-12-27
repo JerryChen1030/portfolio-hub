@@ -42,6 +42,7 @@ from urllib.parse import quote, urlsplit
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from check_feed import norm_url, taipei_today  # noqa: E402
+from feed_text import TW_HOST  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 DATES = ROOT / "tools" / "feed_dates.json"
@@ -111,7 +112,7 @@ def plain(page):
 def site_zone(page, url):
     """Hours ahead of UTC at the place of publication: from the country domain, a known site, or the language of the page. None: not known."""
     host = (urlsplit(url).hostname or "").lower()
-    known = next((z for h, z in HOST_ZONE.items() if host == h or host.endswith("." + h)), ZONE.get(host.rsplit(".", 1)[-1]))
+    known = next((z for h, z in HOST_ZONE.items() if host == h or host.endswith("." + h)), ZONE.get(host.rsplit(".", 1)[-1], 8 if TW_HOST.search(host) else None))      # tw.news.yahoo.com states UTC
     m = re.search(r"(?is)<html\b[^>]*\blang\s*=\s*[\"']?([a-z]{2})", page[:5000])
     return known if known is not None else LANG_ZONE.get(m[1].lower()) if m else None
 

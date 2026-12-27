@@ -53,7 +53,7 @@ if (rail && feed && active) {
     });
     feed.replaceChildren(...groups);
     feed.classList.toggle('bystars', byStars);
-    if (more) { more.hidden = (filtered() || whole) && hits.length <= limit; more.textContent = `載入更多（還有 ${hits.length - limit} 則）`; }
+    if (more) { more.hidden = (filtered() || whole) && hits.length <= limit; more.textContent = `載入更多（還有 ${(hits.length - limit).toLocaleString('en-US')} 則）`; }
     fold();
   };
 
@@ -67,7 +67,7 @@ if (rail && feed && active) {
       if (on && k === 'tag') { const d = b.closest('details'); if (d) d.open = true; }
     });
     const sure = hits.filter((i) => !unsure(i)), rest = hits.length - sure.length;
-    active.replaceChildren(...[`共 ${sure.length} 則`, rest && `另有 ${rest} 則日期不完整`, S.line && (names[S.line] ?? S.line), S.tag && `# ${S.tag}`, S.region, S.dt, S.q && `「${S.q}」`, tr?.own() && tr.label(), tr?.sortLabel()].filter(Boolean).map((t, n) => Object.assign(document.createElement('span'), { textContent: t, className: n ? 'af' : '' })));
+    active.replaceChildren(...[`共 ${sure.length.toLocaleString('en-US')} 則`, rest && `另有 ${rest.toLocaleString('en-US')} 則日期不完整`, S.line && (names[S.line] ?? S.line), S.tag && `# ${S.tag}`, S.region, S.dt, S.q && `「${S.q}」`, tr?.own() && tr.label(), tr?.sortLabel()].filter(Boolean).map((t, n) => Object.assign(document.createElement('span'), { textContent: t, className: n ? 'af' : '' })));
     if (filtered()) {
       const c = Object.assign(document.createElement('button'), { type: 'button', textContent: '清除篩選' });
       c.addEventListener('click', () => { if (find) find.value = ''; tr?.reset(); go({}); });
