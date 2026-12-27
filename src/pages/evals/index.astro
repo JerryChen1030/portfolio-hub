@@ -158,7 +158,7 @@ const roundText = [
         <p>機密有三種藏法：直接寫出、拆成兩行、base64 編碼。掃描一份約 1 毫秒。</p>
         <p>假資料的格式和規則是同一套，所以滿分不代表實際環境。沒列進規則的格式仍可能漏掉。</p>
         </T>
-        <T id="leaks" t="多裝一套機密掃描，有用嗎？" a="有用。兩套各抓到對方漏掉的。" r="" tags="Gitleaks 8.30.1・222 條規則・7 類案例" st="試行" s="mid" d="2026-12-18" by="Muse" cond="測試條件：測試用的金鑰都是合成的，跑完就刪除。報告只列規則類別、檔名和行號，不顯示內容。這裡的原本那套是 Muse 使用的掃描，和上一項測的不是同一套。表格只列 7 類裡的 4 類。">
+        <T id="leaks" t="多裝一套機密掃描，有用嗎？" a="有用。兩套各抓到對方漏掉的。" r="" tags="Gitleaks 8.30.1・222 條規則・7 類案例" st="試行" s="mid" d="2026-12-18" by="Muse" cond="測試條件：測試用的金鑰都是合成的，跑完就刪除。報告只列規則類別、檔名和行號，不顯示內容。這裡的原本那套是 Muse 使用的掃描，和上一項測的不是同一套。表格只列 7 類裡的 4 類；另有一類兩套都沒抓到。">
         <div class="scroll"><table class="full"><thead><tr><th>測試案例</th><th>Gitleaks</th><th>原本那套</th></tr></thead><tbody><tr><td>GitHub 金鑰</td><td>抓到</td><td>抓到</td></tr><tr><td>Google 金鑰</td><td>抓到</td><td>抓到</td></tr><tr><td>Stripe 金鑰</td><td>抓到</td><td>漏掉</td></tr><tr><td>AWS 金鑰</td><td>漏掉</td><td>抓到</td></tr></tbody></table></div>
         </T>
       </section>
