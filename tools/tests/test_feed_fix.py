@@ -85,6 +85,14 @@ class Apply(unittest.TestCase):
         self.assertEqual([h["id"] for h in rep["held"]], ["wk-b"])
         self.assertEqual([r["url"] for r in rows], [a["url"], b["url"]])         # links are never touched
 
+    def test_category_fix(self):
+        a = entry(region="日本")
+        fixes = {norm_url(a["url"]): {"set": {"line": "tw", "tags": ["社會保障"], "doc_type": "統計數據"}}}
+        for _ in range(2):          # the second run is what the next import does to the file
+            rows, _rep = feed_fix.apply([a], fixes, {})
+        self.assertEqual((rows[0]["line"], rows[0]["tags"], rows[0]["doc_type"]), ("tw", ["社會保障"], "統計數據"))
+        self.assertNotIn("region", rows[0])
+
     def test_unknown_field_is_an_error(self):
         with self.assertRaises(ValueError):
             feed_fix.apply([entry()], {norm_url("https://example.org/a"): {"set": {"url": "x"}}}, {})
