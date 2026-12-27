@@ -75,6 +75,9 @@ class GapTest(unittest.TestCase):
 # 各國讀者都會看：不用單方立場或簡稱；機關名稱開頭要寫是哪一個經濟體的
 BIASED = re.compile("來臺|訪臺|臺方|我方|我國|沙國|菲國|菲勞|越勞|印勞|健保|(?:^|[。；，、：（])(?:勞動部|行政院|立法院|外交部)")
 
+# 官方文件的正式名稱含「中華臺北」時，把全名列在這裡並註明理由。目前沒有任何一份需要
+OFFICIAL_TITLES: tuple[str, ...] = ()
+
 
 def texts(value):
     if isinstance(value, str):
@@ -87,6 +90,14 @@ def texts(value):
 class WordingTest(unittest.TestCase):
     def test_neutral_wording(self):
         self.assertEqual([t for t in texts(DATA) if BIASED.search(t)], [])
+
+    def test_body_text_says_taiwan(self):
+        """內文講到臺灣就寫「臺灣」；參與方欄位與 gaps 的標籤照 APEC 官方名稱，不在檢查範圍。"""
+        body = [g[1] for g in DATA["gaps"]] + texts(DATA["notes"])
+        body += [t for p in DATA["pacts"] for k, v in p.items() if k not in ("r", "s") for t in texts(v)]
+        for name in OFFICIAL_TITLES:
+            body = [t.replace(name, "") for t in body]
+        self.assertEqual([t for t in body if "中華臺北" in t], [])
 
     def test_biased_wording_is_caught(self):
         for t in ("印度勞工來臺工作", "簽署。勞動部說明", "行政院同意備查", "沒有健保資格"):
