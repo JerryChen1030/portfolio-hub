@@ -3,6 +3,7 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
 import ApecTabs from '../../../components/ApecTabs.astro';
 import { ISSUES, cols, matrix, forums, at, total, hrdwg, crossCount, otherForums, recentHrdwg } from '../../../lib/apec-cases';
 import raw from '../../../data/apec-cases.json';
+import '../../../styles/apec-charts.css';
 
 const top = Math.max(...matrix.flatMap((m) => m.cells));
 const STATES = ['未獲原則核定', '已獲原則核定', '執行中', '已完成', '已撤案', '核定後撤銷', '狀態未載明'];
@@ -16,8 +17,14 @@ const STATES = ['未獲原則核定', '已獲原則核定', '執行中', '已完
       </header>
       <ApecTabs at="projects" />
 
+      <section class="ac" id="flow">
+        <div><h2>議題與論壇圖</h2><p class="sub">左邊是議題，右邊是在做的分組或論壇，線越粗案件越多，2022～2026 年。點議題、論壇或線，看是哪些案件。</p></div>
+        <div class="ac-key"><span><i style="background:var(--mark)"></i>HRDWG 的分組</span><span><i style="background:var(--alt)"></i>其他論壇</span></div>
+        <div class="ac-two"><div class="ac-box" id="flow-box"></div><div class="ac-side" id="flow-side" aria-live="polite"></div></div>
+      </section>
+
       <section>
-        <h2>同一個議題，哪些論壇一起在做</h2>
+        <h2>議題與論壇對照表</h2>
         <p class="sub">數字是 2022～2026 年的案件數，顏色越深越多。點數字，下面只列那些案件。一件案子最多歸兩個議題。</p>
         <div class="scroll" tabindex="0" role="region" aria-label="議題與論壇對照表">
           <table id="mx">

@@ -2,6 +2,7 @@
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import ApecTabs from '../../../components/ApecTabs.astro';
 import '../../../styles/apec.css';
+import '../../../styles/apec-charts.css';
 ---
 <BaseLayout title="APEC 人力資源發展工作小組：21 個經濟體的提案與聯署" description="APEC 人力資源發展工作小組 21 個經濟體各提過、聯署過哪些案件，參與的主題與長期變化，全部取自 APEC 專案資料庫。" hasSample={false}>
   <div class="page wide">
@@ -15,6 +16,17 @@ import '../../../styles/apec.css';
  <div class="head"><div><h2>點一個經濟體，看它參與了什麼</h2><p class="sub">數字是聯署案數，不含自己提的案。沒有列名不等於拒絕，可能沒被邀請或沒趕上。</p></div>
  <div class="ctl"><div class="seg" role="group" aria-label="年份"><button type="button" data-y="2022" id="y-5" aria-pressed="true">近五年</button><button type="button" data-y="2017" id="y-10" aria-pressed="false">近十年</button><button type="button" data-y="2006" id="y-all" aria-pressed="false">2006 年起</button></div><div class="seg" role="group" aria-label="排列方式"><button type="button" id="s-az" aria-pressed="true">APEC 順序</button><button type="button" id="s-n" aria-pressed="false">依聯署數</button></div></div></div>
  <div class="grid" id="grid"></div><div class="panel" id="panel" aria-live="polite"></div>
+</section>
+<section class="ac" id="net">
+ <div class="ac-row"><div><h2>圓環圖：<span id="net-h"></span>和誰互動</h2><p class="sub" id="net-s"></p></div><div class="ac-seg" id="net-m" role="group" aria-label="互動類型"></div></div>
+ <div class="ac-two"><div class="ac-box" id="net-box"></div><div class="ac-side" id="net-side" aria-live="polite"></div></div>
+</section>
+<section class="ac" id="bars">
+ <div><h2>直條圖：<span id="bars-h"></span>的聯署變化</h2><p class="sub">前兩張跟著上面選的經濟體換；第三張是全部經濟體的案件。</p></div>
+ <div class="ac-bars"><div><h3>每年聯署幾案</h3><div class="ac-cols" id="b-year"></div></div>
+  <div><h3>聯署了全部案件的幾成</h3><div class="ac-cols" id="b-long"></div></div>
+  <div><h3>近五年申請經費的案件：幾個經濟體聯署</h3><div class="ac-key" id="b-key"></div><div class="ac-cols short" id="b-hist"></div></div></div>
+ <p class="sub" id="b-note"></p>
 </section>
 <section>
  <div class="head"><div><h2>誰提案、誰聯署</h2><p class="sub">橫列是提案方，直欄是聯署方，格子裡是案數，顏色越深越多。<span id="none"></span></p></div></div>
