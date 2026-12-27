@@ -3,12 +3,12 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
 import ApecTabs from '../../../components/ApecTabs.astro';
 import '../../../styles/apec.css';
 import '../../../styles/apec-charts.css';
-import cosponsor from '../../../data/apec-cosponsor.json';
+import cases from '../../../data/apec-cases.json';
 import events from '../../../data/feed-events.json';
 import mou from '../../../data/apec-mou.json';
 import { checkEvents, checkPacts } from '../../../lib/apec';
 
-const economies = cosponsor.e.map((x) => String(x[1]));
+const economies = cases.en;
 checkEvents(events, economies);
 checkPacts(mou, [...economies, ...Object.keys(events.names)]);
 const two = mou.pacts.filter((p) => 'mu' in p && p.mu).length;

@@ -1,10 +1,10 @@
 // /apec/bilateral/ 的互動：會談、協議、法規與勞務備忘錄。資料隨程式打包，不連外；連結只接受 https。
-import cosponsor from "../data/apec-cosponsor.json";
+import { e as zh, en } from "../data/apec-cases.json";
 import events_ from "../data/feed-events.json";
 import pacts_ from "../data/apec-mou.json";
 import { mou, mouNames } from "./apec-mou.js";
 import { relation, shape } from "./apec-charts.js";
-const D={e:cosponsor.e,ev:events_},YN=Math.max(2026,...events_.events.map(v=>+v.d.slice(0,4)),+new Date().toLocaleDateString("en-CA",{timeZone:"Asia/Taipei"}).slice(0,4));
+const D={e:zh.map((n,i)=>[n,en[i]]),ev:events_},YN=Math.max(2026,...events_.events.map(v=>+v.d.slice(0,4)),+new Date().toLocaleDateString("en-CA",{timeZone:"Asia/Taipei"}).slice(0,4));
 const go=(a,u)=>{if(u.startsWith("https://"))a.href=u};
 const $=i=>document.getElementById(i),el=(t,c,x)=>{const n=document.createElement(t);if(c)n.className=c;if(x!=null)n.textContent=x;return n},add=(p,...k)=>(p.append(...k),p);
 const P0=2016,LIM=6;// 會談與協議預設不列副部長級與司局級，讓各經濟體口徑一致。法規不分層級。

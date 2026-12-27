@@ -21,7 +21,7 @@ src/
 │   ├── entries.json        # 人工條目（動態、報告、論文、影片、工具、筆記）
 │   ├── feed-*.json         # 匯入線：muse、vm、weekly、apec、research（工具產生，建置時與 entries.json 合併、同網址去重）
 │   ├── ilo_instruments.json # ILO 文書清單
-│   ├── apec-cosponsor.json # APEC 專案資料庫的 HRDWG 提案與聯署（2006 年起，公開清單，不含聯絡人）
+│   ├── apec-cases.json     # APEC 專案資料庫的案件（提案方、聯署方；HRDWG 2006 年起，其他論壇 2022 年起）；提案數、聯署數一律用 src/lib/apec-counts.js 算
 │   ├── feed-events.json    # /apec/ 的會談、協議、法規事件；建置時由 src/lib/apec.ts 檢查，不進動態頁
 │   ├── apec-mou.json       # /apec/ 的勞務備忘錄（人工核對後更新，沒有自動線）；建置時由 src/lib/apec.ts 檢查
 │   └── edition.json        # 本週主編短評、本週重點（picks）、右欄本週推薦
