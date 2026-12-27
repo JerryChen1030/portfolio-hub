@@ -13,7 +13,7 @@ const STATES = ['未獲原則核定', '已獲原則核定', '執行中', '已完
     <div class="col ap" id="main">
       <header class="page-head">
         <h1>APEC 人力議題：哪些論壇在做、有哪些案件</h1>
-        <p>人力議題不只在人力資源發展工作小組（HRDWG）。2022 年以來，另有 {otherForums} 個論壇提了 {crossCount} 件和技能、教育、工作或特定族群有關的案子。提新案或找合作對象前，先看誰已經在做。</p>
+        <p>人力議題不只在人力資源發展工作小組（HRDWG）。2022 年以來，另有 {otherForums} 個論壇提了 {crossCount} 件和技能、教育、工作或特定族群有關的案子。可依議題、論壇、經濟體與年份檢索。</p>
       </header>
       <ApecTabs at="projects" />
 
@@ -53,7 +53,7 @@ const STATES = ['未獲原則核定', '已獲原則核定', '執行中', '已完
         <form id="f" role="search">
           <label class="q">案名、編號<input type="search" id="q" placeholder="例如：微證書、disability、HRDWG_105" autocomplete="off" /></label>
           <label>議題<select id="i"><option value="">全部</option>{ISSUES.map(([n], i) => <option value={i + 1}>{n}</option>)}</select></label>
-          <label>論壇<select id="fo"><option value="h">HRDWG 全部</option><option value="">所有論壇</option>{cols.map((c) => <option value={c.k}>{c.k[0] === 'n' ? `HRDWG：${c.n}` : c.n}</option>)}</select></label>
+          <label>論壇<select id="fo"><option value="">全部論壇</option><option value="h">HRDWG 全部</option>{cols.map((c) => <option value={c.k}>{c.k[0] === 'n' ? `HRDWG：${c.n}` : c.n}</option>)}</select></label>
           <label>經濟體<select id="e"><option value="">全部</option>{raw.e.map((n, i) => <option value={i}>{n}</option>)}</select></label>
           <label>參與方式<select id="r"><option value="">提案或聯署</option><option value="p">提案</option><option value="c">聯署</option></select></label>
           <label>狀態<select id="s"><option value="">全部</option>{STATES.map((n, i) => <option value={i}>{n}</option>)}</select></label>
@@ -67,7 +67,7 @@ const STATES = ['未獲原則核定', '已獲原則核定', '執行中', '已完
       </section>
 
       <section class="how">
-        <h2>資料怎麼來</h2>
+        <h2>方法論與資料說明</h2>
         <p>案件全部取自 <a href="https://pdb.apec.org/">APEC 專案資料庫</a>的公開清單與案件頁，讀取日 {at.replaceAll('-', '/')}，共 {total} 件：HRDWG 自 2006 年起的 {hrdwg} 件，以及其他論壇 2022 年以來與人力有關的 {crossCount} 件。每件都連到官方頁，日期與金額是官方頁寫的預計值，可能已經展延或調整。</p>
         <p>議題與分組是本頁依案名判斷的，官方資料庫沒有這兩欄；案頁或會議紀錄寫明分組的，以官方文件為準。491 件候選由兩個模型各自分類，主要議題一致 88%（kappa 0.86），HRDWG {recentHrdwg} 件的分組一致 90%（kappa 0.85），不一致的再逐件裁定。2021 年以前的案件沒有分類。</p>
         <p>中文案名是本頁翻譯，不是官方譯名。聯署名單合併同一案同一年送出的各版文件；沒有列名不代表拒絕。</p>

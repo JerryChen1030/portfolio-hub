@@ -8,6 +8,8 @@ export const ISSUES: [string, string][] = [
   ['婦女', '婦女就業、創業與職場平等'], ['身心障礙者', '就業、無障礙與輔助科技'], ['高齡與照顧', '高齡勞工、銀髮經濟、照顧工作'], ['中小企業與創業', '中小企業與創業者的人才培育'], ['勞動保障與就業服務', '社會保障、職業安全、非正式就業、公共就業服務'],
 ];
 export const NETS = ['', 'CBN', 'LSPN', 'EDNET', '跨分組'];
+// 官方頁本身就把完成日寫得比開始日早的案件：照原文登，清單上加註。其他案件出現這種情形就是抓錯，讓建置失敗。
+const ODD_DATES = ['ATCWG_101_2024A', 'CN_OFWG_201_2023', 'HRD 05 2019S', 'HRD 09 2018S'];
 const rows = raw.c as unknown as Row[];
 for (const r of rows) {
   const bad = (m: string) => { throw new Error(`apec-cases.json ${r[2]} ${r[3]}: ${m}`); };
@@ -15,6 +17,7 @@ for (const r of rows) {
   if (!r[3] || !r[4]) bad('缺少案名');
   if (!r[5].every((i) => raw.e[i]) || !r[6].every((i) => raw.e[i])) bad('經濟體錯誤');
   if (!(r[7] >= 0 && r[7] <= 6) || !r[8].every((i) => i >= 1 && i <= ISSUES.length) || NETS[r[9]] === undefined) bad('狀態或議題錯誤');
+  if (r[10] && r[11] && r[10] > r[11] && !ODD_DATES.includes(r[2])) bad('完成日早於開始日');
   if (!/^[pc]\d+$/.test(r[14])) bad('官方頁編號錯誤');
 }
 export const forums = raw.f as [string, string][];
