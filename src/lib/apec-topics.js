@@ -21,7 +21,7 @@ export function topicTasks(tasks, rules) {
     const hit = tasks.filter((t) => t.d === x.d && t.by === x.by && t.t === x.t && t.p === x.p);
     if (hit.length !== 1) throw new Error(`apec-topic-tasks.json 對不到唯一一筆政策指引：${x.d} ${x.t} ${x.p}`);
     if (!x.w?.length || x.w.some((w) => !`${hit[0].t}${hit[0].s}`.includes(w))) throw new Error(`apec-topic-tasks.json 依據的字句不在原文裡：${x.d} ${x.t} ${x.p}`);
-    return hit[0];
+    return x.pp ? { ...hit[0], p: x.pp } : hit[0];
   });
   return sortItems(found, 'new', (t) => t.d);
 }

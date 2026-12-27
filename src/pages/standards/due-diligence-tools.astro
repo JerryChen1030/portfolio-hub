@@ -2,10 +2,12 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import StandardsTabs from '../../components/StandardsTabs.astro';
 import data from '../../data/due-diligence-tools.json';
+import linkLabels from '../../data/due-diligence-link-labels.json';
 
+const label = linkLabels as Record<string, string>;
 const START = [
   ['GRI 通用準則與勞動主題準則', '國內永續報告書的主要依據，有官方繁體中文'],
-  ['RBA 行為準則與驗證稽核', '電子業供應鏈最常用，有官方繁體中文'],
+  ['RBA 行為準則與驗證稽核', '起於電子業的供應鏈準則，有官方繁體中文'],
   ['達卡原則與雇主付費原則', '移工零付費招募的共同依據，有官方繁體中文'],
   ['公平與道德招募盡職調查工具包', '10 項現成工具，含工人訪談與申訴管理'],
   ['強迫勞動指標', 'ILO 2025 年新版，個案判斷的共同標準'],
@@ -38,6 +40,7 @@ const id = (n: string) => `t${data.items.findIndex((i) => i.n === n)}`;
                   <div><dt>拿得到</dt><dd>{i.get}</dd></div>
                   <div><dt>怎麼用</dt><dd>{i.use}</dd></div>
                   {i.s && <div><dt>留意</dt><dd>{i.s}</dd></div>}
+                  {i.links && <div><dt>佐證</dt><dd>{i.links.map((u, k) => <>{k > 0 && '、'}<a href={u} rel="noopener">{label[u]}</a></>)}</dd></div>}
                 </dl>
                 <p class="dt-tags">{i.zh && <span class="zh">{i.zh}</span>}{i.fee && <span>{i.fee}</span>}<span lang="en">{i.o}</span></p>
                 {!i.q && <p class="dt-note">官方網站擋自動程式，內容取自該站的搜尋摘要，引用前請開原文確認。</p>}
@@ -53,6 +56,7 @@ const id = (n: string) => `t${data.items.findIndex((i) => i.n === n)}`;
 </BaseLayout>
 
 <style>
+  .dt dd a { color: var(--link); }
   .dt h2 { font-size: 1.25rem; color: var(--fg-strong); margin: 0 0 .8rem; }
   .dt-start { background: var(--raise); border-radius: 10px; padding: 1.1rem 1.3rem; margin: 1.6rem 0 0; }
   .dt-start h2 { font-size: 1.15rem; margin-bottom: .4rem; }

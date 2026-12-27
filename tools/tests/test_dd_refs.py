@@ -110,7 +110,7 @@ class LinkLabels(unittest.TestCase):
     def test_every_extra_link_has_its_own_name(self):
         labels = load("due-diligence-link-labels.json")
         used = set()
-        for row in load("due-diligence.json")["items"]:
+        for row in load("due-diligence.json")["items"] + load("due-diligence-tools.json")["items"]:
             links = row.get("links", [])
             for url in links:
                 self.assertIn(url, labels, row["n"])
