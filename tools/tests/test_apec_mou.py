@@ -72,5 +72,28 @@ class GapTest(unittest.TestCase):
         self.assertEqual(len(conflicts(data)), 1)
 
 
+# 各國讀者都會看：不用單方立場或簡稱；機關名稱開頭要寫是哪一個經濟體的
+BIASED = re.compile("來臺|訪臺|臺方|我方|我國|沙國|菲國|菲勞|越勞|印勞|健保|(?:^|[。；，、：（])(?:勞動部|行政院|立法院|外交部)")
+
+
+def texts(value):
+    if isinstance(value, str):
+        return [] if value.startswith("https://") else [value]
+    if isinstance(value, dict):
+        value = list(value.values())
+    return [t for x in value for t in texts(x)] if isinstance(value, list) else []
+
+
+class WordingTest(unittest.TestCase):
+    def test_neutral_wording(self):
+        self.assertEqual([t for t in texts(DATA) if BIASED.search(t)], [])
+
+    def test_biased_wording_is_caught(self):
+        for t in ("印度勞工來臺工作", "簽署。勞動部說明", "行政院同意備查", "沒有健保資格"):
+            self.assertTrue(BIASED.search(t), t)
+        for t in ("臺灣勞動部說明", "由雇用勞動部協議", "泰國外交部新聞稿"):
+            self.assertFalse(BIASED.search(t), t)
+
+
 if __name__ == "__main__":
     unittest.main()
