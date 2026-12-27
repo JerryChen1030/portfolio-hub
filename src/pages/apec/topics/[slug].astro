@@ -9,6 +9,8 @@ import map from '../../../data/apec-topic-tasks.json';
 import { ISSUES } from '../../../lib/apec-cases';
 import { TOPIC_SLUGS, topic, topicPage } from '../../../lib/apec-topics.js';
 import { pageOf } from '../../../lib/apec-slugs.js';
+import ApecBridge from '../../../components/ApecBridge.astro';
+import { BRIDGES } from '../../../lib/apec-bridges.js';
 
 export function getStaticPaths() {
   return TOPIC_SLUGS.map((slug, i) => ({ params: { slug }, props: { i } }));
@@ -16,6 +18,7 @@ export function getStaticPaths() {
 
 const { i } = Astro.props;
 const T = topic(i, { cases, tasks: hrdwg.tasks, map });
+const bridges = BRIDGES.filter((g) => g.issues.includes(i + 1)).map((g) => g.key);
 const [name, define] = ISSUES[i];
 const years = `2022～${cases.at.slice(0, 4)} 年`;
 const list = `/apec/projects/?i=${i + 1}`;
@@ -104,6 +107,12 @@ const parties = [
         ) : <p data-empty>沒有收錄，不代表沒有發生。</p>}
         <p><a class="hit" href={`${list}#cases`}>在案件總表看這個議題的 {T.total} 件，可再用經濟體、狀態與年份篩選</a></p>
       </section>
+
+      <div data-near>
+        <p><b>同一類議題的會談與備忘錄</b></p>
+        <p class="sub">本站把相近的類別放成一組，方便跨頁查；原分類不合併。<a href="/apec/methodology/#bridge">怎麼對應</a></p>
+        <ApecBridge only={bridges} />
+      </div>
     </div>
   </div>
 </BaseLayout>

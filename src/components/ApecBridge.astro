@@ -1,0 +1,41 @@
+---
+// 六組議題橋接的跨頁跳轉。only：只列這幾組（議題專頁用）。這裡不用 h2，議題專頁的區塊標題是固定的。
+import cases from '../data/apec-cases.json';
+import feed from '../data/feed-events.json';
+import mou from '../data/apec-mou.json';
+import insights from '../data/apec-insights.json';
+import { ISSUES } from '../lib/apec-cases';
+import { topicPage } from '../lib/apec-topics.js';
+import { bridgeStats, talkHref, memoHref } from '../lib/apec-bridges.js';
+
+const { only } = Astro.props as { only?: string[] };
+const groups = bridgeStats({ cases, feed, mou, insights }).groups.filter((g) => !only || only.includes(g.key));
+---
+<div class="br">
+  {groups.map((g) => (
+    <div class="bg" data-bridge={g.key}>
+      <h3>{g.name}</h3>
+      <p class="k">案件 {g.cases.length} 件</p>
+      {g.issueCounts.length
+        ? <ul>{g.issueCounts.map((x) => <li><a href={topicPage(x.i - 1)}>{ISSUES[x.i - 1][0]} <span>{x.n}</span></a></li>)}</ul>
+        : <p class="none">案件十類裡沒有對應的類別。</p>}
+      <p class="k">會談、協議與法規 {g.events.length} 筆</p>
+      <ul>{g.themeCounts.map((x) => <li>{x.n ? <a href={talkHref(x.t)}>{x.t} <span>{x.n}</span></a> : <em>{x.t} 0</em>}</li>)}</ul>
+      <p class="k">備忘錄 {g.pacts.length} 份</p>
+      {g.memoCounts.length
+        ? <ul>{g.memoCounts.map((x) => <li><a href={memoHref(x.c)}>{x.c} <span>{x.n}</span></a></li>)}</ul>
+        : <p class="none">沒有對應的類別。</p>}
+    </div>))}
+</div>
+<style>
+  .br { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: 12px; }
+  .bg { background: var(--raise); border-radius: 8px; padding: 12px 16px; min-width: 0; overflow-wrap: anywhere; }
+  .br h3 { margin: 0 0 4px; font-size: 16px; color: var(--fg-strong); }
+  .br p { margin: 0; }
+  .k { font-size: 14px; color: var(--soft); padding-top: 6px; }
+  .br .none { font-size: 14px; color: var(--soft); }
+  .br ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0 14px; }
+  .br a { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; font-size: 15px; }
+  .br a span { color: var(--soft); font-variant-numeric: tabular-nums; }
+  .br em { display: inline-flex; align-items: center; min-height: 44px; font-style: normal; font-size: 15px; color: var(--soft); }
+</style>

@@ -14,12 +14,21 @@ const state = (p) => p.st === '現行' && past(p) && p.ar !== 1 ? '期限已過�
 const live = (p) => /^(現行|運作中)/.test(state(p));
 const BASIS = { 甲: '在載明的期限內', 乙: '條文寫明由一方通知才終止，或會自動延長；沒有查到終止' };
 
-/** h：apec.js 的小工具；h.zn 英文名轉中文，h.sel() 目前選的經濟體（英文名），h.tr 時間段與排序。回傳重畫函式。 */
-export function mou({ $, el, add, go, zn, sel, tr }) {
+/** h：apec.js 的小工具；h.zn 英文名轉中文，h.sel() 目前選的經濟體（英文名），h.tr 時間段與排序，h.cat() 只列的類別。回傳重畫函式。 */
+export function mou({ $, el, add, go, zn, sel, tr, cat = () => '', dropCat = () => {} }) {
   let mode = sel() ? 'sel' : 'all', cell = null;
   const modes = [['sel', ''], ['soon', '一年半內到期'], ['mu', '雙向協定'], ['all', '全部']];
   const has = (p, n) => p.r === n || p.s === n;
-  const pick = () => cell ? P.filter((p) => p.r === cell[0] && p.s === cell[1]) : mode === 'all' ? P : mode === 'soon' ? P.filter(soon) : mode === 'mu' ? P.filter((p) => p.mu) : P.filter((p) => has(p, sel()));
+  const chosen = () => cell ? P.filter((p) => p.r === cell[0] && p.s === cell[1]) : mode === 'all' ? P : mode === 'soon' ? P.filter(soon) : mode === 'mu' ? P.filter((p) => p.mu) : P.filter((p) => has(p, sel()));
+  const pick = () => (cat() ? chosen().filter((p) => (p.c || []).includes(cat())) : chosen());
+  // 網址指定類別時，清單上方寫明並給取消鈕
+  const note = () => {
+    const n = $('mou-cat');
+    n.hidden = !cat();
+    if (!cat()) return;
+    const b = el('button', 'more-btn', '取消類別篩選'); b.type = 'button'; b.onclick = () => { dropCat(); list(); };
+    n.replaceChildren(el('span', '', `只列類別「${cat()}」的備忘錄`), b);
+  };
   // 三組現況，可複選，預設全列。「運作中（依官方頁）」併在現行這一組，鈕上分開寫件數
   const GROUPS = [['on', '現行'], ['na', '現況未載明'], ['other', '其他']], off = new Set(), chips = [];
   const group = (p) => (live(p) ? 'on' : state(p) === '現況未載明' ? 'na' : 'other');
@@ -61,6 +70,7 @@ export function mou({ $, el, add, go, zn, sel, tr }) {
     if (notes.length) { const d = add(el('details', 'mou-d'), el('summary', '', `共用註記（${notes.length}）`)); notes.forEach((n) => add(d, el('p', '', `${zn(n.r)}${n.p}：${n.t}`), refs('來源：', n.q))); box.append(d); }
     document.querySelectorAll('#mou-seg button').forEach((b) => { b.setAttribute('aria-pressed', !cell && b.dataset.m === mode); if (b.dataset.m === 'sel') { b.hidden = !sel(); b.textContent = sel() ? zn(sel()) : ''; } });
     document.querySelectorAll('#mou-mx td').forEach((t) => t.classList.toggle('pick', !!cell && t.dataset.r === cell[0] && t.dataset.s === cell[1]));
+    note();
   }
   function table() {
     const one = P.filter((p) => !p.mu), cnt = (k) => { const c = {}; one.forEach((p) => { c[p[k]] = (c[p[k]] || 0) + 1; }); return Object.entries(c).sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1)); };
@@ -71,7 +81,7 @@ export function mou({ $, el, add, go, zn, sel, tr }) {
       const tr = add(el('tr'), el('th', '', `${zn(s)}（${[n || '', two(s) ? `雙向 ${two(s)}` : ''].filter(Boolean).join('＋')}）`)); tr.hidden = i >= 16;
       R.forEach((r) => {
         const q = one.filter((p) => p.r === r && p.s === s), c = el('td', q.length ? '' : 'off');
-        if (q.length) { const b = el('button', '', q.length); b.type = 'button'; b.title = `${zn(s)} → ${zn(r)}：${q.map((p) => p.p).join('、')}`; b.setAttribute('aria-label', b.title); b.onclick = () => { cell = cell && cell[0] === r && cell[1] === s ? null : [r, s]; list(); }; c.style.background = `color-mix(in srgb,var(--mark) ${14 + Math.min(q.length, mx) / mx * 46}%,var(--card))`; c.append(b); }
+        if (q.length) { const b = el('button', '', q.length); b.type = 'button'; b.title = `${zn(s)} → ${zn(r)}：${q.map((p) => p.p).join('、')}`; b.setAttribute('aria-label', b.title); b.onclick = () => { cell = cell && cell[0] === r && cell[1] === s ? null : [r, s]; dropCat(); list(); }; c.style.background = `color-mix(in srgb,var(--mark) ${14 + Math.min(q.length, mx) / mx * 46}%,var(--card))`; c.append(b); }
         c.dataset.r = r; c.dataset.s = s; tr.append(c);
       });
       bd.append(tr);

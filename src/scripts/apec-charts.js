@@ -84,8 +84,10 @@ export function economy({ eco, names, cosponsor: C, meet, pick }) {
   const met = (i) => E.filter((v) => +v[0].slice(0, 4) >= from && v[3].includes(eco[i][1]));
   // 清單與切換鈕：收合、還沒畫圖時也要齊全
   function ring() {
-    $('net-body').hidden = sel < 0; $('net-none').hidden = sel >= 0; $('net-h').textContent = sel < 0 ? '一個經濟體' : nm(sel); if (sel < 0) return;
+    $('net-body').hidden = sel < 0; $('net-none').hidden = sel >= 0; $('net-h').textContent = sel < 0 ? '一個經濟體和誰互動' : `${nm(sel)}和誰互動`; if (sel < 0) return;
     const o = eco.map((_, i) => i).filter((i) => i !== sel), ev = mode === 'ev' ? met(sel) : [];
+    const tied = o.filter((i) => count(i, sel) + count(sel, i) > 0).length; // 標題寫結論；沒有聯署往來就維持中性寫法
+    if (tied) $('net-h').textContent = `${nm(sel)}和 ${tied} 個經濟體有聯署往來`;
     const val = o.map((i) => (mode === 'ev' ? [ev.filter((v) => v[3].includes(eco[i][1])).length, 0] : [count(i, sel), count(sel, i)]));
     if (W > 0) circle(o, val); aside(o, val, ev);
   }
@@ -112,9 +114,12 @@ export function economy({ eco, names, cosponsor: C, meet, pick }) {
   const span = (by, co, T) => T.map((x) => { const q = C.filter((c) => c[0] >= x.a && c[0] <= x.z && c[1].includes(by)); return `${q.filter((c) => c[2].includes(co)).length}／${q.length}`; }).join('、');
   function bars() {
     const one = sel >= 0, avg = (q) => (q.reduce((n, c) => n + c[2].length, 0) / q.length).toFixed(1);
-    $('bars-h').textContent = one ? nm(sel) : '全部經濟體'; $('b-year-h').textContent = one ? '每年聯署幾案' : '每年有幾案列出聯署方'; $('b-long-h').textContent = one ? '聯署了全部案件的幾成' : '平均每案有幾個經濟體聯署';
+    $('b-year-h').textContent = one ? '每年聯署幾案' : '每年有幾案列出聯署方'; $('b-long-h').textContent = one ? '聯署了全部案件的幾成' : '平均每案有幾個經濟體聯署';
     const Y = []; for (let y = from; y <= Math.max(...C.map((c) => c[0])); y++) Y.push(y); const v = Y.map((y) => C.filter((c) => c[0] === y && (!one || c[2].includes(sel))).length), m = Math.max(1, ...v), many = Y.length > 5;
-    $('b-year').className = 'ac-cols' + (many ? ' many' : ''); $('b-year').replaceChildren(...Y.map((y, k) => col(v[k], v[k], m, Y.length > 10 ? (y % 5 === 0 ? `'${String(y).slice(2)}` : '') : many ? `'${String(y).slice(2)}` : y, `${y} 年：全部 ${C.filter((c) => c[0] === y).length} 案${one ? `，聯署 ${v[k]} 案` : ''}`)));
+    // 標題照目前的年份與經濟體寫結論；最多的年份並列時退回中性寫法
+    const since = C.filter((c) => c[0] >= from), mine = since.filter((c) => c[2].includes(sel)).length, best = v.filter((x) => x === m).length === 1 ? Y[v.indexOf(m)] : 0;
+    $('bars-h').textContent = one ? `${nm(sel)}自 ${from} 年起聯署 ${mine} 案，占有列聯署方案件的 ${since.length ? Math.round((mine / since.length) * 100) : 0}%` : best ? `${best} 年列出聯署方的案最多，有 ${m} 件` : '全部經濟體的聯署變化';
+    $('b-year').className = 'ac-cols' + (many ? ' many' : '');$('b-year').replaceChildren(...Y.map((y, k) => col(v[k], v[k], m, Y.length > 10 ? (y % 5 === 0 ? `'${String(y).slice(2)}` : '') : many ? `'${String(y).slice(2)}` : y, `${y} 年：全部 ${C.filter((c) => c[0] === y).length} 案${one ? `，聯署 ${v[k]} 案` : ''}`)));
     const T = [[2006, 2011], [2012, 2016], [2017, 2021], [2022, 2026]].map(([a, z]) => { const q = C.filter((c) => c[0] >= a && c[0] <= z), n = q.filter((c) => c[2].includes(sel)).length; return { a, z, n, t: q.length, r: one ? Math.round(n / q.length * 100) : +avg(q) }; });
     $('b-long').replaceChildren(...T.map((x) => col(one ? x.r + '%' : x.r.toFixed(1), x.r, one ? 70 : 12, `${x.a}～${String(x.z).slice(2)}`, `${x.a}～${x.z} 年：全部 ${x.t} 案，${one ? `聯署 ${x.n} 案` : `平均 ${x.r} 個經濟體聯署`}`)));
     const A = C.filter((c) => c[0] >= 2022 && !c[4]), no = A.filter((c) => c[3] === 0), X = [4, 5, 6, 7, 8, 9, 10, 11], g = [[A.filter((c) => c[3] !== 0), '已獲原則核定', '--mark'], [no, '未獲原則核定', '--alt']], top = Math.max(...g.flatMap(([q]) => X.map((x) => q.filter((c) => c[2].length === x).length)));
@@ -179,6 +184,7 @@ export function relation(id, { eco, names, themes, docs: ties }) {
     build(); const kinds = themes.filter((t) => D.some((d) => d.tp.includes(t)));
     press($(id + '-chips'), [['全部主題', ''], ...kinds.map((t) => [t, t])], chip, (v) => { chip = v === chip ? '' : v; all(); });
     press($(id + '-year'), [['全部年份', 0], ['近十年', year - 9], ['近五年', year - 4]], from, (v) => { from = v; all(); });
+    $(id + '-h').textContent = !chip && !from && L.length ? `國與國關係圖：${N.length} 個國家或組織、${L.length} 組關係` : '國與國關係圖';
     $(id + '-n').textContent = `目前 ${N.length} 個國家或組織、${L.length} 組關係。`; if (W) draw(); show();
   }
   all();

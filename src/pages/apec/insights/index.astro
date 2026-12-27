@@ -8,6 +8,8 @@ import { pairStats } from '../../../lib/apec-pairs.js';
 import cases from '../../../data/apec-cases.json';
 import feed from '../../../data/feed-events.json';
 import mou from '../../../data/apec-mou.json';
+import KeyFindings from '../../../components/KeyFindings.astro';
+import { insightFindings } from '../../../lib/apec-findings.js';
 
 const M = d.model, P = d.pairs, V = P.versions, H = M.hr, T = M.threshold, now = pairStats({ cases, feed, mou });
 const wide = Math.max(now.yes.mean, now.no.mean) * 1.2;
@@ -28,6 +30,10 @@ const tested = (d.years as { y: number; n: number; ok: number; rate: number; mod
 const span = (v: number[]) => `${r0(Math.min(...v))}%～${r0(Math.max(...v))}%`;
 const share = ([a, b]: number[]) => ((100 * a) / b).toFixed(1);
 const years = d.notes.years.join('～');
+// 圖的標題寫結論；資料不再支持時退回中性寫法
+const rising = tiers.every((t, i) => !i || t.rate > tiers[i - 1].rate), gapped = tiers.slice(1).every((t) => !!t.ci && t.ci[0] > 0);
+const spread = (v: number[]) => Math.max(...v) - Math.min(...v), wider = spread(tested.map((y) => y.rate)) > spread(tested.map((y) => y.model));
+const pairTitle = now.yes.mean > now.no.mean ? '有雙邊文件的組，平均互相聯署較多' : now.yes.mean < now.no.mean ? '有雙邊文件的組，平均互相聯署較少' : '平均互相聯署幾件';
 
 // 篩選：依判定、依主題。沒有符合的組整組收起來；兩個條件湊不出任何項目時顯示一句話。
 // 各組平常收合，選了篩選條件就直接攤開（瀏覽器不支援 ::details-content 時，點組名一樣打得開）。
@@ -58,6 +64,7 @@ const ld = JSON.stringify({
         <p>這一頁看兩件事：哪些案件較常獲 APEC 原則核定；領袖和部長做過的人力資源承諾，後來有沒有下文。</p>
       </header>
       <ApecTabs at="insights" />
+      <KeyFindings items={insightFindings(d, now)} />
 
       <section id="top">
         <nav class="jump" aria-label="本頁內容"><a href="#english" lang="en">English summary</a><a href="#cases">案件核定</a><a href="#pairs">雙邊往來</a><a href="#follow">36 項承諾</a><a href="#limits">看不出來的</a><a href="#method">方法與資料</a></nav>
@@ -84,12 +91,12 @@ const ld = JSON.stringify({
         <p class="intro">提案方先送概念文件，審查結果是 Approved In-Principle 的，這裡稱「獲原則核定」。同一期，是指同一年的同一次收件審查（session）。{years} 年共 {num(d.notes.n)} 件，獲核定的占 {d.notes.rate}%。</p>
         <div class="duo">
           <figure>
-            <figcaption><h3>聯署越多，核定率越高</h3><p class="sub">各級的實際核定率，直接數件數，還沒有校正。</p></figcaption>
+            <figcaption><h3>{rising ? '聯署越多，核定率越高' : '聯署數與核定率'}</h3><p class="sub">各級的實際核定率，直接數件數，還沒有校正。</p></figcaption>
             <div class="cols" aria-hidden="true">{tiers.map((t) => <div><span class="plot"><u style={`height:${t.rate}%`}><b>{r0(t.rate)}%</b></u></span><span>{t.t}<small>{num(t.n)} 件</small></span></div>)}</div>
             <p class="axis" aria-hidden="true">聯署的經濟體數</p>
           </figure>
           <figure>
-            <figcaption><h3>只和同論壇、同一期的案件比，差距還在</h3><p class="sub">比聯署 1～3 個的案件高幾個百分點，所以數字和前一張圖不同。細線是可能的範圍。</p></figcaption>
+            <figcaption><h3>{gapped ? '只和同論壇、同一期的案件比，差距還在' : '和同論壇、同一期的案件相比'}</h3><p class="sub">比聯署 1～3 個的案件高幾個百分點，所以數字和前一張圖不同。細線是可能的範圍。</p></figcaption>
             <div class="cols" aria-hidden="true">{tiers.map((t) => <div><span class="plot">{t.gap && t.ci ? <Fragment><u style={`height:${t.gap}%`}></u><i style={`bottom:${t.ci[0]}%;height:${t.ci[1] - t.ci[0]}%`}></i><b style={`bottom:${t.ci[1]}%`}>+{r0(t.gap)}</b></Fragment> : <em>比較<br />基準</em>}</span><span>{t.t}<small>{num(t.n)} 件</small></span></div>)}</div>
             <p class="axis" aria-hidden="true">聯署的經濟體數</p>
           </figure>
@@ -144,7 +151,7 @@ const ld = JSON.stringify({
         <p class="intro"><b>看起來有重疊，但還不能說有關。</b>21 個經濟體兩兩配成 {now.yes.n + now.no.n} 組，比較本站收錄有雙邊勞動文件的組，和沒有的組。雙邊文件是指只有兩方的勞動協議或備忘錄；會談、三方以上的協定都不算。</p>
         <div class="duo">
           <figure>
-            <figcaption><h3>平均互相聯署幾件</h3><p class="sub">2022 年起與人力有關的 {now.cases} 件案件，其中 {now.signed} 件列有聯署方。</p></figcaption>
+            <figcaption><h3>{pairTitle}</h3><p class="sub">2022 年起與人力有關的 {now.cases} 件案件，其中 {now.signed} 件列有聯署方。</p></figcaption>
             <div class="hb"><span>有雙邊文件<small>{now.yes.n} 組</small></span><i><u style={`width:${(100 * now.yes.mean) / wide}%`}></u></i><b>{now.yes.mean}</b></div>
             <div class="hb"><span>沒有收錄到<small>{now.no.n} 組</small></span><i><u class="g" style={`width:${(100 * now.no.mean) / wide}%`}></u></i><b>{now.no.mean}</b></div>
             <p class="sub">中位數：有文件 {now.yes.median} 件，沒有 {now.no.median} 件。</p>
@@ -179,7 +186,7 @@ const ld = JSON.stringify({
       </section>
 
       <section id="follow">
-        <h2>36 項承諾，有沒有後續</h2>
+        <h2>{commitments.length} 項承諾裡，兩輪都判達成的有 {done} 項</h2>
         <p class="intro">這 36 項是從 2010～2024 年領袖、部長會議和工作小組文件裡挑出來的，不是全部承諾，所以不能當成 APEC 整體的達成率。查核由 AI 分兩輪各自進行，再逐項比對：{agreed} 項判定相同，{count('d')} 項不同。</p>
         <div class="duo">
           <div>{groups.map((g) => <a class="hb" href={`#g-${g.key}`}><span>{g.name}</span><i><u class={g.key === 'd' ? 'a' : undefined} style={`width:${(100 * g.items.length) / commitments.length}%`}></u></i><b><span data-count={g.key}>{g.items.length}</span>／{commitments.length}</b></a>)}</div>
@@ -236,7 +243,7 @@ const ld = JSON.stringify({
           </div>
         </div>
         <figure class="yr">
-          <figcaption><h3>各年核定率差很多，模型估不準</h3><p class="sub">藍色長條是實際核定率，橘色橫線是模型事先估的平均。實際在 {span(tested.map((y) => y.rate))} 之間，模型只估 {span(tested.map((y) => y.model))}，平均每年差 {d.ml.gap} 個百分點。</p></figcaption>
+          <figcaption><h3>{wider ? '各年核定率差很多，模型估不準' : '各年核定率與模型估計'}</h3><p class="sub">藍色長條是實際核定率，橘色橫線是模型事先估的平均。實際在 {span(tested.map((y) => y.rate))} 之間，模型只估 {span(tested.map((y) => y.model))}，平均每年差 {d.ml.gap} 個百分點。</p></figcaption>
           <div class="cols" aria-hidden="true">{tested.map((y) => <div><span class="plot"><u style={`height:${y.rate}%`}></u><s style={`bottom:${y.model}%`}></s><b style={`bottom:${Math.max(y.rate, y.model) + 2}%`}>{r0(y.rate)}</b></span><span><i class="cc">20</i>{String(y.y).slice(2)}</span></div>)}</div>
           <p class="axis" aria-hidden="true">2017～2026 年，單位 %</p>
         </figure>
@@ -254,6 +261,7 @@ const ld = JSON.stringify({
 
       <section class="method" id="method">
         <h2>方法與資料</h2>
+        <p>各頁共用的收錄標準、來源分級、命名原則與已知缺口，見<a href="/apec/methodology/">方法論與資料說明</a>。</p>
         <p>案件資料取自 <a href={d.source}>APEC 專案資料庫</a>，{slash(d.captured)} 抓取；承諾與後續取自 <a href="https://www.apec.org/">APEC 官方網站</a>等公開文件，連結在 {slash(d.checked)} 逐一開過。</p>
         <p><a href={d.csv} download>下載 {num(d.notes.n)} 件概念文件的公開欄位（CSV，約 1.2 MB）</a>。每件的原始頁面在 url 欄，例如<a href="https://pdb.apec.org/Lists/Concept%20Notes/DispForm.aspx?ID=3227">第 3227 號概念文件</a>。</p>
         <details>
@@ -316,7 +324,7 @@ const ld = JSON.stringify({
   .ins { overflow-wrap: anywhere; --off: color-mix(in srgb, var(--soft) 75%, transparent); }
   :global(:root[data-theme="light"]) .ins { --alt: #c2500f; }
   .ins .page-head { padding-block: 2rem 1.1rem; margin-bottom: -20px; }
-  .ins #top { margin-top: -24px; }
+  .ins #findings { margin-top: -4px; }
   .jump { display: flex; gap: 0 1.3rem; overflow-x: auto; white-space: nowrap; font-size: 15px; }
   .jump a { flex: none; color: var(--link); min-height: 44px; display: inline-flex; align-items: center; }
   .ins section { display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr); }
