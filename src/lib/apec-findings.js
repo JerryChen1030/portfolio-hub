@@ -95,7 +95,7 @@ export function insightFindings(d, now) {
   const level = (t) => (t.endsWith('以上') ? `${t.replace(/\s*以上$/, '')} 個以上` : `${t} 個`);
   const made = C.map((c) => +c.y);
   return [
-    `${n.years.join('～')} 年的 ${n.n.toLocaleString('en-US')} 件概念文件（${n.forums} 個論壇），獲原則核定的占 ${n.rate}%。分級來看，聯署 ${level(lo.t)}的核定 ${lo.rate}%，聯署 ${level(hi.t)}的 ${hi.rate}%（實際比例，沒有校正）。這不代表因果。`,
+    `${n.years.join('～')} 年的 ${n.n.toLocaleString('en-US')} 件概念文件（${n.forums} 個論壇），獲原則核定的占 ${n.rate}%。分級來看，聯署 ${level(lo.t)}的核定 ${lo.rate}%，聯署 ${level(hi.t)}的 ${hi.rate}%（實際比例，沒有校正）。逐年預測時，能額外提高預測力的是${d.ml.groups.filter((g) => g.ci[0] >= 0.01).map((g) => g.k).join('和')}這${d.ml.groups.filter((g) => g.ci[0] >= 0.01).length === 2 ? '兩' : '幾'}組條件。這不代表因果。`,
     `挑出來查的 ${C.length} 項人力資源承諾（${Math.min(...made)}～${Math.max(...made)} 年），兩輪查核都判「達成」的 ${all(0)} 項、都判「找不到公開後續」的 ${all(none)} 項，兩輪判定不同的 ${split} 項。`,
     `${DEFAULT_FROM} 年起與人力有關的 ${now.cases} 件案件：有收錄雙邊勞動文件的 ${now.yes.n} 組經濟體，平均互相聯署 ${now.yes.mean} 件；沒有收錄到的 ${now.no.n} 組，平均 ${now.no.mean} 件。這只是描述差異，不代表簽了文件就會互相聯署。`,
   ];

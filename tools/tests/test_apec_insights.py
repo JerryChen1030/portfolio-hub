@@ -25,7 +25,9 @@ CUTS = [(1, 3), (4, 6), (7, 9), (10, 12), (13, 99)]
 BANNED = [r"[一二三四五六七八九十兩]+倍", "低於趨勢", "複雜模型比較好", "子基金", "重送案增加聯署", "逾期", "造成", "多半找不到", "所有政策文件", "提高勝算", "台灣",
           "掛鉤", "額度", "快取", "審查鬆緊", "兩位查核者", r"\b[A-Z]{1,2}-\d{4}"]
 # 中文段落裡可以出現的英文字
-LATIN = {"APEC", "HRDWG", "Approved", "In", "Principle", "co", "sponsor", "forum", "concept", "note", "session", "CSV", "MB", "url", "AUC", "Benjamini", "Hochberg", "AI", "p", "q", "PDF", "D", "A", "B", "English", "summary"}
+LATIN = {"APEC", "HRDWG", "Approved", "In", "Principle", "co", "sponsor", "forum", "concept", "note", "session", "CSV", "MB", "url", "AUC", "Benjamini", "Hochberg", "AI", "p", "q", "PDF", "D", "A", "B", "English", "summary",
+         # 方法名稱（W-0460-24：文章要列出試過與沒試過的方法）
+         "Mantel", "Haenszel", "QAP", "TF", "IDF", "XGBoost", "LightGBM", "CatBoost", "SHAP", "E", "Brier"}
 
 
 def load():
@@ -149,6 +151,34 @@ class InsightsPage(unittest.TestCase):
         for x in D["policy"]["items"]:
             self.assertEqual(x["before"][1] + x["after"][1], D["policy"]["total"])
 
+    def test_prediction_section_shows_the_data_file(self):
+        ml = D["ml"]
+        f3 = lambda v: f"{v:.3f}".replace("-", "−")
+        base = [m for m in ml["models"] if m.get("base")]
+        tries = [m for m in ml["models"] if not m.get("base")]
+        self.assertEqual((len(base), [m["auc"] for m in ml["models"]]), (1, sorted((m["auc"] for m in ml["models"]), reverse=True)))
+        self.assertEqual((ml["auc"], ml["acc"], ml["aucDiff"]), ([tries[0]["auc"], base[0]["auc"]], [tries[0]["acc"], base[0]["acc"]], tries[0]["diff"]), "舊欄位要和排行同一批數字")
+        verdict = lambda m: "比較基準" if m.get("base") else "較差" if m["diff"][1] < 0 else "分不出高下"
+        want = [[m["k"] + ("＊" if m["round"] == 3 else ""), f3(m["auc"]), "～".join(map(f3, m["ci"])), "～".join(map(f3, m["diff"])) if "diff" in m else "－", verdict(m), f3(m["within"]), "～".join(map(f3, m["wdiff"])) if "wdiff" in m else "－", f3(m["brier"]), f"{m['acc']:.1f}%", f"{f3(m['hr'])}（{'～'.join(map(f3, m['hrci']))}）"] for m in ml["models"]]
+        self.assertEqual(self.table("models"), want)
+        want = [[g["k"], "有" if g["ci"][0] >= .01 else "極小" if g["ci"][0] > 0 else "看不出", g["parts"], f3(g["only"]), f3(g["drop"]), "～".join(map(f3, g["ci"])), f"{g['yrs']}／10"] for g in ml["groups"]]
+        self.assertEqual(self.table("power"), want)
+        self.assertEqual([r[1:] for r in self.table("bins")], [[f"{b[i]:.1f}%" for b in ml["bins"]] for i in (0, 1)])
+        self.assertEqual(sum(b[2] for b in ml["bins"]), ml["n"])
+        self.assertFalse([m["k"] for m in tries if m["diff"][0] > 0], "有做法勝過簡單模型，文章結論要改")
+        up, sharp = ([m["k"] for m in tries if f(m)] for f in (lambda m: m["wdiff"][0] > 0, lambda m: m["bdiff"][1] < 0))
+        self.assertFalse(set(up) & set(sharp), "有做法同時贏兩項次要指標，文章說法要改")
+        for k in up + sharp:
+            self.assertIn(f"「{k}」", self.section("predict").text)
+        self.assertIn(f"{len(tries)} 種做法，沒有一種明顯勝過兩個條件", self.section("predict").text)
+
+    def test_methods_tried_and_not_tried_do_not_overlap(self):
+        done, todo = ([r[0] for r in self.table(k)] for k in ("done", "untried"))
+        self.assertGreaterEqual(min(len(done), len(todo)), 10)
+        self.assertEqual(set(done) & set(todo), set())
+        for w in ("貝氏階層", "XGBoost", "SHAP", "工具變數"):
+            self.assertFalse([x for x in done if w in x], w)
+
     def test_pairs_follow_the_current_site_data(self):
         """雙邊文件（兩方的協議與備忘錄，不含會談）的組數與互相聯署件數，用網站現在的三個資料檔重算。"""
         cases, feed, mou = (json.loads((ROOT / f"src/data/{f}.json").read_text(encoding="utf-8")) for f in ("apec-cases", "feed-events", "apec-mou"))
@@ -188,7 +218,7 @@ class InsightsPage(unittest.TestCase):
     def outside_follow(self):
         """承諾清單以外的文字：只留每一節的文字，不含英文摘要。"""
         en = self.main.find(lambda n: n.attrs.get("id") == "english")[0].text
-        return [self.section(k).text.replace(en, " ") for k in ("top", "cases", "pairs", "limits", "method")]
+        return [self.section(k).text.replace(en, " ") for k in ("top", "design", "cases", "predict", "pairs", "papers", "tried", "meaning", "limits", "method")]
 
     def test_every_multiple_comes_from_the_data_file(self):
         nums = set()
@@ -197,6 +227,7 @@ class InsightsPage(unittest.TestCase):
             elif isinstance(v, list): [walk(x) for x in v]
             elif isinstance(v, (int, float)): nums.add(float(v))
         walk(D["model"])
+        walk(D["policy"]["trend"])
         found = [float(x) for x in re.findall(r"([\d.]+) 倍", " ".join(self.outside_follow()))]
         self.assertGreater(len(found), 8)
         self.assertEqual([x for x in found if x not in nums], [])
