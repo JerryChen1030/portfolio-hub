@@ -21,6 +21,7 @@ const r0 = (n: number) => Math.round(n);
 const range = (c: number[]) => `${c[0].toFixed(2)}～${c[1].toFixed(2)}`;
 const count = (key: string) => groups.find((g) => g.key === key)?.items.length ?? 0;
 const done = count('0');
+const changed = commitments.filter((c) => c.was).length;
 const reportable = commitments.filter((c) => c.report);
 const both = (...g: number[]) => reportable.filter((c) => c.g.every((x) => g.includes(x))).length;
 // 判定 2、3 是期限還沒到的；3、4 是找不到公開後續或看不出進展的
@@ -97,13 +98,13 @@ const ld = JSON.stringify({
           <p><b>能額外提高預測力的資訊只有兩組：聯署（有幾個、是誰），以及案件所屬的領域（論壇過去的核定率、官方主題）。</b>把其中一組拿掉，預測就明顯變差；拿掉其他條件，幾乎沒有影響。提案方過去的核定率在統計檢定裡顯著，放進預測模型卻沒有提高整體排序的準確度。申請金額、共同出資、主辦身分、主題數和案名長短，看不出穩定的關係。</p>
           <p>方法複雜，不代表預測較準。拿 {tries.length} 種做法和只看「論壇過去的核定率」「聯署數」的簡單模型比，排先後沒有一種明顯勝出：{level.length} 種分不出高下，{worse.length} 種較差，神經網路也在較差的這一邊；最後加做的貝氏階層模型略高，但把 {tries.length} 種一起比較再校正，就不能確定真的較好。它估的機率確實比較接近實際結果，幅度也小。以試過的方法來說，兩個條件已經用掉公開欄位裡大部分的訊號。</p>
           <p>人力資源發展工作小組（HRDWG）能比較的只有 {H[2].n} 件，單看自己還不能確定。加做貝氏階層模型，讓它向其他論壇借資訊，關係看起來變清楚了；但完全不看 HRDWG 的案件，也會得到差不多的答案。這只能說明它和其他論壇方向一致，件數少的問題沒有真正解決。</p>
-          <p>承諾方面，挑出來查的 {commitments.length} 項裡，兩輪查核都判「達成」的有 {done} 項，其中 {d.delivered.length} 項是交出一份報告、計畫或架構。文件交了沒有，查得到；政策目標做到沒有，公開資料多半回答不了。</p>
+          <p>承諾方面，挑出來查的 {commitments.length} 項裡，兩份判定都是「達成」的有 {done} 項，其中 {d.delivered.length} 項是交出一份報告、計畫或架構。文件交了沒有，查得到；政策目標做到沒有，公開資料多半回答不了。</p>
         </div>
         <h2>五項結論與可信程度</h2>
         <ol class="key">
           <li><p><b>聯署多的案件，較常獲原則核定。</b>大約 {M.knot.at} 個以後，看不出再增加。這是全部 {d.notes.forums} 個論壇的結果；只看人力資源發展工作小組（HRDWG），證據較弱，向其他論壇借資訊也補不起來。</p><p class="sub"><span class="lv ok">較可信</span>換過幾種算法，方向都一樣，跨年預測也用得上；但案件資料只有一個來源。</p></li>
           <li><p><b>過去核定率高的提案方，之後仍較常獲核定。</b>有些經濟體一直比較高，有些一直比較低；同一個經濟體前後的變化，看不出關係。</p><p class="sub"><span class="lv ok">較可信</span>加入申請金額再算，結果相近；但放進預測模型，整體排序沒有更準。</p></li>
-          <li><p><b>挑出來查的 36 項承諾裡，兩輪查核都判「達成」的有 {done} 項，</b>多半是交出一份文件或架構。</p><p class="sub"><span class="lv">只當線索</span>這 36 項不是全部承諾；判定靠公開文件，多半是 APEC 自己寫的。</p></li>
+          <li><p><b>挑出來查的 36 項承諾裡，兩份判定都是「達成」的有 {done} 項，</b>多半是交出一份文件或架構。</p><p class="sub"><span class="lv">只當線索</span>這 36 項不是全部承諾；判定靠公開文件，多半是 APEC 自己寫的。</p></li>
           <li><p><b>有雙邊勞動協議或備忘錄的經濟體，互相聯署看起來較多，</b>但可能只是兩邊本來就比較活躍。</p><p class="sub"><span class="lv">只當線索</span>扣掉活躍程度後，換不同算法，結果強弱不一。</p></li>
           <li><p><b>政策文件有沒有帶動案件、某一件案子會不會過，</b>這些資料回答不了。</p><p class="sub"><span class="lv no">無法判斷</span>分不出是文件還是整體趨勢；各年核定率差很多，事先估不準。</p></li>
         </ol>
@@ -112,7 +113,7 @@ const ld = JSON.stringify({
         <div class="en" id="english" lang="en">
           <h3>Summary in English</h3>
           <p>Among {num(d.notes.n)} APEC concept notes ({d.notes.years.join('–')}, all fora), those with more co-sponsoring economies were more often approved in principle than others in the same forum and session. Beyond about {M.knot.at} co-sponsors no further increase is visible, but such cases are few. For the Human Resources Development Working Group (HRDWG) alone, the evidence is weaker. A Bayesian hierarchical model, added last, borrows information from the other {HB.n[2]} fora and gives a clearer estimate, but it reaches a similar answer without using any HRDWG case, so the small-sample problem is not solved.</p>
-          <p>We selected 36 human resources commitments made in 2010–2024; they are not a complete list. Two separate AI-assisted checks agreed on {agreed} of them. Most of the {done} that both checks rated as achieved consisted of delivering a document or framework.</p>
+          <p>We selected 36 human resources commitments made in 2010–2024; they are not a complete list. Each has two separate AI-assisted ratings, which agreed on {agreed} of them. Most of the {done} rated as achieved in both consisted of delivering a document or plan.</p>
           <p>We compared {tries.length} prediction approaches, from logistic regression and random forests to a neural network, training on earlier years and testing on {ML.years.join('–')} ({num(ML.n)} notes). On overall ranking, none clearly beat a simple model that uses only the forum's past approval rate and the number of co-sponsors (AUC {f3(simple.auc)}; the best alternative, the hierarchical model, reached {f3(best.auc)}, which is not a clear gain once all {tries.length} comparisons are taken into account). Its probability estimates were somewhat more accurate. Two groups of information add predictive value: co-sponsorship, and the field a proposal belongs to.</p>
           <p>These are associations in public data. They do not show what causes approval, cannot predict a single proposal, and do not show that any policy document led to more projects.</p>
         </div>
@@ -352,19 +353,19 @@ const ld = JSON.stringify({
       </section>
 
       <section id="follow">
-        <h2>六、{commitments.length} 項承諾裡，兩輪都判達成的有 {done} 項</h2>
-        <p class="intro">這 36 項是從 2010～2024 年領袖、部長會議和工作小組文件裡挑出來的，不是全部承諾，所以不能當成 APEC 整體的達成率。查核由 AI 分兩輪各自進行，再逐項比對：{agreed} 項判定相同，{count('d')} 項不同。</p>
+        <h2>六、{commitments.length} 項承諾裡，兩份判定都是達成的有 {done} 項</h2>
+        <p class="intro">這 36 項是從 2010～2024 年領袖、部長會議和工作小組文件裡挑出來的，不是全部承諾，所以不能當成 APEC 整體的達成率。每項都有兩份由 AI 各自做出的判定：{agreed} 項相同，{count('d')} 項不同。其中 {d.rejudged.length} 項在 2026/12/27 重新判過，{changed} 項的判定因此改變。</p>
         <div class="prose">
           <p>這裡用的是逐項查證，不是統計模型。{commitments.length} 項是挑選來的，件數又少，算顯著水準沒有意義。能看的是型態，有三種：</p>
-          <p><b>達成的，多半是交出一份文件。</b>兩輪都判達成的 {done} 項，有 {d.delivered.length} 項屬於這一類。這類承諾有沒有做到最好查，但不是答應交就一定交得出來。</p>
-          <p><b>找不到公開後續的，多半是找不到報告。</b>兩輪都判找不到的 {count('4')} 項，有 3 項（第 23、25、33 項）答應要交年度報告、績效報告或期末檢視，卻找不到；另外兩項是行動計畫的落實情形，和身心障礙統計的改善。還沒到期的也有類似困難：第 16 項要把男女的數位落差減半，公開資料找不到從多少開始減。</p>
+          <p><b>達成的，多半是交出一份文件。</b>兩份判定都是達成的 {done} 項，有 {d.delivered.length} 項屬於這一類。這類承諾有沒有做到最好查，但不是答應交就一定交得出來。</p>
+          <p><b>找不到公開後續的，多半是找不到報告。</b>兩份判定都是找不到的 {count('4')} 項，有 3 項（第 23、25、33 項）答應要交年度報告、績效報告或期末檢視，卻找不到；另外一項是身心障礙統計的改善。還沒到期的也有類似困難：第 16 項要把男女的數位落差減半，公開資料找不到從多少開始減。</p>
           <p><b>檢視綁在部長會議上的，會議沒開，檢視就跟著落空或延後。</b>第 9 項和第 30 項是同一個框架，原訂 2022 年由人力資源部長檢視，但部長會議在 2014 年之後，隔到 2025 年才再開；第 29 項要在 2020 年向教育部長會議報告，那一年沒有召開，進度改在 2021 年的分組會議簡報。</p>
         </div>
         <div class="duo">
           <div>{groups.map((g) => <a class="hb" href={`#g-${g.key}`}><span>{g.name}</span><i><u class={g.key === 'd' ? 'a' : undefined} style={`width:${(100 * g.items.length) / commitments.length}%`}></u></i><b><span data-count={g.key}>{g.items.length}</span>／{commitments.length}</b></a>)}</div>
           <ul class="dot">
             <li><b>達成的 {done} 項裡，有 {d.delivered.length} 項是交出報告、計畫、路徑圖或架構。</b>另外 {done - d.delivered.length} 項是學生交流人數和設立技能促進中心。</li>
-            <li><b>要求回報進度的有 {reportable.length} 項，</b>其中 {both(2, 3)} 項期限還沒到。兩輪都判達成的有 {both(0)} 項；另有 {both(3, 4)} 項找不到公開後續或看不出進展，其中 {both(3)} 項還沒到期。</li>
+            <li><b>要求回報進度的有 {reportable.length} 項，</b>其中 {both(2, 3)} 項期限還沒到。兩份判定都是達成的有 {both(0)} 項；另有 {both(3, 4)} 項找不到公開後續或看不出進展，其中 {both(3)} 項還沒到期。</li>
             <li>達成的判定多半依據 APEC 自己的文件，不是外部評估。</li>
             <li>「找不到」是指公開網頁上找不到，不代表沒有做。</li>
           </ul>
@@ -384,9 +385,10 @@ const ld = JSON.stringify({
                 <p class="sub">第 {c.id} 項・{c.y} 年・{c.lv}・{d.topics[c.tp]}</p>
                 <h4>{c.p}</h4>
                 {g.key === 'd'
-                  ? <dl>{c.why.map((w, k) => <div><dt>第{k ? '二' : '一'}輪查核：<b>{d.grades[c.g[k]]}</b></dt><dd>{w}</dd></div>)}</dl>
+                  ? <dl>{c.why.map((w, k) => <div><dt>第{k ? '二' : '一'}份判定：<b>{d.grades[c.g[k]]}</b></dt><dd>{w}</dd></div>)}</dl>
                   : <p>{c.why[0]}</p>}
                 {c.note && <p class="sub">要留意：{c.note}</p>}
+                {c.was && <p class="sub">2026/12/27 重判過，原本是{c.was[0] === c.was[1] ? `「${d.grades[c.was[0]]}」` : c.was.map((g) => `「${d.grades[g]}」`).join('和')}。</p>}
                 <p class="src"><b>承諾原文</b><a href={c.u}>{c.doc}</a></p>
                 {c.ev.length > 0 && <p class="src"><b>後續證據</b>{c.ev.map(([t, u], k) => <Fragment>{k > 0 && '、'}<a href={u}>{t}</a></Fragment>)}</p>}
                 {c.seen && <p class="src"><b>查過的文件</b>{c.seen.map(([t, u], k) => <Fragment>{k > 0 && '、'}<a href={u}>{t}</a></Fragment>)}</p>}
@@ -487,8 +489,9 @@ const ld = JSON.stringify({
           <summary>機器學習和政策文件怎麼檢查</summary>
           <ul class="dot">
             <li>預測用的 11 群條件：聯署數、聯署方是誰、提案方是誰、提案方數、提案方過去的核定率、論壇過去的核定率、官方主題（最常見的 25 個）、第幾期、當年主辦、次年主辦、同題名以前送過幾次。過去的核定率只用更早期別的案件算。</li>
-            <li>每個測試年都重新訓練。參數用最後兩個訓練年挑選，每種做法 2～4 組。「{best.k}」是把邏輯迴歸、隨機森林、極端隨機樹、梯度提升樹、「全部條件加案名文字」的估計平均。文字先算每個詞的份量（TF-IDF），再放進邏輯迴歸。打亂檢定原訂 200 次，實際跑 {ML.shuffle.times} 次。</li>
+            <li>每個測試年都重新訓練。參數用最後兩個訓練年挑選，每種做法 2～4 組。「{ens.k}」是把邏輯迴歸、隨機森林、極端隨機樹、梯度提升樹、「全部條件加案名文字」的估計平均。文字先算每個詞的份量（TF-IDF），再放進邏輯迴歸。打亂檢定原訂 200 次，實際跑 {ML.shuffle.times} 次。</li>
             <li>區間：在同一年期內重複抽樣 1,000 次，每次用同一批案件比較兩種做法。「{best.k}」和簡單模型的 AUC 差距是 {ML.aucDiff.map(f3).join('～')}，正確率差 {ML.accDiff.join('～').replace('-', '−')} 個百分點。前者沒有做多重比較的校正；校正的做法是用同一批重抽樣，算 {tries.length} 種裡最大差距的分布。如果改在同論壇、同一期內重抽，貝氏階層模型校正後的差距是 {HB.adj.fineCi[0]}～{f3(HB.adj.fineCi[1])}，剛好不含 0；但很多組只有 1 件，區間會偏窄，所以不採用。</li>
+            <li>貝氏階層模型用隨機抽樣估計，事先訂的標準是收斂指標小於 1.01。頁面用的這次，10 個測試年都達到；換亂數種子重跑時，2020、2022 年是 1.011 和 1.012，略高於標準，全體 AUC 同樣是 0.745。</li>
             <li>一開始的規則是逐一拿掉單一條件、AUC 下降至少 0.01 才算有預測力。照這個標準，沒有單一條件過關；第二輪規則寫的是「相關的條件一起打亂」；改成一起剔除、分成上表五組，是寫這篇文章時才定的。</li>
             <li>有標＊的 {models.filter((m) => m.round === 3).length} 種做法是第三輪補跑，先寫好規則再跑，全部列出，沒有挑選。</li>
             <li>政策文件：檢查 {d.policy.items.length} 個主題，見下表。用英文案名的關鍵字找案件，比較文件發布隔年起和之前的占比。期間是 2008～2026 年，共 {num(d.policy.total)} 件，含沒有概念文件的計畫書，去掉同年同題名；所以這一項不能只用本頁的下載檔重算。</li>
@@ -507,11 +510,12 @@ const ld = JSON.stringify({
           <summary>承諾怎麼查</summary>
           <ul class="dot">
             <li>怎麼挑：和人力資源、就業、教育、婦女、身心障礙、數位技能或包容成長有關，而且在公開文件裡找得到英文原句。36 項出自 {new Set(commitments.map((c) => c.u)).size} 個公開網頁或檔案：{levels}。沒有把每份文件的承諾全部收齊。</li>
-            <li>誰查的：由 AI 分兩輪，各自從公開網頁找後續並判定，再逐項比對。判定不同的不合併，兩種都列。</li>
+            <li>誰查的：先由 AI 分兩輪，各自從公開網頁找後續並判定，每項得到兩份判定。不同的不合併，兩種都列。</li>
+            <li>重判：2026/12/27 再請另一套 AI 逐項複核。它和原判定不同的，加上核對時發現依據有疑問的，共 {d.rejudged.length} 項（第 {d.rejudged.join('、')} 項），由兩個沒看過原判定的 AI 重新查證，改用這兩份判定。{changed} 項和原本不同，清單裡註明原本的判定；其餘 {d.rejudged.length - changed} 項維持原判定。全部 {commitments.length} 項的依據也重新對過原文，用詞不準的已改。</li>
             <li>「有成果，未達成或無法判定」包含兩種情況：做了但沒有照承諾做到，和有做、但公開資料不足以判定。是哪一種，看各項的說明。</li>
             <li>「要求回報進度」是指承諾本身或它所在的文件，要求報告或檢討進度。第 22 項要交的是策略報告，不是進度，所以不算。</li>
             <li>「達成」只看承諾那句話有沒有做到。承諾是「交一份報告」，交了就算，不代表報告裡的目標做到了。</li>
-            <li>第 9 項和第 30 項是同一個框架、不同出處，所以 36 項不是 36 件完全獨立的事。</li>
+            <li>第 9 項和第 30 項是同一個框架、同一句話，只是看的範圍不同，所以 36 項不是 36 件完全獨立的事。</li>
             <li>承諾的中文是本站改寫，不是官方譯文，請以英文原句為準。</li>
             <li>一份 2025 年的評估文件原站連不上，改連網際網路檔案館的存檔。</li>
           </ul>
@@ -521,7 +525,7 @@ const ld = JSON.stringify({
           <ul class="dot">
             <li>只有相關，看不出因果。</li>
             <li>案件的欄位是抓取當天的樣子，沒有歷史版本。最後修改日取自同一個資料庫，沒有收進本頁的下載檔。</li>
-            <li>看過結果後才加做或修改的有：第三輪的預測做法、第四輪的貝氏階層模型（包括換設定、拆解、誤判率模擬，以及只用聯署數排 HRDWG 案件的比較）、條件分成五組剔除、申請金額與共同出資、最後修改日的比較、E 值與重新送件的比較、政策文件改用曲線趨勢、剔除一項截止後才知道的條件（同論壇同期的件數）後全部重跑、聯署數的轉折與門檻、HRDWG 從 2017 年切開、雙邊文件的定義、「資歷與技能認可」剔除哪些案件。</li>
+            <li>看過結果後才加做或修改的有：第三輪的預測做法、第四輪的貝氏階層模型（包括換設定、拆解、誤判率模擬，以及只用聯署數排 HRDWG 案件的比較）、條件分成五組剔除、申請金額與共同出資、最後修改日的比較、E 值與重新送件的比較、政策文件改用曲線趨勢、剔除一項截止後才知道的條件（同論壇同期的件數）後全部重跑、聯署數的轉折與門檻、HRDWG 從 2017 年切開、雙邊文件的定義、「資歷與技能認可」剔除哪些案件、{d.rejudged.length} 項承諾重判。</li>
             <li>雙邊文件的收錄不完整，各經濟體公開程度不同。</li>
           </ul>
         </details>

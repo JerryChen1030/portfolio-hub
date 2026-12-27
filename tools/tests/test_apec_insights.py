@@ -104,9 +104,10 @@ class InsightsData(unittest.TestCase):
                 self.assertTrue(all(0 <= g < len(GRADES) for g in c["g"]))
                 self.assertIn(c["tp"], range(len(D["topics"])))
                 self.assertEqual(len(c["why"]), 1 + (c["g"][0] != c["g"][1]))
-        self.assertEqual([c["id"] for c in ITEMS if c["g"][0] != c["g"][1]], [3, 6, 10, 30])
+        self.assertEqual([c["id"] for c in ITEMS if c["g"][0] != c["g"][1]], [3, 10, 30, 31, 32, 34])
+        self.assertTrue(all(c["id"] in D["rejudged"] and c["was"] != c["g"] for c in ITEMS if "was" in c))
         agreed = Counter(c["g"][0] for c in ITEMS if c["g"][0] == c["g"][1])
-        self.assertEqual([agreed[g] for g in range(6)], [9, 8, 5, 5, 5, 0])
+        self.assertEqual([agreed[g] for g in range(6)], [7, 10, 6, 3, 4, 0])
 
     def test_checks_run_at_build_time(self):
         self.assertIn("lib/apec-insights'", (ROOT / "src/pages/apec/insights/index.astro").read_text(encoding="utf-8"))
@@ -137,15 +138,15 @@ class InsightsPage(unittest.TestCase):
     def test_sentences_show_the_data_file(self):
         m, p, ml, hr = D["model"], D["pairs"], D["ml"], D["model"]["hr"]
         due = [c for c in ITEMS if c["report"] and all(g in (2, 3) for g in c["g"])]
-        self.assertEqual((sum(c["report"] for c in ITEMS), len(due), sum(c["g"] == [3, 3] for c in due)), (20, 8, 4))
+        self.assertEqual((sum(c["report"] for c in ITEMS), len(due), sum(c["g"] == [3, 3] for c in due)), (22, 8, 2))
         for s in (f"共 {D['notes']['n']:,} 件，獲核定的占 {D['notes']['rate']:g}%",
                   f"勝算 {m['cosponsor']['or']} 倍（95% 區間 {m['cosponsor']['ci'][0]:.2f}～{m['cosponsor']['ci'][1]:.2f}",
                   f"勝算 {m['past']['or']} 倍", f"能比較的只有 {hr[0]['n']} 件", f"全期 {hr[2]['or']} 倍，p={hr[2]['p']}，q={hr[2]['q']}，{hr[2]['n']} 件、{hr[2]['groups']} 組",
                   f"逐一拿掉一個來估，是 {m['cosponsor']['ciEconomy'][0]:.2f}～{m['cosponsor']['ciEconomy'][1]:.2f}",
                   f"共 {D['notes']['compared']:,} 件、{D['notes']['groups']} 組", f"那樣是 {p['plan']['groups']} 組", f"兩邊都校正 p={p['plan']['both']}",
                   f"猜對 {ml['acc'][0]}%", f"也猜對 {ml['acc'][1]}%", f"檢查的 {len(D['policy']['items'])} 個主題", f"共 {D['policy']['total']:,} 件",
-                  "32 項判定相同，4 項不同", "要求回報進度的有 20 項，其中 8 項期限還沒到。兩輪都判達成的有 2 項；另有 7 項找不到公開後續或看不出進展，其中 4 項還沒到期",
-                  "不是全部承諾", "由 AI 分兩輪", "HRDWG 從 2017 年切開"):
+                  "30 項相同，6 項不同。其中 12 項在 2026/12/27 重新判過，7 項的判定因此改變", "要求回報進度的有 22 項，其中 8 項期限還沒到。兩份判定都是達成的有 2 項；另有 5 項找不到公開後續或看不出進展，其中 2 項還沒到期",
+                  "不是全部承諾", "先由 AI 分兩輪", "由兩個沒看過原判定的 AI 重新查證", "HRDWG 從 2017 年切開"):
             self.assertIn(s, self.text)
         self.assertEqual(self.table("policy"), [[x["k"], x["doc"], str(x["y"])] + [f"{a}／{b:,} 件" for a, b in (x["before"], x["after"])] for x in D["policy"]["items"]])
         for x in D["policy"]["items"]:
@@ -243,7 +244,7 @@ class InsightsPage(unittest.TestCase):
                 same = c["g"][0] == c["g"][1]
                 self.assertEqual(key, str(c["g"][0]) if same else "d")
                 self.assertEqual([a.attrs["href"] for a in li.find(lambda n: n.tag == "a")], [c["u"]] + [u for _, u in c["ev"] + c.get("seen", [])])
-                for s in [c["p"], c["q"], *c["why"]] + ([] if same else [f"第一輪查核：{GRADES[c['g'][0]]}", f"第二輪查核：{GRADES[c['g'][1]]}"]):
+                for s in [c["p"], c["q"], *c["why"]] + ([] if same else [f"第一份判定：{GRADES[c['g'][0]]}", f"第二份判定：{GRADES[c['g'][1]]}"]) + (["重判過，原本是" + "和".join(f"「{GRADES[g]}」" for g in dict.fromkeys(c["was"]))] if "was" in c else []):
                     self.assertIn(s, li.text)
         tally = {n.attrs["data-count"]: int(n.text) for n in self.main.find(lambda n: "data-count" in n.attrs)}
         self.assertEqual(tally, Counter(k for k, _ in found.values()))

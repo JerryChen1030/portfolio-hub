@@ -104,7 +104,7 @@ class Findings(unittest.TestCase):
             "apec/projects": [f"執行中或已完成的有 {sum(r[7] in (2, 3) for r in RECENT)} 件", f"列有聯署方的 {sum(bool(r[6]) for r in RECENT)} 件"],
             "apec/economies": [f"HRDWG 的 {hr} 件裡，{len(HR_SIGNED)} 件列有聯署方", f"配對有 {len(pairs)} 組（全部 210 組），其中 {two_way} 組"],
             "apec/bilateral": [f"收錄 {len(MOU['pacts'])} 份", f"現行或運作中 {memo_live()} 份", f"會談 {kinds[0]}、協議 {kinds[1]}、法規與政策 {kinds[2]}"],
-            "apec/insights": [f"{INSIGHTS['notes']['n']:,} 件概念文件", f"兩輪判定不同的 {sum(c['g'][0] != c['g'][1] for c in INSIGHTS['commitments'])} 項"],
+            "apec/insights": [f"{INSIGHTS['notes']['n']:,} 件概念文件", f"兩份判定不同的 {sum(c['g'][0] != c['g'][1] for c in INSIGHTS['commitments'])} 項"],
         }
         for p, parts in want.items():
             text = "".join(findings(p))
