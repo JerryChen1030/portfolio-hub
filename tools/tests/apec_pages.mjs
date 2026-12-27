@@ -27,14 +27,26 @@ class El {
   set textContent(v) { this.own = String(v); this.children = []; }
 }
 let ids;
-const $ = (i) => { if (!ids.has(i)) { const n = new El(); if (i === 'y') n.value = '2022'; ids.set(i, n); } return ids.get(i); };
-globalThis.document = { getElementById: $, createElement: () => new El(), querySelectorAll: () => [] };
+const $ = (i) => { if (!ids.has(i)) ids.set(i, new El()); return ids.get(i); };
+// 時間段控制項（TimeRange.astro 印出來的欄位），讓頁面程式跑真正的 time-range.js。
+let bar;
+const timeBar = (defFrom) => {
+  const kids = Object.fromEntries(['[name=from]', '[name=to]', '[name=sort]', '.tr-line', '.tr-clear'].map((k) => [k, new El()])), n = new El();
+  const years = [{ value: '' }, ...Array.from({ length: 21 }, (_, i) => ({ value: String(2026 - i) }))];
+  kids['[name=from]'].options = kids['[name=to]'].options = years;
+  kids['[name=sort]'].options = ['new', 'old'].map((value) => ({ value })); kids['[name=sort]'].selectedOptions = [new El()];
+  n.dataset = { anchor: '2026-12-31', defFrom, allFrom: '2006-01-01', yearly: '' };
+  n.querySelector = (k) => kids[k]; n.querySelectorAll = () => [];
+  return n;
+};
+globalThis.document = { getElementById: $, createElement: () => new El(), querySelectorAll: () => [], querySelector: (k) => (k === '[data-tr]' ? bar : null), activeElement: null };
 globalThis.history = { replaceState() {} };
 
 let run = 0;
 async function page(script, search) {
   ids = new Map();
-  globalThis.location = { search, pathname: '/' };
+  globalThis.location = { search, pathname: '/', hash: '' };
+  bar = timeBar(script === 'apec-cases.js' ? '2022-01-01' : '');
   await import(new URL(`../../src/scripts/${script}?run=${++run}`, import.meta.url));
 }
 

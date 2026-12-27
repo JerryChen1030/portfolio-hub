@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import ApecTabs from '../../../components/ApecTabs.astro';
+import TimeRange from '../../../components/TimeRange.astro';
 import { ISSUES, cols, matrix, forums, at, total, hrdwg, crossCount, otherForums, recentHrdwg } from '../../../lib/apec-cases';
 import raw from '../../../data/apec-cases.json';
 import { METHOD } from '../../../lib/apec-counts.js';
@@ -19,14 +20,14 @@ const STATES = ['未獲原則核定', '已獲原則核定', '執行中', '已完
       <ApecTabs at="projects" />
 
       <section class="ac" id="flow">
-        <div><h2>議題與論壇圖</h2><p class="sub">左邊是議題，右邊是在做的分組或論壇，線越粗案件越多，2022～2026 年。點議題、論壇或線，看是哪些案件。</p></div>
+        <div><h2>議題與論壇圖</h2><p class="sub">左邊是議題，右邊是在做的分組或論壇，線越粗案件越多。圖固定是 2022～2026 年，不跟下面「查案件」的時間段改變。點議題、論壇或線，看是哪些案件。</p></div>
         <div class="ac-key"><span><i style="background:var(--mark)"></i>HRDWG 的分組</span><span><i style="background:var(--alt)"></i>其他論壇</span></div>
         <div class="ac-two"><div class="ac-box" id="flow-box"></div><div class="ac-side" id="flow-side" aria-live="polite"></div></div>
       </section>
 
       <section>
         <h2>議題與論壇對照表</h2>
-        <p class="sub">數字是 2022～2026 年的案件數，顏色越深越多。點數字，下面只列那些案件。一件案子最多歸兩個議題。</p>
+        <p class="sub">數字固定是 2022～2026 年的案件數，不跟下面的時間段改變，顏色越深越多。點數字，下面只列那些案件。一件案子最多歸兩個議題。</p>
         <div class="scroll" tabindex="0" role="region" aria-label="議題與論壇對照表">
           <table id="mx">
             <thead>
@@ -58,9 +59,9 @@ const STATES = ['未獲原則核定', '已獲原則核定', '執行中', '已完
           <label>經濟體<select id="e"><option value="">全部</option>{raw.e.map((n, i) => <option value={i}>{n}</option>)}</select></label>
           <label>參與方式<select id="r"><option value="">提案或聯署</option><option value="p">提案</option><option value="c">聯署</option></select></label>
           <label>狀態<select id="s"><option value="">全部</option>{STATES.map((n, i) => <option value={i}>{n}</option>)}</select></label>
-          <label>年份<select id="y"><option value="2022">2022 年起</option><option value="2017">2017 年起</option><option value="">2006 年起</option></select></label>
           <button type="reset">清除</button>
         </form>
+        <TimeRange anchor={at.slice(0, 10)} def="2022-01-01" all="2006-01-01" firstYear={2006} text="時間段：2022 年以後（預設）" title="時間段與排序" note="案件只標提出年份。" />
         <p id="eco-n" aria-live="polite" hidden></p>
         <p id="n" aria-live="polite"></p>
         <ul id="list"></ul>

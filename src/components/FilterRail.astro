@@ -2,18 +2,31 @@
 // 左欄：所有篩選集中在這裡。數字是建置時的初始值，瀏覽器端的篩選程式會依目前組合重算。
 import type { Entry } from '../lib/entries';
 import { LINES, TAG_GROUPS, REGIONS, ALL_DOC_TYPES } from '../data/taxonomy';
-import { LISTS } from '../lib/lists';
+import { LISTS, RECENT_DAYS, anchorOf, earliestOf, homeFrom } from '../lib/lists';
+import { slash } from '../lib/daterange.js';
+import TimeRange from './TimeRange.astro';
 
 interface Props { list: string }
-const entries = LISTS[Astro.props.list];
+const { list } = Astro.props;
+const entries = LISTS[list];
 const n = (f: (e: Entry) => boolean) => entries.filter(f).length;
 const dts = ALL_DOC_TYPES.filter((t) => entries.some((e) => e.doc_type === t));
 const showRegion = entries.some((e) => e.region);
+const home = list === 'home';
+const anchor = anchorOf(list);
+// 首頁預設只列最近 30 天，「全部」要回到全部動態的最早一天。
+const earliest = entries.length ? earliestOf(home ? 'all' : list) : anchor;
+const rangeLine = home
+  ? `目前列最近 ${RECENT_DAYS} 天：${slash(homeFrom)} 到 ${slash(anchor)}`
+  : `時間段：全部（${slash(earliest)} 到 ${slash(anchor)}）`;
+const sorts: [string, string][] = [['new', '最新在前'], ['old', '最舊在前']];
+if (list === 'tool') sorts.push(['stars', '星數多到少']);
 ---
 <aside class="lrail" id="lrail" aria-label="篩選">
   <input type="search" class="find" id="find" placeholder="搜尋標題、摘要、來源" aria-label="搜尋這一頁的條目" autocomplete="off" />
-  <button type="button" class="filter-toggle" id="filterToggle" aria-expanded="false" aria-controls="lrailInner">篩選條件</button>
+  <button type="button" class="filter-toggle" id="filterToggle" aria-expanded="false" aria-controls="lrailInner">篩選、時間與排序</button>
   <div class="lrail-inner" id="lrailInner">
+    {entries.length > 0 && <TimeRange anchor={anchor} text={rangeLine} all={home ? earliest : undefined} sorts={sorts} />}
     <div class="rail-sec">
       <h2 class="rail-h">主題線</h2>
       <div>

@@ -37,6 +37,7 @@ export function mouCards(en, zh) {
     const draw = mou({
       $, el: (t, c, x) => new Node(t, c, x), add: (p, ...k) => (p.append(...k), p),
       go: (a, u) => { if (u.startsWith('https://')) a.href = u; }, zn: zh, sel: () => en,
+      tr: { match: () => true, sort: () => 'new', own: () => false }, // 專頁列全部期間，沒有時間段控制項
     });
     draw(false);
   } finally {

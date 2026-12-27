@@ -102,6 +102,9 @@ export function dayLabel(date: string): string {
   if (p.length === 2) return `${p[0]} 年 ${p[1]} 月`;
   return `${p[0]} 年`;
 }
+// 清單的日期標題：和資料最新一天不同年的日期要寫出年份，跨年瀏覽才不會混淆。
+export const headingLabel = (date: string, anchor: string) =>
+  date.length === 10 && date.slice(0, 4) !== anchor.slice(0, 4) ? `${date.slice(0, 4)} 年 ${dayLabel(date)}` : dayLabel(date);
 export function shortDate(date: string): string {
   const p = date.split('-').map(Number);
   if (p.length === 3) return `${p[1]} 月 ${p[2]} 日`;
@@ -118,6 +121,13 @@ export function dateLabel(date: string, kind?: DateKind): string {
 export const isArxiv = (e: Entry) => e.source.startsWith('arXiv');
 export function entryDate(e: Entry): string {
   return isArxiv(e) ? `arXiv 公告日 ${shortDate(e.date)}` : dateLabel(e.date, e.dateKind);
+}
+
+// 工具依星數排時沒有日期標題，每則要寫出年份和日期種類。GitHub 專案的日期是匯入時的最後更新日。
+export function toolDate(e: Entry): string {
+  const [y, m, d] = e.date.split('-').map(Number);
+  const day = `${y} 年${m ? ` ${m} 月` : ''}${d ? ` ${d} 日` : ''}`;
+  return `${e.dateKind === 'captured' ? '收錄日' : e.source === 'GitHub' ? '最後更新' : '發布日'} ${day}`;
 }
 
 export function entryHref(e: Entry): string {

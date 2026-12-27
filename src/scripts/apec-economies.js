@@ -4,6 +4,8 @@ import cases from "../data/apec-cases.json";
 import{economy,shape}from"./apec-charts.js";
 import{counts,inPeriod,involved,signed,share,proposalText,cosignText,coverage}from"../lib/apec-counts.js";
 import{pageOf}from"../lib/apec-slugs.js";
+import{overlaps,sortItems}from"../lib/daterange.js";
+import{timeRange}from"./time-range.js";
 const D={e:cases.e.map((n,i)=>[n,cases.en[i]])},ALL=cases.c;
 const go=(a,u)=>{if(u.startsWith("https://"))a.href=u};
 const $=i=>document.getElementById(i),el=(t,c,x)=>{const n=document.createElement(t);if(c)n.className=c;if(x!=null)n.textContent=x;return n},add=(p,...k)=>(p.append(...k),p);
@@ -13,6 +15,8 @@ const link=(r,t)=>{const a=el("a","",t);go(a,`https://pdb.apec.org/Lists/${r[14]
 // APEC 主辦經濟體，只標今年與明年；過了年會自動換。
 const HOST={2026:"China",2027:"Viet Nam",2028:"Mexico"},NOW=+new Date().toLocaleDateString("en-CA",{timeZone:"Asia/Taipei"}).slice(0,4);
 let sel=-1,vs=-1,by="az";
+// 時間段與排序只管面板裡的案件清單；方格、圖與對照表跟年份按鈕（P0）。
+const tr=timeRange(()=>{panel();keep()});
 function grid(){const o=D.e.map((_,i)=>i);if(by==="n")o.sort((a,b)=>N[b].c-N[a].c||a-b);
  $("grid").replaceChildren(...o.map(i=>{const n=N[i].c,b=el("button","tile");b.setAttribute("aria-pressed",i===sel);b.title=`${D.e[i][1]}：${proposalText(N[i])}；${cosignText(N[i])}`;
   const r=add(el("span","row"),el("span","n",n));const h=[NOW,NOW+1].filter(y=>HOST[y]===D.e[i][1]);if(h.length)r.append(el("small","",`${h[0]} 主辦`));const g=el("span","bar"),f=el("i");f.style.width=n/max*100+"%";g.append(f);
@@ -30,10 +34,14 @@ function panel(){const i=sel,all=i<0?inPeriod(ALL,P0):involved(ALL,i,P0),pool=si
   const T={};pool.filter(r=>r[5].includes(i)||r[6].includes(i)).forEach(r=>(r[15]||[]).forEach(t=>T[t]=(T[t]||0)+1));const tp=el("div"),tg=el("div","tags"),top=Object.entries(T).sort((a,b)=>b[1]-a[1]).slice(0,5);
   top.forEach(([t,n])=>tg.append(el("span","",`${t} ${n}`)));add(tp,el("h3","","官方頁標示的主題"),top.length?tg:el("p","sub","除人力資源發展外，沒有標示其他主題"),el("p","sub","只看 HRDWG 有列聯署方的案。多數案件沒有標示，只能參考。"));L.append(tp)}
  const R=el("div"),u=el("ul","cases");
- all.slice(0,6).forEach(r=>{const w=el("p"),en=el("p","sub",r[3]),by=r[5].map(k=>nm(k)).join("、")+"提案";en.lang="en";w.append(link(r,r[4]));
+ // 選了時間段就從全部年份找，不被上面的年份按鈕默默切掉。
+ const own=tr.own(),shown=sortItems(own?(i<0?ALL:involved(ALL,i,2006)).filter(r=>overlaps(String(r[0]),tr.range())):all,tr.sort(),r=>String(r[0])),first=tr.sort()==="old"?"最早":"最近";
+ tr.note(shown.map(r=>String(r[0])));
+ shown.slice(0,6).forEach(r=>{const w=el("p"),en=el("p","sub",r[3]),by=r[5].map(k=>nm(k)).join("、")+"提案";en.lang="en";w.append(link(r,r[4]));
   const who=i<0?`${by}・${r[6].length?`${r[6].length} 個經濟體聯署`:"未列聯署方"}`:r[5].includes(i)?"提案":`聯署・${by}`;u.append(add(el("li"),w,en,el("p","sub",[r[0],cases.f[r[1]][0],who,ST[r[7]]].join("・"))))});
- add(R,el("h3","",all.length>6?`最近 6 件，共 ${all.length} 件`:`全部 ${all.length} 件`),el("p","sub","依年份新到舊，同年先列 HRDWG。"),all.length?u:el("p","sub",PL[P0]+"沒有列名"));
- if(all.length>6){const m=el("a","","在案件總表看全部案件"),q=new URLSearchParams();if(i>=0)q.set("e",i);if(P0!==2022)q.set("y",P0===2006?"all":P0);m.href=`/apec/projects/${q.size?`?${q}`:""}`;R.append(m)}$("panel").replaceChildren(L,R)}
+ add(R,el("h3","",shown.length>6?`${first} 6 件，共 ${shown.length} 件`:`${own?"這個時間段":"全部"} ${shown.length} 件`),el("p","sub",`${own?`清單依你選的時間段；左邊的數字與圖表是${PL[P0]}。`:`清單跟上面的「${PL[P0]}」。`}${own&&coverage(+tr.range().from.slice(0,4)||2006)?coverage(+tr.range().from.slice(0,4)||2006)+"。":""}同年先列 HRDWG。`),shown.length?u:el("p","sub",(own?"這個時間段":PL[P0])+"沒有列名"));
+ // 案件總表預設從 2022 年起；清單範圍不同時要帶過去。
+ if(shown.length>6){const m=el("a","","在案件總表看全部案件"),q=new URLSearchParams();if(i>=0)q.set("e",i);tr.params(q);if(!own&&P0!==2022)q.set("from",`${P0}-01-01`);m.href=`/apec/projects/${q.size?`?${q}`:""}`;R.append(m)}$("panel").replaceChildren(L,R)}
 [["s-az","az"],["s-n","n"]].forEach(([id,k])=>$(id).onclick=()=>{by=k;$("s-az").setAttribute("aria-pressed",k==="az");$("s-n").setAttribute("aria-pressed",k==="n");grid()});
 const nm=i=>D.e[i][0];
 function period(y){P0=y;N=D.e.map((_,i)=>counts(ALL,i,y));max=Math.max(...N.map(n=>n.c));M=D.e.map((_,p)=>D.e.map((_,q)=>share(ALL,p,q,y).n));NP=D.e.map((_,i)=>share(ALL,i,i,y).of);document.querySelectorAll("[data-y]").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.y===y));grid();pick(sel)}
@@ -41,7 +49,7 @@ document.querySelectorAll("[data-y]").forEach(b=>b.onclick=()=>period(+b.dataset
 function mat(){const mx=Math.max(...M.flat()),T=$("mx"),h=el("tr");h.append(el("td","self"));D.e.forEach((_,i)=>h.append(el("th",i===sel?"on":"",nm(i))));const hd=add(el("thead"),h),bd=el("tbody");
  D.e.map((_,i)=>i).filter(i=>NP[i]).sort((a,b)=>NP[b]-NP[a]||a-b).forEach(p=>{const r=add(el("tr"),el("th",p===sel?"on":"",`${nm(p)}（${NP[p]}）`));D.e.forEach((_,q)=>{const n=M[p][q],c=el("td",p===q?"self":"",p===q?"–":n||"");if(p!==q){if(n)c.style.background=`color-mix(in srgb,var(--mark) ${8+n/mx*52}%,var(--card))`;c.title=`${nm(p)}提出且有列聯署方的 HRDWG 案 ${NP[p]} 件，${nm(q)}聯署其中 ${n} 件`;c.onclick=()=>pick(q)}r.append(c)});bd.append(r)});T.replaceChildren(hd,bd);
  const z=D.e.map((_,i)=>i).filter(i=>!NP[i]).map(nm);$("none").textContent=z.length?`${PL[P0]}沒有提出有列聯署方 HRDWG 案的不列橫列：${z.join("、")}。`:""}
-function keep(){const p=new URLSearchParams();if(sel>=0)p.set("e",sel);if(sel>=0&&vs>=0)p.set("vs",vs);if(P0!==2022)p.set("y",P0);history.replaceState(null,"",p.size?`?${p}`:location.pathname)}
+function keep(){const p=new URLSearchParams();if(sel>=0)p.set("e",sel);if(sel>=0&&vs>=0)p.set("vs",vs);if(P0!==2022)p.set("y",P0);tr.params(p);history.replaceState(null,"",p.size?`?${p}`:location.pathname)}
 function pick(i){sel=i;if(vs===i||i<0)vs=-1;document.querySelectorAll(".tile").forEach(t=>t.setAttribute("aria-pressed",+t.dataset.i===i));panel();mat();charts(i,P0,vs);keep()}
 const names={},charts=economy({eco:D.e,names,cosponsor:shape.cosponsor(signed(ALL,2006).map(r=>({y:r[0],p:r[5],c:r[6],s:r[7],self:r[13]}))),pick,meet:async()=>{const d=(await import("../data/feed-events.json")).default;Object.assign(names,d.names);return shape.events(d.events)}});
 {const p=new URLSearchParams(location.search),n=k=>{const v=p.get(k);return v!==null&&/^\d+$/.test(v)&&+v<D.e.length?+v:-1};sel=n("e");vs=sel<0||n("vs")===sel?-1:n("vs");const v=vs;period([2017,2006].includes(+p.get("y"))?+p.get("y"):2022);if(v>=0){vs=v;panel();charts(sel,P0,vs);keep()}}
