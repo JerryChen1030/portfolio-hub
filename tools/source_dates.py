@@ -6,7 +6,8 @@ the corrected date survives a rebuild:
 
   {"<normalized url>": {"date": "2026-11-04", "via": "jsonld"}}       the page (or its address) states the day it was published
   {"<normalized url>": {"kind": "captured", "via": "none"}}           no date found anywhere: the site shows it as 收錄日
-  {... "via": "none", "again": "TimeoutError"}                        the page did not answer; it is asked again for a week after the link came in
+  {... "via": "none", "again": true}                                  the page did not answer or could not be read; it is asked again for a week after the link came in
+  {... "via": "none", "refused": true}                                the site or its robots.txt said no; asked again only with --refused (another machine may be let in)
 
 Where a date is taken from, in this order: released ("Publicly Released: ..."), label (the one date next to 發布日期, 등록일,
 Publication date ...), jsonld (datePublished), meta (article:published_time and
@@ -17,10 +18,10 @@ The page of an event tells when the event was announced, not when anything was p
 A date after the day the site first had the item (git history) is an update or an event, and is not used.
 When no page date is found and the weekly report has the same link with an earlier full date, that date is used (via: weekly).
 
-It asks politely: robots.txt is honoured, one request per host at a time, at least 1.2 seconds apart, and a host that
+It asks politely: robots.txt is honoured (a refusal of robots.txt itself is a no for the host; no answer: not this time), one request per host at a time, at least 1.2 seconds apart, and a host that
 refuses four times in a row is left alone. Nothing is done to get around a refusal.
 
-Usage: python -I tools/source_dates.py <cache folder> [--feed src/data/feed-muse.json] [--limit N] [--minutes M]
+Usage: python -I tools/source_dates.py <cache folder> [--feed src/data/feed-muse.json] [--limit N] [--minutes M] [--refused]
 Only links that are not in tools/feed_dates.json yet are read (and those marked "again"). No page is asked for after M minutes; what is
 left is not written down and is read by the next run. tools/dates_daily.sh runs this every day. The cache folder keeps the pages and must be outside the repository.
 """
@@ -77,7 +78,7 @@ def parse(s, zone=None):
     """The first full date in a piece of text. A UTC time stamp is moved to the site's own time zone when that is known."""
     s = str(s)
     m = re.search(r"(?<!\d)((?:19|20)\d\d)-(\d\d)-(\d\d)T(\d\d):\d\d(?::\d\d(?:\.\d+)?)?(?:Z|[+-]00:?00)(?!\d)", s)
-    if m and zone is not None and _day(*m.groups()[:3]):
+    if m and zone is not None and _day(*m.groups()[:3]) and int(m[4]) < 24:
         return (dt.datetime(*map(int, m.groups())) + dt.timedelta(hours=zone)).date()
     for rx in (r"(?<!\d)((?:19|20)\d\d)\s*[-/.年년]\s*(\d{1,2})\s*[-/.月월]\s*(\d{1,2})(?!\d)", r"(?<!\d)((?:19|20)\d\d)([01]\d)([0-3]\d)(?!\d)"):
         for m in re.finditer(rx, s):
@@ -107,7 +108,7 @@ def from_url(url):
 
 
 def plain(page):
-    s = re.sub(r"(?is)<(script|style|noscript)\b.*?</\1>", " ", page)
+    s = re.sub(r"(?is)<(script|style|noscript)\b.*?(?:</\1>|\Z)", " ", page)
     return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", s)))
 
 
@@ -207,7 +208,7 @@ def decode(raw, ctype=""):
     enc = (m[1].decode() if m and isinstance(m[1], bytes) else m[1] if m else "utf-8")
     try:
         return raw.decode(enc, "replace")
-    except LookupError:
+    except (LookupError, UnicodeError):      # an unknown name, or one that is no text encoding (idna, undefined)
         return raw.decode("utf-8", "replace")
 
 
@@ -221,7 +222,7 @@ def get(url, cap=6_000_000, seconds=60):
             b += part
             if time.monotonic() > end:
                 raise TimeoutError
-        return r.status, r.headers.get("Content-Type", ""), zlib.decompressobj(31).decompress(b) if r.headers.get("Content-Encoding") == "gzip" else b
+        return r.status, r.headers.get("Content-Type", ""), zlib.decompressobj(31).decompress(b, cap) if r.headers.get("Content-Encoding") == "gzip" else b
 
 
 def fetch_all(urls, cache, until=float("inf")):
@@ -230,25 +231,28 @@ def fetch_all(urls, cache, until=float("inf")):
     (cache / "pages").mkdir(parents=True, exist_ok=True)
     f = cache / "index.json"
     idx = json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
+    idx = {u: r for u, r in idx.items() if r["st"] == 200}              # what failed is asked for again
     lock, todo = threading.Lock(), {}
     for u in urls:
         if u not in idx:
             todo.setdefault(urlsplit(u).netloc, []).append(u)
 
     def host(h, us):
-        rp, refused = urllib.robotparser.RobotFileParser(), 0
+        rp, refused, no = urllib.robotparser.RobotFileParser(), 0, None
         if time.monotonic() >= until:
             return
         try:
             rp.parse(get(f"{urlsplit(us[0]).scheme}://{h}/robots.txt")[2].decode("utf-8", "replace").splitlines())
-        except Exception:                                # no robots.txt: nothing is forbidden
-            rp = None
+        except Exception as e:                           # 404 and the like: no robots.txt, nothing is forbidden
+            rp, code = None, getattr(e, "code", 599)
+            no = "robots" if code in (401, 403) else "robots-later" if code == 429 or code >= 500 else None
         for u in us:
-            time.sleep(1.2)
+            if not no:
+                time.sleep(1.2)
             if time.monotonic() >= until:
                 return
-            if rp and not rp.can_fetch("link-check", u):
-                rec = {"st": "robots"}
+            if no or (rp and not rp.can_fetch("link-check", u)):
+                rec = {"st": no or "robots"}
             elif refused >= 4:
                 rec = {"st": "host-skip"}
             else:
@@ -271,6 +275,9 @@ def fetch_all(urls, cache, until=float("inf")):
     return idx
 
 
+REFUSED = (401, 403, 406, "robots")
+
+
 def silent(st):
     """The page did not answer this time, or was not asked for (host-skip). A refusal (401, 403, 406, robots) is an answer."""
     return st != "robots" and (not isinstance(st, int) or st == 429 or st >= 500)
@@ -288,6 +295,7 @@ def main(argv=None):
     ap.add_argument("--feed", default="src/data/feed-muse.json")
     ap.add_argument("--limit", type=int, default=10**6)
     ap.add_argument("--minutes", type=float, default=float("inf"))
+    ap.add_argument("--refused", action="store_true")
     a = ap.parse_args(argv)
     until = time.monotonic() + 60 * a.minutes
     sys.stdout.reconfigure(encoding="utf-8")
@@ -297,7 +305,7 @@ def main(argv=None):
     seen, today = first_seen(a.feed), taipei_today()
 
     def due(k):
-        return k not in known or ("again" in known[k] and (today - seen.get(k, today)).days < 7)
+        return k not in known or (a.refused and "refused" in known[k]) or ("again" in known[k] and (today - seen.get(k, today)).days < 7)
     feed = [e for e in json.loads((ROOT / a.feed).read_text(encoding="utf-8")) if e.get("url") and due(norm_url(e["url"]))][: a.limit]
     weekly = {norm_url(e["url"]): e["date"] for e in json.loads((ROOT / "src/data/feed-weekly.json").read_text(encoding="utf-8")) if e.get("url")}
     idx = fetch_all([e["url"] for e in feed], a.cache, until)
@@ -308,9 +316,12 @@ def main(argv=None):
         k, u = norm_url(e["url"]), e["url"]
         have = e["date"] if len(e["date"]) == 10 else ""
         limit = seen.get(k, today)
-        f, hit = a.cache / "pages" / hashlib.sha1(u.encode()).hexdigest()[:14], None
-        if idx[u]["st"] == 200 and "pdf" not in idx[u].get("ct", "").lower() and f.exists():
-            hit = published(decode(f.read_bytes(), idx[u].get("ct", "")), u, limit)
+        f, hit, st = a.cache / "pages" / hashlib.sha1(u.encode()).hexdigest()[:14], None, idx[u]["st"]
+        if st == 200 and "pdf" not in idx[u].get("ct", "").lower() and f.exists():
+            try:
+                hit = published(decode(f.read_bytes(), idx[u].get("ct", ""))[:1_500_000], u, limit)
+            except Exception as x:                          # one bad page must not stop the others
+                st = type(x).__name__
         elif from_url(u) and from_url(u) <= limit:          # the page did not open, its address still states the day
             hit = "url", from_url(u)
         w = weekly.get(k, "")
@@ -319,7 +330,9 @@ def main(argv=None):
         elif len(w) == 10 and have and w < have:
             known[k] = {"date": w, "via": "weekly"}
         else:                                               # an entry with a year or a month keeps it unmarked, see feed_fix.py
-            known[k] = {"kind": "captured", "via": "none"} | ({"again": str(idx[u]["st"])} if silent(idx[u]["st"]) else {})
+            known[k] = {"kind": "captured", "via": "none"} | ({"again": True} if silent(st) else {"refused": True} if st in REFUSED else {})
+        if st != 200:
+            print(f"  {st}: {u}")
         known[k]["for"] = [e["title"]]                      # the content this date belongs to, see feed_fix.py
         count[known[k]["via"]] = count.get(known[k]["via"], 0) + 1
     save(known)

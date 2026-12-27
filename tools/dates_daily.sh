@@ -9,10 +9,15 @@
 #
 # Second run of the day: a branch name is used once. When today's was merged, the next one is auto/dates-<YYYYMMDD>-2, -3 ...
 # It waits for the next run, without an error, while
-#   - a dates PR is open (two of them would change the same lines), or one of today was closed without merging (the owner said no)
-#   - automatic merging is on and today's Muse or VM PR is open: its gate refuses a feed file that changed on main after it was made
+#   - one of today was closed without merging (the owner said no), or automatic merging is off and a dates PR is open
+#   - automatic merging is on and today's Muse or VM branch is not merged yet: its gate refuses a feed file that changed on main
+#     after it was made. This is looked at again just before the merge.
+# A dates PR that is still open while automatic merging is on is merged first; when that is not possible the run ends with an error.
+# An open PR made by hand that changes one of the same files: the dates PR is opened and left to the owner.
+# PRs from forks are not looked at: anybody could open one with any branch name.
 # Any failed check or command ends with an error and nothing is pushed or merged.
 set -euo pipefail
+shopt -s inherit_errexit          # a failed gh inside $( ) stops the run instead of reading as "no PR"
 
 OK='^(tools/feed_dates|src/data/feed-(muse|vm|weekly|apec|research))\.json$'
 
@@ -22,20 +27,61 @@ only_allowed() {   # every path of `git status` must be one of the files above
   if [ -n "$other" ]; then echo "::error::dates_daily: other files changed: $(tr '\n' ' ' <<< "$other")"; exit 1; fi
 }
 
+FILES=(tools/feed_dates.json src/data/feed-{muse,vm,weekly,apec,research}.json)
+DAY="$(TZ=Asia/Taipei date +%Y%m%d)"
+AUTO="${FEED_AUTOMERGE:-off}"
+
+pull_requests() {   # "<branch> <state> <number> <head>" of the automated PRs of this repository
+  gh pr list --state all --limit 200 --json headRefName,state,number,headRefOid,isCrossRepository \
+    --jq '.[] | select((.isCrossRepository | not) and (.headRefName | startswith("auto/"))) | "\(.headRefName) \(.state) \(.number) \(.headRefOid)"'
+}
+
+feed_waiting() {   # today's Muse or VM branch that its gate has not merged yet and the owner has not closed
+  local prs heads b
+  prs="$(pull_requests)"
+  heads="$(git ls-remote --heads origin "auto/muse-$DAY" "auto/vm-$DAY")"
+  for b in "auto/muse-$DAY" "auto/vm-$DAY"; do
+    if grep -q "refs/heads/$b\$" <<< "$heads" && ! grep -qE "^$b (MERGED|CLOSED) " <<< "$prs"; then echo "$b"; fi
+  done
+}
+
+finish() {   # finish <number> <checked head>: merge the PR, or leave it open and say why
+  local pr="$1" sha="$2" why="" error="" files base
+  files="$(gh pr list --state open --limit 200 --json headRefName,isCrossRepository,files \
+    --jq '.[] | select((.isCrossRepository | not) and (.headRefName | startswith("auto/") | not)) | .files[].path')"
+  if [ "$AUTO" != on ]; then why="automatic merge is off, so the owner merges"
+  elif grep -qE "$OK" <<< "$files"; then why="an open PR made by hand changes one of the same files, so the owner merges"
+  else
+    why="$(feed_waiting)"
+    if [ -n "$why" ]; then echo "::notice::dates_daily: #$pr waits for the next run: not merged yet: $(tr '\n' ' ' <<< "$why")"; exit 0; fi
+    git fetch -q origin main
+    base="$(git merge-base origin/main "$sha")"
+    if ! git diff --quiet "$base" origin/main -- "${FILES[@]}"; then why="could not be merged: the feed files changed on main after it was checked; close it to get a new one" error=1
+    elif gh pr merge "$pr" --squash --match-head-commit "$sha"; then echo "dates_daily: merged #$pr ($sha)"; exit 0
+    else why="passed every check but could not be merged" error=1; fi
+  fi
+  gh label create needs-owner --color B60205 --description "Automated PR that needs the owner" 2>/dev/null || true
+  gh pr edit "$pr" --add-label needs-owner
+  if [ -n "$error" ]; then echo "::error::dates_daily: #$pr $why"; exit 1; fi
+  echo "::notice::dates_daily: #$pr stays open: $why"; exit 0
+}
+
 main() {
   if [ "${GITHUB_ACTIONS:-}" != true ]; then echo "dates_daily: only for the workflow; it discards local changes" >&2; exit 2; fi
-  local day branch n prs merged_or_open f sha pr
-  day="$(TZ=Asia/Taipei date +%Y%m%d)"
+  local branch n prs waiting taken f sha pr
 
-  prs="$(gh pr list --state all --limit 200 --json headRefName,state --jq '.[] | select(.headRefName | startswith("auto/")) | "\(.headRefName) \(.state)"')"
-  if grep -qE '^auto/dates-[^ ]+ OPEN$' <<< "$prs"; then
-    echo "::warning::dates_daily: a dates PR is still open; new links wait until it is merged or closed"; exit 0
-  fi
-  if grep -qE "^auto/dates-$day[^ ]* CLOSED\$" <<< "$prs"; then
+  prs="$(pull_requests)"
+  if grep -qE "^auto/dates-$DAY[^ ]* CLOSED " <<< "$prs"; then
     echo "dates_daily: a dates PR of today was closed without merging; not opening another"; exit 0
   fi
-  if [ "${FEED_AUTOMERGE:-off}" = on ] && grep -qE "^auto/(muse|vm)-$day OPEN\$" <<< "$prs"; then
-    echo "::notice::dates_daily: a feed PR of today is still open; the dates wait for the next run"; exit 0
+  if read -r branch _ pr sha < <(grep -E '^auto/dates-[^ ]+ OPEN ' <<< "$prs"); then
+    if [ "$AUTO" != on ]; then echo "::warning::dates_daily: #$pr is still open; new links wait until it is merged or closed"; exit 0; fi
+    git fetch -q origin main "$branch"
+    finish "$pr" "$sha"
+  fi
+  if [ "$AUTO" = on ]; then
+    waiting="$(feed_waiting)"
+    if [ -n "$waiting" ]; then echo "::notice::dates_daily: not merged yet: $(tr '\n' ' ' <<< "$waiting"); the dates wait for the next run"; exit 0; fi
   fi
 
   git fetch -q origin main
@@ -56,34 +102,28 @@ main() {
   python3 -m unittest discover -s tools/tests          # after the build: some of them read dist/
   only_allowed
 
-  merged_or_open="$(cut -d' ' -f1 <<< "$prs"; git ls-remote --heads origin "auto/dates-$day*" | sed 's#.*refs/heads/##')"
-  branch="auto/dates-$day" n=2
-  while grep -qxF "$branch" <<< "$merged_or_open"; do branch="auto/dates-$day-$n"; n=$((n + 1)); done
+  taken="$(cut -d' ' -f1 <<< "$prs"; git ls-remote --heads origin "auto/dates-$DAY*" | sed 's#.*refs/heads/##')"
+  branch="auto/dates-$DAY" n=2
+  while grep -qxF "$branch" <<< "$taken"; do branch="auto/dates-$DAY-$n"; n=$((n + 1)); done
 
   python3 -I - "$RUNNER_TEMP/feed_fix.json" > "$RUNNER_TEMP/dates_pr.md" <<'PY'
 import json, sys
 sys.stdout.reconfigure(encoding="utf-8")
 print("Publication dates read from the original pages, and the corrections that follow from them (W-0460-16). Made by tools/dates_daily.sh.")
 rep = json.load(open(sys.argv[1], encoding="utf-8"))
-gone = [f"- {name} {w['id']}: {w['was']}" for name, r in rep.items() for w in r["warnings"] if "was" in w]
-if gone:
-    print("\nThe summary started with a day later than the article; the day was taken away:\n" + "\n".join(gone))
+late = [f"- {name} {w['id']}: {w['was']}, {w['what']}" for name, r in rep.items() for w in r["warnings"] if "was" in w]
+if late:
+    print("\nThe summary starts with a day later than the article (31 days or more: the day was taken away; less: please look):\n" + "\n".join(late))
 PY
-  git add -- tools/feed_dates.json src/data/feed-muse.json src/data/feed-vm.json src/data/feed-weekly.json src/data/feed-apec.json src/data/feed-research.json
-  git commit -q -m "feed(dates): publication dates $day (W-0460-16)"
+  git add -- "${FILES[@]}"
+  git commit -q -m "feed(dates): publication dates $DAY (W-0460-16)"
   sha="$(git rev-parse HEAD)"
   git push -q origin "$sha:refs/heads/$branch"
-  if ! gh pr create --base main --head "$branch" --title "feed(dates): $day" --body-file "$RUNNER_TEMP/dates_pr.md"; then
+  if ! gh pr create --base main --head "$branch" --title "feed(dates): $DAY" --body-file "$RUNNER_TEMP/dates_pr.md"; then
     echo "::error::gh pr create failed; check Settings > Actions > General > 'Allow GitHub Actions to create and approve pull requests'"; exit 1
   fi
-  pr="$(gh pr list --state open --head "$branch" --json number --jq '.[0].number')"
-  if [ "${FEED_AUTOMERGE:-off}" = on ] && gh pr merge "$pr" --squash --match-head-commit "$sha"; then
-    echo "dates_daily: merged #$pr ($sha)"; exit 0
-  fi
-  gh label create needs-owner --color B60205 --description "Automated PR that needs the owner" 2>/dev/null || true
-  gh pr edit "$pr" --add-label needs-owner
-  if [ "${FEED_AUTOMERGE:-off}" = on ]; then echo "::error::dates_daily: #$pr passed every check but could not be merged"; exit 1; fi
-  echo "dates_daily: #$pr passed every check; automatic merge is off, so the owner merges"
+  pr="$(pull_requests | grep -E "^$branch OPEN .* $sha\$" | cut -d' ' -f3)"
+  finish "$pr" "$sha"
 }
 
 main "$@"          # read as a whole before anything is checked out
