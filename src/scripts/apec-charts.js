@@ -70,12 +70,15 @@ export function flow({ eco, forums, issues, cases: K }) {
 }
 
 /** 圓環圖與三張直條圖，跟著同一個經濟體與年份；回傳 (經濟體, 起始年) 的重畫函式 */
-export function economy({ eco, names, cosponsor: C, tw, meet, pick }) {
+export function economy({ eco, names, cosponsor: C, meet, pick }) {
   const nm = (i) => eco[i][0], isEco = new Map(eco.map((e, i) => [e[1], i])), zn = (n) => (isEco.has(n) ? nm(isEco.get(n)) : names[n] || n);
-  let sel = 0, from = 2022, mode = 'co', W = 0, E = null; const PL = { 2022: '近五年', 2017: '近十年', 2006: '2006 年起' };
+  let sel = -1, vs = -1, from = 2022, mode = 'co', W = 0, E = null; const PL = { 2022: '近五年', 2017: '近十年', 2006: '2006 年起' };
   const Q = () => C.filter((c) => c[0] >= from), count = (a, b) => Q().filter((c) => c[1].includes(a) && c[2].includes(b)).length, prop = (i) => Q().filter((c) => c[1].includes(i)).length;
   const met = (i) => E.filter((v) => +v[0].slice(0, 4) >= from && v[3].includes(eco[i][1]));
   function ring() {
+    $('net').hidden = sel < 0; if (sel < 0) return;
+    if (!W) W = Math.round($('net-box').clientWidth) - (innerWidth > 820 ? 16 : 8);
+    if (W < 1) { W = 0; return; }
     const o = eco.map((_, i) => i).filter((i) => i !== sel), slim = W < 560, H = Math.round(slim ? W * 1.3 : Math.min(W * .84, 600)), R = Math.min(W / 2 - (slim ? 88 : 125), H / 2 - 36), V = slim ? H / 2 - 36 : R, cx = W / 2, cy = H / 2, ev = mode === 'ev' ? met(sel) : [];
     const val = o.map((i) => (mode === 'ev' ? [ev.filter((v) => v[3].includes(eco[i][1])).length, 0] : [count(i, sel), count(sel, i)])), top = Math.max(5, ...val.flat()), gl = s('g', { fill: 'none', 'stroke-linecap': 'round', 'stroke-opacity': .75 }), gn = s('g', {});
     o.forEach((i, k) => {
@@ -86,8 +89,8 @@ export function economy({ eco, names, cosponsor: C, tw, meet, pick }) {
     });
     const w = nm(sel).length * 16 + 26, t = s('text', { x: cx, y: cy + 5.5, 'text-anchor': 'middle' }); t.textContent = nm(sel); t.style.cssText = 'font-weight:700;font-size:16px';
     $('net-box').replaceChildren(s('svg', { viewBox: `0 0 ${W} ${H}`, height: H, role: 'img', 'aria-label': `${nm(sel)}與其他經濟體的往來，旁邊清單有同樣的內容` }, gl, gn, s('rect', { x: cx - w / 2, y: cy - 17, width: w, height: 34, rx: 4, fill: 'var(--card)', stroke: 'var(--mark)', 'stroke-width': 1.5 }), t));
-    $('net-h').textContent = $('bars-h').textContent = nm(sel);
-    $('net-s').textContent = mode === 'ev' ? '線越粗，共同參加的會談與協議越多，含多邊場合。點外圈的名字換一個經濟體。' : '線越粗案件越多。點外圈的名字換一個經濟體。';
+    $('net-h').textContent = nm(sel);
+    $('net-s').textContent = mode === 'ev' ? '線越粗，共同參加的會談與協議越多，含多邊場合，不分層級。點外圈的名字換一個經濟體。' : '線越粗案件越多。點外圈的名字換一個經濟體。';
     press($('net-m'), [['提案聯署', 'co'], ['會談與協議', 'ev']], mode, async (v) => { if (v === 'ev' && !E) E = await meet(); mode = v; ring(); });
     const B = $('net-side'), swap = (n) => () => pick(n);
     if (mode === 'ev') { const T = {}; ev.forEach((v) => v[3].forEach((n) => { if (n !== eco[sel][1]) T[n] = (T[n] || 0) + 1; })); const q = Object.entries(T).sort((a, b) => b[1] - a[1]).slice(0, 10).map(([n, v]) => [zn(n), v, isEco.has(n) ? swap(isEco.get(n)) : null]); B.replaceChildren(el('h3', '', `${nm(sel)}的會談與協議對象`), q.length ? rows(q) : el('p', 'sub', '這段期間沒有收錄。'), el('p', 'sub', '含非 APEC 國家與國際組織。')); return; }
@@ -95,18 +98,21 @@ export function economy({ eco, names, cosponsor: C, tw, meet, pick }) {
     B.replaceChildren(box(`${nm(sel)}聯署過誰的案`, '--mark', 0, prop, PL[from] + '沒有聯署別人的案。'), box(`誰聯署過${nm(sel)}的案`, '--alt', 1, () => prop(sel), prop(sel) ? '提案沒有其他經濟體聯署。' : PL[from] + '沒有提案。'), el('p', 'sub', '右邊數字是聯署案數／提案方的總案數。'));
   }
   const col = (t, v, top, foot, note, color) => { const d = el('div'), b = el('span', 'base'), u = el('u'); d.dataset.tip = note; u.style.height = v ? Math.max(3, v / top * 100) + '%' : '0'; if (color) u.style.background = color; b.append(u); return add(d, el('b', '', t), b, el('span', 'n', foot)); };
+  const span = (by, co, T) => T.map((x) => { const q = C.filter((c) => c[0] >= x.a && c[0] <= x.z && c[1].includes(by)); return `${q.filter((c) => c[2].includes(co)).length}／${q.length}`; }).join('、');
   function bars() {
-    const Y = []; for (let y = from; y <= Math.max(...C.map((c) => c[0])); y++) Y.push(y); const v = Y.map((y) => C.filter((c) => c[0] === y && c[2].includes(sel)).length), m = Math.max(1, ...v), many = Y.length > 5;
-    $('b-year').className = 'ac-cols' + (many ? ' many' : ''); $('b-year').replaceChildren(...Y.map((y, k) => col(v[k], v[k], m, Y.length > 10 ? (y % 5 === 0 ? `'${String(y).slice(2)}` : '') : many ? `'${String(y).slice(2)}` : y, `${y} 年：全部 ${C.filter((c) => c[0] === y).length} 案，聯署 ${v[k]} 案`)));
-    const T = [[2006, 2011], [2012, 2016], [2017, 2021], [2022, 2026]].map(([a, z]) => { const q = C.filter((c) => c[0] >= a && c[0] <= z), n = q.filter((c) => c[2].includes(sel)).length; return { a, z, n, t: q.length, r: Math.round(n / q.length * 100) }; });
-    $('b-long').replaceChildren(...T.map((x) => col(x.r + '%', x.r, 70, `${x.a}～${String(x.z).slice(2)}`, `${x.a}～${x.z} 年：全部 ${x.t} 案，聯署 ${x.n} 案`)));
+    const one = sel >= 0, avg = (q) => (q.reduce((n, c) => n + c[2].length, 0) / q.length).toFixed(1);
+    $('bars-h').textContent = one ? nm(sel) : '全部經濟體'; $('b-year-h').textContent = one ? '每年聯署幾案' : '每年有幾案列出聯署方'; $('b-long-h').textContent = one ? '聯署了全部案件的幾成' : '平均每案有幾個經濟體聯署';
+    const Y = []; for (let y = from; y <= Math.max(...C.map((c) => c[0])); y++) Y.push(y); const v = Y.map((y) => C.filter((c) => c[0] === y && (!one || c[2].includes(sel))).length), m = Math.max(1, ...v), many = Y.length > 5;
+    $('b-year').className = 'ac-cols' + (many ? ' many' : ''); $('b-year').replaceChildren(...Y.map((y, k) => col(v[k], v[k], m, Y.length > 10 ? (y % 5 === 0 ? `'${String(y).slice(2)}` : '') : many ? `'${String(y).slice(2)}` : y, `${y} 年：全部 ${C.filter((c) => c[0] === y).length} 案${one ? `，聯署 ${v[k]} 案` : ''}`)));
+    const T = [[2006, 2011], [2012, 2016], [2017, 2021], [2022, 2026]].map(([a, z]) => { const q = C.filter((c) => c[0] >= a && c[0] <= z), n = q.filter((c) => c[2].includes(sel)).length; return { a, z, n, t: q.length, r: one ? Math.round(n / q.length * 100) : +avg(q) }; });
+    $('b-long').replaceChildren(...T.map((x) => col(one ? x.r + '%' : x.r.toFixed(1), x.r, one ? 70 : 12, `${x.a}～${String(x.z).slice(2)}`, `${x.a}～${x.z} 年：全部 ${x.t} 案，${one ? `聯署 ${x.n} 案` : `平均 ${x.r} 個經濟體聯署`}`)));
     const A = C.filter((c) => c[0] >= 2022 && !c[4]), no = A.filter((c) => c[3] === 0), X = [4, 5, 6, 7, 8, 9, 10, 11], g = [[A.filter((c) => c[3] !== 0), '已獲原則核定', '--mark'], [no, '未獲原則核定', '--alt']], top = Math.max(...g.flatMap(([q]) => X.map((x) => q.filter((c) => c[2].length === x).length)));
     $('b-key').replaceChildren(...g.map(([q, t, c]) => add(el('span'), Object.assign(el('i'), { style: `background:var(${c})` }), `${t} ${q.length} 案`)));
     $('b-hist').replaceChildren(...X.map((x) => { const d = el('div'), b = el('span', 'base'), n = g.map(([q]) => q.filter((c) => c[2].length === x).length); d.dataset.tip = `${x} 個經濟體聯署：已獲核定 ${n[0]} 案，未獲核定 ${n[1]} 案`; b.style.cssText = 'grid-template-columns:1fr 1fr;gap:2px;align-items:end'; n.forEach((v, i) => { const u = el('u'); u.style.cssText = `height:${v / top * 100}%;width:100%;background:var(${g[i][2]})`; b.append(u); }); return add(d, el('b', '', n.join('/')), b, el('span', 'n', x)); }));
-    $('b-note').textContent = `第三張橫軸是聯署的經濟體數，不含自籌案，共 ${A.length} 案；直條上方是「已獲／未獲」的案數。` + (sel === tw ? '' : `${nm(sel)}在四段時期依序聯署中華臺北的案 ${T.map((x) => { const q = C.filter((c) => c[0] >= x.a && c[0] <= x.z && c[1].includes(tw)); return `${q.filter((c) => c[2].includes(sel)).length}／${q.length}`; }).join('、')} 案。`);
+    $('b-note').textContent = `第三張橫軸是聯署的經濟體數，不含自籌案，共 ${A.length} 案；直條上方是「已獲／未獲」的案數。` + (one && vs >= 0 ? `四段時期，${nm(sel)}聯署${nm(vs)}的案依序是 ${span(vs, sel, T)}，${nm(vs)}聯署${nm(sel)}的案依序是 ${span(sel, vs, T)}（聯署數／提案數）。` : '');
   }
   watch($('net-box'), (w) => { W = w; ring(); });
-  return (i, y) => { sel = i; from = y; if (W) ring(); bars(); };
+  return (i, y, v) => { sel = i; vs = v; from = y; ring(); bars(); };
 }
 
 /** fixed：21 個經濟體固定位置、線一樣粗；否則是國與國關係圖，力導向、線有粗細 */

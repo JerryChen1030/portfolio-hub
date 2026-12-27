@@ -15,12 +15,12 @@ const links = ISSUES.map(([n], i) => {
 });
 const href = (i: number, k: string) => `/apec/projects/?i=${i}&fo=${k}`;
 ---
-<BaseLayout title="APEC 人力資源發展工作小組：三個分組、上級交辦與合作論壇" description="一頁掌握 APEC 人力資源發展工作小組（HRDWG）：向誰報告，能力建構、勞動與社會保障、教育三個分組各管什麼，領袖與部長交辦了什麼，哪些題目要和其他論壇一起做。每項都附官方連結。" hasSample={false}>
+<BaseLayout title="APEC 人力資源發展工作小組：三個分組、政策指引與合作論壇" description="一頁掌握 APEC 人力資源發展工作小組（HRDWG）：治理與報告架構，三個分組（能力建構、勞動與社會保障、教育）的職掌，領袖與部長會議的政策指引，以及各議題在不同論壇的分布。每項都附官方連結。" hasSample={false}>
   <div class="page wide">
     <div class="col hr" id="main">
       <header class="page-head">
-        <h1>APEC 人力資源發展工作小組：分組、交辦與合作論壇</h1>
-        <p>人力資源發展工作小組（HRDWG）底下有三個分組，議題常常彼此重疊，也和婦女、中小企業、衛生等論壇交會。這一頁整理誰管什麼、上級交辦了什麼、哪些題目要一起做，每項都附官方連結。</p>
+        <h1>APEC 人力資源發展工作小組：分組、政策指引與合作論壇</h1>
+        <p>人力資源發展工作小組（HRDWG）底下有三個分組，議題常常彼此重疊，也和婦女、中小企業、衛生等論壇交會。這一頁整理各分組的職掌、領袖與部長會議的政策指引，以及各議題在不同論壇的分布，每項都附官方連結。</p>
       </header>
       <ApecTabs at="home" />
 
@@ -31,14 +31,14 @@ const href = (i: number, k: string) => `/apec/projects/?i=${i}&fo=${k}`;
       </section>
 
       <section>
-        <h2>向誰報告，底下有誰</h2>
+        <h2>治理與報告架構</h2>
         <ol class="chain">{d.chain.map((x) => <li><a href={x.u}>{x.n}</a><span>{x.s}</span></li>)}</ol>
         <div class="nets">
           {d.nets.map((n) => (
             <article>
               <h3><b>{n.k}</b>{n.n}</h3>
               <dl>
-                <div><dt>管什麼</dt><dd><a href={n.u}>{n.scope}</a></dd></div>
+                <div><dt>職掌</dt><dd><a href={n.u}>{n.scope}</a></dd></div>
                 <div><dt>主持</dt><dd>{n.lead}</dd></div>
                 <div><dt>計畫</dt><dd><a href={n.pu}>{n.plan}</a></dd></div>
                 <div><dt>常合作</dt><dd><a href={n.wu}>{n.with_}</a></dd></div>
@@ -53,8 +53,8 @@ const href = (i: number, k: string) => `/apec/projects/?i=${i}&fo=${k}`;
       </section>
 
       <section>
-        <h2>同一個題目，要找誰一起做</h2>
-        <p class="sub">依 2022～2026 年的案件數排列：HRDWG 內有哪些分組在做，外面還有哪些論壇。點名稱直接看案件。</p>
+        <h2>跨論壇議題分布</h2>
+        <p class="sub">依 2022～2026 年的案件數排列：每個議題列出 HRDWG 各分組與其他論壇的案件數，其他論壇最多列 4 個。點名稱看案件。</p>
         <div class="scroll" tabindex="0" role="region" aria-label="議題與合作論壇">
           <table class="tb link">
             <thead><tr><th scope="col">議題</th><th scope="col">HRDWG 分組</th><th scope="col">其他論壇</th></tr></thead>
@@ -70,24 +70,24 @@ const href = (i: number, k: string) => `/apec/projects/?i=${i}&fo=${k}`;
       </section>
 
       <section>
-        <h2>領袖與部長交辦了什麼</h2>
-        <p class="sub">標「點名」的，文件直接寫出 HRDWG；其餘是依內容對到分組，屬本站判斷。</p>
-        <div class="scroll" tabindex="0" role="region" aria-label="上級交辦">
+        <h2>領袖與部長會議政策指引</h2>
+        <p class="sub">標「明列」的，文件直接寫出 HRDWG；其餘是依內容對到分組，屬本站判斷。</p>
+        <div class="scroll" tabindex="0" role="region" aria-label="領袖與部長會議政策指引">
           <table class="tb">
-            <thead><tr><th scope="col">時間</th><th scope="col">文件</th><th scope="col">交辦內容</th><th scope="col">對應分組</th></tr></thead>
+            <thead><tr><th scope="col">時間</th><th scope="col">文件</th><th scope="col">指引內容</th><th scope="col">對應分組</th></tr></thead>
             <tbody>{d.tasks.map((t) => (
               <tr>
                 <td class="nw">{t.d}<br /><span>{t.by}</span></td>
                 <td><a href={t.u}>{t.t}</a><br /><span>{t.p}</span></td>
                 <td>{t.s}</td>
-                <td class="nw">{t.n.map((x) => <em>{x}</em>)}{t.x ? <strong>點名</strong> : null}</td>
+                <td class="nw">{t.n.map((x) => <em>{x}</em>)}{t.x ? <strong>明列</strong> : null}</td>
               </tr>))}</tbody>
           </table>
         </div>
       </section>
 
       <section>
-        <h2>近五年年會談了什麼</h2>
+        <h2>近五年年會重點</h2>
         <div class="scroll" tabindex="0" role="region" aria-label="近五年年會">
           <table class="tb">
             <thead><tr><th scope="col">年會</th><th scope="col">HRDWG 大會</th><th scope="col">CBN 能力建構</th><th scope="col">LSPN 勞動與社會保障</th><th scope="col">EDNET 教育</th></tr></thead>
@@ -104,7 +104,7 @@ const href = (i: number, k: string) => `/apec/projects/?i=${i}&fo=${k}`;
       </section>
 
       <section class="how">
-        <h2>原始文件與查證方式</h2>
+        <h2>原始文件與方法論</h2>
         <p class="docs">{d.docs.map((x) => <a href={x.u}>{x.t}</a>)}</p>
         <p>全部取自 APEC 官網、APEC 專案資料庫與各經濟體公開的會議報告，{d.at.replaceAll('-', '/')} 逐項開啟原文，再由另一位查核員重新核對。主持單位以官方小組頁為準，該頁標示 2026 年 7 月更新。2026 年分組會議的公開紀錄還沒找到，所以留白，不用轉述補上。</p>
       </section>

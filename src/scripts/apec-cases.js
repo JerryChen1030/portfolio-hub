@@ -1,7 +1,7 @@
 // /apec/projects/：查 APEC 案件。資料另外下載，條件寫進網址，可以轉傳。
 import{flow,shape}from"./apec-charts.js";
 const $=i=>document.getElementById(i),el=(t,c,x)=>{const n=document.createElement(t);if(c)n.className=c;if(x!=null)n.textContent=x;return n};
-const ST=["未獲原則核定","已獲原則核定","執行中","已完成","已撤案","核定後撤銷","狀態未載明"],NET=["","CBN","LSPN","EDNET","跨分組"],K=["q","i","fo","e","r","s","y"],DEF={fo:"h",y:"2022"},STEP=30;
+const ST=["未獲原則核定","已獲原則核定","執行中","已完成","已撤案","核定後撤銷","狀態未載明"],NET=["","CBN","LSPN","EDNET","跨分組"],K=["q","i","fo","e","r","s","y"],DEF={y:"2022"},STEP=30;
 const D=(await import("../data/apec-cases.json")).default,IS=[...$("i").options].slice(1).map(o=>o.textContent);
 const col=r=>r[1]===0?`n${r[9]}`:r[1]<10?`f${r[1]}`:"fx",text=D.c.map(r=>`${r[2]} ${r[3]} ${r[4]}`.toLowerCase());
 let shown=STEP;
@@ -10,8 +10,8 @@ function hits(){const v=Object.fromEntries(K.map(k=>[k,$(k).value])),w=v.q.trim(
 function row(r){const li=el("li"),b=el("div"),a=el("a","",r[4]),names=x=>x.map(i=>D.e[i]).join("、");
  a.href=`https://pdb.apec.org/Lists/${r[14][0]==="p"?"Proposals":"Concept%20Notes"}/DispForm.aspx?ID=${r[14].slice(1)}`;
  const en=el("p","",r[3]);en.lang="en";
- const money=r[13]?"自籌":r[12]?`APEC 經費 ${r[12].toLocaleString("en-US")} 美元`:"",when=r[10]||r[11]?`預計 ${r[10]||"？"}～${r[11]||"？"}`:"";
- b.append(a,en,el("p","",[D.f[r[1]][0]+(r[9]?`（${NET[r[9]]}）`:""),r[2],r[8].map(i=>IS[i-1]).join("、"),when,money].filter(Boolean).join("・")),el("p","",`提案：${names(r[5])||"未載明"}${r[6].length?`・聯署：${names(r[6])}`:""}`));
+ const money=r[13]?"自籌":r[12]?`APEC 經費 ${r[12].toLocaleString("en-US")} 美元`:"",when=r[10]||r[11]?`預計 ${r[10]||"未載明"}～${r[11]||"未載明"}${r[10]&&r[11]&&r[10]>r[11]?"（官方頁原文如此，前後顛倒）":""}`:"";
+ b.append(a,en,el("p","",[D.f[r[1]][0]+(r[9]?`（${NET[r[9]]}）`:""),r[2],r[8].map(i=>IS[i-1]).join("、")||(r[0]>=2022?"不屬於十類議題":""),when,money].filter(Boolean).join("・")),el("p","",`提案：${names(r[5])||"未載明"}${r[6].length?`・聯署：${names(r[6])}`:""}`));
  li.append(el("b","",r[0]),b,el("span","st"+(r[7]===2||r[7]===1?" on":""),ST[r[7]]));return li}
 function draw(push=true){const h=hits();$("list").replaceChildren(...h.slice(0,shown).map(row));$("more").hidden=h.length<=shown;
  $("n").textContent=h.length?`共 ${h.length} 件${h.length>shown?`，先列 ${shown} 件`:""}`:"沒有符合的案件，請放寬條件。";
