@@ -17,9 +17,12 @@ const BASIS = { 甲: '在載明的期限內', 乙: '條文寫明由一方通知�
 /** h：apec.js 的小工具；h.zn 英文名轉中文，h.sel() 目前選的經濟體（英文名），h.tr 時間段與排序。回傳重畫函式。 */
 export function mou({ $, el, add, go, zn, sel, tr }) {
   let mode = sel() ? 'sel' : 'all', cell = null;
-  const modes = [['sel', ''], ['soon', '一年半內到期'], ['on', '現行'], ['run', '運作中'], ['mu', '雙向協定'], ['all', '全部']];
+  const modes = [['sel', ''], ['soon', '一年半內到期'], ['mu', '雙向協定'], ['all', '全部']];
   const has = (p, n) => p.r === n || p.s === n;
-  const pick = () => cell ? P.filter((p) => p.r === cell[0] && p.s === cell[1]) : mode === 'all' ? P : mode === 'soon' ? P.filter(soon) : mode === 'on' || mode === 'run' ? P.filter((p) => state(p).startsWith(mode === 'on' ? '現行' : '運作中')) : mode === 'mu' ? P.filter((p) => p.mu) : P.filter((p) => has(p, sel()));
+  const pick = () => cell ? P.filter((p) => p.r === cell[0] && p.s === cell[1]) : mode === 'all' ? P : mode === 'soon' ? P.filter(soon) : mode === 'mu' ? P.filter((p) => p.mu) : P.filter((p) => has(p, sel()));
+  // 三組現況，可複選，預設全列。「運作中（依官方頁）」併在現行這一組，鈕上分開寫件數
+  const GROUPS = [['on', '現行'], ['na', '現況未載明'], ['other', '其他']], off = new Set(), chips = [];
+  const group = (p) => (live(p) ? 'on' : state(p) === '現況未載明' ? 'na' : 'other');
 
   const sl = (d) => d.length === 4 ? `${d} 年` : d.replaceAll('-', '/');
   // 效期一行：ef 生效日、tm 期限、rn 延長規定、x 到期日、xc 到期日是推算的
@@ -42,11 +45,17 @@ export function mou({ $, el, add, go, zn, sel, tr }) {
   }
   function list() {
     // 任一個時間點落在時間段內就列入。「一年半內到期」固定依到期日由近到遠。
-    const inRange = pick().filter((p) => p.e.some((e) => tr.match(e[0])));
-    const L = mode === 'soon' && !cell ? sortItems(inRange, 'old', (p) => p.x) : sortItems(inRange, tr.sort(), last), u = el('ul', 'mous'), box = $('mou-list');
-    $('mou-c').textContent = cell ? `${zn(cell[1])}派遣到${zn(cell[0])}：${L.length} 份` : `${mode === 'sel' ? zn(sel()) : modes.find((m) => m[0] === mode)[1]}：${L.length} 份${mode === 'sel' && L.some((p) => p.mu) ? `，含雙向 ${L.filter((p) => p.mu).length} 份` : ''}`;
+    const inRange = pick().filter((p) => p.e.some((e) => tr.match(e[0]))), kept = inRange.filter((p) => !off.has(group(p)));
+    const L = mode === 'soon' && !cell ? sortItems(kept, 'old', (p) => p.x) : sortItems(kept, tr.sort(), last), u = el('ul', 'mous'), box = $('mou-list');
+    chips.forEach(([k, t, b]) => {
+      const q = inRange.filter((p) => group(p) === k), run = q.filter((p) => p.st === '運作中').length;
+      b.textContent = k === 'on' ? `${t} ${q.length - run}＋運作中（依官方頁）${run}` : `${t} ${q.length}`;
+      b.setAttribute('aria-pressed', !off.has(k));
+    });
+    const hid = inRange.length - L.length;
+    $('mou-c').textContent = `${cell ? `${zn(cell[1])}派遣到${zn(cell[0])}：${L.length} 份` : `${mode === 'sel' ? zn(sel()) : modes.find((m) => m[0] === mode)[1]}：${L.length} 份${mode === 'sel' && L.some((p) => p.mu) ? `，含雙向 ${L.filter((p) => p.mu).length} 份` : ''}`}${hid ? `（另有 ${hid} 份的現況沒有勾選）` : ''}`;
     L.forEach((p, i) => { const c = card(p); c.hidden = i >= LIM; u.append(c); });
-    box.replaceChildren(L.length ? u : el('p', 'sub', `${tr.own() ? '這個時間段' : '目前'}沒有收錄，不代表沒有簽過。`));
+    box.replaceChildren(L.length ? u : el('p', 'sub', hid ? '勾選的現況裡沒有，上面的鈕可以加回其他現況。' : `${tr.own() ? '這個時間段' : '目前'}沒有收錄，不代表沒有簽過。`));
     if (L.length > LIM) { const m = el('button', 'more-btn', `再看 ${L.length - LIM} 份`); m.type = 'button'; m.onclick = () => { u.querySelectorAll('li').forEach((x) => { x.hidden = false; }); m.remove(); }; box.append(m); }
     const notes = data.notes.filter((n) => L.some((p) => p.r === n.r && p.p === n.p));
     if (notes.length) { const d = add(el('details', 'mou-d'), el('summary', '', `共用註記（${notes.length}）`)); notes.forEach((n) => add(d, el('p', '', `${zn(n.r)}${n.p}：${n.t}`), refs('來源：', n.q))); box.append(d); }
@@ -74,6 +83,7 @@ export function mou({ $, el, add, go, zn, sel, tr }) {
   const NOTERM = '條文沒有寫明期限', num = (s) => P.filter((p) => state(p).startsWith(s)).length;
   $('mou-n').textContent = `${P.length} 份協議、${P.reduce((n, p) => n + p.e.length, 0)} 個時間點，${P.filter((p) => p.x || (p.tm && p.tm !== NOTERM)).length} 份查到期限規定，${P.filter((p) => p.tm === NOTERM).length} 份條文沒有寫期限；現行 ${num('現行')} 份、運作中（依官方頁）${num('運作中')} 份、現況未載明 ${num('現況未載明')} 份，${data.checked.replaceAll('-', '/')} 查證`;
   modes.forEach(([k, t]) => { const b = el('button', '', t); b.type = 'button'; b.dataset.m = k; b.onclick = () => { mode = k; cell = null; list(); }; $('mou-seg').append(b); });
+  GROUPS.forEach(([k, t]) => { const b = el('button', '', t); b.type = 'button'; b.onclick = () => { if (off.has(k)) off.delete(k); else off.add(k); list(); }; chips.push([k, t, b]); $('mou-st').append(b); });
   data.gaps.forEach(([w, t]) => $('mou-gap').append(add(el('li'), el('b', '', w), `：${t}`)));
   table();
   return (changed) => { if (changed) { cell = null; mode = sel() ? 'sel' : 'all'; } list(); };
