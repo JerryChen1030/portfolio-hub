@@ -75,6 +75,24 @@ class TaiwanRows(unittest.TestCase):
 
 
 
+class SourceIsStated(unittest.TestCase):
+    """Rows whose document is not on the issuer's own site, or is not law yet, say so (W-0460-19)."""
+
+    def setUp(self):
+        self.items = json.loads(DATA.read_text(encoding="utf-8"))["items"]
+
+    def test_documents_kept_by_a_third_party(self):
+        rows = [i for i in self.items if i["u"].startswith("https://globalnaps.org/")]
+        self.assertTrue(rows)
+        for row in rows:
+            self.assertIn("第三方", row["s"], row["n"])
+
+    def test_drafts_are_called_drafts(self):
+        for row in self.items:
+            if row["f"] == "draft" and row["p"] == "亞太與美洲":
+                self.assertTrue(row["s"].startswith("草案，沒有拘束力"), row["n"])
+
+
 class TimeRange(unittest.TestCase):
     """The years the page gives its time range control (W-0468-01)."""
     PAGE = DATA.parents[2] / "dist" / "standards" / "due-diligence" / "index.html"

@@ -57,6 +57,20 @@
   },
   {
    "g": "找出風險在哪裡",
+   "n": "童工與強迫勞動貨品清單",
+   "o": "List of Goods Produced by Child Labor or Forced Labor",
+   "b": "美國勞工部",
+   "v": "2026 年版（第 12 版），2026-12-21 更新",
+   "get": "84 國 226 項貨品，美國勞工部有理由認為是以童工或強迫勞動生產；附各項貨品的理由與資料來源",
+   "use": "用國家和貨品名稱，比對自己的採購項目",
+   "zh": "",
+   "fee": "",
+   "s": "每兩年更新一次。2026 年版新增臺灣的自行車、電子產品與紡織品，都列為強迫勞動；臺灣漁獲先前已在清單上。臺灣經濟部說明，清單屬行政警示，不是貿易禁令",
+   "u": "https://www.dol.gov/agencies/ilab/reports/child-labor/list-of-goods",
+   "q": 1
+  },
+  {
+   "g": "找出風險在哪裡",
    "n": "負責任採購工具",
    "o": "Responsible Sourcing Tool",
    "b": "Verité 等",
@@ -207,6 +221,20 @@
    "fee": "免費，完整版要登記",
    "s": "架構本身沒有改版",
    "u": "https://www.ethicaltrade.org/insights/resources/human-rights-due-diligence-framework",
+   "q": 1
+  },
+  {
+   "g": "訂出做法",
+   "n": "雇主人權盡職調查實務指引",
+   "o": "IOE Practical Guide for Employers on HRDD",
+   "b": "國際雇主組織（IOE）",
+   "v": "2025 年 11 月",
+   "get": "逐步做法與範本：人權政策承諾、供應商行為準則、改善計畫、申訴機制；並介紹相關法規",
+   "use": "各種規模的企業逐步做盡職調查時參考，特別照顧中小企業和下游供應商",
+   "zh": "",
+   "fee": "",
+   "s": "雇主團體編寫，另有西班牙文版。另和 ILO 合出《打擊強迫勞動》雇主手冊第三版",
+   "u": "https://bhr.ioe-emp.org/business-and-human-rights-newsletter-march-2026/news/article/upcoming-ioe-publications-1",
    "q": 1
   },
   {

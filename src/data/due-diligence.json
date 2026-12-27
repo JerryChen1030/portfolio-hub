@@ -87,6 +87,23 @@
   },
   {
    "p": "國際",
+   "n": "公平招募一般原則與操作準則（含招募費用定義）",
+   "o": "General principles and operational guidelines for fair recruitment and definition of recruitment fees and related costs",
+   "b": "ILO",
+   "f": "soft",
+   "y": "2016，2018 增訂費用定義",
+   "w": "各國政府、雇主與招募業者，涵蓋所有產業",
+   "r": "不得直接或間接向勞工收取招募費用或相關費用；勞動條件要寫得清楚易懂，最好有書面契約。招募費以外的「相關費用」，主管機關可以訂例外，但要符合國際勞工標準、先徵詢勞雇團體、對勞工有利、只限特定勞工與服務，並在受僱前告知勞工",
+   "s": "沒有拘束力。2016 年 9 月的專家會議訂出原則與準則，2018 年 11 月的專家會議通過費用定義，2019-05-22 合併出版",
+   "i": "以國際勞工標準為主要依據",
+   "u": "https://www.ilo.org/publications/general-principles-and-operational-guidelines-fair-recruitment-and",
+   "q": 1,
+   "links": [
+    "https://www.ilo.org/sites/default/files/wcmsp5/groups/public/%40ed_protect/%40protrav/%40migrant/documents/publication/wcms_536755.pdf"
+   ]
+  },
+  {
+   "p": "國際",
    "n": "理事會關於供應鏈體面勞動後續措施的決定",
    "o": "GB.356/POL/1",
    "b": "ILO 理事會",
@@ -140,6 +157,20 @@
    "i": "就業與勞資關係章引用 ILO 宣言與基本公約",
    "u": "https://www.oecd.org/en/publications/oecd-guidelines-for-multinational-enterprises-on-responsible-business-conduct_81f92357-en.html",
    "q": 0
+  },
+  {
+   "p": "國際",
+   "n": "OECD 國家聯絡點（NCP）",
+   "o": "National Contact Points for Responsible Business Conduct",
+   "b": "OECD",
+   "f": "soft",
+   "y": "2025 年報",
+   "w": "採納 OECD 多國企業綱領的 52 國政府",
+   "r": "每國設一個聯絡點：推廣負責任商業行為；受理企業被指不遵守綱領的案件，協助雙方協商，是訴訟以外的申訴管道；也可支援政府訂政策",
+   "s": "綱領對企業是建議，政府則必須設聯絡點。2025 年收到 120 件，是單年最多；同年結案 56 件，其中 26 件不受理",
+   "i": "2025 年收到的案件，有 49 件提到就業與勞資關係",
+   "u": "https://www.oecd.org/content/dam/oecd/en/networks/national-contact-points/OECD-2025-Annual-Report-on-NCP-Activity.pdf",
+   "q": 1
   },
   {
    "p": "國際",
@@ -1571,6 +1602,25 @@
   },
   {
    "p": "歐洲",
+   "n": "歐韓貿易協定勞動爭端專家小組",
+   "o": "EU–Korea trade agreement, Panel of Experts on labour commitments",
+   "b": "歐盟、韓國",
+   "f": "law",
+   "y": "2021",
+   "w": "協定雙方的政府",
+   "r": "協定要求雙方尊重並落實 ILO 基本勞動權利原則，並持續努力批准 ILO 基本公約。專家小組認定兩項承諾都有拘束力，也不限於和貿易有關的勞動事項",
+   "s": "歐盟 2018-12-17 要求諮商，2019 年 7 月要求成立專家小組，2021-01-25 公布報告：韓國《工會及勞動關係調整法》有三項規定不符結社自由原則，應修正；歐盟對工會設立登記的另一項主張不成立。批准公約方面，韓國的努力不夠理想，但沒有違反協定。韓國 2021-04-20 批准三項 ILO 基本公約",
+   "i": "處理結社自由；韓國批准的是第 29 號、第 87 號與第 98 號公約",
+   "u": "https://policy.trade.ec.europa.eu/enforcement-and-protection/dispute-settlement/bilateral-disputes/korea-labour-commitments_en",
+   "q": 1,
+   "links": [
+    "https://circabc.europa.eu/rest/download/d4276b0f-4ba5-4aac-b86a-d8f65157c38e",
+    "https://ec.europa.eu/commission/presscorner/detail/en/ip_21_203",
+    "https://www.ilo.org/global/standards/WCMS_785448/lang--en/index.htm"
+   ]
+  },
+  {
+   "p": "歐洲",
    "n": "德國供應鏈盡職調查法（LkSG）",
    "o": "Lieferkettensorgfaltspflichtengesetz",
    "b": "德國",
@@ -1683,6 +1733,80 @@
   },
   {
    "p": "亞太與美洲",
+   "n": "馬來西亞企業與人權國家行動計畫",
+   "o": "National Action Plan on Business and Human Rights (NAPBHR) 2025–2030",
+   "b": "馬來西亞",
+   "f": "soft",
+   "y": "2025",
+   "w": "政府機關，也涵蓋企業與其他團體",
+   "r": "分治理、勞動、環境三個領域，共 135 項行動。列出 11 項一年內要開始的工作，包括研究訂定供應鏈法是否可行；另有一項行動評估強制企業做人權與環境盡職調查是否可行",
+   "s": "2025-08-12 發布，期間 2025–2030 年。2026-10-07 另發布企業人權盡職調查指南。計畫全文由丹麥人權機構（第三方）收錄",
+   "i": "目標是到 2030 年消除強迫勞動，依據第 29 號公約與 P029；並要禁止向移工收取招募費用",
+   "u": "https://globalnaps.org/wp-content/uploads/2025/08/Malaysia_NAP_2025-2030_English.pdf",
+   "q": 1,
+   "links": [
+    "https://globalnaps.org/country/malaysia/",
+    "https://www.ilo.org/resource/news/ilo-welcomes-malaysias-first-national-action-plan-business-and-human-rights",
+    "https://bernama.com/en/news.php?id=2616464"
+   ]
+  },
+  {
+   "p": "亞太與美洲",
+   "n": "泰國企業與人權國家行動計畫（第二期）",
+   "o": "แผนปฏิบัติการระดับชาติว่าด้วยธุรกิจกับสิทธิมนุษยชน ระยะที่ 2 (พ.ศ. 2566–2570)",
+   "b": "泰國",
+   "f": "soft",
+   "y": "2023",
+   "w": "政府機關、國營企業與民間企業",
+   "r": "四個優先領域：勞動；社區、土地、自然資源與環境；人權捍衛者；跨國投資與多國企業。計畫建議大型企業做人權盡職調查，範圍包括供應鏈勞工",
+   "s": "內閣 2023-07-25 知悉並交相關機關執行，期間 2023–2027 年。丹麥人權機構的追蹤頁把採行日寫成 2023-09-08。計畫全文由該機構（第三方）收錄，英文版是非官方翻譯",
+   "i": "檢討移工登記制度時，要參照 ILO 公平招募一般原則與操作準則；內文寫明當時還沒批准第 87 號與第 98 號公約",
+   "u": "https://globalnaps.org/wp-content/uploads/2024/01/NAP-Thailand-2023-2027-Thai.pdf",
+   "q": 1,
+   "links": [
+    "https://globalnaps.org/wp-content/uploads/2025/10/Thailand-NAP-2023-27-English-unofficial-translation.pdf",
+    "https://globalnaps.org/country/thailand/"
+   ]
+  },
+  {
+   "p": "亞太與美洲",
+   "n": "新加坡就業仲介費上限",
+   "o": "Employment agency fee cap",
+   "b": "新加坡",
+   "f": "law",
+   "y": "2011",
+   "w": "向勞工收費的就業仲介，本地與外籍勞工都適用",
+   "r": "每服務一年最多收一個月薪資，合計最多兩個月；年數以工作准證或契約期間較短的計算。薪資含底薪與固定津貼，不含獎金與加班費",
+   "s": "2011-04-01 起適用，人力部 2024-07-03 更新的說明仍是同一上限，超收違法。向雇主收費沒有上限；境外仲介留下的費用，以及境外訓練、體檢與赴新加坡的旅費，不算在內",
+   "i": "准許仲介向勞工收費；ILO 公平招募一般原則與操作準則則主張不向勞工收費",
+   "u": "https://www.mom.gov.sg/faq/employment-agencies/how-will-foreign-workers-know-the-amount-that-they-are-expected-to-pay-the-singapore-ea",
+   "q": 1,
+   "links": [
+    "https://www.mom.gov.sg/faq/employment-agencies/what-component-of-a-worker-s-salary-does-mom-base-the-fee-cap-on",
+    "https://www.mom.gov.sg/-/media/mom/documents/employment-agencies/guide-on-new-ea-regulatory-framework.pdf"
+   ]
+  },
+  {
+   "p": "亞太與美洲",
+   "n": "東協移工公平招募宣言",
+   "o": "ASEAN Declaration for Fair, Ethical, and Sustainable Recruitment for Empowered Migrant Workers",
+   "b": "東協",
+   "f": "soft",
+   "y": "2026",
+   "w": "東協會員國",
+   "r": "招募要透明，費用逐項列明；防止過高或不合理的招募費用；用移工看得懂的語言提供契約或文件；加強仲介的管理與監督，消除扣留護照與身分證件等弊端；改善移工申訴與救濟，包括保護申訴者不受報復",
+   "s": "2026-11-15 第 49 屆東協高峰會通過。各國依本國法律與政策自願落實。菲律賓官員說明，宣言沒有訂罰則，第一批活動預計 2027 年初展開",
+   "i": "ILO 表示歡迎，但指出還要做到勞工不必付招募費用，才符合 ILO 公平招募一般原則與操作準則",
+   "u": "https://asean.org/wp-content/uploads/2026/11/39-ASEAN-Declaration-Fair-Ethical-Sustainable-Recruitment-Empowered-Migrant-Workers_.pdf",
+   "q": 1,
+   "links": [
+    "https://asean.org/wp-content/uploads/2026/11/Final-Chairs-Statement-of-the-49th-ASEAN-Summit-15-November-2026.pdf",
+    "https://www.ilo.org/resource/news/ilo-welcomes-asean-declaration-fair-ethical-and-sustainable-recruitment",
+    "https://www.pna.gov.ph/article/asean-adopts-declaration-to-beef-up-migrant-worker-protection"
+   ]
+  },
+  {
+   "p": "亞太與美洲",
    "n": "澳洲現代奴役法",
    "o": "Modern Slavery Act 2018",
    "b": "澳洲",
@@ -1690,10 +1814,32 @@
    "y": "2018",
    "w": "年合併營收達 1 億澳幣的企業",
    "r": "會計年度結束後 6 個月內提交聲明，說明風險與因應",
-   "s": "現行有效。政府 2026 年 7 月宣布將增設「未防止現代奴役罪」，諮詢已於 9 月 25 日結束",
+   "s": "現行有效。政府 2026 年 7 月宣布將增設「未防止現代奴役罪」，諮詢已於 9 月 25 日結束。首任反奴役專員 2024-12-02 上任，任期 5 年；這是依該法設立的獨立職位，負責促進企業遵守，並支援被害人",
    "i": "條文引用 ILO 第 29 號與第 182 號公約",
    "u": "https://www.legislation.gov.au/C2018A00153/latest/text",
-   "q": 1
+   "q": 1,
+   "links": [
+    "https://www.ag.gov.au/crime/modern-slavery/modern-slavery-and-australias-response",
+    "https://www.antislaverycommissioner.gov.au/what-commissioner-does"
+   ]
+  },
+  {
+   "p": "亞太與美洲",
+   "n": "紐西蘭現代奴役法案",
+   "o": "Modern Slavery Bill (242-2)",
+   "b": "紐西蘭",
+   "f": "draft",
+   "y": "2026",
+   "w": "前兩個會計期的合併營收都超過 1 億紐元的企業",
+   "r": "公開報告怎麼找出、處理與補救營運和供應鏈裡的現代奴役；已依澳洲現代奴役法提出聲明的，可以沿用。未依規定申報最高罰 60 萬紐元，明知不實的聲明最高罰 20 萬紐元；董事與高階主管也有個人責任",
+   "s": "草案，沒有拘束力，目前已失效。2026 年 2 月提出，4 月一讀通過，8 月底委員會建議修正後通過；還沒二讀，國會就在 2026-10-01 解散，法案隨之失效，要新國會決議恢復才會繼續審。沒有查到已恢復的消息。適用對象、罰則與失效說明取自律師事務所的整理",
+   "i": "處理供應鏈裡的現代奴役",
+   "u": "https://bills.parliament.nz/v/6/c9147cc0-7b48-41f2-f03d-08de6840a08e",
+   "q": 1,
+   "links": [
+    "https://jacksonrussell.co.nz/insights/modern-slavery-bill-faces-an-uncertain-future/",
+    "https://www.bellgully.com/insights/modern-slavery-bill-select-committee-recommends-significant-changes/"
+   ]
   },
   {
    "p": "亞太與美洲",
@@ -1789,10 +1935,13 @@
    "y": "2023",
    "w": "上市公司，或近兩年有一年符合兩項的企業：資產 2,000 萬加元、營收 4,000 萬加元、員工 250 人；另含政府機構",
    "r": "每年公布防範措施報告；違反者罰金最高 25 萬加元",
-   "s": "2024-01-01 起適用。進口禁令另有 C-35 法案，見下一列",
+   "s": "2024-01-01 起適用。各單位的報告經初步檢查後，收進公共安全部的線上目錄，可用機構、產業或關鍵字查；已公開的名單每季更新，要另外索取。進口禁令另有 C-35 法案，見下一列",
    "i": "處理強迫勞動與童工",
    "u": "https://www.parl.ca/DocumentViewer/en/44-1/bill/S-211/royal-assent",
-   "q": 1
+   "q": 1,
+   "links": [
+    "https://www.publicsafety.gc.ca/cnt/cntrng-crm/frcd-lbr-cndn-spply-chns/ctlg-en.aspx"
+   ]
   },
   {
    "p": "亞太與美洲",
@@ -1809,6 +1958,45 @@
    "q": 1,
    "links": [
     "https://www.parl.ca/DocumentViewer/en/45-1/bill/C-35/first-reading"
+   ]
+  },
+  {
+   "p": "亞太與美洲",
+   "n": "秘魯企業與人權國家行動計畫",
+   "o": "Plan Nacional de Acción sobre Empresas y Derechos Humanos (PNA) 2021–2025",
+   "b": "秘魯",
+   "f": "soft",
+   "y": "2021",
+   "w": "20 個政府機關負責執行，企業、工會與原住民族等參與",
+   "r": "5 個方向、13 項目標、97 項行動，包括建立企業人權盡職調查的追蹤與回報機制，並編寫盡職調查手冊",
+   "s": "2021-06-11 公布，原訂期間 2021–2025 年；第 028-2025-JUS 號最高法令把執行期延長到 2026 年。丹麥人權機構的追蹤頁說，政府還沒正式承諾訂第二期",
+   "i": "已編出尊重集體勞動權的盡職調查手冊，以及強迫勞動與最惡劣形式童工的說明資料",
+   "u": "https://www.gob.pe/50408-ministerio-de-justicia-y-derechos-humanos-plan-nacional-de-accion-sobre-empresas-y-derechos-humanos-pna-2021-2025",
+   "q": 1,
+   "links": [
+    "https://busquedas.elperuano.pe/api/visor_html/2473475-4",
+    "https://www.gob.pe/institucion/minjus/noticias/1382379-minjusdh-fortalece-articulacion-con-cooperacion-internacional-para-impulsar-igualdad-y-derechos-humanos",
+    "https://globalnaps.org/country/peru/"
+   ]
+  },
+  {
+   "p": "亞太與美洲",
+   "n": "智利人權與企業國家行動計畫（第二版）",
+   "o": "Plan de Acción Nacional de Derechos Humanos y Empresas 2022–2025",
+   "b": "智利",
+   "f": "soft",
+   "y": "2022",
+   "w": "24 個政府機關",
+   "r": "58 項行動，分三大支柱、六個主軸，包括推動企業採行人權盡職調查",
+   "s": "2022 年 3 月發布，原訂期間到 2025 年底。第三版（2026–2029，68 項行動）經跨部會委員會通過，ILO 文件寫是 2025 年 12 月；2026 年 5 月政府宣布重新檢視，學者 10 月的投書指出，第二版沿用到第三版發布為止。第三版的定案版本沒有查到。第二版全文由丹麥人權機構（第三方）收錄",
+   "i": "依聯合國指導原則的三大支柱編排",
+   "u": "https://globalnaps.org/wp-content/uploads/2024/01/NAP-Chile-2022-2025-Spanish.pdf",
+   "q": 1,
+   "links": [
+    "https://derechoshumanos.udp.cl/ajustar-sin-consultar-el-tercer-plan-de-accion-de-derechos-humanos-y-empresas-columna-de-opinion-de-judith-schonsteiner-y-pedro-cisterna/",
+    "https://globalnaps.org/country/chile/",
+    "https://www.ilo.org/sites/default/files/2026-01/Impulsar%20la%20Conducta%20Empresarial%20Responsable%20en%20Am%C3%A9rica%20Latina%20y%20el%20Caribe.pdf",
+    "https://radio.uchile.cl/2026/08/24/plan-de-accion-de-derechos-humanos-y-empresas-no-retrocedamos/"
    ]
   }
  ],
