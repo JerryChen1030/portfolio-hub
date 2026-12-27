@@ -1,5 +1,5 @@
 // 21 個經濟體兩兩配對：本站有沒有收錄雙邊勞動文件、互相聯署幾件。/apec/insights/ 用，每次建置重算，不寫死。
-// 雙邊文件＝只有兩方的協議（k=1）加上備忘錄（不分現況）。會談不是文件，三方以上的協定不拆成兩兩，都不算；和 apec-charts.js 的 relation() 不同。
+// 雙邊文件＝只有兩方的協議（k=1）加上備忘錄（不分現況）。會談不是文件，三方以上的協定不拆成兩兩，都不算；和往來圖、關係圖共用的 apec-ties.js 刻意不同，不要合併。
 import { inPeriod } from './apec-counts.js';
 
 const mean = (v) => v.reduce((n, x) => n + x, 0) / v.length;
