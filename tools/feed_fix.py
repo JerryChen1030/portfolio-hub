@@ -3,25 +3,33 @@
 feed-muse.json, feed-vm.json, feed-weekly.json, feed-apec.json and feed-research.json are written by importers. A correction made
 in those files is lost the next time an importer runs, so corrections live here and every importer calls apply() last:
 
-  tools/feed_fixes.json   {"<normalized url>": {"set": {"title": ..., "summary": ..., "source": ...}, "why": "..."}}
+  tools/feed_fixes.json   {"<normalized url>": {"set": {"title": ..., "summary": ..., "source": ...}, "why": "...", "for": [titles]}}
                           text read against the original article by a person or by Claude; "summary": "" takes a bad summary away
-  tools/feed_dates.json   {"<normalized url>": {"date": "2026-11-04", "via": ...} or {"kind": "captured", ...}}   (source_dates.py)
+  tools/feed_dates.json   {"<normalized url>": {"date": "2026-11-04", "via": ..., "for": [titles]} or {"kind": "captured", ...}}   (source_dates.py)
   tools/feed_text.py      rules for numerals, economies, currencies and short names; not run on a field that a fix has set
   summary_problem()       a summary that repeats the title or says nothing is not shown; the entry itself stays
 
-Nothing here removes an entry or changes its link. apply() gives the same result when it is run again.
+"for" holds the titles the correction was made for. When an importer brings another title for the same link (a standing page with new
+content), the old correction is not applied and the entry is reported as "stale": read the page again and renew the correction.
+Both files must exist: without them an importer would write every corrected error back, so a missing file stops the run.
+A Muse item whose link is not in feed_dates.json yet has only the day it was collected; it is marked "captured" until source_dates.py has run.
+A summary that starts with "<source> 12月8日報導" where that is the day the item was collected follows the corrected date.
+
+Nothing here removes an entry. A link is changed only when it is dead and the rule gives "link": the same document at another official address.
+apply() gives the same result when it is run again.
 
 Usage: python -I tools/feed_fix.py [--check] [--report <out.json>]
   applies everything to the feed files as they are (no importer input needed); --check writes nothing and exits 1 when a file would change.
 """
 import argparse
 import json
+import re
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from check_feed import norm_url  # noqa: E402
-from feed_text import say_where, summary_problem, tidy, warnings  # noqa: E402
+from feed_text import HOSTS, core, say_where, summary_problem, tidy, warnings  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 FIXES, DATES = ROOT / "tools" / "feed_fixes.json", ROOT / "tools" / "feed_dates.json"
@@ -29,33 +37,76 @@ FEEDS = {"muse": 1, "vm": 1, "weekly": 2, "apec": 1, "research": 1}         # fi
 FIELDS = {"title", "summary", "source", "region"}                              # "region": "" takes a wrong region away
 
 
+LEAD_DAY = re.compile(r"^([^。]{0,45}?)(?:於 ?)?(?:20[0-9]{2}年)?(1[0-2]|[1-9])月([0-9]{1,2})日(?:更新)?(報導|發布|公布|更新|發表|刊出|刊登)")
+
+
 def load(path):
-    d = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
-    if not isinstance(d, dict):
-        raise ValueError(f"{path.name}: expected a JSON object")
+    if not path.exists():
+        raise FileNotFoundError(f"{path} is missing: without it the corrections made by hand would be lost, so nothing is written")
+    d = json.loads(path.read_text(encoding="utf-8"))
+    if not isinstance(d, dict) or not d:
+        raise ValueError(f"{path.name}: expected a JSON object with entries")
     return d
 
 
+def loose(title):
+    return re.sub("臺灣|新臺幣|大陸|(?:澳門|新加坡|[港澳加紐美])(?=元)|(?<=澳)門", "", core(title))
+
+
+def is_for(rule, e, fix):
+    """Whether the correction was made for this content. e: the entry after tidy()."""
+    if "for" not in rule:
+        return True
+    known = {loose(tidy({**e, "title": t})["title"]) for t in rule["for"]} | {loose(fix.get("title") or "")} - {""}
+    title = loose(e["title"])
+    return title in known or any(title == where + t for where in ("美國", "臺灣", *HOSTS.values()) for t in known)      # say_where() may have put 美國： in front
+
+
+def follow_date(e, was):
+    """The day an item was collected, written in its summary as the day of publication: the corrected day, or none for a news report."""
+    m = LEAD_DAY.match(e.get("summary") or "")
+    if m and len(was) == 10 and (was != e["date"] or e.get("dateKind") == "captured") and (int(m[2]), int(m[3])) == (int(was[5:7]), int(was[8:])):
+        known = e.get("dateKind") != "captured" and len(e["date"]) == 10
+        day = f"{int(e['date'][5:7])}月{int(e['date'][8:])}日" if known and m[4] not in ("報導", "更新") else ""
+        e["summary"] = m[1].rstrip() + day + m[4] + e["summary"][m.end():]
+
+
+def lead_differs(e):
+    """The summary gives another day of publication than the date of the entry."""
+    m = LEAD_DAY.match(e.get("summary") or "")
+    return bool(m and len(e["date"]) == 10 and (int(m[2]), int(m[3])) != (int(e["date"][5:7]), int(e["date"][8:])))
+
+
 def apply(entries, fixes=None, dates=None):
-    """The entries with every correction applied, and {"held": summaries not shown, "warnings": things to look at}."""
+    """The entries with every correction applied, and {"held": summaries not shown, "warnings": things to look at,
+    "stale": entries whose correction was made for another title and was not applied}."""
     fixes = load(FIXES) if fixes is None else fixes
     dates = load(DATES) if dates is None else dates
-    held, warn = [], []
+    fixes = fixes | {norm_url(r["link"]): r for r in fixes.values() if "link" in r}
+    held, warn, stale = [], [], []
     for e in entries:
         key = norm_url(str(e.get("url") or ""))
         fix = fixes.get(key, {}).get("set", {})
         if set(fix) - FIELDS:
             raise ValueError(f"feed_fixes.json {key}: only {', '.join(sorted(FIELDS))} can be set")
         tidy(e)
+        was, day = e["date"], dates.get(key)
+        old = [n for n, r in (("text", fixes.get(key)), ("date", day)) if r and not is_for(r, e, fix)]
+        if old:
+            stale.append({"id": e["id"], "url": e.get("url"), "title": e["title"], "what": old})
+            fix, day = {} if "text" in old else fix, None if "date" in old else day
         e.update(fix)
+        if fix and fixes[key].get("link"):
+            e["url"] = fixes[key]["link"]
         if fix.get("region") == "":
             del e["region"]
-        day = dates.get(key)
         if day and day.get("date"):
             e["date"] = day["date"]
             e.pop("dateKind", None)
-        elif day and day.get("kind") == "captured":
+        elif (day and day.get("kind") == "captured") or (not day and re.fullmatch("m[0-9]+", e["id"])):
             e["dateKind"] = "captured"
+        if day and "summary" not in fix:
+            follow_date(e, was)
         why = summary_problem(e) if "summary" not in fix else ""
         if why:
             held.append({"id": e["id"], "url": e.get("url"), "title": e["title"], "why": why, "summary": e["summary"]})
@@ -64,8 +115,10 @@ def apply(entries, fixes=None, dates=None):
                 say_where(e)                # the economy may have been named in the summary only
         if not e.get("summary"):
             e.pop("summary", None) if e["id"].startswith("apec-") else e.update(summary="")
+        if lead_differs(e):
+            warn.append({"id": e["id"], "title": e["title"], "what": "摘要開頭的發布日和日期欄不同"})
         warn += [{"id": e["id"], "title": e["title"], "what": w} for w in warnings(e)]
-    return entries, {"held": held, "warnings": warn}
+    return entries, {"held": held, "warnings": warn, "stale": stale}
 
 
 def say(rep):
@@ -73,7 +126,9 @@ def say(rep):
     n = {}
     for w in rep["warnings"]:
         n[w["what"]] = n.get(w["what"], 0) + 1
-    print(f"feed_fix: summaries held back {len(rep['held'])}; warnings {n}")
+    print(f"feed_fix: summaries held back {len(rep['held'])}; warnings {n}; corrections not applied because the title changed {len(rep['stale'])}")
+    for h in rep["stale"]:
+        print(f"  stale {h['id']} ({'+'.join(h['what'])}): {h['title']} {h['url']}", file=sys.stderr)
     for h in rep["held"]:
         print(f"  held {h['id']}: {h['why']}", file=sys.stderr)
 

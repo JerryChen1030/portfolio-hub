@@ -4,14 +4,26 @@ The site is read in many economies, so a reader must be able to tell where an it
   - Chinese numerals that are quantities, years, dates or percentages become Arabic numerals (numbers());
   - Republic of China years and Japanese era years become common-era years, local short names of laws are written out;
   - an item about Taiwan that only says 勞動部, 立法院 or a city name says 臺灣 as well, and its amounts say 新臺幣;
-  - 我國 and 我方 become 臺灣 and 臺方; plain text says 臺灣 and 中國大陸, names of organisations and documents stay as they are;
+  - 我國 and 我方 become 臺灣; plain text says 臺灣 and 中國大陸, names of organisations and documents stay as they are;
   - summary_problem() says why a summary is not good enough to show: it repeats the title, adds almost nothing, or is only a slogan.
 
+A rule that is not sure changes nothing: text in quotation marks or title marks, names of organisations, numbers given as "forty or fifty"
+and legal terms such as 非我國籍 stay as they are.
 Every rule gives the same result when it is applied again. tidy() never changes source, url, date or original_title.
 What a rule cannot decide is returned by warnings(), it is not changed.
 """
 import re
 from urllib.parse import urlsplit
+
+QUOTED = re.compile("「[^」]*」|『[^』]*』|《[^》]*》|〈[^〉]*〉|“[^”]*”")
+
+
+def outside_quotes(rule, t):
+    """rule(t) with every quotation and document title put back as it was."""
+    kept = []
+    t = rule(QUOTED.sub(lambda m: kept.append(m[0]) or chr(0xE000 + len(kept) - 1), t))
+    return re.sub("[\ue000-\uf8ff]", lambda m: kept[ord(m[0]) - 0xE000], t)
+
 
 # ---- numerals -------------------------------------------------------------------------------------------------
 DIG = {c: i for i, c in enumerate("零一二三四五六七八九")} | {"〇": 0, "兩": 2}
@@ -62,6 +74,7 @@ def show(s):
 
 def numbers(s):
     """Years, dates, percentages and counts of two or more characters. One-character counts (三名) and article numbers (第四十六條) stay."""
+    s = re.sub(r"(?<![0-9,.])([0-9]{1,3})萬0,?([0-9]{3})(?![0-9,])", lambda m: f"{int(m[1]) * 10000 + int(m[2]):,}", s)                    # 3萬0,900
     if not re.search(f"[{D}十]", s):
         return s
     plain = lambda t: "".join(str(DIG[c]) for c in t)
@@ -73,12 +86,14 @@ def numbers(s):
     s = re.sub(rf"百分之([{D}十百]+(?:點[{D}]+)?)", lambda m: f"{show(m[1])}%" if show(m[1]) else m[0], s)
     s = re.sub(rf"(?<![{D}十百千萬第個每])([{D}十]{{1,3}})至([{D}十]{{1,3}})月(?!餘)", lambda m: f"{show(m[1])}至{show(m[2])}月", s)
     s = re.sub(rf"(?<![{D}十百千萬個每單])((?!兩)[{D}十]{{1,3}})月(?:([{D}十]{{1,3}})日)?",
-               lambda m: f"{show(m[1])}月" + (f"{show(m[2])}日" if m[2] else "") if 1 <= (value(m[1]) or 0) <= 12 else m[0], s)
+               lambda m: f"{show(m[1])}月" + (f"{show(m[2])}日" if m[2] else "") if 1 <= (value(m[1]) or 0) <= 12 and (len(m[1]) == 1 or "十" in m[1] or re.match(rf"[{D}十]{{1,3}}[日至到、]", m.string[m.end():])) else m[0], s)
     s = re.sub(rf"(?<=[0-9]月)([{D}十]{{1,3}})([至到、])([{D}十]{{1,3}})日", lambda m: f"{show(m[1])}{m[2]}{show(m[3])}日", s)
     s = re.sub(rf"(?<![{D}十百千萬第零〇])([{D}]{{3,}})(?=萬|億|{UNIT}|[至到])", lambda m: plain(m[1]), s)                                      # 九九九四人
 
     def count(m):
         t = m[1]
+        if re.search("[一二兩三四五六七八九]{2}[十百千萬億]|十[一二三四五六七八九]{2}", t):          # 四五十, 十七八: not one number
+            return m[0]
         if len(t) < 2 or not re.search("[十百千萬億點]", t):
             return m[0]
         w = re.fullmatch(rf"(.*點[{D}]+)([萬億])", t)
@@ -149,7 +164,11 @@ def say_where(e):
                 m = re.search(ONLY_TW.replace(r"|(?<!疲)勞保(?!護|障)|就安基金|就業安定基金", "") + "|" + BODY, t)
                 if m and re.match("外交部|教育部|經濟部", m[0]) and re.search(ABROAD, t):
                     continue                                              # another economy's ministry
-                if m and t[:m.start()].count("「") > t[:m.start()].count("」"):
+                if m and re.search(rf"(?:{ABROAD.replace('|美光', '')}|斯坦|尼亞|維亞|共和國|[一-鿿]國)$", t[:m.start()]):
+                    continue                                              # 緬甸勞動部
+                if m and re.search("[一-鿿A-Za-z]$", t[:m.start()]) and re.match(rf"(?:{CITY})[一-鿿]{{0,4}}(?:{ORG}|廠)", t[m.start():]):
+                    e[f] = "臺灣：" + t if f == "title" else t              # 美光桃園工會: the city is inside a name
+                elif m and t[:m.start()].count("「") > t[:m.start()].count("」"):
                     e[f] = "臺灣：" + t if f == "title" else t              # a quotation is not changed
                 elif m:
                     e[f] = t[:m.start()] + "臺灣" + t[m.start():]
@@ -166,27 +185,30 @@ def say_where(e):
 
 # ---- money ---------------------------------------------------------------------------------------------------
 CUR = re.compile(r"新臺幣|新台幣|台幣|臺幣|NT\$|美元|美金|港元|港幣|澳門元|澳門幣|澳元|澳幣|加元|加幣|新元|新加坡元|新幣|坡幣|人民幣|歐元|日圓|日元|韓元|韓圜|韓幣|令吉|泰銖|披索|越南盾|印尼盾|紐元|英鎊|盧比")
-MONEY = re.compile(r"(?<![0-9.,至到－~-])(?:[0-9][0-9,.]*[萬億]?[至到－~-])?[0-9][0-9,.]*(?:[兆億萬千百]+[0-9,]*)*(?:多|餘)?元(?![旦素件月老化宵])")
+AMOUNT = "[0-9][0-9,.]*(?:[兆億萬千百]+[0-9,]*)*(?:多|餘)?"
+MONEY = re.compile(rf"(?<![0-9.,兆億萬千百])(?<![0-9兆億萬千百][至到－~-])(?:{AMOUNT}[至到－~-])?{AMOUNT}元(?![旦素件月老化宵])")
 
 
 def currency(e):
     """新臺幣 in front of the first amount of a title and of a summary; other economies: 澳元, 港元 ... on every amount."""
     text = e["title"] + (e.get("summary") or "")
-    if CUR.search(text) or not MONEY.search(text):
+    if not MONEY.search(text) or CUR.search(re.sub("新臺幣|新台幣|台幣|臺幣", "", text)):
         return
     if is_tw(e):
         if re.search(ABROAD, re.sub(rf"(?:{ABROAD})(?:籍|裔|商|移工|家事|女|看護|技師|技術|勞工|人)", "", text)):       # who, not where
             return
         for f in ("title", "summary"):
-            if e.get(f):
-                e[f] = MONEY.sub(lambda m: "新臺幣" + m[0], e[f], count=1)
+            if e.get(f) and not CUR.search(e[f]):
+                e[f] = outside_quotes(lambda t: MONEY.sub(lambda m: "新臺幣" + m[0], t, count=1), e[f])
+        return
+    if CUR.search(text):
         return
     named = {k for k in COIN if k in text}
     where = named.pop() if len(named) == 1 else economy(e) if not named else ""
     if where in COIN and not HAS_TW.search(text):
         for f in ("title", "summary"):
             if e.get(f):
-                e[f] = MONEY.sub(lambda m: m[0][:-1] + COIN[where], e[f])
+                e[f] = outside_quotes(lambda t: MONEY.sub(lambda m: m[0][:-1] + COIN[where], t), e[f])
 
 
 # ---- short names, eras, wording ----------------------------------------------------------------------------------
@@ -194,25 +216,36 @@ SHORT = [(r"勞保就保", "勞工保險與就業保險"), (r"勞退勞保", "�
          (r"(?<!疲)勞保局", "勞工保險局"), (r"(?<!疲)勞保(?!護|障)", "勞工保險"), (r"勞退基金", "勞工退休基金"), (r"(?<![外移])勞退(?:金|(?![出回休]))", "勞工退休金"),
          (r"(?<![成造])就保(?!護|障|持|留|密)", "就業保險"), (r"勞發署", "勞動力發展署"), (r"高分署", "高屏澎東分署"), (r"職災保險", "職業災害保險"), (r"災保(?=申報|[，。、])", "職業災害保險")]
 ORG = "協會|工會|聯盟|基金會|促進會|公司|學會|聯合會|總會|總盟|商會|中心|陣線|鬥陣|智庫|事務所|大學|銀行|積體電路|高鐵|中油|松下|美光|電力|就業通|就業服務網|觀光研訓院|雲報|華語"
-CN_NAME = ("大陸|醫藥|醫大|信託|時報|日報|石油|銀行|勞工通訊|人民|電腦學會|家|外交部|財政部|人社部|人力資源|商務部|教育部|國務院|國家|全國|人大|最高|貿促會|副總理|駐|總工會|社會科學院|科學院|疾病|東方航空|擔任2026年亞太經合組織")
+CN_NAME = ("大陸|醫藥|醫大|信託|時報|日報|勞工通訊|人民|家|外交部|財政部|人社部|人力資源|商務部|教育部|國務院|國家|全國|人大|最高|貿促會|副總理|駐|科學院|疾病|航空|國民黨|鋼鐵|石油|電視|廣播|人壽|青年救國團|"
+           "[^，。、；：:「」（）()\\s的與在及對和於]{0,6}(?:大學|學院|中心|集團|基金|" + ORG.replace("公司|", "") + ")|擔任2026年亞太經合組織")
+NOT_CN = "(?<![國高集初途心空發其文研版南])中國(?!際|小|中生|中學|內(?![地蒙陸])|語)"            # 國中國小, 高中國中生, 集中國內, 年中國際
 
 
-def wording(e, f):
-    t = e[f]
+FOREIGN_SPEAKER = re.compile(rf"(?:{ABROAD})[^，。；]{{0,14}}(?:表示|指出|說|稱|強調|宣布|認為|呼籲)[^。；]*我[國方]")      # 越南總理表示我國: not Taiwan
+
+
+def wording(e, f, t):
     tw = is_tw(e)
     if f == "summary":
         t = re.sub(r"^(1[0-2]|[1-9])(月[0-9]{1,2}日，)(1[0-2]|[1-9])(月[0-9]{1,2}日，)", lambda m: m[3] + m[4] if m[1] == m[3] else m[1] + m[2], t)      # report date, then event date
         t = re.sub(r"(^|，)主體(?=[一-鿿])", r"\1", t)
+        t = re.sub(r"(?<=[。；])\s*(?:資料)?來源[：:][^。]{0,160}。?$", "", t)        # the source is a field of its own
         t = re.sub(r"(?<=。)\s*[a-z0-9.-]+\.[a-z]{2,}(?:/[!-~]*)?$", "", t)      # a source address left at the end
         t = re.sub(r"，?不[能可宜]直接(?:等同|解讀成|套用到?|推論到?)[^，。；]*(?:臺灣|台灣|我國)[^，。；]*", "", t)
-    t = re.sub(r"我國(?:籍)?", lambda m: "臺灣籍" if m[0].endswith("籍") else "臺灣", t)
-    t = t.replace("我方", "臺方")
+    if (tw or e.get("line") == "tw") and not FOREIGN_SPEAKER.search(t):
+        t = re.sub(r"(?<![自非])我國(?!際)(?:籍)?", lambda m: "臺灣籍" if m[0].endswith("籍") else "臺灣", t)
+        t = re.sub("(?<![自敵])我方", "臺灣", t)
     t = re.sub(r"^MOU ?夥伴[：:｜|]? ?", "", t)                    # how the weekly report files it, not part of the news
+    t = re.sub(r"(?:中華)?民國 ?([0-9]{2,3})(?=年)((?:年[0-9]{1,2}月[0-9日底初中]{0,4}[至到－~-])(1[01][0-9])(?=年))?", lambda m: f"{int(m[1]) + 1911}" + (m[2][:-3] + str(int(m[3]) + 1911) if m[2] else ""), t)
     if tw:
         t = re.sub(r"本國(?:籍)?(勞工|員工|看護|受僱者)", r"臺灣籍\1", t)
         t = re.sub(r"本國(?=及外[國籍])|本國籍", "臺灣籍", t)
-        t = re.sub(r"民國(?=1[01][0-9]年)", "", t)
-        t = re.sub(r"(?<![0-9,.共逾達約近滿])(1[01][0-9])(?=年(?!來|前(?![0-9一二三四]+季)|歷史|的歷史))", lambda m: str(int(m[1]) + 1911), t)
+        # a bare 115年 may be a duration (創立115年, 投保112年以上): changed when a month, a season or a word like 自 says that it is a date,
+        # or when it is last year, this year or next year for this item
+        y = int(str(e.get("date") or "0")[:4] or 0) - 1911
+        t = re.sub(r"(?<![0-9,.第共逾達約近滿續立保過了])(1[01][0-9])(?=年(?!來|以上|以下|間|的?歷史|會|慶|校慶))",
+                   lambda m: str(int(m[1]) + 1911) if abs(int(m[1]) - y) <= 1 or re.match(r"年(?:度|[0-9]{1,2}月|前[0-9一二三]季|第[0-9一二三四]季|[上下]半年|全年|底)", m.string[m.end():])
+                   or re.search("[自由較]$", m.string[:m.start()]) else m[0], t)
     if not re.search("[぀-ヿ]", t) or f == "summary":
         t = re.sub(r"(?<![「『《])令和(元|[0-9]{1,2})年", lambda m: f"{2018 + (1 if m[1] == '元' else int(m[1]))}年", t)
         t = re.sub(r"(20[0-9]{2})年(度?)[（(]\1(?:年度?)?[）)]", r"\1年\2", t)
@@ -221,7 +254,7 @@ def wording(e, f):
             t = re.sub(rx, full, t, count=1)
     t = re.sub("新?台幣", "新臺幣", t)
     t = re.sub(rf"台灣(?![^，。、；：:「」（）()\s]{{0,12}}(?:{ORG}))", "臺灣", t)
-    t = re.sub(rf"(?<![發其文研版南「《])中國(?!{CN_NAME})", "中國大陸", t)
+    t = re.sub(rf"{NOT_CN}(?!{CN_NAME})", "中國大陸", t)
     return t
 
 
@@ -231,8 +264,7 @@ def tidy(e):
         return e                    # names and technical descriptions: nothing here is about an economy
     for f in ("title", "summary"):
         if e.get(f):
-            e[f] = numbers(e[f])
-            e[f] = wording(e, f)
+            e[f] = outside_quotes(lambda t: wording(e, f, numbers(t)), e[f])
     currency(e)
     say_where(e)
     for f in ("title", "summary"):

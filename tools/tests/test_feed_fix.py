@@ -3,6 +3,7 @@ import contextlib
 import copy
 import io
 import json
+import re
 import sys
 import tempfile
 import unittest
@@ -45,7 +46,7 @@ class TextRules(unittest.TestCase):
             self.assertEqual(rule(s, title="臺灣合作"), s)
 
     def test_point_of_view(self):
-        self.assertEqual(rule("我國與越南簽署", title="越南簽署"), "臺灣與越南簽署")
+        self.assertEqual(rule("我國與越南簽署", title="越南簽署", line="tw", url="https://udn.com/a"), "臺灣與越南簽署")
         self.assertEqual(rule("MOU夥伴VDAB公布比利時職缺", "title"), "VDAB公布比利時職缺")
         self.assertNotIn("臺灣", rule("全球平均為5%，不能直接解讀成臺灣的情況。", title="國際勞工組織報告"))
 
@@ -168,6 +169,138 @@ class Importers(unittest.TestCase):
         (self.dir / "c.json").write_text(json.dumps([{"title": "T", "abstract": "A", "date_text": "December 2019", "url": url}]), encoding="utf-8")
         import_apec_pubs.build(self.dir / "c.json")
         self.assertIn("資料蒐集困難", json.loads(p.read_text(encoding="utf-8"))[0]["summary"])
+
+
+def tw(text, field="summary", **kw):
+    """The rule on a field of an item on the Taiwan line."""
+    return rule(text, field, **{"line": "tw", "url": "https://udn.com/a", "title": "勞動部公告", **kw})
+
+
+class ReviewCases(unittest.TestCase):
+    """Every input that the independent review of 2026-12-27 saw damaged, and the text it must give."""
+
+    def test_amount_after_to(self):
+        for text, want in (("最低工資調高到3萬5,000元", "最低工資調高到新臺幣3萬5,000元"), ("時薪至205元", "時薪至新臺幣205元"), ("月薪調至3萬900元", "月薪調至新臺幣3萬900元"),
+                           ("每月2萬至3萬元", "每月新臺幣2萬至3萬元"), ("調升至3萬0,900元", "調升至新臺幣30,900元"), ("由2萬0,008元起", "由新臺幣20,008元起")):
+            with self.subTest(text):
+                self.assertEqual(tw(text), want)
+
+    def test_china_inside_another_word(self):
+        for s in ("國中國小學生參訪", "高中國中生體驗課程", "集中國內資源", "年中國際會議"):
+            with self.subTest(s):
+                self.assertEqual(tw(s), s)
+
+    def test_names_of_organisations(self):
+        for s in ("中國文化大學", "中國科技大學", "中國生產力中心", "中國國民黨", "中國輸出入銀行", "中國鋼鐵"):
+            with self.subTest(s):
+                self.assertEqual(tw(s + "參加座談"), s + "參加座談")
+        self.assertEqual(rule("美光桃園工會罷工", "title", line="tw", url="https://udn.com/a"), "臺灣：美光桃園工會罷工")
+        self.assertEqual(rule("赴中國工作的韓國人", title="韓國統計"), "赴中國大陸工作的韓國人")          # plain text still changes
+
+    def test_two_numbers_side_by_side_are_not_one(self):
+        for s in ("四五十人", "二三十名", "三四百家", "十七八歲"):
+            with self.subTest(s):
+                self.assertEqual(rule(f"約有{s}參加", title="日本會議"), f"約有{s}參加")
+
+    def test_a_duration_is_not_a_year(self):
+        for s in ("創立115年", "第110年會", "連續100年", "投保112年以上"):
+            with self.subTest(s):
+                self.assertEqual(tw(s), s)
+        self.assertEqual(tw("民國114年1月至115年7月"), "2025年1月至2026年7月")
+
+    def test_whose_country(self):
+        self.assertEqual(rule("越南總理表示我國將擴大派遣", title="越南勞務", line="intl"), "越南總理表示我國將擴大派遣")
+        self.assertEqual(tw("越南總理表示我國將擴大派遣", title="越南勞務"), "越南總理表示我國將擴大派遣")
+        for s in ("自我國際化", "僱用非我國籍船員", "臺灣學者說「我國應該檢討」"):
+            with self.subTest(s):
+                self.assertEqual(tw(s), s)
+
+    def test_a_ministry_of_another_economy(self):
+        for s in ("緬甸勞動部", "孟加拉勞動部", "柬埔寨勞動部"):
+            with self.subTest(s):
+                self.assertNotIn("臺灣", tw(s + "公布名單", title=s + "公布名單"))
+
+    def test_a_quotation_and_a_title_mark_stay(self):
+        for s in ("「中國二零二五年我國」與《台幣三十萬元》", ):
+            self.assertEqual(tw(s), s)
+
+
+class DatesAndStale(unittest.TestCase):
+    U = norm_url("https://example.org/a")
+
+    def one(self, e, fixes=None, dates=None):
+        rows, rep = feed_fix.apply([entry(**e)], fixes or {}, dates or {})
+        return rows[0], rep
+
+    def test_the_day_in_the_summary_follows_the_date(self):
+        s = "內容是新的訓練辦法，課程為期4個月，由3所學校辦理，11月起招生，費用全免。"
+        for text, want in ((f"ILO12月10日公布，{s}", f"ILO12月3日公布，{s}"), (f"Kislap12月10日報導，{s}", f"Kislap報導，{s}")):
+            row, rep = self.one({"summary": text}, dates={self.U: {"date": "2026-12-03", "via": "jsonld"}})
+            self.assertEqual((row["summary"], rep["warnings"] and [w for w in rep["warnings"] if "發布日" in w["what"]]), (want, []))
+            again, _ = feed_fix.apply([copy.deepcopy(row)], {}, {self.U: {"date": "2026-12-03", "via": "jsonld"}})
+            self.assertEqual(again[0], row)
+
+    def test_a_summary_with_another_day_is_reported(self):
+        _, rep = self.one({"summary": "ILO於2026年11月30日發布新的訓練辦法，課程為期4個月，由3所學校辦理，費用全免。"})
+        self.assertIn("摘要開頭的發布日和日期欄不同", [w["what"] for w in rep["warnings"]])
+
+    def test_new_content_at_the_same_link_does_not_get_the_old_correction(self):
+        rules = {self.U: {"set": {"title": "舊標題（更正）", "summary": ""}, "for": ["舊的標題內容"]}}, {self.U: {"date": "2026-01-02", "for": ["舊的標題內容"]}}
+        row, rep = self.one({"title": "今年度全新公告內容"}, *rules)
+        self.assertEqual((row["title"], row["date"], rep["stale"][0]["what"]), ("今年度全新公告內容", "2026-12-10", ["text", "date"]))
+        row, rep = self.one({"title": "舊的標題內容"}, *rules)
+        self.assertEqual((row["title"], row["date"], rep["stale"]), ("舊標題（更正）", "2026-01-02", []))
+        row, rep = self.one({"title": "美國：舊的標題內容"}, {}, rules[1])                 # the economy was put in front by say_where()
+        self.assertEqual((row["date"], rep["stale"]), ("2026-01-02", []))
+
+    def test_a_muse_item_without_a_checked_date_says_so(self):
+        self.assertEqual(self.one({"id": "m900"})[0]["dateKind"], "captured")
+        self.assertNotIn("dateKind", self.one({"id": "m900"}, dates={self.U: {"date": "2026-12-03"}})[0])
+        self.assertNotIn("dateKind", self.one({"id": "wk-900"})[0])
+
+    def test_a_dead_link_is_replaced_and_stays_replaced(self):
+        rules = {self.U: {"set": {"title": "標題二"}, "link": "https://example.org/new.pdf"}}
+        row, _ = self.one({}, rules)
+        self.assertEqual((row["url"], row["title"]), ("https://example.org/new.pdf", "標題二"))
+        self.assertEqual(feed_fix.apply([copy.deepcopy(row)], rules, {})[0][0], row)
+
+    def test_a_missing_or_empty_file_stops_the_run(self):
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d) / "x.json"
+            with self.assertRaises(FileNotFoundError):
+                feed_fix.load(p)
+            p.write_text("{}", encoding="utf-8")
+            with self.assertRaises(ValueError):
+                feed_fix.load(p)
+            for name in ("FIXES", "DATES"):
+                with mock.patch.object(feed_fix, name, Path(d) / "none.json"), self.assertRaises(FileNotFoundError):
+                    feed_fix.apply([entry()])
+
+
+class SiteData(unittest.TestCase):
+    DATA = Path(feed_fix.__file__).resolve().parents[1] / "src" / "data"
+    WORDS = ("來臺", "訪臺", "臺方", "我方", "我國", "沙國", "菲國", "菲勞(?!工)", "越勞(?!工)", "印勞(?!工)", "勞發署", "勞福局")       # 臺越勞工合作會議 is the name of a meeting
+
+    def test_events_use_neutral_words(self):
+        """The owner, 2026-12-27: the economy pages say 臺灣, 赴臺灣, 菲律賓勞工 and full names."""
+        head = json.loads((self.DATA / "feed-events.json").read_text(encoding="utf-8"))
+        for v in head["events"]:
+            for w in self.WORDS:
+                with self.subTest(v["t"], word=w):
+                    self.assertNotRegex(v["t"] + "\n" + v["s"], w)
+        self.assertFalse([w for w in self.WORDS if re.search(w, json.dumps(head["gaps"], ensure_ascii=False))])
+
+    def test_second_links(self):
+        for v in json.loads((self.DATA / "feed-events.json").read_text(encoding="utf-8"))["events"]:
+            for u in v.get("m", []):
+                self.assertTrue(u.startswith("https://") and u != v["u"], v["t"])
+
+    def test_total_cost_of_apec_projects(self):
+        rows = {r[14]: r for r in json.loads((self.DATA / "apec-cases.json").read_text(encoding="utf-8"))["c"]}
+        self.assertEqual([rows[k][15] for k in ("p7115", "p6344", "p6500", "c6039")], [60000, 227000, 50000, 125000])
+        self.assertEqual(rows["c6039"][12], 90000)
+        for r in rows.values():
+            self.assertTrue(len(r) == 15 or (len(r) == 16 and isinstance(r[15], int) and r[15] > r[12]), r[2])
 
 
 class PageDates(unittest.TestCase):
