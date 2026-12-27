@@ -158,25 +158,56 @@ class InsightsPage(unittest.TestCase):
         tries = [m for m in ml["models"] if not m.get("base")]
         self.assertEqual((len(base), [m["auc"] for m in ml["models"]]), (1, sorted((m["auc"] for m in ml["models"]), reverse=True)))
         self.assertEqual((ml["auc"], ml["acc"], ml["aucDiff"]), ([tries[0]["auc"], base[0]["auc"]], [tries[0]["acc"], base[0]["acc"]], tries[0]["diff"]), "舊欄位要和排行同一批數字")
-        verdict = lambda m: "比較基準" if m.get("base") else "較差" if m["diff"][1] < 0 else "分不出高下"
-        want = [[m["k"] + ("＊" if m["round"] == 3 else ""), f3(m["auc"]), "～".join(map(f3, m["ci"])), "～".join(map(f3, m["diff"])) if "diff" in m else "－", verdict(m), f3(m["within"]), "～".join(map(f3, m["wdiff"])) if "wdiff" in m else "－", f3(m["brier"]), f"{m['acc']:.1f}%", f"{f3(m['hr'])}（{'～'.join(map(f3, m['hrci']))}）"] for m in ml["models"]]
+        verdict = lambda m: "比較基準" if m.get("base") else "較差" if m["diff"][1] < 0 else "略高" if m["diff"][0] > 0 else "分不出高下"
+        want = [[m["k"] + ("＊" if m["round"] >= 3 else ""), f3(m["auc"]), "～".join(map(f3, m["ci"])), "～".join(map(f3, m["diff"])) if "diff" in m else "－", verdict(m), f3(m["within"]), "～".join(map(f3, m["wdiff"])) if "wdiff" in m else "－", f3(m["brier"]), f"{m['acc']:.1f}%", f"{f3(m['hr'])}（{'～'.join(map(f3, m['hrci']))}）"] for m in ml["models"]]
         self.assertEqual(self.table("models"), want)
         want = [[g["k"], "有" if g["ci"][0] >= .01 else "極小" if g["ci"][0] > 0 else "看不出", g["parts"], f3(g["only"]), f3(g["drop"]), "～".join(map(f3, g["ci"])), f"{g['yrs']}／10"] for g in ml["groups"]]
         self.assertEqual(self.table("power"), want)
         self.assertEqual([r[1:] for r in self.table("bins")], [[f"{b[i]:.1f}%" for b in ml["bins"]] for i in (0, 1)])
         self.assertEqual(sum(b[2] for b in ml["bins"]), ml["n"])
-        self.assertFalse([m["k"] for m in tries if m["diff"][0] > 0], "有做法勝過簡單模型，文章結論要改")
+        # 只有貝氏階層模型的差距不含 0，而且多重比較校正後含 0；變了，文章結論要改
+        self.assertEqual([m["k"] for m in tries if m["diff"][0] > 0], ["貝氏階層模型"], "勝過簡單模型的做法變了，文章結論要改")
+        adj = ml["hier"]["adj"]
+        self.assertEqual(adj["tries"], len(tries), "校正時算進去的做法數要和排行相同")
+        self.assertTrue(adj["ci"][0] < 0 < adj["ci"][1] and adj["brierCi"][0] > 0, "校正後的結果變了，文章結論要改")
         up, sharp = ([m["k"] for m in tries if f(m)] for f in (lambda m: m["wdiff"][0] > 0, lambda m: m["bdiff"][1] < 0))
-        self.assertFalse(set(up) & set(sharp), "有做法同時贏兩項次要指標，文章說法要改")
+        self.assertEqual(set(up) & set(sharp), {"貝氏階層模型"}, "同時贏兩項次要指標的做法變了，文章說法要改")
         for k in up + sharp:
             self.assertIn(f"「{k}」", self.section("predict").text)
-        self.assertIn(f"{len(tries)} 種做法，沒有一種明顯勝過兩個條件", self.section("predict").text)
+        self.assertIn(f"{len(tries)} 種做法，排先後沒有一種明顯勝過兩個條件", self.section("predict").text)
+
+    def test_borrowing_for_hrdwg_is_reported_with_its_limits(self):
+        h, text = D["ml"]["hier"], self.section("cases").text
+        two = lambda v: f"{v:.2f}"
+        alone, borrowed, without = h["rows"]
+        for r in h["rows"]:
+            self.assertIn(r["k"] + two(r["or"]), text)
+        for r in (borrowed, h["six"][1], *h["past"]):
+            self.assertIn("～".join(map(two, r["ci"])), text)
+        for v in (f"{h['n'][2]} 個論壇的 {h['n'][1]:,} 件", f"仍有 {h['false'][1]}% 判成有", f"是 {h['false'][0]}%", f"中位是 {h['median'][0]} 個"):
+            self.assertIn(v, text)
+        # 後來加做、主要是借來的、結論不變：三句話不能掉
+        for v in ("看過前面全部結果之後才加做，不是獨立驗證", "答案主要是借來的", "自己的證據仍然不足"):
+            self.assertIn(v, text)
+        self.assertEqual(h["n"][0] + h["n"][1], D["notes"]["compared"])
+        self.assertTrue(alone["ci"][0] <= 1.02 and borrowed["ci"][0] > 1 and without["ci"][0] > 1)
+
+    def test_where_the_hierarchical_gain_comes_from(self):
+        """拆解的說法跟著數字走：排序靠多加的條件、機率誤差靠分層；HRDWG 變差的結果也要寫出來。"""
+        h, m = D["ml"]["hier"], next(r for r in D["ml"]["models"] if r["k"] == "貝氏階層模型")
+        text = self.section("predict").text
+        self.assertTrue(h["fixed"]["vsSimple"][0] > 0 and h["fixed"]["diff"][0] < 0 and h["fixed"]["brierDiff"][1] < 0)
+        self.assertTrue(h["noSlope"]["hrDiff"][1] < 0 and h["noSlope"]["hr"] > m["hr"])
+        for v in ("排序的提升多半在加條件時就出現", "機率誤差變小主要來自前一層", f"不加這一層是 {h['noSlope']['hr']:.3f}，加了是 {m['hr']:.3f}", "沒有做多重比較校正"):
+            self.assertIn(v, text)
 
     def test_methods_tried_and_not_tried_do_not_overlap(self):
         done, todo = ([r[0] for r in self.table(k)] for k in ("done", "untried"))
         self.assertGreaterEqual(min(len(done), len(todo)), 10)
         self.assertEqual(set(done) & set(todo), set())
-        for w in ("貝氏階層", "XGBoost", "SHAP", "工具變數"):
+        self.assertTrue([x for x in done if "貝氏階層模型" in x])
+        self.assertFalse([x for x in todo if "階層模型" in x])
+        for w in ("XGBoost", "SHAP", "工具變數"):
             self.assertFalse([x for x in done if w in x], w)
 
     def test_pairs_follow_the_current_site_data(self):
@@ -228,6 +259,7 @@ class InsightsPage(unittest.TestCase):
             elif isinstance(v, (int, float)): nums.add(float(v))
         walk(D["model"])
         walk(D["policy"]["trend"])
+        walk(D["ml"]["hier"])
         found = [float(x) for x in re.findall(r"([\d.]+) 倍", " ".join(self.outside_follow()))]
         self.assertGreater(len(found), 8)
         self.assertEqual([x for x in found if x not in nums], [])

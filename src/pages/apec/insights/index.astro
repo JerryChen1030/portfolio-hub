@@ -35,11 +35,16 @@ type Model = { k: string; round: number; auc: number; ci: number[]; acc: number;
 const models = ML.models as Model[], simple = models.find((m) => m.base)!, tries = models.filter((m) => !m.base), best = tries[0];
 const worse = tries.filter((m) => m.diff![1] < 0), better = tries.filter((m) => m.diff![0] > 0), level = tries.filter((m) => !worse.includes(m) && !better.includes(m));
 const inSession = tries.filter((m) => m.wdiff![0] > 0), sharper = tries.filter((m) => m.bdiff![1] < 0), twice = inSession.filter((m) => sharper.includes(m));
-if (better.length || twice.length || !inSession.length || !sharper.length) throw new Error('apec-insights.json：各做法和簡單模型的勝負變了，文章的結論要改');
+const HB = ML.hier, hb = models.find((m) => m.k === '貝氏階層模型')!, ens = models.find((m) => m.k === '五種模型平均')!;
+const others = (a: Model[]) => a.filter((m) => m !== hb);
+if (better.length !== 1 || better[0] !== hb || twice.length !== 1 || twice[0] !== hb || HB.adj.ci[0] > 0 || HB.adj.brierCi[0] <= 0 || !others(inSession).length || !others(sharper).length) throw new Error('apec-insights.json：各做法和簡單模型的勝負變了，文章的結論要改');
+const [alone, borrowed, without] = HB.rows as { k: string; or: number; ci: number[]; main?: boolean }[];
+if (alone.ci[0] > 1.02 || borrowed.ci[0] <= 1 || without.ci[0] <= 1 || HB.noSlope.auc < hb.auc) throw new Error('apec-insights.json：階層模型的結果變了，文章的說法要改');
+const on = (v: number) => (100 * (v - 0.9)) / 1.1; // 階層模型圖的刻度是 0.9～2.0
 const hrUp = models.filter((m) => m.hrci[0] > 0.5), hrDown = models.filter((m) => m.hrci[1] < 0.5), hrFlat = models.length - hrUp.length - hrDown.length;
 if (!hrUp.length || !hrDown.length || hrFlat < 10) throw new Error('apec-insights.json：HRDWG 的結果變了，文章的說法要改');
 const names = (a: Model[]) => a.map((m) => `「${m.k}」`).join('');
-const verdict = (m: Model) => (m.base ? '比較基準' : worse.includes(m) ? '較差' : '分不出高下');
+const verdict = (m: Model) => (m.base ? '比較基準' : worse.includes(m) ? '較差' : better.includes(m) ? '略高' : '分不出高下');
 const at = (v: number) => (100 * (v - 0.5)) / 0.3; // 圖的刻度是 0.5～0.8
 const HP = RB.hrPast;
 const f3 = (v: number) => v.toFixed(3).replace('-', '−');
@@ -90,12 +95,13 @@ const ld = JSON.stringify({
         <div class="prose">
           <p>APEC 的提案要先交一份概念文件，獲原則核定後才能寫完整的計畫書。{years} 年，{d.notes.forums} 個論壇共送出 {num(d.notes.n)} 件概念文件，獲原則核定的占 {d.notes.rate}%。本文先用統計檢定找出和核定有關的條件，再用 {tries.length} 種預測做法逐年測試：只給模型看過去的案件，它能不能說中下一年的結果。</p>
           <p><b>能額外提高預測力的資訊只有兩組：聯署（有幾個、是誰），以及案件所屬的領域（論壇過去的核定率、官方主題）。</b>把其中一組拿掉，預測就明顯變差；拿掉其他條件，幾乎沒有影響。提案方過去的核定率在統計檢定裡顯著，放進預測模型卻沒有提高整體排序的準確度。申請金額、共同出資、主辦身分、主題數和案名長短，看不出穩定的關係。</p>
-          <p>方法複雜，不代表預測較準。拿 {tries.length} 種做法和只看「論壇過去的核定率」「聯署數」的簡單模型比，整體排序沒有一種勝出：{level.length} 種分不出高下，{worse.length} 種較差，神經網路也在較差的這一邊。換成另外兩項指標，有 {inSession.length + sharper.length} 種各在一項上略勝，幅度很小。以試過的方法來說，兩個條件已經用掉公開欄位裡大部分的訊號。</p>
+          <p>方法複雜，不代表預測較準。拿 {tries.length} 種做法和只看「論壇過去的核定率」「聯署數」的簡單模型比，排先後沒有一種明顯勝出：{level.length} 種分不出高下，{worse.length} 種較差，神經網路也在較差的這一邊；最後加做的貝氏階層模型略高，但把 {tries.length} 種一起比較再校正，就不能算贏。它估的機率確實比較接近實際結果，幅度也小。以試過的方法來說，兩個條件已經用掉公開欄位裡大部分的訊號。</p>
+          <p>人力資源發展工作小組（HRDWG）能比較的只有 {H[2].n} 件，單看自己還不能確定。加做貝氏階層模型，讓它向其他論壇借資訊，關係看起來變清楚了；但完全不看 HRDWG 的案件，也會得到差不多的答案。這只能說明它和其他論壇方向一致，件數少的問題沒有真正解決。</p>
           <p>承諾方面，挑出來查的 {commitments.length} 項裡，兩輪查核都判「達成」的有 {done} 項，其中 {d.delivered.length} 項是交出一份報告、計畫或架構。文件交了沒有，查得到；政策目標做到沒有，公開資料多半回答不了。</p>
         </div>
         <h2>五項結論與可信程度</h2>
         <ol class="key">
-          <li><p><b>聯署多的案件，較常獲原則核定。</b>大約 {M.knot.at} 個以後，看不出再增加。這是全部 {d.notes.forums} 個論壇的結果；只看人力資源發展工作小組（HRDWG），證據較弱。</p><p class="sub"><span class="lv ok">較可信</span>換過幾種算法，方向都一樣，跨年預測也用得上；但案件資料只有一個來源。</p></li>
+          <li><p><b>聯署多的案件，較常獲原則核定。</b>大約 {M.knot.at} 個以後，看不出再增加。這是全部 {d.notes.forums} 個論壇的結果；只看人力資源發展工作小組（HRDWG），證據較弱，向其他論壇借資訊也補不起來。</p><p class="sub"><span class="lv ok">較可信</span>換過幾種算法，方向都一樣，跨年預測也用得上；但案件資料只有一個來源。</p></li>
           <li><p><b>過去核定率高的提案方，之後仍較常獲核定。</b>有些經濟體一直比較高，有些一直比較低；同一個經濟體前後的變化，看不出關係。</p><p class="sub"><span class="lv ok">較可信</span>加入申請金額再算，結果相近；但放進預測模型，整體排序沒有更準。</p></li>
           <li><p><b>挑出來查的 36 項承諾裡，兩輪查核都判「達成」的有 {done} 項，</b>多半是交出一份文件或架構。</p><p class="sub"><span class="lv">只當線索</span>這 36 項不是全部承諾；判定靠公開文件，多半是 APEC 自己寫的。</p></li>
           <li><p><b>有雙邊勞動協議或備忘錄的經濟體，互相聯署看起來較多，</b>但可能只是兩邊本來就比較活躍。</p><p class="sub"><span class="lv">只當線索</span>扣掉活躍程度後，換不同算法，結果強弱不一。</p></li>
@@ -105,9 +111,9 @@ const ld = JSON.stringify({
         <p class="sub">名詞：聯署（co-sponsor）是其他經濟體具名支持這件提案；論壇（forum）是 APEC 底下的工作小組、委員會等單位；概念文件（concept note）是提案方送審的簡短計畫說明。</p>
         <div class="en" id="english" lang="en">
           <h3>Summary in English</h3>
-          <p>Among {num(d.notes.n)} APEC concept notes ({d.notes.years.join('–')}, all fora), those with more co-sponsoring economies were more often approved in principle than others in the same forum and session. Beyond about {M.knot.at} co-sponsors no further increase is visible, but such cases are few. For the Human Resources Development Working Group alone, the evidence is weaker.</p>
+          <p>Among {num(d.notes.n)} APEC concept notes ({d.notes.years.join('–')}, all fora), those with more co-sponsoring economies were more often approved in principle than others in the same forum and session. Beyond about {M.knot.at} co-sponsors no further increase is visible, but such cases are few. For the Human Resources Development Working Group (HRDWG) alone, the evidence is weaker. A Bayesian hierarchical model, added last, borrows information from the other {HB.n[2]} fora and gives a clearer estimate, but it reaches a similar answer without using any HRDWG case, so the small-sample problem is not solved.</p>
           <p>We selected 36 human resources commitments made in 2010–2024; they are not a complete list. Two separate AI-assisted checks agreed on {agreed} of them. Most of the {done} that both checks rated as achieved consisted of delivering a document or framework.</p>
-          <p>We compared {tries.length} prediction approaches, from logistic regression and random forests to a neural network, training on earlier years and testing on {ML.years.join('–')} ({num(ML.n)} notes). On overall ranking, none beat a simple model that uses only the forum's past approval rate and the number of co-sponsors (AUC {f3(simple.auc)}; the best alternative reached {f3(best.auc)}, within the margin of error). A few did slightly better on one of two secondary measures. Two groups of information add predictive value: co-sponsorship, and the field a proposal belongs to.</p>
+          <p>We compared {tries.length} prediction approaches, from logistic regression and random forests to a neural network, training on earlier years and testing on {ML.years.join('–')} ({num(ML.n)} notes). On overall ranking, none clearly beat a simple model that uses only the forum's past approval rate and the number of co-sponsors (AUC {f3(simple.auc)}; the best alternative, the hierarchical model, reached {f3(best.auc)}, which is not a clear gain once all {tries.length} comparisons are taken into account). Its probability estimates were somewhat more accurate. Two groups of information add predictive value: co-sponsorship, and the field a proposal belongs to.</p>
           <p>These are associations in public data. They do not show what causes approval, cannot predict a single proposal, and do not show that any policy document led to more projects.</p>
         </div>
       </section>
@@ -123,7 +129,7 @@ const ld = JSON.stringify({
             <li><b>預測沒看過的年份。</b>用較早年份的案件訓練，測試下一年，從 {ML.years[0]} 年逐年做到 {ML.years[1]} 年，共 {num(ML.n)} 件。只在舊資料裡成立的關係，到這裡會失效。申請金額、共同出資和案名長短沒有放進這一項。</li>
             <li><b>和隨機結果相比。</b>把同一組裡的核定結果打亂再算，看整個模型的表現是不是超出運氣能解釋的範圍。</li>
           </ol>
-          <p>分析分三輪做，每一輪都先寫好規則再跑。第一輪用分層比較和簡單的逐年預測找方向；第二輪訂出 8 個條件和判斷標準（校正後的 q 值小於 0.05，而且 95% 區間不含 1），再跑迴歸和預測；第三輪補跑其他常見的預測做法。三輪用的是同一批案件，後一輪不能算獨立驗證。看過結果後才加做的部分，在文末「其他限制」列出。</p>
+          <p>分析分四輪做，每一輪都先寫好規則再跑。第一輪用分層比較和簡單的逐年預測找方向；第二輪訂出 8 個條件和判斷標準（校正後的 q 值小於 0.05，而且 95% 區間不含 1），再跑迴歸和預測；第三輪補跑其他常見的預測做法；第四輪是文章寫好之後才加做的貝氏階層模型。四輪用的是同一批案件，後一輪不能算獨立驗證。看過結果後才加做的部分，在文末「其他限制」列出。</p>
           <p>三個詞先說明。95% 區間是把資料重複抽樣後，估計值大致落在的範圍；p 值是假設完全沒有關係時，碰巧看到這麼大差距的機率；q 值是一次檢定很多條件時，把 p 值校正過的版本。</p>
         </div>
       </section>
@@ -168,6 +174,35 @@ const ld = JSON.stringify({
           <p>2017 年起，聯署多的也較常獲核定，和全體方向一致。但能比較的只有 {H[0].n} 件，沒有達到標準，只當輔助證據。2017 年以前件數更少（{H[1].n} 件），看不出來；全期 {H[2].n} 件合起來，也沒有達到標準。用滿 {ST.cut} 個和不到 {ST.cut} 個來分，全期差 {ST.hr.gap} 個百分點（p={ST.hr.p}），不過這是第一輪找方向時的切法，沒有做多重檢定校正，不拿來翻案。提案方過去的核定率在全期達到標準（{x2(HP.or)} 倍，q={HP.q}），和全體的結果一致。</p>
           <p>不顯著不等於沒有關係。以 2017 年起的件數估算，真實差距要到 {RB.power} 個百分點左右，才有八成機會被檢定出來；比這小的差距，這批資料很可能看不到。從 2017 年切開，是看過結果後才加做的。</p>
         </div>
+        <div class="prose" id="borrow">
+          <h3>最後加做：讓 HRDWG 向其他論壇借資訊</h3>
+          <p>件數不夠時，常見的補救是貝氏階層模型。它假設各論壇的情形相近、但不完全一樣，件數少的論壇會往其他論壇的平均靠，自己的件數越少，靠得越多。這裡借用的是另外 {HB.n[2]} 個論壇的 {num(HB.n[1])} 件。<b>這是第四輪分析，看過前面全部結果之後才加做，不是獨立驗證。</b></p>
+        </div>
+        <figure class="race">
+          <figcaption><h3>借了資訊，答案變清楚，但主要是借來的</h3><p class="sub">每多 1 個聯署，獲核定的勝算是原來的幾倍。圓點是估計值，橫線是 95% 區間，直線是 1 倍，也就是沒有關係。刻度 0.9～2.0。</p></figcaption>
+          <div aria-hidden="true">{HB.rows.map((m) => <div class={`rc${m.main ? ' b' : ''}`}><span>{m.k}</span><i><s class="one" style={`left:${on(1)}%`}></s><u style={`left:${on(m.ci[0])}%;width:${on(m.ci[1]) - on(m.ci[0])}%`}></u><em style={`left:${on(m.or)}%`}></em></i><b>{x2(m.or)}</b></div>)}</div>
+        </figure>
+        <div class="prose">
+          <p>只用自己的案件，是 {x2(alone.or)} 倍，95% 區間是 {range(alone.ci)}，下限剛好碰到 1，還不能確定有關係。借資訊之後是 {x2(borrowed.or)} 倍（{range(borrowed.ci)}），區間不含 1。換三種借用程度的設定、逐一拿掉案件最多的 8 個論壇、去掉同題名的重複案件，都落在 {HB.sens.map(x2).join('～')} 倍。</p>
+          <p>但這不等於件數少的問題解決了，理由有三個。</p>
+          <ol class="gate">
+            <li><b>答案主要是借來的。</b>完全不看 HRDWG 的任何一件案子，也會得到 {x2(without.or)} 倍；HRDWG 自己的資料只是把數字往下拉。</li>
+            <li><b>這個方法容易判成「有關係」。</b>模擬 HRDWG 其實沒有關係的情形 {num(HB.sims)} 次，階層模型仍有 {HB.false[1]}% 判成有；只用自己的案件，是 {HB.false[0]}%。</li>
+            <li><b>HRDWG 和其他論壇不完全可比。</b>它的案件，聯署數中位是 {HB.median[0]} 個，其他論壇是 {HB.median[1]} 個；不到 6 個的只占 {HB.under6[0]}%，其他論壇占 {HB.under6[1]}%。只留滿 6 個的案件重算，其他論壇給的答案就變得很不確定（{x2(HB.six[1].or)} 倍，{range(HB.six[1].ci)}）。</li>
+          </ol>
+          <p>提案方過去的核定率也一起被拉動，方向相反：HRDWG 自己是 {x2(HB.past[0].or)} 倍，借資訊後降到 {x2(HB.past[1].or)} 倍。所以 HRDWG 的結論不變：和其他論壇方向一致，自己的證據仍然不足。</p>
+        </div>
+        <details>
+          <summary>看階層模型的設定與檢查</summary>
+          <ul class="dot">
+            <li>比較方式和前面的條件式邏輯迴歸相同，只比同論壇、同一期的案件。聯署數和提案方過去核定率的倍數，各論壇可以不同；其餘 6 個條件，全部論壇共用一個倍數。</li>
+            <li>先驗（對數勝算）：平均值是常態（0, 0.5），論壇之間的差別是半常態（0.25），共用的條件是常態（0, 1）。論壇之間的差別另外試過半常態（0.1）、半常態（0.5）和半柯西（0.25），區間下限都在 {x2(HB.sensLow)} 倍以上。</li>
+            <li>圖上三個數字另外用不同的算法重算過，結果相符。換設定、拿掉論壇和模擬這幾項，共用條件的倍數固定在全體估計。</li>
+            <li>區間比只用自己時窄約 {HB.narrower}%，沒有達到事先訂的三分之一。就算達到，變窄也是借資訊的必然結果，不代表 HRDWG 自己的證據變多。</li>
+            <li>提案方過去核定率每高 10 個百分點：只用自己 {x2(HB.past[0].or)} 倍（{range(HB.past[0].ci)}）；借資訊後 {x2(HB.past[1].or)} 倍（{range(HB.past[1].ci)}）；完全不看 HRDWG，{x2(HB.past[2].or)} 倍（{range(HB.past[2].ci)}）。前面寫的 {x2(HP.or)} 倍沒有加先驗，所以略高。</li>
+            <li>只留聯署滿 6 個的案件：借資訊後 {x2(HB.six[0].or)} 倍（{range(HB.six[0].ci)}）。只看 2017 年起：只用自己 {x2(HB.since2017[0].or)} 倍（{range(HB.since2017[0].ci)}），借資訊後 {x2(HB.since2017[1].or)} 倍（{range(HB.since2017[1].ci)}）；這兩個沒有為多次比較做校正。</li>
+          </ul>
+        </details>
         <details>
           <summary>看統計數字</summary>
           <p>「勝算」是獲核定件數除以未獲核定件數。{M.cosponsor.or} 倍是勝算的倍數，不是核定率變成 {M.cosponsor.or} 倍。</p>
@@ -190,9 +225,9 @@ const ld = JSON.stringify({
       </section>
 
       <section id="predict">
-        <h2>三、預測：{tries.length} 種做法，沒有一種明顯勝過兩個條件</h2>
+        <h2>三、預測：{tries.length} 種做法，排先後沒有一種明顯勝過兩個條件</h2>
         <div class="prose">
-          <p>統計上有關係，不代表預測得準。這一節把 11 群送件時就知道的條件交給模型，用較早的年份訓練，再去猜下一年。參數只在訓練年份裡挑，測試年份的答案不讓模型看到。</p>
+          <p>統計上有關係，不代表預測得準。這一節把 11 群送件時就知道的條件交給模型，用較早的年份訓練，再去猜下一年。參數只在訓練年份裡挑，測試年份的答案不拿來訓練；同一年較早期別的結果，只用來算「過去的核定率」。貝氏階層模型只用其中 8 個條件，沒有用主題和聯署方是誰。</p>
           <p>衡量用的是 AUC：隨便挑一件獲核定的和一件未獲核定的，模型把前者排在前面的機率。0.5 等於亂猜，1 是完全排對。比較基準刻意設得很簡單，只看「論壇過去的核定率」和「聯署數」，得到 {f3(simple.auc)}。</p>
         </div>
         <figure class="race">
@@ -204,16 +239,20 @@ const ld = JSON.stringify({
           <div class="scroll" tabindex="0" role="region" aria-label="各種預測做法的比較">
             <table class="tbl" id="models">
               <thead><tr><th scope="col">做法</th><th scope="col">AUC</th><th scope="col">95% 區間</th><th scope="col">和簡單模型的差距</th><th scope="col">判斷</th><th scope="col">只比同一期的 AUC</th><th scope="col">差距</th><th scope="col">機率誤差</th><th scope="col">正確率</th><th scope="col">只看 HRDWG</th></tr></thead>
-              <tbody>{models.map((m) => <tr><th scope="row">{m.k}{m.round === 3 && '＊'}</th><td>{f3(m.auc)}</td><td>{m.ci.map(f3).join('～')}</td><td>{m.diff ? m.diff.map(f3).join('～') : '－'}</td><td>{verdict(m)}</td><td>{f3(m.within)}</td><td>{m.wdiff ? m.wdiff.map(f3).join('～') : '－'}</td><td>{f3(m.brier)}</td><td>{m.acc.toFixed(1)}%</td><td>{f3(m.hr)}（{m.hrci.map(f3).join('～')}）</td></tr>)}</tbody>
+              <tbody>{models.map((m) => <tr><th scope="row">{m.k}{m.round >= 3 && '＊'}</th><td>{f3(m.auc)}</td><td>{m.ci.map(f3).join('～')}</td><td>{m.diff ? m.diff.map(f3).join('～') : '－'}</td><td>{verdict(m)}</td><td>{f3(m.within)}</td><td>{m.wdiff ? m.wdiff.map(f3).join('～') : '－'}</td><td>{f3(m.brier)}</td><td>{m.acc.toFixed(1)}%</td><td>{f3(m.hr)}（{m.hrci.map(f3).join('～')}）</td></tr>)}</tbody>
             </table>
           </div>
-          <p class="sub">差距是 AUC 相減後的 95% 區間，含 0 就是分不出高下。機率誤差是布賴爾分數（Brier），越小越好。＊是看過前一輪結果後才補跑的做法，規則相同，結果全部列出。全部都猜「會過」，正確率是 {ML.allYes}%。</p>
+          <p class="sub">差距是 AUC 相減後的 95% 區間，含 0 就是分不出高下。「略高」是這個區間不含 0，但把 {tries.length} 種一起比較再校正，區間就含 0。機率誤差是布賴爾分數（Brier），越小越好。＊是看過前一輪結果後才補跑的做法，規則相同，結果全部列出。全部都猜「會過」，正確率是 {ML.allYes}%。</p>
         </details>
         <div class="prose">
-          <p>{tries.length} 種做法裡，{level.length} 種和簡單模型分不出高下，{worse.length} 種較差。最好的「{best.k}」是 {f3(best.auc)}，和 {f3(simple.auc)} 的差距仍在誤差範圍內。較差的是{names(worse)}。原因可能不只一個：件數只有幾千件，神經網路、最近鄰這類彈性大的方法容易記住舊資料的雜訊；單純貝氏假設各條件互不相關，而聯署方之間顯然有關。</p>
-          <p>整體排序不是唯一的指標。事先列的還有兩項，結果稍有不同。只比同一年、同一期的案件，{names(inSession)}比簡單模型高 {inSession.map((m) => f3(m.within - simple.within)).join('、')}，區間不含 0。看估計機率和實際結果差多少，{names(sharper)}的誤差較小（{sharper.map((m) => f3(m.brier)).join('、')}，簡單模型 {f3(simple.brier)}）。這些差距都很小，也沒有為多次比較做校正；沒有一種做法同時在兩項指標上勝出。</p>
+          <p>{tries.length} 種做法裡，{level.length} 種和簡單模型分不出高下，{worse.length} 種較差，只有最後加做的「{hb.k}」略高，下一小節單獨說明。較差的是{names(worse)}。原因可能不只一個：件數只有幾千件，神經網路、最近鄰這類彈性大的方法容易記住舊資料的雜訊；單純貝氏假設各條件互不相關，而聯署方之間顯然有關。</p>
+          <p>整體排序不是唯一的指標。事先列的還有兩項，結果稍有不同。只比同一年、同一期的案件，{names(others(inSession))}比簡單模型高 {others(inSession).map((m) => f3(m.within - simple.within)).join('、')}，區間不含 0。看估計機率和實際結果差多少，{names(others(sharper))}的誤差較小（{others(sharper).map((m) => f3(m.brier)).join('、')}，簡單模型 {f3(simple.brier)}）。這些差距都很小，也沒有為多次比較做校正；前三輪的做法，沒有一種同時在兩項指標上勝出。</p>
           <p>名稱較少見的有兩種：彈性網路是會自動壓低次要條件份量的邏輯迴歸；極端隨機樹和隨機森林相似，都是平均很多棵決策樹，只是切點更隨機。</p>
           <p>案名文字值得單獨一提。光看案名，AUC 是 {f3(models.find((m) => m.k === '只看案名文字')!.auc)}，比亂猜好，但遠不如其他條件；把文字加進去，整體排序反而變差。這裡只試了計算詞頻的方法，能說的是「詞頻沒有增加準確度」，不是「題目不重要」。</p>
+          <h3>貝氏階層模型：機率估得較準，排先後沒有明顯勝出</h3>
+          <p>這也是第四輪加做的。它和簡單模型比，整體排序是 {f3(hb.auc)} 對 {f3(simple.auc)}（差距 {hb.diff!.map(f3).join('～')}），機率誤差是 {f3(hb.brier)} 對 {f3(simple.brier)}，看起來都較好。可是試得越多，越容易碰巧有一種較好。把 {tries.length} 種一起比較再校正，整體排序的差距是 {HB.adj.ci.map(f3).join('～')}，含 0，不能算贏；機率誤差的改善仍然成立。</p>
+          <p>改善來自哪裡，要拆開看。模型比簡單模型多了 6 個條件和兩層：前一層把各論壇、各年期、各經濟體本身核定率的高低分開估，後一層讓各論壇有自己的倍數。只加 6 個條件，整體排序就到 {f3(HB.fixed!.auc)}（和簡單模型的差距 {HB.fixed!.vsSimple.map(f3).join('～')}），機率誤差仍是 {f3(HB.fixed!.brier)}。再加前一層，排序是 {f3(HB.noSlope.auc)}，機率誤差降到 {f3(HB.noSlope.brier)}。最後加上各論壇的倍數，兩項都沒有再變好。所以排序的提升多半在加條件時就出現，機率誤差變小主要來自前一層。這幾個拆解的差距沒有做多重比較校正。</p>
+          <p>HRDWG 的預測沒有看到改善：排序是 {f3(hb.hr)}（{hb.hrci.map(f3).join('～')}），簡單模型是 {f3(simple.hr)}，兩者的差距含 0。讓各論壇有自己的倍數，HRDWG 的排序反而較低：不加這一層是 {f3(HB.noSlope.hr)}，加了是 {f3(hb.hr)}。測試只有 {ML.hrN} 件，也沒有校正，這項只當線索。事後另外發現，單純用聯署數來排 HRDWG 的案件，是 {f3(HB.countOnly.auc)}（{HB.countOnly.ci.map(f3).join('～')}），比簡單模型高。只比同一期的案件時，兩者差不多，差別主要出在跨年的比較。這是看過結果才算的，只當線索。</p>
           <h3>有預測力的是哪些條件</h3>
           <p>判斷一組條件有沒有用，方法是把它拿掉再測一次。單獨拿掉一個條件，AUC 幾乎不動，因為條件之間會互相替補：不告訴模型聯署有幾個，它還看得到聯署方是誰。相關的條件一起拿掉，才看得出真正的份量。</p>
         </div>
@@ -229,7 +268,7 @@ const ld = JSON.stringify({
           <p>另一種做法是不拿掉條件，只把測試資料裡的某一項打亂，看準確度掉多少。下降最多的依序是{ML.scramble.map((x) => `${x.k}（${f3(x.drop)}）`).join('、')}。前兩項和上表一致；「提案方是誰」排第三，表示模型確實用到它，但拿掉之後，其他條件補得回來。</p>
           <h3>是論壇之間的差別，還是案件之間的差別</h3>
           <p>兩者都有。把同論壇同一期的核定結果打亂 {ML.shuffle.times} 次，再讓同一個模型重學，AUC 平均仍有 {f3(ML.shuffle.mean)}，最高 {f3(ML.shuffle.max)}；這是只靠論壇和期別就能拿到的分數。真實資料是 {f3(ML.full)}，{ML.shuffle.times} 次裡沒有一次追得上，所以個別案件的條件確實有訊號。</p>
-          <p>反過來，只比同論壇、同一期的案件，論壇資訊完全派不上用場，簡單模型仍有 {f3(ML.sameForum.base)}，這時靠的只有聯署數；「{best.k}」用上全部條件，也是 {f3(ML.sameForum.ens)}。要在同一批競爭者裡排出先後，聯署數是最主要的線索；其他條件也帶有少量訊號，但全部一起放進去，沒有更準。</p>
+          <p>反過來，只比同論壇、同一期的案件，論壇資訊完全派不上用場，簡單模型仍有 {f3(ML.sameForum.base)}，這時靠的只有聯署數；「{ens.k}」用上全部條件，也是 {f3(ML.sameForum.ens)}；貝氏階層模型是 {f3(ML.sameForum.hier)}，相差很小。要在同一批競爭者裡排出先後，聯署數是最主要的線索；其他條件也帶有少量訊號，但全部一起放進去，沒有明顯更準。</p>
           <h3>排得出先後，估不準比例</h3>
           <p>把測試案件依模型估的機率分成五等分，順序完全正確，估得越高的組，實際核定率也越高。但每一組都低估，差 {r0(Math.min(...low))}～{r0(Math.max(...low))} 個百分點。主要原因是近年的核定率比早年高，而且起伏很大，模型只看過去，跟不上。後面的年度圖看得更清楚。</p>
         </div>
@@ -243,7 +282,7 @@ const ld = JSON.stringify({
           </table>
         </div>
         <figure class="yr">
-          <figcaption><h3>{ML.years.join('～')} 年，實際核定率最低 {r0(Math.min(...tested.map((y) => y.rate)))}%、最高 {r0(Math.max(...tested.map((y) => y.rate)))}%</h3><p class="sub">藍色長條是實際核定率，橘色橫線是「{best.k}」事先估的平均。實際在 {span(tested.map((y) => y.rate))} 之間，模型只估 {span(tested.map((y) => y.model))}，平均每年差 {ML.gap} 個百分點。</p></figcaption>
+          <figcaption><h3>{ML.years.join('～')} 年，實際核定率最低 {r0(Math.min(...tested.map((y) => y.rate)))}%、最高 {r0(Math.max(...tested.map((y) => y.rate)))}%</h3><p class="sub">藍色長條是實際核定率，橘色橫線是「{ens.k}」事先估的平均。實際在 {span(tested.map((y) => y.rate))} 之間，模型只估 {span(tested.map((y) => y.model))}，平均每年差 {ML.gap} 個百分點。</p></figcaption>
           <div class="cols" aria-hidden="true">{tested.map((y) => <div><span class="plot"><u style={`height:${y.rate}%`}></u><s style={`bottom:${y.model}%`}></s><b style={`bottom:${Math.max(y.rate, y.model) + 2}%`}>{r0(y.rate)}</b></span><span><i class="cc">20</i>{String(y.y).slice(2)}</span></div>)}</div>
           <p class="axis" aria-hidden="true">2017～2026 年，單位 %</p>
         </figure>
@@ -375,7 +414,8 @@ const ld = JSON.stringify({
               <tr><th scope="row">被拒後重新送件的比較</th><td>同題名案件補了聯署，是不是較常獲核定</td><td>看不出差別，件數少</td></tr>
               <tr><th scope="row">多重檢定校正（Benjamini–Hochberg）</th><td>一次檢定很多條件，有沒有碰巧過關的</td><td>「當年主辦」因此不成立</td></tr>
               <tr><th scope="row">檢定力估算</th><td>HRDWG 不顯著，是沒關係還是件數不夠</td><td>件數不夠，差距要約 {RB.power} 個百分點才看得到</td></tr>
-              <tr><th scope="row">{tries.length} 種預測做法</th><td>能不能說中下一年</td><td>整體排序沒有一種勝過兩個條件；{inSession.length + sharper.length} 種在單一次要指標上略勝</td></tr>
+              <tr><th scope="row">貝氏階層模型（最後加做）</th><td>HRDWG 件數少，能不能借其他論壇的資訊補足</td><td>沒有真正解決：答案變清楚，但主要是借來的；HRDWG 的預測也沒有看到改善</td></tr>
+              <tr><th scope="row">{tries.length} 種預測做法</th><td>能不能說中下一年</td><td>排先後沒有一種明顯勝過兩個條件；貝氏階層模型的機率誤差較小</td></tr>
               <tr><th scope="row">成組剔除與打亂變數</th><td>哪些條件真的有預測力</td><td>剔除：{kept.map((g) => g.k).join('、')}；打亂：{ML.scramble.slice(0, 3).map((x) => x.k).join('、')}</td></tr>
               <tr><th scope="row">組內隨機打亂 {ML.shuffle.times} 次</th><td>模型的表現是不是運氣</td><td>不是；只靠論壇和期別有 {f3(ML.shuffle.mean)}，真實資料 {f3(ML.full)}</td></tr>
               <tr><th scope="row">分組校準</th><td>估的機率準不準</td><td>順序對，水準偏低</td></tr>
@@ -390,7 +430,7 @@ const ld = JSON.stringify({
           <table class="tbl txt" id="untried">
             <thead><tr><th scope="col">方法</th><th scope="col">能多回答什麼</th><th scope="col">為什麼還沒做</th></tr></thead>
             <tbody>
-              <tr><th scope="row">貝氏階層模型、混合效果模型</th><td>讓 HRDWG 這種件數少的論壇，借用其他論壇的資訊</td><td>資料足夠，還沒做；最值得優先補上</td></tr>
+              <tr><th scope="row">隨時間變動的模型（狀態空間）</th><td>先估出下一年整體核定率的高低</td><td>只有 {d.notes.years[1] - d.notes.years[0] + 1} 年，又缺各年可用的經費，估不穩；要先補到經費資料</td></tr>
               <tr><th scope="row">傾向分數配對、雙重穩健估計</th><td>讓拿來比較的案件條件更接近</td><td>缺案件品質：審查分數和意見沒有公開，只能配對到看得見的條件</td></tr>
               <tr><th scope="row">工具變數</th><td>分開「聯署有用」和「好案子容易找到聯署」</td><td>找不到只影響聯署、不影響審查的外部變動</td></tr>
               <tr><th scope="row">斷點迴歸</th><td>用聯署數的最低要求當分界，比較剛好過線和差一點的</td><td><a href="https://www.apec.org/projects/applying-for-funds">要求的數量由各論壇認定</a>，沒有收集到完整對照；不到要求的案件可能沒送出，資料庫看不到</td></tr>
@@ -448,7 +488,7 @@ const ld = JSON.stringify({
           <ul class="dot">
             <li>預測用的 11 群條件：聯署數、聯署方是誰、提案方是誰、提案方數、提案方過去的核定率、論壇過去的核定率、官方主題（最常見的 25 個）、第幾期、當年主辦、次年主辦、同題名以前送過幾次。過去的核定率只用更早期別的案件算。</li>
             <li>每個測試年都重新訓練。參數用最後兩個訓練年挑選，每種做法 2～4 組。「{best.k}」是把邏輯迴歸、隨機森林、極端隨機樹、梯度提升樹、「全部條件加案名文字」的估計平均。文字先算每個詞的份量（TF-IDF），再放進邏輯迴歸。打亂檢定原訂 200 次，實際跑 {ML.shuffle.times} 次。</li>
-            <li>區間：在同一年期內重複抽樣 1,000 次，每次用同一批案件比較兩種做法。「{best.k}」和簡單模型的 AUC 差距是 {ML.aucDiff.map(f3).join('～')}，正確率差 {ML.accDiff.join('～')} 個百分點，兩個區間都包含 0。</li>
+            <li>區間：在同一年期內重複抽樣 1,000 次，每次用同一批案件比較兩種做法。「{best.k}」和簡單模型的 AUC 差距是 {ML.aucDiff.map(f3).join('～')}，正確率差 {ML.accDiff.join('～').replace('-', '−')} 個百分點。前者沒有做多重比較的校正；校正的做法是用同一批重抽樣，算 {tries.length} 種裡最大差距的分布。</li>
             <li>一開始的規則是逐一拿掉單一條件、AUC 下降至少 0.01 才算有預測力。照這個標準，沒有單一條件過關；第二輪規則寫的是「相關的條件一起打亂」；改成一起剔除、分成上表五組，是寫這篇文章時才定的。</li>
             <li>有標＊的 {models.filter((m) => m.round === 3).length} 種做法是第三輪補跑，先寫好規則再跑，全部列出，沒有挑選。</li>
             <li>政策文件：檢查 {d.policy.items.length} 個主題，見下表。用英文案名的關鍵字找案件，比較文件發布隔年起和之前的占比。期間是 2008～2026 年，共 {num(d.policy.total)} 件，含沒有概念文件的計畫書，去掉同年同題名；所以這一項不能只用本頁的下載檔重算。</li>
@@ -481,7 +521,7 @@ const ld = JSON.stringify({
           <ul class="dot">
             <li>只有相關，看不出因果。</li>
             <li>案件的欄位是抓取當天的樣子，沒有歷史版本。最後修改日取自同一個資料庫，沒有收進本頁的下載檔。</li>
-            <li>看過結果後才加做或修改的有：第三輪的預測做法、條件分成五組剔除、申請金額與共同出資、最後修改日的比較、E 值與重新送件的比較、政策文件改用曲線趨勢、剔除一項截止後才知道的條件（同論壇同期的件數）後全部重跑、聯署數的轉折與門檻、HRDWG 從 2017 年切開、雙邊文件的定義、「資歷與技能認可」剔除哪些案件。</li>
+            <li>看過結果後才加做或修改的有：第三輪的預測做法、第四輪的貝氏階層模型（包括換設定、拆解、誤判率模擬，以及只用聯署數排 HRDWG 案件的比較）、條件分成五組剔除、申請金額與共同出資、最後修改日的比較、E 值與重新送件的比較、政策文件改用曲線趨勢、剔除一項截止後才知道的條件（同論壇同期的件數）後全部重跑、聯署數的轉折與門檻、HRDWG 從 2017 年切開、雙邊文件的定義、「資歷與技能認可」剔除哪些案件。</li>
             <li>雙邊文件的收錄不完整，各經濟體公開程度不同。</li>
           </ul>
         </details>
@@ -511,6 +551,7 @@ const ld = JSON.stringify({
   .rc { display: grid; grid-template-columns: 12.5em minmax(0, 1fr) 3em; gap: 12px; align-items: center; min-height: 34px; font-size: 15px; line-height: 1.35; }
   .rc i { position: relative; height: 100%; border-bottom: 1px solid var(--line); }
   .rc s { position: absolute; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: var(--alt); text-decoration: none; }
+  .rc s.one { background: var(--soft); }
   .rc u { position: absolute; top: calc(50% - 1.5px); height: 3px; background: var(--mark); text-decoration: none; }
   .rc em { position: absolute; top: calc(50% - 6px); width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; background: var(--mark); box-shadow: 0 0 0 2px var(--bg); }
   .rc.w :is(u, em) { background: var(--off); }
