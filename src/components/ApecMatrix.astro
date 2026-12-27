@@ -13,9 +13,13 @@ const M = matrix({ zh, en: cases.en, docs: tieDocs({ events: feed.events, pacts:
 const at = [...zh.keys()];
 const tiers = M.tieTiers(), shares = M.shareTiers(), nothing = M.pairs.filter((p) => !M.share(...p).n).length;
 const small = M.pairs.filter((p) => M.share(...p).t === 9).length;
-// 舉例：筆數最多、固定順序最前的一組
-const [i, j] = M.pairs.reduce((a, b) => (M.has(...b) > M.has(...a) ? b : a)), n = M.has(i, j), s = M.share(i, j);
-const example = `例：${M.name(i, j)}，左下的 ${n} 是 ${n} 筆雙邊往來；右上${s.t === 9 ? `的 ${s.n}案 是兩方合計提 ${s.m} 案、對方聯署 ${s.n} 案。` : s.n ? `的 ${pct(s.n, s.m)} 是兩方提案由對方聯署的比例。` : '沒有聯署可看。'}`;
+// 舉例：左下、右上都有數字的組裡，筆數最多、固定順序最前的一組；沒有這種組就不舉例
+const both = M.pairs.filter((p) => M.has(...p) && M.share(...p).n);
+let example = '';
+if (both.length) {
+  const [i, j] = both.reduce((a, b) => (M.has(...b) > M.has(...a) ? b : a)), n = M.has(i, j), s = M.share(i, j);
+  example = `例：${M.name(i, j)}，左下的 ${n} 是 ${n} 筆雙邊往來；右上${s.t === 9 ? `的 ${s.n}案 是兩方合計提 ${s.m} 案、對方聯署 ${s.n} 案。` : `的 ${pct(s.n, s.m)} 是兩方提案由對方聯署的比例。`}`;
+}
 const cell = (r: number, c: number) => {
   const [a, b] = r < c ? [r, c] : [c, r], x = r > c ? M.cellLow(a, b) : M.cellUp(a, b);
   return { class: x.cls, text: x.text, label: `${zh[a]}與${zh[b]}：${x.say}` };
@@ -25,9 +29,9 @@ const data = JSON.stringify({ date, cosign: K }).replaceAll('<', '\\u003c');
 <section class="ac tie" id="web">
   <div>
     <h2>經濟體往來圖</h2>
-    <p class="sub wide">左下看雙邊往來幾筆，右上看 APEC 提案時對方聯署幾成。顏色越明顯，數字越大。點一格看文件，點名稱看那個經濟體。</p>
-    <p class="sub wide">{example}</p>
-    <p class="sub narrow">選一個經濟體，看它和其他 {zh.length - 1} 個的往來。</p>
+    <p class="sub wide">左下看雙邊往來幾筆，右上看 APEC 提案時對方聯署幾成。顏色越明顯，數字越大。<span class="need-js">點一格看文件，點名稱看那個經濟體。</span></p>
+    {example && <p class="sub wide">{example}</p>}
+    <p class="sub narrow need-js">選一個經濟體，看它和其他 {zh.length - 1} 個的往來。</p>
   </div>
   <div class="ctl" id="web-ctl" hidden>
     <label>經濟體 <select id="web-eco"></select></label>

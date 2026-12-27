@@ -30,6 +30,8 @@
 .ac .ac-fold>summary::before{content:"＋";color:var(--mark);font-weight:700;font-size:20px;line-height:1}.ac .ac-fold[open]>summary::before{content:"－"}
 .ac .ac-fold>summary:focus-visible{outline:3px solid var(--mark);outline-offset:2px}
 .ac.ac .ac-fold>p{padding-bottom:14px}.ac .ac-in{display:grid;gap:14px;padding-bottom:18px}.ac .ac-in[hidden]{display:none}.ac .ac-in>*{min-width:0}
+/* 沒有 JavaScript 時：收合的圖畫不出來，整塊不顯示；做不到的操作提示（.need-js）也不顯示 */
+@media (scripting:none){.ac.ac:has(>.ac-fold),.need-js{display:none!important}}
 /* 國與國關係圖 */
 .ac .gl{stroke:var(--sub);stroke-opacity:.36;fill:none}
 .ac .gh{stroke:transparent;stroke-width:14;fill:none;cursor:pointer}

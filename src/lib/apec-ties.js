@@ -21,9 +21,10 @@ export const why = (d) => ({ x: '已失效', t: '洽商中', n: '只有公告' }
 /** 多邊場合：標了「多邊」、四方以上，或三方裡有國際組織。不拆成兩兩 */
 export const multilateral = (v) => v.a.length > 3 || (v.fm || []).includes('多邊') || (v.a.length === 3 && v.a.some((n) => ORGS.has(n)));
 
-/** 同一件事：同一對、只有兩方，而且同一個網頁、同一天，或同年同月而其中一邊沒寫到日 */
+/** 同一件事：同一對、只有兩方，而且日期相同：兩邊都寫到日且同一天；或兩邊都只寫到月、同一個月而且同一個網頁。
+ *  只有網頁相同（一頁講到前後兩份文件）或只有月份相同，都不合併 */
 const sameDeal = (p, v) => v.k === 1 && v.a.length === 2 && v.a.includes(p.r) && v.a.includes(p.s)
-  && p.e.some((e) => e[2] === v.u || (e[0] === v.d && full(v.d)) || (e[0].slice(0, 7) === v.d.slice(0, 7) && v.d.length >= 7 && e[0].length >= 7 && !(full(e[0]) && full(v.d))));
+  && p.e.some((e) => e[0] === v.d && (full(v.d) || (v.d.length === 7 && e[2] === v.u)));
 
 /**
  * 往來文件，新到舊。每筆：

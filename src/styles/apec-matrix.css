@@ -12,7 +12,9 @@
   .ac-seg button:focus-visible { outline-offset: -3px; }
   .two { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 24px; align-items: start; }
   .side { min-width: 0; max-height: 860px; overflow-y: auto; overscroll-behavior: contain; padding: 2px 6px 2px 2px; }
-  .side .ac-seg { margin-bottom: 10px; }
+  /* 右欄最窄約 280px（視窗 1121）：三顆鈕左右留白縮小，固定排一列 */
+  .side .ac-seg { flex-wrap: nowrap; margin-bottom: 10px; max-width: 100%; }
+  .side .ac-seg button { padding-inline: 8px; white-space: nowrap; }
   .side h3:focus { outline: none; }
   .side h4 { font-size: 15px; margin: 14px 0 0; color: var(--ink); }
   .side .sub, .key { font-size: 14px; }
@@ -38,7 +40,10 @@
   .tie-mx.dim td:not(.in, .nil, .sel) { opacity: .3; }
   .tie-mx td.hot { outline: 2px solid var(--ink); outline-offset: 0; }
   .tie-mx td.sel { outline: 3px solid var(--ink); outline-offset: 0; }
-  .tie-mx :focus-visible { outline: 3px solid var(--mark); outline-offset: 1px; position: relative; z-index: 1; }
+  /* 鍵盤焦點框要排在 .sel、.hot 之後才蓋得過；淡化的格子聚焦時不淡掉 */
+  .tie-mx :is(td, th):focus-visible { outline: 3px solid var(--mark); outline-offset: 1px; position: relative; z-index: 1; }
+  .tie-mx.dim td:focus-visible { opacity: 1; }
+  .to-mx { display: none; }
   .q { width: 20px; height: 16px; border-radius: 3px; display: inline-block; flex: none; background: var(--gap); }
   :is(td, .q).a1 { background: var(--a1); color: var(--a1i); }
   :is(td, .q).a2 { background: var(--a2); color: var(--a2i); }
@@ -103,9 +108,10 @@
   .narrow { display: none; }
 }
 .ac-tip.lines { white-space: pre-line; max-width: 290px; line-height: 1.55; }
-@media (max-width: 1120px) { .ac.tie { .two { grid-template-columns: minmax(0, 1fr); } .ac-box { justify-self: start; } .side { max-height: none; overflow: visible; } } }
+@media (scripting: none) { .ac.tie .tie-mx :is(th, td) { cursor: default; } }
+@media (max-width: 1120px) { .ac.tie { .two { grid-template-columns: minmax(0, 1fr); } .ac-box { justify-self: start; } .side { max-height: none; overflow: visible; } .to-mx { display: block; width: fit-content; margin: 0 0 10px; } } }
 @media (max-width: 819px) { .ac.tie {
-  .wide, .key > .wide { display: none; }
+  .wide, .key > .wide, .to-mx { display: none; }
   .narrow { display: block; }
   .ctl { gap: 10px; }
   .ctl label { width: 100%; }

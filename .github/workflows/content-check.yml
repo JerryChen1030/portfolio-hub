@@ -37,6 +37,6 @@ jobs:
       - run: npm ci
       - name: Build (validates entries.json fields, tags, dates and sample rules)
         run: npm run build
-      # 專頁 HTML 那一組檢查讀 dist/，建置前那一輪會略過，這裡補跑
-      - name: Economy page tests (after build)
-        run: python3 -m unittest discover -s tools/tests -p 'test_apec_economy.py' -v
+      # APEC 各頁讀 dist/ 的 HTML 檢查（test_apec_*.py），建置前那一輪會略過，這裡補跑
+      - name: APEC page tests (after build)
+        run: python3 -m unittest discover -s tools/tests -p 'test_apec_*.py' -v

@@ -25,7 +25,7 @@ const two = mou.pacts.filter((p) => 'mu' in p && p.mu).length;
       <ApecTabs at="bilateral" />
 <ApecMatrix />
 <section>
- <div class="eco"><label>選一個經濟體<select id="eco" data-names={JSON.stringify([cases.e, cases.en])}></select></label><a id="eco-page" href="/apec/economies/" hidden>看完整專頁</a></div>
+ <div class="eco need-js"><label>選一個經濟體<select id="eco" data-names={JSON.stringify([cases.e, cases.en])}></select></label><a id="eco-page" href="/apec/economies/" hidden>看完整專頁</a></div>
  <TimeRange anchor={events.checked} text="時間段：全部（會談與協議從 2016 年起）" note="套用到下面的會談、協議、法規清單和下方的勞務備忘錄清單；上方的經濟體往來圖、時間軸、對照表與頁面下方的國與國關係圖不跟這裡的時間段。備忘錄只要有一個時間點（簽署、續約、到期等）落在時間段內就列入，依最近一個時間點排序；只有「一年半內到期」固定依到期日由近到遠排。" />
  <div id="evsec"></div>
 </section>

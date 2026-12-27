@@ -35,10 +35,14 @@ test('三方協定拆成三組、標三方；四方以上、多邊場合、三�
 
 test('同一件事只算一筆，另一則公告與它的連結都留著', () => {
   const same = (v, p) => { const d = run([event(v)], [memo(p)]); return [d.length, d[0].ex.length || d.at(-1).ex.length]; };
-  assert.deepEqual(same({ d: '2020-05-06' }), [1, 1]); // 同一天
-  assert.deepEqual(same({ u: 'https://m.example/1' }), [1, 1]); // 同一個網頁
-  assert.deepEqual(same({ d: '2020-05' }), [1, 1]); // 同年同月，其中一邊沒寫日
-  assert.deepEqual(same({ d: '2020-05-06' }, { e: [['2020-05', '簽署', 'https://m.example/1', '官方']] }), [1, 1]);
+  const month = { e: [['2020-05', '簽署', 'https://m.example/1', '官方']] };
+  assert.deepEqual(same({ d: '2020-05-06' }), [1, 1]); // 兩邊都寫到日且同一天
+  assert.deepEqual(same({ d: '2020-05', u: 'https://m.example/1' }, month), [1, 1]); // 都只寫到月、同月、同一個網頁
+  assert.deepEqual(same({ d: '2020-05' }, month), [2, 0]); // 都只寫到月、同月，網頁不同
+  assert.deepEqual(same({ d: '2020-06', u: 'https://m.example/1' }, month), [2, 0]); // 同網頁、不同月
+  assert.deepEqual(same({ u: 'https://m.example/1' }), [2, 0]); // 只有網頁相同
+  assert.deepEqual(same({ d: '2020-05', u: 'https://m.example/1' }), [2, 0]); // 一邊寫到日、一邊只寫到月
+  assert.deepEqual(same({ d: '2020-05-06', u: 'https://m.example/1' }, month), [2, 0]);
   assert.deepEqual(same({ d: '2020-05-07' }), [2, 0]); // 兩邊都寫了日、不同天
   assert.deepEqual(same({ d: '2020-05-06' }, { e: [['2020', '簽署', 'https://m.example/1', '官方']] }), [2, 0]); // 只知道年份，不算
   assert.deepEqual(same({ d: '2020-05-06', k: 0 }), [2, 0]); // 會談不是文件
@@ -72,6 +76,49 @@ test('矩陣：篩選只影響雙邊往來；各級的組數加起來就是全�
     const b = M.share(i, j), text = M.cellUp(i, j).text;
     if (b.t > 0 && b.t < 4) assert.ok({ 1: (x) => x < 25, 2: (x) => x >= 25 && x < 50, 3: (x) => x >= 50 }[b.t](parseInt(text, 10)), `${M.name(i, j)} ${text}`); // 顯示的百分比和顏色分級對得上
   }
+});
+
+test('對照表：點格子時清單完全不在視窗內才捲動；清單頭尾各有「回到對照表」', async (t) => {
+  // 借用幾個全域物件，測完還原：同一檔後面的收合測試有自己的一套
+  const saved = ['document', 'addEventListener', 'innerWidth', 'innerHeight'].map((k) => [k, globalThis[k]]);
+  t.after(() => saved.forEach(([k, v]) => { globalThis[k] = v; }));
+  class Box {
+    constructor(tag) { Object.assign(this, { tag, children: [], attrs: {}, style: {}, dataset: {}, on: {}, own: '', scrolled: 0, focused: 0, rect: { top: 0, bottom: 0 }, classList: { add() {}, remove() {}, toggle() {} } }); }
+    append(...k) { this.children.push(...k); }
+    replaceChildren(...k) { this.children = k; }
+    setAttribute(k, v) { this.attrs[k] = String(v); }
+    addEventListener(t, f) { this.on[t] = f; }
+    closest() { return this; }
+    focus() { this.focused += 1; }
+    scrollIntoView() { this.scrolled += 1; }
+    getBoundingClientRect() { return this.rect; }
+    set textContent(v) { this.own = String(v); this.children = []; }
+    get textContent() { return this.own + this.children.map((c) => (typeof c === 'string' ? c : c.textContent)).join(''); }
+    *walk() { yield this; for (const c of this.children) if (c instanceof Box) yield* c.walk(); }
+    querySelector(s) { return [...this.walk()].find((n) => (s === 'h3' ? n.tag === 'h3' : n.attrs['aria-pressed'] === 'true')) || null; }
+  }
+  const found = {}, N = cases.e.length, at = [...cases.e.keys()], mx = new Box('table');
+  const cell = (r, c) => Object.assign(new Box(r < 0 || c < 0 ? 'th' : 'td'), { dataset: { r: String(r), c: String(c), ...(r < 0 || c < 0 ? { h: String(Math.max(r, c)) } : {}) } });
+  const cells = [...at.map((c) => cell(-1, c)), ...at.flatMap((r) => [cell(r, -1), ...at.filter((c) => c !== r).map((c) => cell(r, c))])];
+  mx.querySelectorAll = (s) => (s === 'th' ? cells.filter((n) => n.tag === 'th') : cells);
+  mx.parentElement = new Box('div');
+  found['web-mx'] = mx;
+  found['web-data'] = Object.assign(new Box('script'), { own: JSON.stringify({ date: feed.checked, cosign: cosign(cases) }) });
+  Object.assign(globalThis, { document: { getElementById: (i) => (found[i] ||= new Box('div')), createElement: (t) => new Box(t), body: new Box('body') }, addEventListener() {}, innerWidth: 1000, innerHeight: 900 });
+  const { tieMatrix } = await import('../../src/scripts/apec-matrix.js');
+  tieMatrix({ zh: cases.e, en: cases.en, docs: tieDocs({ events: feed.events, pacts: mou.pacts }) });
+  const side = found['web-side'], back = () => [...side.walk()].filter((n) => n.tag === 'button' && n.textContent === '回到對照表');
+  const one = cells.find((n) => n.tag === 'td' && +n.dataset.r > +n.dataset.c);
+  assert.equal(cells.length, N * N + N);
+  assert.deepEqual([side.scrolled, back().length], [0, 2]);
+  for (const [top, bottom, want] of [[850, 2000, 0], [-500, 300, 0], [950, 2000, 1], [-900, -10, 2]]) {
+    side.rect = { top, bottom };
+    mx.on.click({ target: one });
+    assert.equal(side.scrolled, want, `清單在 ${top}～${bottom}`);
+    assert.deepEqual([side.children[0].textContent, back().length], ['回到對照表', 2]);
+  }
+  back()[0].onclick();
+  assert.deepEqual([mx.parentElement.scrolled, one.focused], [1, 1]);
 });
 
 /* 收合：最小的假 DOM，圖框在收著的 details 裡、量到的寬度是 0 */

@@ -114,13 +114,17 @@ export function tieMatrix({ zh, en, docs }) {
   function panel(move) {
     const m = el('div', 'ac-seg'); m.setAttribute('role', 'group'); m.setAttribute('aria-label', '看哪一種往來');
     seg(m, [['雙邊往來', 'a'], ['提案聯署', 'b'], ['有聯署沒文件', 'c']], S.metric, (v) => { S.metric = v; cells(); panel(); side.querySelector('[aria-pressed="true"]').focus({ preventScroll: true }); });
-    side.replaceChildren(...(S.pair ? pairView(...S.pair) : [m, ...(S.eco >= 0 ? ecoView(S.eco) : allView())]));
+    // 「回到對照表」只在單欄版面顯示（手機沒有矩陣，不顯示），清單頭尾各一顆
+    const up = () => button('ac-btn to-mx', () => { mx.parentElement.scrollIntoView({ block: 'start' }); tab.focus({ preventScroll: true }); }, '回到對照表');
+    side.replaceChildren(up(), ...(S.pair ? pairView(...S.pair) : [m, ...(S.eco >= 0 ? ecoView(S.eco) : allView())]), up());
     side.scrollTop = 0;
     if (!move) return;
     const h = side.querySelector('h3'), r = side.getBoundingClientRect();
     $('web-live').textContent = h.textContent;
     if (move === true) { h.tabIndex = -1; h.focus({ preventScroll: true }); }
-    if (r.top < 0 || r.top > innerHeight - 160) side.scrollIntoView({ block: 'start' });
+    // 點格子、名稱或下拉選單（'stay'）：清單完全不在視窗裡才捲，免得把對照表捲走。點清單裡的列：標題看不到就捲
+    const off = move === 'stay' ? r.bottom <= 0 || r.top >= innerHeight : r.top < 0 || r.top > innerHeight - 160;
+    if (off) side.scrollIntoView({ block: 'start' });
   }
 
   function cells() {
