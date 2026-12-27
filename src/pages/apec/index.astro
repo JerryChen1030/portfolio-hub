@@ -8,6 +8,11 @@ import { ISSUES, NETS, cols, matrix, hrdwg, crossCount, otherForums, forums } fr
 import cases from '../../data/apec-cases.json';
 import { pageOf } from '../../lib/apec-slugs.js';
 import { topicPage } from '../../lib/apec-topics.js';
+import KeyFindings from '../../components/KeyFindings.astro';
+import ApecBridge from '../../components/ApecBridge.astro';
+import { homeFindings, crossTitle } from '../../lib/apec-findings.js';
+
+const issueNames = ISSUES.map(([n]) => n);
 
 // 每一列都要有公開網址，缺了就讓建置失敗。
 const need = [...d.next, ...d.chain, ...d.rules, ...d.nets, ...d.nets.flatMap((n) => n.out), ...d.tasks, ...d.meets, ...d.docs, d.fotc];
@@ -34,6 +39,7 @@ const held = (m: { y: string; w: string }) => {
         <p>人力資源發展工作小組（HRDWG）底下有三個分組，議題常常彼此重疊，也和婦女、中小企業、衛生等論壇交會。這一頁整理各分組的職掌、領袖與部長會議的政策指引，以及各議題在不同論壇的分布，每項都附官方連結。</p>
       </header>
       <ApecTabs at="home" />
+      <KeyFindings items={homeFindings(cases, issueNames)} />
       <TimeRange anchor={d.at} note="套用到各分組的公開成果、政策指引與年會重點；接下來的日程不受影響。" />
 
       <section>
@@ -42,7 +48,7 @@ const held = (m: { y: string; w: string }) => {
         <ol class="next">{d.next.map((x) => <li data-day={/^\d/.test(x.d) ? x.d.split('～')[0] : undefined}><b>{x.d}</b><a href={x.u}>{x.t}</a><span>{x.s}</span></li>)}</ol>
       </section>
 
-      <section>
+      <section id="economies">
         <h2>21 個經濟體專頁</h2>
         <p class="sub">每個經濟體一頁：提案與聯署、合作對象、會談、協議、法規與勞務備忘錄。依 APEC 順序排列。</p>
         <ul class="ecos">{cases.en.map((n, i) => <li><a href={pageOf(n)}>{cases.e[i]}</a></li>)}</ul>
@@ -72,7 +78,7 @@ const held = (m: { y: string; w: string }) => {
       </section>
 
       <section>
-        <h2>跨論壇議題分布</h2>
+        <h2>{crossTitle(cases, issueNames)}</h2>
         <p class="sub">依 2022～2026 年的案件數排列：每個議題列出 HRDWG 各分組與其他論壇的案件數，其他論壇最多列 4 個。點分組或論壇看案件，點議題看專頁。</p>
         <div class="scroll" tabindex="0" role="region" aria-label="議題與合作論壇">
           <table class="tb link cards">
@@ -86,6 +92,12 @@ const held = (m: { y: string; w: string }) => {
           </table>
         </div>
         <p class="sub">完整對照表和 {hrdwg + crossCount} 件案件在<a href="/apec/projects/">議題與案件</a>，含其他 {otherForums} 個論壇。議題與分組是本站依案名判斷，案頁有寫分組的以官方頁為準。</p>
+      </section>
+
+      <section id="bridge">
+        <h2>同一議題的案件、會談與備忘錄，分六組互相查</h2>
+        <p class="sub">本站的案件、會談、備忘錄各有自己的分類。這六組把相近的類別放在一起，點下去看清單；原分類不合併。會談筆數含副部長級與司局級。<a href="/apec/methodology/#bridge">怎麼對應、哪些沒有歸類</a></p>
+        <ApecBridge />
       </section>
 
       <section>
@@ -127,7 +139,7 @@ const held = (m: { y: string; w: string }) => {
       <section class="how">
         <h2>原始文件與方法論</h2>
         <p class="docs">{d.docs.map((x) => <a href={x.u}>{x.t}</a>)}</p>
-        <p>全部取自 APEC 官網、APEC 專案資料庫與各經濟體公開的會議報告，{d.at.replaceAll('-', '/')} 逐項開啟原文，再由另一位查核員重新核對。主持單位以官方小組頁為準，該頁標示 2026 年 7 月更新。2026 年分組會議的公開紀錄還沒找到，所以留白，不用轉述補上。</p>
+        <p>每項都附官方連結，{d.at.replaceAll('-', '/')} 逐項開啟原文核對；沒查到公開紀錄的就留白。<a href="/apec/methodology/">收錄標準、查核方式與已知缺口</a></p>
       </section>
     </div>
   </div>

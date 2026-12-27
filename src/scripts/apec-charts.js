@@ -1,5 +1,5 @@
-// APEC 各頁共用的圖：議題與論壇圖、圓環圖、直條圖、國與國關係圖（W-0460-14）。經濟體往來圖在 apec-matrix.js。
-// 議題與論壇圖、圓環圖、國與國關係圖放在頁面下方、預設收合：清單與按鈕一開始就備好，圖等展開、量得到寬度才畫。
+// APEC 各頁共用的圖：議題與論壇圖、圓環圖、直條圖、經濟體／國家／組織關係圖（W-0460-14）。經濟體往來圖在 apec-matrix.js。
+// 議題與論壇圖、圓環圖、關係圖放在頁面下方、預設收合：清單與按鈕一開始就備好，圖等展開、量得到寬度才畫。
 // 不用套件、不連外；資料由各頁傳入，文字一律用 textContent，連結只接受 https。樣式在 src/styles/apec-charts.css。
 import { byPair, why } from '../lib/apec-ties.js';
 
@@ -84,8 +84,16 @@ export function economy({ eco, names, cosponsor: C, meet, pick }) {
   const met = (i) => E.filter((v) => +v[0].slice(0, 4) >= from && v[3].includes(eco[i][1]));
   // 清單與切換鈕：收合、還沒畫圖時也要齊全
   function ring() {
-    $('net-body').hidden = sel < 0; $('net-none').hidden = sel >= 0; $('net-h').textContent = sel < 0 ? '一個經濟體' : nm(sel); if (sel < 0) return;
+    $('net-body').hidden = sel < 0; $('net-none').hidden = sel >= 0; $('net-h').textContent = sel < 0 ? '一個經濟體和誰互動' : `${nm(sel)}和誰互動`; if (sel < 0) return;
     const o = eco.map((_, i) => i).filter((i) => i !== sel), ev = mode === 'ev' ? met(sel) : [];
+    // 標題依目前模式寫結論；沒有往來就維持中性寫法。聯署只算 HRDWG，會談與協議的起始年不早於資料最早的一年
+    if (mode === 'ev') {
+      const who = new Set(ev.flatMap((v) => v[3]).filter((n) => n !== eco[sel][1])).size;
+      if (who) $('net-h').textContent = `${nm(sel)}自 ${Math.max(from, Math.min(...E.map((v) => +v[0].slice(0, 4))))} 年起的會談與協議，收錄到 ${who} 個對象`;
+    } else {
+      const tied = o.filter((i) => count(i, sel) + count(sel, i) > 0).length;
+      if (tied) $('net-h').textContent = `${nm(sel)}自 ${from} 年起和 ${tied} 個經濟體有 HRDWG 聯署往來`;
+    }
     const val = o.map((i) => (mode === 'ev' ? [ev.filter((v) => v[3].includes(eco[i][1])).length, 0] : [count(i, sel), count(sel, i)]));
     if (W > 0) circle(o, val); aside(o, val, ev);
   }
@@ -112,9 +120,12 @@ export function economy({ eco, names, cosponsor: C, meet, pick }) {
   const span = (by, co, T) => T.map((x) => { const q = C.filter((c) => c[0] >= x.a && c[0] <= x.z && c[1].includes(by)); return `${q.filter((c) => c[2].includes(co)).length}／${q.length}`; }).join('、');
   function bars() {
     const one = sel >= 0, avg = (q) => (q.reduce((n, c) => n + c[2].length, 0) / q.length).toFixed(1);
-    $('bars-h').textContent = one ? nm(sel) : '全部經濟體'; $('b-year-h').textContent = one ? '每年聯署幾案' : '每年有幾案列出聯署方'; $('b-long-h').textContent = one ? '聯署了全部案件的幾成' : '平均每案有幾個經濟體聯署';
+    $('b-year-h').textContent = one ? '每年聯署幾案' : '每年有幾案列出聯署方'; $('b-long-h').textContent = one ? '聯署了全部案件的幾成' : '平均每案有幾個經濟體聯署';
     const Y = []; for (let y = from; y <= Math.max(...C.map((c) => c[0])); y++) Y.push(y); const v = Y.map((y) => C.filter((c) => c[0] === y && (!one || c[2].includes(sel))).length), m = Math.max(1, ...v), many = Y.length > 5;
-    $('b-year').className = 'ac-cols' + (many ? ' many' : ''); $('b-year').replaceChildren(...Y.map((y, k) => col(v[k], v[k], m, Y.length > 10 ? (y % 5 === 0 ? `'${String(y).slice(2)}` : '') : many ? `'${String(y).slice(2)}` : y, `${y} 年：全部 ${C.filter((c) => c[0] === y).length} 案${one ? `，聯署 ${v[k]} 案` : ''}`)));
+    // 標題照目前的年份與經濟體寫結論；最多的年份並列時退回中性寫法
+    const since = C.filter((c) => c[0] >= from), mine = since.filter((c) => c[2].includes(sel)).length, best = v.filter((x) => x === m).length === 1 ? Y[v.indexOf(m)] : 0;
+    $('bars-h').textContent = one ? `${nm(sel)}自 ${from} 年起聯署 ${mine} 件 HRDWG 案，占有列聯署方案件的 ${since.length ? Math.round((mine / since.length) * 100) : 0}%` : best ? `HRDWG 列出聯署方的案，${best} 年最多，有 ${m} 件` : '全部經濟體的 HRDWG 聯署變化';
+    $('b-year').className = 'ac-cols' + (many ? ' many' : '');$('b-year').replaceChildren(...Y.map((y, k) => col(v[k], v[k], m, Y.length > 10 ? (y % 5 === 0 ? `'${String(y).slice(2)}` : '') : many ? `'${String(y).slice(2)}` : y, `${y} 年：全部 ${C.filter((c) => c[0] === y).length} 案${one ? `，聯署 ${v[k]} 案` : ''}`)));
     const T = [[2006, 2011], [2012, 2016], [2017, 2021], [2022, 2026]].map(([a, z]) => { const q = C.filter((c) => c[0] >= a && c[0] <= z), n = q.filter((c) => c[2].includes(sel)).length; return { a, z, n, t: q.length, r: one ? Math.round(n / q.length * 100) : +avg(q) }; });
     $('b-long').replaceChildren(...T.map((x) => col(one ? x.r + '%' : x.r.toFixed(1), x.r, one ? 70 : 12, `${x.a}～${String(x.z).slice(2)}`, `${x.a}～${x.z} 年：全部 ${x.t} 案，${one ? `聯署 ${x.n} 案` : `平均 ${x.r} 個經濟體聯署`}`)));
     const A = C.filter((c) => c[0] >= 2022 && !c[4]), no = A.filter((c) => c[3] === 0), X = [4, 5, 6, 7, 8, 9, 10, 11], g = [[A.filter((c) => c[3] !== 0), '已獲原則核定', '--mark'], [no, '未獲原則核定', '--alt']], top = Math.max(...g.flatMap(([q]) => X.map((x) => q.filter((c) => c[2].length === x).length)));
@@ -126,7 +137,7 @@ export function economy({ eco, names, cosponsor: C, meet, pick }) {
   return (i, y, v) => { sel = i; vs = v; from = y; ring(); bars(); };
 }
 
-/** 國與國關係圖：力導向，線越粗筆數越多。docs 是 apec-ties.js 的 tieDocs()，配對規則不寫在這裡 */
+/** 經濟體、國家與組織的關係圖：力導向，線越粗筆數越多。docs 是 apec-ties.js 的 tieDocs()，配對規則不寫在這裡 */
 export function relation(id, { eco, names, themes, docs: ties }) {
   const isEco = new Map(eco.map((e, i) => [e[1], i])), zn = (n) => (isEco.has(n) ? eco[isEco.get(n)][0] : names[n] || n), year = +new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Taipei' }).slice(0, 4);
   const D = ties.map((x) => ({ a: x.a, d: x.d, y: x.y, t: x.t, u: x.ev.at(-1)[2], tp: x.th, mu: x.mu, k: [x.kind, x.st, x.kind === '備忘錄' && `最近一次 ${x.dl}`, why(x) && '往來圖不計數'].filter(Boolean).join('・') }));
@@ -160,7 +171,7 @@ export function relation(id, { eco, names, themes, docs: ties }) {
       n.g.onpointerdown = (e) => { let moved = false; const x0 = e.clientX, y0 = e.clientY; if (e.pointerType !== 'mouse') return; e.preventDefault(); n.g.setPointerCapture(e.pointerId); n.g.onpointermove = (p) => { if (!moved && Math.hypot(p.clientX - x0, p.clientY - y0) < 4) return; moved = true; drag = n; const b = S.getBoundingClientRect(); n.x = (p.clientX - b.left) * W / b.width; n.y = (p.clientY - b.top) * H / b.height; run(.35); }; n.g.onpointerup = n.g.onpointercancel = () => { n.g.onpointermove = n.g.onpointerup = n.g.onpointercancel = null; drag = null; n.moved = moved; }; };
       n.g.onclick = () => { if (n.moved) { n.moved = false; return; } line = null; pick = pick === n.id ? null : n.id; show(); };
     });
-    S = s('svg', { viewBox: `0 0 ${W} ${H}`, height: H, role: 'img', 'aria-label': `${N.length} 個國家或組織、${L.length} 組關係，旁邊清單有同樣的內容` }, gl, gn); box.replaceChildren(S);
+    S = s('svg', { viewBox: `0 0 ${W} ${H}`, height: H, role: 'img', 'aria-label': `${N.length} 個經濟體、國家或組織，${L.length} 組關係，旁邊清單有同樣的內容` }, gl, gn); box.replaceChildren(S);
     heat = 0; for (let i = 0; i < (calm ? 320 : 220); i++) step(Math.max(.03, 1 - i / 320)); place(); if (!calm) run(.3);
   }
   function show() {
@@ -179,7 +190,9 @@ export function relation(id, { eco, names, themes, docs: ties }) {
     build(); const kinds = themes.filter((t) => D.some((d) => d.tp.includes(t)));
     press($(id + '-chips'), [['全部主題', ''], ...kinds.map((t) => [t, t])], chip, (v) => { chip = v === chip ? '' : v; all(); });
     press($(id + '-year'), [['全部年份', 0], ['近十年', year - 9], ['近五年', year - 4]], from, (v) => { from = v; all(); });
-    $(id + '-n').textContent = `目前 ${N.length} 個國家或組織、${L.length} 組關係。`; if (W) draw(); show();
+    const h = $(id + '-h'); // 呼叫端沒放標題元素時略過
+    if (h) h.textContent = !chip && !from && L.length ? `經濟體、國家與組織的關係圖：${N.length} 個對象、${L.length} 組關係` : '經濟體、國家與組織的關係圖';
+    $(id + '-n').textContent = `目前 ${N.length} 個經濟體、國家或組織，${L.length} 組關係。`; if (W) draw(); show();
   }
   all();
   watch(box, (w) => { W = w; H = w < 560 ? Math.round(w * 1.25) : Math.round(Math.min(w * .82, 620)); N = []; all(); });

@@ -7,6 +7,7 @@ import feed from '../data/feed-events.json';
 import mou from '../data/apec-mou.json';
 import { FLOOR, SHORT, cosign, glyphName, matrix, pct } from '../lib/apec-matrix.js';
 import { tieDocs } from '../lib/apec-ties.js';
+import { tieTitle } from '../lib/apec-findings.js';
 
 const date = [feed.checked, mou.checked].sort()[0], K = cosign(cases), zh = cases.e;
 const M = matrix({ zh, en: cases.en, docs: tieDocs({ events: feed.events, pacts: mou.pacts }), cosign: K, date });
@@ -28,7 +29,7 @@ const data = JSON.stringify({ date, cosign: K }).replaceAll('<', '\\u003c');
 ---
 <section class="ac tie" id="web">
   <div>
-    <h2>經濟體往來圖</h2>
+    <h2 id="web-h">{tieTitle(M)}</h2>
     <p class="sub wide">左下看雙邊往來幾筆，右上看 APEC 提案時對方聯署幾成。顏色越明顯，數字越大。<span class="need-js">點一格看文件，點名稱看那個經濟體。</span></p>
     {example && <p class="sub wide">{example}</p>}
     <p class="sub narrow need-js">選一個經濟體，看它和其他 {zh.length - 1} 個的往來。</p>
@@ -40,6 +41,7 @@ const data = JSON.stringify({ date, cosign: K }).replaceAll('<', '\\u003c');
   </div>
   <p class="sub" id="web-fnote" hidden></p>
   <p class="sub" id="web-n">{M.totalText()}</p>
+  <p class="sub"><a href="/apec/insights/#pairs">案件與承諾分析</a>的「雙邊文件」組數算法不同（不算會談與三方協定，備忘錄不分現況都算），兩邊的組數不能互相對照。</p>
   <div class="two">
     <div class="ac-box wide">
       <p class="cap r"><b>右上：APEC 提案聯署</b>兩方提的案，由對方聯署的比例<i></i></p>

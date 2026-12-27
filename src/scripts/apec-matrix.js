@@ -2,6 +2,7 @@
 // 數字與分級一律由 src/lib/apec-matrix.js 算，和靜態畫面同一支。文字一律用 textContent，連結只接受 https。
 import { BINS, FLOOR, SHORT, glyphName, matrix, pct, ym } from '../lib/apec-matrix.js';
 import { counted } from '../lib/apec-ties.js';
+import { tieTitle } from '../lib/apec-findings.js';
 
 const STATE = ['未獲原則核定', '已獲原則核定', '執行中', '已完成', '已撤案', '核定後撤銷', '狀態未載明'];
 const $ = (i) => document.getElementById(i);
@@ -144,6 +145,7 @@ export function tieMatrix({ zh, en, docs }) {
     seg($('web-kind'), [['全部類型', ''], ...Object.keys(SHORT).map((k) => [k, k])], S.kind, (v) => { S.kind = v; draw(); });
     $('web-eco').value = S.eco;
     $('web-n').textContent = M.totalText(S);
+    $('web-h').textContent = tieTitle(M, S); // 篩選之後結論不一定成立，退回中性標題
     $('web-fnote').hidden = !S.from && !S.kind;
     $('web-fnote').textContent = `${S.from ? '只算這段期間有簽署、續簽或會談的；更早簽、仍有效的暫時不顯示。' : ''}篩選只影響雙邊往來；提案聯署固定看 ${K.from} 年起。`;
     cells(); panel(move);

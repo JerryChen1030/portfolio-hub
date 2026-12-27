@@ -157,7 +157,7 @@ test('三張圖收合時不畫，旁邊的清單與按鈕照樣完整；展開�
   assert.deepEqual([ids['net-body'].hidden, ids['net-none'].hidden], [false, true]);
 
   assert.deepEqual(['nations-box', 'net-box', 'flow-box'].map(drawn), [0, 0, 0]);
-  assert.match(ids['nations-n'].textContent, /目前 \d+ 個國家或組織、\d+ 組關係。/);
+  assert.match(ids['nations-n'].textContent, /目前 \d+ 個經濟體、國家或組織，\d+ 組關係。/);
   // 不做跨經濟體排行（收錄深度不同）：列出全部對象、固定順序、不寫筆數
   const names = [...ids['nations-side'].walk()].filter((n) => n.tag === 'button').map((n) => n.textContent);
   assert.equal(items('nations-side'), 0);

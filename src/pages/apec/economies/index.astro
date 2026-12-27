@@ -7,6 +7,8 @@ import '../../../styles/apec-charts.css';
 import raw from '../../../data/apec-cases.json';
 import { METHOD, signed } from '../../../lib/apec-counts.js';
 import { pageOf } from '../../../lib/apec-slugs.js';
+import KeyFindings from '../../../components/KeyFindings.astro';
+import { economyFindings, reciprocityTitle } from '../../../lib/apec-findings.js';
 
 const pool = signed(raw.c, 2006).length;
 ---
@@ -18,6 +20,7 @@ const pool = signed(raw.c, 2006).length;
         <p>依 APEC 專案資料庫的人力相關案件，看每個經濟體提了什麼、聯署了誰的案、關心哪些主題。下方的圖和對照表只算人力資源發展工作小組（HRDWG）列有聯署方的 {pool} 件。</p>
       </header>
       <ApecTabs at="economies" />
+      <KeyFindings items={economyFindings(raw)} />
 <section>
  <div class="head"><div><h2>點一個經濟體，看它參與了什麼</h2><p class="sub">方格數字是聯署件數，含所有收錄的論壇（其他論壇只收 2022 年起），不含自己提的案。沒有列名不等於拒絕，可能沒被邀請或沒趕上。</p></div>
  <div class="ctl"><div class="seg" role="group" aria-label="年份"><button type="button" data-y="2022" id="y-5" aria-pressed="true">近五年</button><button type="button" data-y="2017" id="y-10" aria-pressed="false">近十年</button><button type="button" data-y="2006" id="y-all" aria-pressed="false">2006 年起</button></div><div class="seg" role="group" aria-label="排列方式"><button type="button" id="s-az" aria-pressed="true">APEC 順序</button><button type="button" id="s-n" aria-pressed="false">依聯署數</button></div></div></div>
@@ -27,20 +30,20 @@ const pool = signed(raw.c, 2006).length;
  <noscript><p>21 個經濟體專頁：{raw.en.map((n, i) => <Fragment>{i > 0 && '、'}<a href={pageOf(n)}>{raw.e[i]}</a></Fragment>)}</p></noscript>
 </section>
 <section class="ac" id="bars">
- <div><h2>直條圖：<span id="bars-h"></span>的聯署變化</h2><p class="sub">選了經濟體，前兩張會換成它的數字；第三張固定是全部經濟體。三張都只算 HRDWG 有列聯署方的案，下方註記的分母也一樣，不是提案數。圖跟上面的年份按鈕（長期比較與經費案件固定），不跟案件清單的時間段。</p></div>
+ <div><h2>直條圖：<span id="bars-h">全部經濟體的 HRDWG 聯署變化</span></h2><p class="sub">選了經濟體，前兩張會換成它的數字；第三張固定是全部經濟體。三張都只算 HRDWG 有列聯署方的案，下方註記的分母也一樣，不是提案數。圖跟上面的年份按鈕（長期比較與經費案件固定），不跟案件清單的時間段。</p></div>
  <div class="ac-bars"><div><h3 id="b-year-h"></h3><div class="ac-cols" id="b-year"></div></div>
   <div><h3 id="b-long-h"></h3><div class="ac-cols" id="b-long"></div></div>
   <div><h3>近五年申請經費的案件：幾個經濟體聯署</h3><div class="ac-key" id="b-key"></div><div class="ac-cols short" id="b-hist"></div></div></div>
  <p class="sub" id="b-note"></p>
 </section>
 <section>
- <div class="head"><div><h2>提案與聯署對照表</h2><p class="sub">橫列是提案方，直欄是聯署方，格子裡是 HRDWG 案件數，顏色越深越多。橫列括號是分母：該經濟體提出且有列聯署方的 HRDWG 案數，不是提案數。跟上面的年份按鈕，不跟案件清單的時間段。<span id="none"></span></p></div></div>
+ <div class="head"><div><h2 id="mx-h">{reciprocityTitle(signed(raw.c), raw.e.length)}</h2><p class="sub">橫列是提案方，直欄是聯署方，格子裡是 HRDWG 案件數，顏色越深越多。橫列括號是分母：該經濟體提出且有列聯署方的 HRDWG 案數，不是提案數。跟上面的年份按鈕，不跟案件清單的時間段。<span id="none"></span></p></div></div>
  <div class="scroll" tabindex="0" role="region" aria-label="提案方與聯署方對照表"><table class="mx" id="mx"></table></div>
  <p class="sub" style="margin-top:8px">只反映 HRDWG 提案上的公開聯署，看不出雙邊會談、私下協調，也不代表雙方關係好壞。提案多的經濟體，格子數字自然較大。</p>
 </section>
 <section class="ac" id="net">
  <details class="ac-fold">
- <summary><h2>圓環圖：<span id="net-h">一個經濟體</span>和誰互動</h2><span class="sub">點開看圖與清單</span></summary>
+ <summary><h2>圓環圖：<span id="net-h">一個經濟體和誰互動</span></h2><span class="sub">點開看圖與清單</span></summary>
  <p class="sub" id="net-none">先在<a href="#grid">上面的方格</a>點一個經濟體，這裡才有圖。</p>
  <div class="ac-in" id="net-body" hidden>
  <div class="ac-row"><div><p class="sub" id="net-s"></p></div><div class="ac-seg" id="net-m" role="group" aria-label="互動類型"></div></div>
@@ -51,9 +54,8 @@ const pool = signed(raw.c, 2006).length;
 </section>
 <section class="method">
  <h2>方法論與資料說明</h2>
- <p>資料取自 <a href="https://pdb.apec.org/">APEC 專案資料庫</a>，{raw.at.replace(/^(\d+)-(\d+)-(\d+)$/, '$1 年 $2 月 $3 日')} 逐件對過官方頁。聯署名單合併同一案在同一年送出的各版文件，所以可能比單看一頁官方資料多。</p>
- <p>{METHOD}</p>
- <p>申請 APEC 經費的概念文件，2025 年以前要 6 個以上共同發起，2026～2029 年的<a href="https://www.apec.org/docs/default-source/groups/hrd/2026/tor-for-hrdwg_cbn_ednet_lspn_2026-2029.pdf?sfvrsn=90abff9d_1">職權範圍</a>改為 4 個，兩個時期的聯署數不宜直接比較。沒有列名不等於拒絕，可能沒被邀請或沒趕上；提案數多寡也不代表關係好壞。</p>
+ <p>資料取自 <a href="https://pdb.apec.org/">APEC 專案資料庫</a>，{raw.at.replace(/^(\d+)-(\d+)-(\d+)$/, '$1 年 $2 月 $3 日')} 讀取。沒有列名不等於拒絕。<a href="/apec/methodology/#count">提案與聯署怎麼算、有哪些限制</a></p>
+ <details><summary>件數怎麼算</summary><p>{METHOD}</p></details>
 </section>
     </div>
   </div>

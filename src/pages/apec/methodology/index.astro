@@ -1,0 +1,202 @@
+---
+// APEC 各頁的方法論與資料說明集中在這一頁。內容全部在建置時寫進 HTML，沒有 JavaScript。
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ApecTabs from '../../../components/ApecTabs.astro';
+import '../../../styles/apec.css';
+import cases from '../../../data/apec-cases.json';
+import feed from '../../../data/feed-events.json';
+import mou from '../../../data/apec-mou.json';
+import insights from '../../../data/apec-insights.json';
+import hrdwgData from '../../../data/apec-hrdwg.json';
+import { ISSUES, total, hrdwg, crossCount } from '../../../lib/apec-cases';
+import { METHOD } from '../../../lib/apec-counts.js';
+import { memoStatus } from '../../../lib/apec-findings.js';
+import { bridgeStats, talkHref, memoHref, caseUrl } from '../../../lib/apec-bridges.js';
+import { topicPage } from '../../../lib/apec-topics.js';
+
+// 分類一致率量測當時那一批的件數。是量測值，不跟著資料重算
+const MEASURED = { candidates: 491, hrdwg: 134 };
+const B = bridgeStats({ cases, feed, mou, insights });
+const classified = cases.c.length - B.none.cases.length;
+const school = cases.c.filter((r) => r[8].includes(4)), schoolAi = school.filter((r) => r[8].includes(1)).length;
+const slash = (d: string) => d.replaceAll('-', '/');
+const tally = (list: string[]) => [...list.reduce((m, k) => m.set(k, (m.get(k) ?? 0) + 1), new Map<string, number>())].sort((a, b) => b[1] - a[1]);
+const eventSources = tally(feed.events.map((v) => v.src));
+const memoSources = tally(mou.pacts.flatMap((p) => p.e.map((x) => x[3])));
+const S = memoStatus(mou);
+const zh = (n: string) => { const k = cases.en.indexOf(n); return k < 0 ? (mou.names as Record<string, string>)[n] ?? (feed.names as Record<string, string>)[n] ?? n : cases.e[k]; };
+const guide = 'https://www.apec.org/docs/default-source/aboutus/policiesandprocedures/2023/apecpubs_guide_aug-2023.pdf?sfvrsn=9a3adb67_2';
+const tor = 'https://www.apec.org/docs/default-source/groups/hrd/2026/tor-for-hrdwg_cbn_ednet_lspn_2026-2029.pdf?sfvrsn=90abff9d_1';
+---
+<BaseLayout title="APEC 資料的方法論與資料說明" description="本站 APEC 案件、會談、協議、法規、勞務備忘錄與承諾資料的收錄標準、來源分級、分類一致率、命名原則、已知缺口，以及四套分類怎麼跨頁對照。" hasSample={false}>
+  <div class="page wide">
+    <div class="col apec md" id="main">
+      <header class="page-head">
+        <h1>方法論與資料說明</h1>
+        <p>APEC 各頁的資料從哪裡來、收什麼不收什麼、怎麼分類、缺什麼。</p>
+      </header>
+      <ApecTabs at="method" />
+
+      <ul class="dot">
+        <li>案件全部來自 APEC 專案資料庫。議題與分組是本站依案名判斷的。</li>
+        <li>會談、協議、法規與備忘錄，每一筆都附原始連結與來源類型。</li>
+        <li>沒有收錄，不代表沒有發生。各經濟體公開程度不同；清單依件數排序只供查找，不代表表現高低。</li>
+      </ul>
+      <nav class="jump" aria-label="本頁內容"><a href="#scope">收錄標準</a><a href="#sources">來源分級</a><a href="#agreement">分類一致率</a><a href="#naming">命名原則</a><a href="#count">提案與聯署怎麼算</a><a href="#gaps">已知缺口</a><a href="#bridge">分類對照</a></nav>
+
+      <section id="scope">
+        <h2>收錄與排除標準</h2>
+        <h3>案件</h3>
+        <p>取自 <a href="https://pdb.apec.org/">APEC 專案資料庫</a>的公開清單與案件頁，讀取日 {slash(cases.at)}，共 {total} 件：人力資源發展工作小組（HRDWG）自 2006 年起的 {hrdwg} 件，以及其他論壇 2022 年以來與人力有關（技能、教育、工作或特定族群）的 {crossCount} 件。其他論壇更早的案件、和人力無關的案件不收。每件都連到官方頁。</p>
+        <h3>會談、協議與法規</h3>
+        <p>2016 年起的部長級會談、雙邊協議與重大法規，至少一方是 APEC 經濟體。取自各經濟體政府、國際組織的公告等公開網頁。每筆記下誰、對誰、何時、什麼層級、走到哪一步，類別為本站自訂，法規把通過日和生效日分開記。部分來源也收副部長級與司局級；為了口徑一致，會談與協議預設不列這兩級，要看可在<a href="/apec/bilateral/">會談頁</a>切到「全部層級」。</p>
+        <p>標「自動整理」的由程式收錄並通過兩道檢查，其餘逐筆開原始網頁核對。</p>
+        <h3>政府間勞務備忘錄</h3>
+        <p>政府之間的勞工派遣、技能訓練、移工保護與社會保險協議，不限年份，含歷次續約與已失效的。</p>
+        <h3>政策指引與承諾</h3>
+        <p>政策指引取自<a href="/apec/">小組首頁</a>列出的 APEC 領袖與部長會議文件。<a href="/apec/insights/#follow">{insights.commitments.length} 項承諾</a>從 {Math.min(...insights.commitments.map((c) => c.y))}～{Math.max(...insights.commitments.map((c) => c.y))} 年的文件裡挑：和人力資源、就業、教育、婦女、身心障礙、數位技能或包容成長有關，而且在公開文件裡找得到英文原句。不是全部承諾。</p>
+        <h3>小組與三個分組</h3>
+        <p>全部取自 APEC 官網、APEC 專案資料庫與各經濟體公開的會議報告，{slash(hrdwgData.at)} 逐項開啟原文，再由另一位查核員重新核對。主持單位以官方小組頁為準，該頁標示 2026 年 7 月更新。原始文件列在<a href="/apec/">小組首頁</a>最下方。</p>
+      </section>
+
+      <section id="sources">
+        <h2>來源分級</h2>
+        <ol class="dot">
+          <li><b>優先使用：</b>各經濟體政府與國際組織的公告（標「官方」「國際組織」）。</li>
+          <li><b>找不到時才用：</b>官媒、法規資料庫、研究機構、專業機構（律師事務所與顧問公司）或媒體。</li>
+        </ol>
+        <p>每一筆後面都寫來源類型。案件全部是官方資料庫。</p>
+        <div class="pair">
+          <table>
+            <caption>會談、協議與法規（{feed.events.length} 筆）</caption>
+            <thead><tr><th scope="col">來源類型</th><th scope="col">筆數</th></tr></thead>
+            <tbody>{eventSources.map(([k, n]) => <tr><th scope="row">{k}</th><td>{n}</td></tr>)}</tbody>
+          </table>
+          <table>
+            <caption>備忘錄的時間點（{mou.pacts.reduce((n, p) => n + p.e.length, 0)} 個）</caption>
+            <thead><tr><th scope="col">來源類型</th><th scope="col">個數</th></tr></thead>
+            <tbody>{memoSources.map(([k, n]) => <tr><th scope="row">{k}</th><td>{n}</td></tr>)}</tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="agreement">
+        <h2>兩個模型分類的一致率</h2>
+        <p>kappa 是扣掉碰巧一致以後的一致程度，1 是完全一致。</p>
+        <p>下面是量測當時那一批的數字，是量測值，不隨網站更新變動。</p>
+        <ul class="dot">
+          <li><b>案件的主要議題：</b>量測批次是收錄前的 {MEASURED.candidates} 件候選案件（不是站上現在的件數），兩個模型各自分類，一致 88%（kappa 0.86）。</li>
+          <li><b>HRDWG 案件的分組：</b>量測批次是當時 2022 年起的 {MEASURED.hrdwg} 件 HRDWG 案件，一致 90%（kappa 0.85）。</li>
+          <li>不一致的再逐件裁定。案頁或會議紀錄寫明分組的，以官方文件為準。官方資料庫沒有議題與分組這兩欄。2021 年以前的案件沒有分類。</li>
+          <li><b>會談與備忘錄沒有做過一致率統計。</b>會談的主題與形式由兩個模型各自分類，不一致的再由第三個裁定。</li>
+        </ul>
+      </section>
+
+      <section id="naming">
+        <h2>APEC 官方命名原則</h2>
+        <p><a href={guide}>APEC Publication Guidelines（2023 年 8 月版）</a>規定，成員稱 member economies、members 或 economies，不得用 nation、national、country 代稱；名稱用 Chinese Taipei、Hong Kong, China、Viet Nam 等寫法。</p>
+        <p>本站做法：稱「經濟體」；提案方、聯署方等參與方欄用 APEC 官方名稱的中文寫法（例如「中華臺北」），一般敘述用「臺灣」。</p>
+      </section>
+
+      <section id="count">
+        <h2>提案與聯署怎麼算</h2>
+        <p>{METHOD}</p>
+        <p>資料取自 <a href="https://pdb.apec.org/">APEC 專案資料庫</a>，{cases.at.replace(/^(\d+)-(\d+)-(\d+)$/, '$1 年 $2 月 $3 日')} 逐件對過官方頁。聯署名單合併同一案在同一年送出的各版文件，所以可能比單看一頁官方資料多。</p>
+        <p>申請 APEC 經費的概念文件，2025 年以前要 6 個以上共同發起，2026～2029 年的<a href={tor}>職權範圍</a>改為 4 個，兩個時期的聯署數不宜直接比較。</p>
+        <p>沒有列名不等於拒絕，可能沒被邀請或沒趕上；提案數多寡也不代表關係好壞。</p>
+      </section>
+
+      <section id="gaps">
+        <h2>各集合的已知缺口</h2>
+        <h3>案件</h3>
+        <ul class="dot">
+          <li>2021 年以前的 {B.none.old} 件沒有分類；2022 年起另有 {B.none.recent.length} 件不屬於十類。</li>
+          <li>其他論壇只收 2022 年起。</li>
+          <li>日期與金額是官方頁寫的預計值，可能已經展延或調整。欄位是讀取當天的樣子，沒有歷史版本。</li>
+          <li>中文案名是本站翻譯，不是官方譯名。</li>
+        </ul>
+        <h3>小組與分組</h3>
+        <ul class="dot"><li>2026 年分組會議的公開紀錄還沒找到，所以留白，不用轉述補上。</li></ul>
+        <h3>會談、協議與法規</h3>
+        <ul class="dot">
+          <li>各地官網公開程度不同，沒有列出不代表沒有發生，筆數多寡也不代表關係好壞。</li>
+          <li>各經濟體的收錄密度不一。{Object.keys(feed.gaps).length} 個經濟體有另外記下的缺口，寫在<a href="/apec/#economies">各經濟體專頁</a>。</li>
+        </ul>
+        <h3>政府間勞務備忘錄</h3>
+        <ul class="dot">
+          <li>{S.n} 份中有 {S.unknown} 份現況未載明：公開來源沒有查到足以判斷的資料，不代表已失效。</li>
+          <li>另記下 {mou.gaps.length} 項已知缺口，列在下面；「現行」「運作中」怎麼判斷寫在<a href="/apec/bilateral/#mou">備忘錄清單</a>下方。</li>
+        </ul>
+        <details>
+          <summary>備忘錄的 {mou.gaps.length} 項已知缺口</summary>
+          <ul class="dot" data-gaps>{mou.gaps.map(([who, text]) => <li><b>{who}</b>：{text}</li>)}</ul>
+        </details>
+        <h3>承諾與案件分析</h3>
+        <ul class="dot"><li>承諾的判定靠公開文件，多半是 APEC 自己寫的；「找不到」不代表沒有做。分析的限制與算法見<a href="/apec/insights/#limits">案件與承諾分析</a>。</li></ul>
+      </section>
+
+      <section id="bridge">
+        <h2>四套分類怎麼對到橋接組</h2>
+        <p>本站有四套分類：案件十類、會談十二類、備忘錄類別、承諾七類主題。原分類不合併、不改；下面六組只用來跨頁找資料。一筆可以同時在兩組。</p>
+        <p>會談、協議與法規的筆數含副部長級與司局級。</p>
+        <div class="groups">
+          {B.groups.map((g) => (
+            <div class="grp" data-group={g.key}>
+              <h3>{g.name}</h3>
+              <dl>
+                <div><dt>案件 <b data-n="cases">{g.cases.length}</b> 件</dt><dd>{g.issueCounts.length ? g.issueCounts.map((x) => <a href={topicPage(x.i - 1)}>{ISSUES[x.i - 1][0]} {x.n}</a>) : '案件十類裡沒有對應的類別'}</dd></div>
+                <div><dt>會談、協議與法規 <b data-n="events">{g.events.length}</b> 筆</dt><dd>{g.themeCounts.map((x) => x.n ? <a href={talkHref(x.t)}>{x.t} {x.n}</a> : <span>{x.t} 0</span>)}</dd></div>
+                <div><dt>備忘錄 <b data-n="pacts">{g.pacts.length}</b> 份</dt><dd>{g.memoCounts.length ? g.memoCounts.map((x) => <a href={memoHref(x.c)}>{x.c} {x.n}</a>) : '沒有對應的類別'}</dd></div>
+                <div><dt>承諾 <b data-n="pledges">{g.pledgeCount}</b> 項</dt><dd>{g.pledges.length ? <a href="/apec/insights/#follow">{g.pledges.join('、')}</a> : '沒有對應的主題'}</dd></div>
+              </dl>
+              <p class="sub">{g.why}{g.key === 'skills' && `${ISSUES[3][0]}的 ${school.length} 件裡，${schoolAi} 件同時歸「${ISSUES[0][0]}」。`}</p>
+            </div>))}
+        </div>
+
+        <h3 id="unsorted">未歸類的另外列</h3>
+        <ul class="dot">
+          <li>案件未歸十類 <b data-none="cases">{B.none.cases.length}</b> 件：2021 年以前的 {B.none.old} 件本站沒有分類；2022 年起的 {B.none.recent.length} 件不屬於任何一類。有分類的 {classified} 件每件至少進一組，加起來是全部 {total} 件。</li>
+          <li>會談、協議與法規沒有標主題 <b data-none="events">{B.none.events.length}</b> 筆。</li>
+          <li>備忘錄沒有類別 <b data-none="pacts">{B.none.pacts.length}</b> 份：{B.none.pacts.map((p, k) => <Fragment>{k > 0 && '、'}<a href={p.e[0][2]}>{zh(p.r)}與{zh(p.s)}的{p.p}</a></Fragment>)}。</li>
+        </ul>
+        <details>
+          <summary>2022 年起不屬於十類的 {B.none.recent.length} 件</summary>
+          <ul class="dot">{B.none.recent.map((r) => <li><a href={caseUrl(r)}>{r[4]}</a>（{r[0]}・{cases.f[r[1] as number][0]}・來源：官方）</li>)}</ul>
+        </details>
+      </section>
+
+      <section id="fix">
+        <h2>更正與引用</h2>
+        <p>發現錯誤的回報方式、版本紀錄與引用格式，見<a href="/about/#cite">關於本站</a>。</p>
+      </section>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .md { overflow-wrap: anywhere; }
+  .md section { display: grid; gap: 10px; grid-template-columns: minmax(0, 1fr); }
+  .md h2 { font-size: 21px; margin-top: 6px; }
+  .md h3 { font-size: 16px; margin-top: 8px; }
+  .md p { max-width: 48em; }
+  .md .dot { list-style: disc; margin: 0; padding-left: 1.3em; display: grid; gap: 6px; max-width: 50em; }
+  .md ol.dot { list-style: decimal; }
+  .jump { display: flex; flex-wrap: wrap; gap: 0 1.3rem; font-size: 15px; }
+  .jump a { display: inline-flex; align-items: center; min-height: 44px; color: var(--link); }
+  .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; align-items: start; }
+  table { border-collapse: collapse; width: 100%; font-size: 15px; font-variant-numeric: tabular-nums; }
+  caption { text-align: left; font-weight: 700; color: var(--fg-strong); padding-bottom: 4px; }
+  th, td { border-top: 1px solid var(--line); padding: 6px 0; text-align: left; font-weight: 400; }
+  thead th { color: var(--soft); font-size: 14px; }
+  td, th + th { text-align: right; }
+  .groups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .grp { background: var(--raise); border-radius: 8px; padding: 14px 16px; min-width: 0; display: grid; gap: 8px; align-content: start; }
+  .grp h3 { margin: 0; }
+  dl { margin: 0; display: grid; gap: 8px; }
+  dt { font-size: 14px; color: var(--soft); }
+  dd { margin: 0; display: flex; flex-wrap: wrap; gap: 0 14px; font-size: 15px; }
+  dd a, dd span { display: inline-flex; align-items: center; min-height: 44px; }
+  dd span { color: var(--soft); }
+  summary { cursor: pointer; min-height: 44px; line-height: 44px; color: var(--link); }
+  @media (max-width: 760px) { .pair, .groups { grid-template-columns: minmax(0, 1fr); } }
+</style>
