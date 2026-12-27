@@ -7,6 +7,7 @@ import re
 import subprocess
 import unittest
 from html.parser import HTMLParser
+from itertools import combinations
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -91,6 +92,37 @@ class Tree(HTMLParser):
         self.at.kids.append(data)
 
 
+COUNTED = {"現行", "運作中", "已簽、尚未生效", "現況未載明", "已簽署", "已批准", "已生效", "已展延"}
+ORGS = {"ASEAN", "APEC", "ILO", "EU", "EFTA", "G20", "OECD", "IOM", "BRICS"}
+
+
+def recount_ties():
+    """不看網站程式，照頁面「怎麼算」寫的規則重算往來文件（含非 APEC 對象）。
+    每一筆：(各方英文名, 標題, 計不計數, 有往來的年份, 最近一次的日期, 清單上那一個連結)。"""
+    docs = []
+    for p in MOU["pacts"]:
+        live = [e for e in p["e"] if e[1] not in ("終止", "洽商")] or p["e"]
+        docs.append(({p["s"], p["r"]}, f"{p['p']}：{p['t']}", p["st"] in COUNTED, {int(e[0][:4]) for e in p["e"]}, live[-1][0], p["e"][-1][2]))
+    for v in FEED["events"]:
+        a, day = v["a"], v["d"]
+        if v["k"] > 1 or len(a) < 2 or len(a) > 3 or "多邊" in v.get("fm", []) or (len(a) == 3 and set(a) & ORGS):
+            continue
+        # 同一件事：兩方協議和同一對的備忘錄，兩邊都寫到日且同一天，或兩邊都只寫到月、同月而且同一個網頁
+        if v["k"] == 1 and len(a) == 2 and any({p["s"], p["r"]} == set(a) and any(e[0] == day and (len(day) == 10 or (len(day) == 7 and e[2] == v["u"])) for e in p["e"]) for p in MOU["pacts"]):
+            continue
+        docs.append((set(a), v["t"], v["k"] == 0 or v["st"] in COUNTED, {int(day[:4])}, day, v["u"]))      # 會談都算；協議看現況
+    return docs
+
+
+def recount_pairs():
+    """{frozenset(兩方英文名): [文件]}。三方協定在三組各出現一次。"""
+    out = {}
+    for d in recount_ties():
+        for k in combinations(sorted(d[0]), 2):
+            out.setdefault(frozenset(k), []).append(d)
+    return out
+
+
 def run_node():
     r = subprocess.run(["node", str(ROOT / "tools/tests/apec_economy.mjs")], capture_output=True, encoding="utf-8", timeout=240)
     if r.returncode:
@@ -156,6 +188,22 @@ class ApecEconomyContent(unittest.TestCase):
             got = {p["zh"]: sorted(p["urls"]) for p in page["partners"]}
             differences += [(ZH[e], n) for n in set(want) | set(got) if want.get(n) != got.get(n)]
         self.assertEqual(differences, [])
+
+    def test_partners_and_relation_chart_match_an_independent_recount(self):
+        """上一條兩邊都用 apec-ties.js；這裡由測試自己從資料檔重算，含非 APEC 國家與國際組織。"""
+        names = {**FEED["names"], **MOU["names"]}
+        zh = lambda n: ZH[EN.index(n)] if n in EN else names.get(n, n)
+        pairs = recount_pairs()
+        self.assertTrue(any(not k <= set(EN) for k in pairs))
+        chart = {}
+        for pair in self.seen["pairs"]:
+            a, b = pair["head"].rsplit("：", 1)[0].split("與")
+            chart[frozenset((a, b))] = sorted(pair["urls"])
+        self.assertEqual(chart, {frozenset(map(zh, k)): sorted(d[5] for d in q) for k, q in pairs.items()})
+        for e, page in enumerate(self.seen["pages"]):
+            with self.subTest(economy=ZH[e]):
+                want = {next(iter(k - {EN[e]})): sorted(d[5] for d in q) for k, q in pairs.items() if EN[e] in k}
+                self.assertEqual({p["name"]: sorted(p["urls"]) for p in page["partners"]}, want)
 
 
 @unittest.skipUnless((DIST / "australia/index.html").exists(), "還沒 npm run build，沒有 dist/ 可檢查")

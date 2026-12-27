@@ -163,7 +163,7 @@ const ld = JSON.stringify({
 
       <section id="with">
         <h2>往來對象</h2>
-        <p class="sub">把會談、協議與備忘錄依對象彙整，含非 APEC 國家與國際組織；點對象看文件。四方以上的多邊會議不列在這裡。筆數多寡不代表關係好壞。</p>
+        <p class="sub">把會談、協議與備忘錄依對象彙整，含非 APEC 國家與國際組織；點對象看文件。多邊場合與四方以上的會議不列在這裡。筆數多寡不代表關係好壞。</p>
         {E.partners.length ? E.partners.map((x) => (
           <details class="with" data-partner={x.name}>
             <summary><b>{x.zh}</b><span class="sub">　{x.docs.length} 筆</span></summary>

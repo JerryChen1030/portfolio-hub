@@ -1,4 +1,4 @@
-/* APEC 四頁共用的圖（src/scripts/apec-charts.js）。顏色沿用全站變數；藍、橘兩色在深淺底都驗過對比與色盲可辨，另有文字標示。 */
+/* APEC 各頁共用的圖（src/scripts/apec-charts.js）。顏色沿用全站變數；藍、橘兩色在深淺底都驗過對比與色盲可辨，另有文字標示。 */
 .ac{--card:var(--raise);--track:var(--raise2);--ink:var(--fg-strong);--sub:var(--soft);--pick:#1c3047;--mark:#338ced;--alt:#e76624;display:grid;gap:14px;font-size:16px;line-height:1.65;color:var(--fg)}
 :root[data-theme="light"] .ac{--pick:#e4effc;--mark:#257de0;--alt:#f47230}
 .ac.ac{&>*{min-width:0}h2,h3,p,ul{margin:0;padding:0}ul{list-style:none}h2{font-size:20px;line-height:1.4;color:var(--ink);font-weight:700}h3{font-size:16px;line-height:1.5;color:var(--ink);font-weight:700}
@@ -23,7 +23,16 @@
 .ac .ac-bar{height:9px;background:var(--track);border-radius:0 4px 4px 0;display:block}.ac .ac-bar i{display:block;height:100%;background:var(--mark);border-radius:0 4px 4px 0}
 .ac .ac-docs li{border-top:1px solid var(--line);padding-block:10px;font-size:15px;line-height:1.55}.ac .ac-docs li:first-child{border-top:0}.ac.ac .ac-docs .sub{font-size:14px}
 .ac .ac-btn{border:1px solid var(--rule);background:none;color:var(--ink);font:inherit;font-size:15px;border-radius:6px;padding:6px 16px;min-height:44px;margin:10px 8px 0 0;cursor:pointer}
-/* 關係圖 */
+/* 放在頁面下方、預設收合的圖 */
+.ac.ac .ac-fold{margin:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.ac.ac .ac-fold>summary{display:flex;flex-wrap:wrap;align-items:center;gap:2px 12px;min-height:56px;padding:8px 0;cursor:pointer;list-style:none}
+.ac .ac-fold>summary::-webkit-details-marker{display:none}
+.ac .ac-fold>summary::before{content:"＋";color:var(--mark);font-weight:700;font-size:20px;line-height:1}.ac .ac-fold[open]>summary::before{content:"－"}
+.ac .ac-fold>summary:focus-visible{outline:3px solid var(--mark);outline-offset:2px}
+.ac.ac .ac-fold>p{padding-bottom:14px}.ac .ac-in{display:grid;gap:14px;padding-bottom:18px}.ac .ac-in[hidden]{display:none}.ac .ac-in>*{min-width:0}
+/* 沒有 JavaScript 時：收合的圖畫不出來，整塊不顯示；做不到的操作提示（.need-js）也不顯示 */
+@media (scripting:none){.ac.ac:has(>.ac-fold),.need-js{display:none!important}}
+/* 國與國關係圖 */
 .ac .gl{stroke:var(--sub);stroke-opacity:.36;fill:none}
 .ac .gh{stroke:transparent;stroke-width:14;fill:none;cursor:pointer}
 .ac .gn{cursor:pointer}
@@ -31,10 +40,7 @@
 .ac .gn.eco circle{fill:var(--mark)}
 .ac .gn circle.pad{fill:transparent;stroke:none}
 .ac .gn text{visibility:hidden;pointer-events:none}
-.ac .ring .gn text{pointer-events:auto}
 .ac .gn.top text,.gn:hover text{visibility:visible}
-.ac .gn.none circle:not(.pad){fill:var(--track)}
-.ac .gn.none text{fill:var(--sub)}
 .ac .focus .gn{opacity:.22}
 .ac .focus .gl{stroke-opacity:.07}
 .ac .focus .gn.on{opacity:1}
@@ -42,8 +48,6 @@
 .ac .focus .gl.on{stroke:var(--mark);stroke-opacity:.9}
 .ac .gn.me circle:not(.pad){stroke:var(--ink)}
 .ac .gn.me text{font-weight:700}
-.ac .ring.focus .gn{opacity:.5}
-.ac .ring.focus .gn.on{opacity:1}
 /* 議題與論壇 */
 .ac .fl{fill:none;stroke-opacity:.42;cursor:pointer}
 .ac .fl:hover{stroke-opacity:.95}

@@ -28,13 +28,14 @@ globalThis.cancelAnimationFrame = () => {};
 globalThis.innerWidth = 1280;
 
 const { relation, shape, economy: chart } = await import('../../src/scripts/apec-charts.js');
+const { tieDocs } = await import('../../src/lib/apec-ties.js');
 const { economy, CASE_LIMIT, EMPTY, NONE } = await import('../../src/lib/apec-economy.js');
 const { signed } = await import('../../src/lib/apec-counts.js');
 const { SLUGS } = await import('../../src/lib/apec-slugs.js');
 
-relation('nations', false, {
+relation('nations', {
   eco: cases.e.map((n, i) => [n, cases.en[i]]), names: { ...feed.names, ...mou.names }, themes: feed.themes,
-  events: shape.events(feed.events), pacts: shape.pacts(mou.pacts),
+  docs: tieDocs({ events: feed.events, pacts: mou.pacts }),
 });
 const lines = [...ids['nations-box'].walk()].filter((n) => n.attrs.class === 'gh');
 const pairs = lines.map((line) => {

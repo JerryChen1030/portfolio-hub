@@ -1,8 +1,10 @@
-// /apec/bilateral/ 的互動：會談、協議、法規與勞務備忘錄。資料隨程式打包，不連外；連結只接受 https。
+// /apec/bilateral/ 的互動：經濟體往來圖、會談、協議、法規與勞務備忘錄、國與國關係圖。資料隨程式打包，不連外；連結只接受 https。
 import events_ from "../data/feed-events.json";
 import pacts_ from "../data/apec-mou.json";
 import { mou, mouNames } from "./apec-mou.js";
-import { relation, shape } from "./apec-charts.js";
+import { relation } from "./apec-charts.js";
+import { tieMatrix } from "./apec-matrix.js";
+import { tieDocs } from "../lib/apec-ties.js";
 import { overlaps, rangeText, sortItems } from "../lib/daterange.js";
 import { timeRange } from "./time-range.js";
 import { pageOf } from "../lib/apec-slugs.js";
@@ -36,4 +38,4 @@ const S=$("eco");const own=()=>{const a=$("eco-page");a.hidden=sel<0;if(sel>=0)a
 const pickEco=()=>{wide=S.value==="";sel=wide?-1:+S.value;events();drawMou(true);own();keep()};S.onchange=pickEco;
 {const e=new URLSearchParams(location.search).get("e");if(e!==null&&/^\d+$/.test(e)&&D.e[e]){S.value=e;wide=false;sel=+e}}
 events();drawMou(true);own();
-{const d={eco:D.e,names:{...D.ev.names,...mouNames},themes:TP,events:shape.events(EV),pacts:shape.pacts(pacts_.pacts)};relation("web",true,d);relation("nations",false,d)}
+{const docs=tieDocs({events:EV,pacts:pacts_.pacts});tieMatrix({zh,en,docs});relation("nations",{eco:D.e,names:{...D.ev.names,...mouNames},themes:TP,docs})}
