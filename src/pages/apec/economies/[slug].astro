@@ -1,0 +1,169 @@
+---
+// 21 個經濟體專頁，同一套區塊、同一順序。內容全部在建置時寫進 HTML，關掉 JavaScript 也讀得到。
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ApecTabs from '../../../components/ApecTabs.astro';
+import '../../../styles/apec.css';
+import cases from '../../../data/apec-cases.json';
+import feed from '../../../data/feed-events.json';
+import mou from '../../../data/apec-mou.json';
+import { SLUGS, pageOf } from '../../../lib/apec-slugs.js';
+import { checkEvents, checkPacts } from '../../../lib/apec';
+import { economy, gapParts, CASE_LIMIT, EMPTY, KINDS } from '../../../lib/apec-economy.js';
+import { proposalText, cosignText } from '../../../lib/apec-counts.js';
+import { mouCards } from '../../../lib/apec-mou-cards.js';
+
+export function getStaticPaths() {
+  checkEvents(feed, cases.en);
+  checkPacts(mou, [...cases.en, ...Object.keys(feed.names)]);
+  const known = Object.keys(SLUGS);
+  if (known.length !== cases.en.length || known.some((n, i) => n !== cases.en[i])) throw new Error('apec-slugs.js 要和 apec-cases.json 的經濟體一一對應、順序相同');
+  return cases.en.map((en, i) => ({ params: { slug: SLUGS[en as keyof typeof SLUGS] }, props: { i } }));
+}
+
+const { i } = Astro.props;
+const E = economy(i, { cases, feed, mou });
+const names = { ...feed.names, ...mou.names } as Record<string, string>;
+const zh = (n: string) => { const k = cases.en.indexOf(n); return k < 0 ? (names[n] || n) : cases.e[k]; };
+const cards = mouCards(E.en, zh);
+const slash = (d: string) => d.replaceAll('-', '/');
+const today = slash(new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Taipei' }));
+const wrap = (k: number) => (k + cases.en.length) % cases.en.length;
+const [prev, next] = [wrap(i - 1), wrap(i + 1)];
+const overview = [
+  ['案件', E.total, '#cases'], ...KINDS.map((n, k) => [n, E.kindCounts[k], '#talks']), ['備忘錄', E.pacts.length, '#mou'],
+] as [string, number, string][];
+
+const title = `${E.zh}：APEC 人力案件、勞動會談、協議與備忘錄`;
+const description = `${E.zh}（${E.en}）在 APEC 專案資料庫的提案與聯署、合作對象，以及勞動與技能領域的會談、協議、法規與政府間勞務備忘錄，每筆附原始連結與來源類型。`;
+const url = new URL(Astro.url.pathname, Astro.site).href;
+const ld = JSON.stringify({
+  '@context': 'https://schema.org', '@type': 'CollectionPage', name: title, description, url, inLanguage: 'zh-Hant',
+  dateModified: [cases.at, feed.checked, mou.checked].sort().at(-1), about: { '@type': 'Thing', name: E.en },
+  breadcrumb: { '@type': 'BreadcrumbList', itemListElement: [['APEC 人力資源議題', '/apec/'], ['各經濟體的提案與聯署', '/apec/economies/'], [E.zh, pageOf(E.en)]].map(([name, p], k) => ({ '@type': 'ListItem', position: k + 1, name, item: new URL(p, Astro.site).href })) },
+}).replaceAll('<', '\\u003c');
+---
+<BaseLayout title={title} description={description} hasSample={false}>
+  <script type="application/ld+json" is:inline set:html={ld}></script>
+  <div class="page wide">
+    <div class="col apec ec" id="main">
+      <header class="page-head">
+        <h1>{E.zh}</h1>
+        <p lang="en">{E.en}</p>
+      </header>
+      <ApecTabs at="economies" />
+
+      <div class="sum">
+        <ul class="tally" aria-label="收錄筆數">{overview.map(([n, v, h]) => <li><a href={h}>{n}<b class="n" data-tally={n}>{v}</b></a></li>)}</ul>
+        <p class="sub">更新日：案件 {slash(cases.at)}、會談協議法規 {slash(feed.checked)}、備忘錄 {slash(mou.checked)}。</p>
+        <p class="sub" data-gap>已知缺口：{E.gap ? gapParts(E.gap).map((part, k) => <Fragment>{k > 0 && <a href="#mou">另見下方「政府間勞務備忘錄」</a>}{part}</Fragment>) : '尚未另外記錄。'}</p>
+        <p><b>沒有收錄，不代表沒有發生。</b></p>
+      </div>
+
+      <section id="cases">
+        <h2>提案與聯署的案件</h2>
+        <p class="sub">APEC 專案資料庫收錄的人力相關案件，所有論壇，2022 年起，新到舊。{proposalText(E.counts)}；{cosignText(E.counts)}。同一案只列一次，共 <span data-total>{E.total}</span> 件{E.total > CASE_LIMIT && `，先列 ${CASE_LIMIT} 件`}。中文案名是本站翻譯。</p>
+        {E.cases.length ? (
+          <ul class="cases two">{E.cases.map((c) => (
+            <li data-item="case">
+              <p><a href={c.url}>{c.title}</a></p>
+              <p class="sub" lang="en">{c.en}</p>
+              <p class="sub">{[c.year, c.forum, c.role, c.state, '來源：官方'].join('・')}</p>
+            </li>))}</ul>
+        ) : <p data-empty>{EMPTY}</p>}
+        {E.total > CASE_LIMIT && <p><a href={`/apec/projects/?e=${i}#cases`}>在案件總表看全部 {E.total} 件</a></p>}
+      </section>
+
+      <section id="partners">
+        <h2>合作對象</h2>
+        <p class="sub">只算人力資源發展工作小組（HRDWG）2022 年起、列有聯署方的案件，資料取自 <a href="https://pdb.apec.org/">APEC 專案資料庫</a>。「3／10 件」指分母的 10 件裡有 3 件。</p>
+        <div class="pair">
+          <div data-list="gave">
+            <h3>{E.zh}聯署過誰的案</h3>
+            <p class="sub">分母是對方提出且有列聯署方的案件數。</p>
+            {E.gave.length ? <ul class="rank">{E.gave.map((x) => <li><a href={pageOf(cases.en[x.k])}>{cases.e[x.k]}</a><span class="n">{x.n}／{x.of} 件</span></li>)}</ul> : <p data-empty>{EMPTY}</p>}
+          </div>
+          <div data-list="got">
+            <h3>誰聯署過{E.zh}的案</h3>
+            <p class="sub">分母是{E.zh}提出且有列聯署方的 {E.ownSigned} 件。</p>
+            {E.got.length ? <ul class="rank">{E.got.map((x) => <li><a href={pageOf(cases.en[x.k])}>{cases.e[x.k]}</a><span class="n">{x.n}／{x.of} 件</span></li>)}</ul> : <p data-empty>{EMPTY}</p>}
+          </div>
+        </div>
+      </section>
+
+      <section id="talks">
+        <h2>會談、協議與法規</h2>
+        <p class="sub">勞動與技能領域，2016 年起，含各層級；法規以重大修法為主。<a href={`/apec/bilateral/?e=${i}`}>會談與備忘錄頁</a>可依主題篩選，那一頁預設不列副部長級與司局級。</p>
+        {E.events.length ? (
+          <Fragment>
+            <fieldset class="kinds">
+              <legend>類型</legend>
+              <label><input type="radio" name="kind" id="kind-all" checked />全部 {E.events.length}</label>
+              {KINDS.map((n, k) => <label><input type="radio" name="kind" id={`kind-${k}`} />{n} {E.kindCounts[k]}</label>)}
+            </fieldset>
+            <ul class="cases">{E.events.map((v) => (
+              <li data-item="event" data-k={v.k}>
+                <p class="sub"><span class="tag">{KINDS[v.k]}</span> <span class="n">{slash(v.d)}</span></p>
+                <p><a href={v.u}>{v.t}</a></p>
+                <p>{v.s}</p>
+                <p class="sub">{[v.others.join('、'), v.lv || (v.k < 2 ? '層級未載明' : ''), (v.fm || []).join('、'), v.st, `來源：${v.src}`, v.auto ? '自動整理' : ''].filter(Boolean).join('・')}</p>
+              </li>))}</ul>
+            {KINDS.map((_, k) => E.kindCounts[k] ? null : <p class={`none none-${k}`}>{EMPTY}</p>)}
+          </Fragment>
+        ) : <p data-empty>{EMPTY}</p>}
+      </section>
+
+      <section id="mou">
+        <h2>政府間勞務備忘錄</h2>
+        <p class="sub">{E.zh}是派遣方或接收方的協議，含已失效的，共 {E.pacts.length} 份。現況以 {today} 判定。<a href="/apec/bilateral/#mou">判定規則與已知缺口</a></p>
+        {E.pacts.length ? <Fragment set:html={cards} /> : <p data-empty>{EMPTY}</p>}
+      </section>
+
+      <section id="with">
+        <h2>往來對象</h2>
+        <p class="sub">把會談、協議與備忘錄依對象彙整，含非 APEC 國家與國際組織；點對象看文件。四方以上的多邊會議不列在這裡。筆數多寡不代表關係好壞。</p>
+        {E.partners.length ? E.partners.map((x) => (
+          <details class="with" data-partner={x.name}>
+            <summary><b>{x.zh}</b><span class="sub">　{x.docs.length} 筆</span></summary>
+            <ul class="cases">{x.docs.map((d) => (
+              <li data-item="doc">
+                <a href={d.u}>{d.title}</a>
+                <span class="sub">{[slash(d.date), d.kind, d.note, `來源：${d.src}`].join('・')}</span>
+              </li>))}</ul>
+            {x.isEconomy && <p><a href={pageOf(x.name)}>看{x.zh}專頁</a></p>}
+          </details>)) : <p data-empty>{EMPTY}</p>}
+      </section>
+
+      <nav class="step" aria-label="其他經濟體">
+        <a href={pageOf(cases.en[prev])} rel="prev">上一個：{cases.e[prev]}</a>
+        <a href="/apec/economies/">回總覽</a>
+        <a href={pageOf(cases.en[next])} rel="next">下一個：{cases.e[next]}</a>
+      </nav>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .ec { overflow-wrap: anywhere; }
+  .sum { display: grid; gap: .5rem; }
+  .tally { display: flex; flex-wrap: wrap; gap: .5rem; }
+  .tally a { display: grid; min-width: 5.5rem; min-height: 44px; padding: .4rem .8rem; background: var(--raise); border-radius: 6px; text-decoration: none; color: var(--soft); }
+  .tally b { font-size: 1.4rem; line-height: 1.3; }
+  .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 28px; }
+  .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; margin-top: 10px; }
+  .pair > div { min-width: 0; }
+  .rank li { display: flex; justify-content: space-between; gap: 1rem; border-top: 1px solid var(--line); padding: .35rem 0; }
+  .kinds { border: 0; padding: 0; margin: 8px 0; display: flex; flex-wrap: wrap; gap: .2rem 1.2rem; }
+  .kinds legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .kinds label { display: inline-flex; align-items: center; gap: .35rem; min-height: 44px; cursor: pointer; }
+  .tag { border: 1px solid var(--line); border-radius: 3px; padding: 0 7px; }
+  .none { display: none; }
+  #talks:has(#kind-0:checked) li:not([data-k='0']), #talks:has(#kind-1:checked) li:not([data-k='1']), #talks:has(#kind-2:checked) li:not([data-k='2']) { display: none; }
+  #talks:has(#kind-0:checked) .none-0, #talks:has(#kind-1:checked) .none-1, #talks:has(#kind-2:checked) .none-2 { display: block; }
+  .with { margin: 0; border-top: 1px solid var(--line); }
+  .with summary { min-height: 44px; padding: .5rem 0; }
+  .with ul { padding-left: 1rem; }
+  .with li span { display: block; }
+  .step { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .4rem 1rem; border-top: 1px solid var(--line); padding-top: 14px; }
+  .step a { display: inline-flex; align-items: center; min-height: 44px; }
+  @media (max-width: 760px) { .two, .pair { grid-template-columns: minmax(0, 1fr); } }
+</style>

@@ -4,6 +4,7 @@ import events_ from "../data/feed-events.json";
 import pacts_ from "../data/apec-mou.json";
 import { mou, mouNames } from "./apec-mou.js";
 import { relation, shape } from "./apec-charts.js";
+import { pageOf } from "../lib/apec-slugs.js";
 const D={e:zh.map((n,i)=>[n,en[i]]),ev:events_},YN=Math.max(2026,...events_.events.map(v=>+v.d.slice(0,4)),+new Date().toLocaleDateString("en-CA",{timeZone:"Asia/Taipei"}).slice(0,4));
 const go=(a,u)=>{if(u.startsWith("https://"))a.href=u};
 const $=i=>document.getElementById(i),el=(t,c,x)=>{const n=document.createElement(t);if(c)n.className=c;if(x!=null)n.textContent=x;return n},add=(p,...k)=>(p.append(...k),p);
@@ -26,7 +27,7 @@ function events(){const i=sel,en=wide?"":D.e[i][1],A0=wide?EV.filter(v=>+v.d.sli
  const g=el("div","evs");N.forEach((n,k)=>{const q=L.filter(v=>v.k===k),b=el("div"),u=el("ul","cases");q.forEach((v,x)=>{const w=el("p"),a=el("a","",v.t);go(a,v.u);w.append(a);const o=v.a.filter(z=>wide||z!==en).map(zn).join("、"),li=add(el("li"),el("p","sub n",v.d.replaceAll("-","/")),w,el("p","",v.s),el("p","sub",[o,v.lv||(k<2?"層級未載明":""),(v.fm||[]).join("、"),v.st,"來源："+v.src,v.auto?"自動整理":""].filter(Boolean).join("・")),(v.tp||[]).length?add(el("div","tags small"),...v.tp.map(t=>el("span","",t))):"");li.hidden=x>=LIM;u.append(li)});add(b,el("h3","",n),q.length?u:el("p","sub","沒有收錄"));
   if(q.length>LIM){const m=el("button","more-btn",`再看 ${q.length-LIM} 筆`);m.type="button";m.onclick=()=>{u.querySelectorAll("li").forEach(l=>l.hidden=false);m.remove()};b.append(m)}g.append(b)});
  B.replaceChildren(hd,chips,tl,g)}
-const S=$("eco");{const o=el("option","","全部 21 個");o.value="";S.append(o)}D.e.forEach((e,i)=>{const o=el("option","",e[0]);o.value=i;S.append(o)});const pickEco=()=>{wide=S.value==="";sel=wide?-1:+S.value;events();drawMou(true);history.replaceState(null,"",wide?location.pathname:`?e=${sel}`)};S.onchange=pickEco;
+const S=$("eco");const own=()=>{const a=$("eco-page");a.hidden=sel<0;if(sel>=0)a.href=pageOf(D.e[sel][1])};{const o=el("option","","全部 21 個");o.value="";S.append(o)}D.e.forEach((e,i)=>{const o=el("option","",e[0]);o.value=i;S.append(o)});const pickEco=()=>{wide=S.value==="";sel=wide?-1:+S.value;events();drawMou(true);own();history.replaceState(null,"",wide?location.pathname:`?e=${sel}`)};S.onchange=pickEco;
 {const e=new URLSearchParams(location.search).get("e");if(e!==null&&/^\d+$/.test(e)&&D.e[e]){S.value=e;wide=false;sel=+e}}
-events();drawMou(true);
+events();drawMou(true);own();
 {const d={eco:D.e,names:{...D.ev.names,...mouNames},themes:TP,events:shape.events(EV),pacts:shape.pacts(pacts_.pacts)};relation("web",true,d);relation("nations",false,d)}

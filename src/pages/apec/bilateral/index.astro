@@ -27,7 +27,7 @@ const two = mou.pacts.filter((p) => 'mu' in p && p.mu).length;
  <div class="ac-two"><div class="ac-box ring" id="web-box"></div><div class="ac-side" id="web-side" aria-live="polite"></div></div>
 </section>
 <section>
- <label class="eco">選一個經濟體<select id="eco"></select></label>
+ <div class="eco"><label>選一個經濟體<select id="eco"></select></label><a id="eco-page" href="/apec/economies/" hidden>看完整專頁</a></div>
  <div id="evsec"></div>
 </section>
 <section class="ac" id="nations">
@@ -58,6 +58,9 @@ const two = mou.pacts.filter((p) => 'mu' in p && p.mu).length;
 </BaseLayout>
 
 <style>
-  .eco { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; margin-bottom: 1.4rem; font-weight: 700; color: var(--fg-strong); }
+  .eco { display: flex; flex-wrap: wrap; gap: .6rem 1.2rem; align-items: center; margin-bottom: 1.4rem; font-weight: 700; color: var(--fg-strong); }
+  .eco label { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; }
+  .eco a { display: inline-flex; align-items: center; min-height: 42px; }
+  .eco a[hidden] { display: none; }
   .eco select { font: inherit; font-weight: 400; min-height: 42px; border: 1px solid var(--rule); border-radius: 6px; background: var(--raise); color: var(--fg-strong); padding: .3rem .6rem; }
 </style>
