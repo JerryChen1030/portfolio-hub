@@ -16595,22 +16595,6 @@
     "url": "https://udn.com/news/story/7238/9803207"
   },
   {
-    "id": "wk-e7cbaab15d2e",
-    "kind": "news",
-    "line": "gov",
-    "tags": [
-      "社會保障",
-      "勞資關係"
-    ],
-    "doc_type": "政策計畫",
-    "date": "2026-10-08",
-    "source": "芬蘭政府",
-    "title": "芬蘭財政部官員建議最低退休年齡逐步升至70歲",
-    "summary": "芬蘭財政部（VM）10/7發布官員政策建議書《Luota tulevaan》（VM 2026:42），據媒體轉述，建議最低老年年金請領年齡每個出生世代提高6個月，自2032年起適用1967年次世代，1976年次者達70歲（2046年退休），之後回到與平均餘命連動。VM估計可增加5萬至12萬就業人口；STTK及SAK經濟學者提出質疑，雇主團體EK認為有據。此為部內官員建議、非政府定案；官方摘要頁沒有列出退休年齡細節，數字依芬蘭媒體報導。",
-    "url": "https://julkaisut.valtioneuvosto.fi/items/e0340574-1295-4a84-b3d4-4d4efbff17d4",
-    "region": "歐盟成員國"
-  },
-  {
     "id": "wk-c30b9e0fb5e5",
     "kind": "news",
     "line": "gov",
@@ -16780,6 +16764,22 @@
     "title": "ILO參與第二屆非洲－海灣（GCC+）勞動力移動多哈對話",
     "summary": "坦尚尼亞於10/5～6在三蘭港主辦第二屆多哈對話，非洲聯盟成員國與GCC六國及約旦、黎巴嫩與會，主題為落實2024年多哈宣言，聚焦技能認證、公平招募、工資與社會保障、司法近用及勞動市場資訊。ILO由阿拉伯國家區域主任Jaradat率團，並以FAIRWAY及聯合勞動移民計畫（JLMP）提供技術支援；ILO新聞稿10/7發布。",
     "url": "https://www.ilo.org/resource/news/ilo-backs-action-advance-sustainable-labour-mobility-between-africa-and"
+  },
+  {
+    "id": "wk-e7cbaab15d2e",
+    "kind": "news",
+    "line": "gov",
+    "tags": [
+      "社會保障",
+      "勞資關係"
+    ],
+    "doc_type": "政策計畫",
+    "date": "2026-10-07",
+    "source": "芬蘭政府",
+    "title": "芬蘭財政部官員建議最低退休年齡逐步升至70歲",
+    "summary": "芬蘭財政部（VM）10/7發布官員政策建議書《Luota tulevaan》（VM 2026:42），據媒體轉述，建議最低老年年金請領年齡每個出生世代提高6個月，自2032年起適用1967年次世代，1976年次者達70歲（2046年退休），之後回到與平均餘命連動。VM估計可增加5萬至12萬就業人口；STTK及SAK經濟學者提出質疑，雇主團體EK認為有據。此為部內官員建議、非政府定案；官方摘要頁沒有列出退休年齡細節，數字依芬蘭媒體報導。",
+    "url": "https://julkaisut.valtioneuvosto.fi/items/e0340574-1295-4a84-b3d4-4d4efbff17d4",
+    "region": "歐盟成員國"
   },
   {
     "id": "wk-e3cfafa0bbb0",

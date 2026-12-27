@@ -3841,6 +3841,22 @@
   "url": "https://www.kead.or.kr/bbs/presearch/bbsView.do?bbsCnId=217597"
  },
  {
+  "id": "m336",
+  "kind": "report",
+  "line": "gov",
+  "tags": [
+   "跨國勞動力與移工",
+   "勞動市場統計"
+  ],
+  "doc_type": "研究報告",
+  "date": "2026-11-13",
+  "source": "Jobs and Skills Australia",
+  "title": "移民勞動市場報告（Labour Market Migrants，澳洲）",
+  "summary": "澳洲移民勞動市場報告2026年10月版指出，澳洲趨勢失業率2026年8月為4.6%，高於2025年8月的4.3%；首都領地最低4.0%，塔斯馬尼亞最高5.2%。職缺廣告方面，醫療從業人員與護理師一年增19.2%，教育專業人員減18.5%，ICT專業人員減14.0%。新近抵達移民失業率高於久居者，北西歐出生者最低3.2%，北非與中東出生者7.2%。專題分析雇主擔保永久技術簽證對區域澳洲的貢獻，2021至22年至2025至26年雇主提名計畫占主要核發89.1%。報告把移民勞動市場放在整體失業與職缺脈絡下解讀，避免孤立看待移民就業數字。出生地別失業率差距顯示，語言、資格認可與在地經驗仍是新移民融入的關鍵門檻。",
+  "region": "澳紐",
+  "url": "https://www.jobsandskills.gov.au/publications/australian-labour-market-migrants-october-2026"
+ },
+ {
   "id": "m286",
   "kind": "news",
   "line": "gov",
@@ -6013,7 +6029,7 @@
    "社會保障"
   ],
   "doc_type": "政策計畫",
-  "date": "2026-10-08",
+  "date": "2026-10-07",
   "source": "julkaisut.valtioneuvosto.fi",
   "title": "芬蘭財政部官員建議最低退休年齡逐步升至70歲",
   "summary": "芬蘭財政部（VM）10/7發布官員政策建議書《Luota tulevaan》（VM 2026:42），據媒體轉述，建議最低老年年金請領年齡每個出生世代提高6個月，自2032年起適用1967年次世代，1976年次者達70歲（2046年退休），之後回到與平均餘命連動。VM估計可增加5萬至12萬就業人口；STTK及SAK經濟學者提出質疑，雇主團體EK認為有據。此為部內官員建議、非政府定案；官方摘要頁沒有列出退休年齡細節，數字依芬蘭媒體報導。",
@@ -6214,22 +6230,6 @@
   "summary": "法國政府10/1提出2027年社會安全財政法案，第35條擬於2027年例外不全額依通膨調整基本年金：每月合計年金1,260歐元（約淨最低工資85%）以下者照通膨全額調整，以上者由政府以命令訂定調幅，最低可凍漲但不得減額，預估2027年節省約40億歐元。法案現於國民議會審議中，內容仍可能修改。",
   "region": "歐盟成員國",
   "url": "https://www.franceinfo.fr/economie/budget/pensions-de-retraite-gel-des-allocations-familiales-taxe-sur-les-produits-sucres-ce-que-contient-le-projet-de-loi-de-financement-de-la-securite-sociale-presente-par-le-gouvernement_8217778.html"
- },
- {
-  "id": "m336",
-  "kind": "report",
-  "line": "gov",
-  "tags": [
-   "跨國勞動力與移工",
-   "勞動市場統計"
-  ],
-  "doc_type": "研究報告",
-  "date": "2026-10",
-  "source": "Jobs and Skills Australia",
-  "title": "移民勞動市場報告（Labour Market Migrants，澳洲）",
-  "summary": "澳洲移民勞動市場報告2026年10月版指出，澳洲趨勢失業率2026年8月為4.6%，高於2025年8月的4.3%；首都領地最低4.0%，塔斯馬尼亞最高5.2%。職缺廣告方面，醫療從業人員與護理師一年增19.2%，教育專業人員減18.5%，ICT專業人員減14.0%。新近抵達移民失業率高於久居者，北西歐出生者最低3.2%，北非與中東出生者7.2%。專題分析雇主擔保永久技術簽證對區域澳洲的貢獻，2021至22年至2025至26年雇主提名計畫占主要核發89.1%。報告把移民勞動市場放在整體失業與職缺脈絡下解讀，避免孤立看待移民就業數字。出生地別失業率差距顯示，語言、資格認可與在地經驗仍是新移民融入的關鍵門檻。",
-  "region": "澳紐",
-  "url": "https://www.jobsandskills.gov.au/publications/australian-labour-market-migrants-october-2026"
  },
  {
   "id": "m330",
