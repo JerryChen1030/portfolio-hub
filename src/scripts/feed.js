@@ -1,5 +1,6 @@
 // 清單的篩選、關鍵字搜尋與分批載入。網頁裡有前 50 則；其餘在捲到底、篩選、搜尋或連到特定條目時才下載一次。
-const PAGE = 50, KEYS = ['line', 'tag', 'region', 'dt'];
+// year 目前只有 OECD 目錄的左欄有按鈕。
+const PAGE = 50, KEYS = ['line', 'tag', 'region', 'dt', 'year'];
 const $ = (id) => document.getElementById(id);
 const rail = $('lrail'), feed = $('feed'), active = $('active'), more = $('more'), find = $('find'), empty = $('emptyMsg');
 
@@ -17,7 +18,7 @@ if (rail && feed && active) {
     whole = true;
   }).catch((e) => { loading = null; throw e; }));
 
-  const ok = (i, s) => (!s.line || i.line === s.line) && (!s.tag || i.tag.includes(s.tag)) && (!s.region || i.region === s.region) && (!s.dt || i.dt === s.dt) && (!s.q || s.q.toLowerCase().split(/\s+/).every((w) => words(i).includes(w)));
+  const ok = (i, s) => (!s.line || i.line === s.line) && (!s.tag || i.tag.includes(s.tag)) && (!s.region || i.region === s.region) && (!s.dt || i.dt === s.dt) && (!s.year || i.day.startsWith(s.year)) && (!s.q || s.q.toLowerCase().split(/\s+/).every((w) => words(i).includes(w)));
   const filtered = () => KEYS.some((k) => S[k]) || !!S.q;
 
   const draw = () => {
@@ -49,7 +50,7 @@ if (rail && feed && active) {
       b.disabled = !on && (c === 0 || (k === 'region' && !!S.line && S.line !== 'gov'));
       if (on && k === 'tag') { const d = b.closest('details'); if (d) d.open = true; }
     });
-    active.replaceChildren(...[`共 ${hits.length} 則`, S.line && (names[S.line] ?? S.line), S.tag && `# ${S.tag}`, S.region, S.dt, S.q && `「${S.q}」`].filter(Boolean).map((t, n) => Object.assign(document.createElement('span'), { textContent: t, className: n ? 'af' : '' })));
+    active.replaceChildren(...[`共 ${hits.length} 則`, S.line && (names[S.line] ?? S.line), S.tag && `# ${S.tag}`, S.region, S.dt, S.year && `${S.year} 年`, S.q && `「${S.q}」`].filter(Boolean).map((t, n) => Object.assign(document.createElement('span'), { textContent: t, className: n ? 'af' : '' })));
     if (filtered()) {
       const c = Object.assign(document.createElement('button'), { type: 'button', textContent: '清除篩選' });
       c.addEventListener('click', () => { if (find) find.value = ''; go({}); });

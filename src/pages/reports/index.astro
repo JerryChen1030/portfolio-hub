@@ -1,6 +1,9 @@
 ---
 import ListPage from '../../layouts/ListPage.astro';
 import { LISTS } from '../../lib/lists';
+import { OECD } from '../../lib/oecd';
 const n = LISTS.report.length;
 ---
-<ListPage title="國際組織與各國勞動報告精讀" intro={`ILO、OECD、APEC、Eurofound 與各國勞動部門、統計機關的 ${n.toLocaleString()} 份報告，最早到 1995 年。每份寫摘要、為什麼重要，並附原文連結，不放完整譯文。`} list="report" />
+<ListPage title="國際組織與各國勞動報告精讀" intro={`ILO、OECD、APEC、Eurofound 與各國勞動部門、統計機關的 ${n.toLocaleString()} 份報告，最早到 1995 年。每份寫摘要、為什麼重要，並附原文連結，不放完整譯文。`} list="report">
+  <p><a class="more-link" href="/reports/oecd/">另有 OECD 勞動相關出版品目錄：{OECD.length.toLocaleString('en-US')} 筆，只有標題與原文連結</a></p>
+</ListPage>

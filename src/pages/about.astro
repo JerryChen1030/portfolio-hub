@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import { getCollection } from 'astro:content';
 import { LINES, ALL_TAGS } from '../data/taxonomy';
 import { ENTRIES, FEED_KINDS, ofKind } from '../lib/entries';
+import { OECD } from '../lib/oecd';
 import { siteConfig } from '../site.config';
 
 const nf = (n: number) => n.toLocaleString('en-US');
@@ -24,6 +25,7 @@ const oldest = Math.min(...ENTRIES.map((e) => +e.date.slice(0, 4)));
       <ul>
         <li><a href="/">每日動態</a>：{nf(news)} 則各國勞動政策、法規、統計與國際組織消息。首頁放最近 30 天，更早的在<a href="/archive/">逐月存檔</a>。</li>
         <li><a href="/reports/">勞動報告</a>：{nf(reports)} 份，主要來自 ILO、OECD、APEC、Eurofound 與各國勞動部門、統計機關。</li>
+        <li><a href="/reports/oecd/">OECD 勞動相關出版品目錄</a>：{nf(OECD.length)} 筆，只有日期、標題、類型和原文連結，不算在上面的條目數裡。</li>
         <li><a href="/papers/">論文</a>：{nf(papers)} 篇，大多是 arXiv 的 AI 技術論文，另有國際組織的勞動研究。</li>
         <li><a href="/tools/">AI 開源工具</a>：{nf(tools)} 個 GitHub 專案。</li>
         <li><a href="/standards/">ILO 公約與建議書</a>：{ilo} 份英文原文全文，標示現行狀態。</li>
