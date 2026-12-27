@@ -4726,8 +4726,8 @@
     "doc_type": "新聞",
     "date": "2026-12-09",
     "source": "www.vakiodaily.com",
-    "title": "澳門勞工事務局以「先培訓、後就業」銜接培訓與考證",
-    "summary": "澳門生產力暨科技轉移中心、業餘進修中心等機構參與，完善國際認證考試設施，讓居民在本地受訓後就能考取專業資格。訂單式培訓依企業用人需求設計課程，並追蹤學員受訓與考證後的就業情況，用來調整課程。",
+    "title": "澳門勞工事務局強化培訓與考證銜接，並推行訂單式培訓",
+    "summary": "澳門勞工事務局與澳門生產力暨科技轉移中心、業餘進修中心等機構，完善國際認證考試設施，讓居民在本地受訓後就能考取專業資格。勞工局另推行「先培訓、後就業」訂單式培訓，依企業用人需求設計課程，並追蹤學員受訓與考證後的就業情況，用來調整課程。",
     "url": "http://www.vakiodaily.com/news/view/id/726024",
     "region": "其他"
   },
@@ -6922,23 +6922,6 @@
     "url": "https://www.ilo.org/resource/news/nepal%E2%80%99s-private-sector-steps-efforts-prevent-violence-and-harassment-work"
   },
   {
-    "id": "wk-f279c2467069",
-    "kind": "report",
-    "line": "gov",
-    "tags": [
-      "青年就業",
-      "職業訓練與技能",
-      "就業服務"
-    ],
-    "doc_type": "研究報告",
-    "date": "2026-12-01",
-    "source": "Brookings",
-    "title": "讓青年為AI驅動的未來做好準備：加州經驗",
-    "summary": "Brookings全球普及教育中心於2026年11月30日發布報告《Redesigning California’s education systems for an AI world: 4 moves to prepare young people for an uncertain future》，並於2026年12月1日舉辦線上座談討論報告內容。報告指出，過去協助年輕勞工累積技能、向上發展的入門職缺正在減少，且許多學生以AI繞過學習而非深化學習。報告主張，重新設計國高中教育是協助青年因應AI驅動未來的核心，並探討K-12、高等教育與勞動力發展體系如何協作，重塑升學與就業準備。",
-    "url": "https://www.brookings.edu/events/preparing-young-people-for-an-ai-driven-future-lessons-from-california/",
-    "region": "其他"
-  },
-  {
     "id": "wk-e8c026976efe",
     "kind": "news",
     "line": "tw",
@@ -7424,6 +7407,23 @@
     "title": "臺灣桃園市就業職訓服務處提醒雇主勿蒐集非就業所需隱私",
     "summary": "11月30日，臺灣桃園市，桃園市政府就業職訓服務處提醒求職者面試時應保護個人隱私。該處指出，依《就業服務法》第5條第2項第2款，雇主不得違反求職人意思要求提供非屬就業所需之隱私資料，違者可處新臺幣6萬元以上30萬元以下罰鍰。施行細則第1條之1將就業隱私資料分為生理資訊、心理資訊及個人生活資訊三大範疇。該處表示，求職者遇不合理要求有權拒絕，並可保留應徵資料表、對話紀錄等事證，向地方勞工主管機關檢舉。",
     "url": "https://n.yam.com/Article/20261130774609",
+    "region": "其他"
+  },
+  {
+    "id": "wk-f279c2467069",
+    "kind": "report",
+    "line": "gov",
+    "tags": [
+      "青年就業",
+      "職業訓練與技能",
+      "就業服務"
+    ],
+    "doc_type": "研究報告",
+    "date": "2026-11-30",
+    "source": "Brookings",
+    "title": "讓青年為AI驅動的未來做好準備：加州經驗",
+    "summary": "Brookings全球普及教育中心於2026年11月30日發布報告《Redesigning California’s education systems for an AI world: 4 moves to prepare young people for an uncertain future》，並於2026年12月1日舉辦線上座談討論報告內容。報告指出，過去協助年輕勞工累積技能、向上發展的入門職缺正在減少，且許多學生以AI繞過學習而非深化學習。報告主張，重新設計國高中教育是協助青年因應AI驅動未來的核心，並探討K-12、高等教育與勞動力發展體系如何協作，重塑升學與就業準備。",
+    "url": "https://www.brookings.edu/events/preparing-young-people-for-an-ai-driven-future-lessons-from-california/",
     "region": "其他"
   },
   {
@@ -9008,7 +9008,7 @@
     "date": "2026-11-25",
     "source": "台灣好報",
     "title": "臺灣高屏澎東分署開辦職訓課程培養專業導覽人才",
-    "summary": "報導一名54歲高雄六龜居民參加高屏澎東分署委託辦理的觀光旅宿與微型創業班，學習旅客服務、觀光資源盤點與遊程設計。結訓後，他把內門、十八羅漢山與美濃串成導覽路線，並與社區發展協會合作推廣。",
+    "summary": "報導一名54歲高雄六龜居民參加高屏澎東分署委託辦理的觀光旅宿與微型創業班，學習旅客服務、觀光資源盤點與遊程設計，並在實務演練時把內門、十八羅漢山與美濃串成導覽路線。結訓後，他與社區發展協會合作，投入地方導覽與遊程推廣。",
     "url": "https://newstaiwan.net/2026/11/25/505230/",
     "region": "其他"
   },
@@ -11777,7 +11777,7 @@
     "date": "2026-11-10",
     "source": "東協秘書處",
     "title": "SCOPE-HE啟動三項東協綠色與數位技能計畫",
-    "summary": "",
+    "summary": "歐盟出資的SCOPE-HE計畫11月10日啟動三項技職教育計畫，每項最高補助18萬歐元、合計上限54萬歐元。三項計畫由馬來西亞與印尼的機構主導，分別處理數位技能平台、把永續能源納入技職課程，以及綠建築與永續金融的職能。",
     "url": "https://asean.org/scope-he-launches-three-projects-to-strengthen-green-and-digital-skills-in-asean/"
   },
   {
@@ -13932,7 +13932,7 @@
     "date": "2026-10-27",
     "source": "東協秘書處",
     "title": "東協啟動勞動統計人員網絡，強化勞動市場資訊合作",
-    "summary": "東協10月27日於新加坡啟動「東協勞動統計人員網絡」（ALSN），並舉辦首屆專家論壇至10月29日。網絡由新加坡提議，用來協助會員國及早掌握AI、綠色轉型及數位與平台工作對勞動市場的影響。",
+    "summary": "東協10月27日於新加坡啟動「東協勞動統計人員網絡」（ALSN），並舉辦首屆專家論壇至10月29日。網絡用來促進會員國之間的知識分享與合作，強化勞動市場資料，以因應數位化、AI與綠色轉型帶來的變化。",
     "url": "https://asean.org/asean-launches-its-labour-statisticians-network-to-strengthen-labour-market-information-and-prepare-for-the-future-of-work/"
   },
   {
@@ -14022,21 +14022,6 @@
     "summary": "韓國憲法法院10/22就公務員年金法第11條作成決定，4位合憲、4位違憲，因違憲需6票而維持現制；年金給付年齡2024–26年為62歲，之後每3年延1歲，2033年起為65歲。不同意見認為退休60歲與給付年齡間形成所得斷層，建議延後退休年齡銜接。",
     "url": "https://www.ajupress.com/view/20261027114070680",
     "region": "韓國"
-  },
-  {
-    "id": "wk-2cafbdd0bc93",
-    "kind": "news",
-    "line": "gov",
-    "tags": [
-      "社會保障"
-    ],
-    "doc_type": "法規",
-    "date": "2026-10-27",
-    "source": "actu.capital.fr",
-    "title": "法國國民議會通過62歲提前退休修正案",
-    "summary": "法國國民議會以45票對36票通過修正案，設立62歲提前退休機制，適用條件為繳費滿168季。勞動部長對該修正案表示反對。",
-    "url": "https://actu.capital.fr/votre-retraite/retraites-les-deputes-votent-un-dispositif-pour-un-depart-anticipe-a-62-ans-1531182",
-    "region": "歐盟成員國"
   },
   {
     "id": "wk-21daa0ebbc5a",
@@ -14556,6 +14541,21 @@
     "url": "https://www.ctee.com.tw/news/20261022702031-431401"
   },
   {
+    "id": "wk-2cafbdd0bc93",
+    "kind": "news",
+    "line": "gov",
+    "tags": [
+      "社會保障"
+    ],
+    "doc_type": "法規",
+    "date": "2026-10-22",
+    "source": "actu.capital.fr",
+    "title": "法國國民議會通過62歲提前退休修正案",
+    "summary": "法國國民議會10月22日審議2027年社會安全財源法案時，通過修正案，讓繳費滿168季（42年）且年滿62歲的受僱者，可在法定退休年齡前申請「提前退休休假」，期間由雇主支付相當於全額年金的報酬，企業則可減免社會保險費。勞動部長Farandou反對，認為會加重企業負擔，也不利高齡就業。議會嚴重分裂，整部預算法案能否通過仍不確定，這項措施離施行還很遠。",
+    "url": "https://actu.capital.fr/votre-retraite/retraites-les-deputes-votent-un-dispositif-pour-un-depart-anticipe-a-62-ans-1531182",
+    "region": "歐盟成員國"
+  },
+  {
     "id": "wk-10dbce1da14e",
     "kind": "news",
     "line": "gov",
@@ -14584,7 +14584,7 @@
     "date": "2026-10-21",
     "source": "Business Disability Forum",
     "title": "英國Business Disability Forum調查：84%身障青年認為障礙將不利求職",
-    "summary": "英國Business Disability Forum於10月21日年會發布委託民調公司對全英16至24歲青年所做之調查。84%身障青年認為與障礙相關之阻礙將影響未來求職，僅35%對現在或未來就業前景持正面看法。願意在面試時向雇主提出支持需求者僅37%，知道去哪裡找工作者為49%。",
+    "summary": "英國Business Disability Forum於10月21日年會發布委託民調公司對全英16至24歲青年所做之調查。84%身障青年認為與障礙相關之阻礙將影響未來求職，僅35%對現在或未來就業前景持正面看法。願意在面試時向雇主提出支持/需求者僅37%，知道去哪裡找工作者為49%。",
     "url": "https://businessdisabilityforum.org.uk/disabled-young-people-work-confidence-research/",
     "region": "歐盟成員國"
   },
@@ -14599,7 +14599,7 @@
     "date": "2026-10-21",
     "source": "公視新聞網",
     "title": "台積電高雄楠梓廠區鋼梁墜落釀4死，南科管理局初判螺栓問題",
-    "summary": "2026年10月20日，台積電高雄楠梓廠區4名工人吊掛安裝鋼梁時，因螺栓斷裂從高處墜落，4人都不治。南科管理局初步研判，可能是螺栓彈性疲乏或數量不足，將鑑定釐清原因。",
+    "summary": "2026年10月20日，台積電高雄楠梓廠區新建工程發生工安事故，承攬商4名員工吊掛安裝鋼梁時，因螺栓斷裂從高處墜落，4人都不治。南科管理局初步研判，可能是螺栓彈性疲乏或數量不足，將鑑定釐清原因。",
     "url": "https://news.pts.org.tw/article/832291"
   },
   {
@@ -15607,8 +15607,8 @@
     "doc_type": "新聞",
     "date": "2026-10-15",
     "source": "日本經濟新聞",
-    "title": "大阪府擬自明年度起限制就勞繼續支援B型事業所新設",
-    "summary": "日本經濟新聞10月15日報導，大阪府擬以2027年度為目標，對就勞繼續支援B型事業所實施「總量管制」，因府所管9市町所有區域依事業所定員數與預估利用日數推算之供給量均已超過需求量。府方於府議會健康福祉常任委員會答詢表示，導入後對業者新指定申請得予拒絕，並將參酌業者與市町意見推動準備。B型事業所係為因身障等原因一般就業困難者提供工作機會；大阪市已先行實施總量管制，停止受理2026年8月1日至2027年7月1日指定分之新申請。",
+    "title": "大阪府擬自2027年度起限制B型就勞事業所新設",
+    "summary": "大阪府官員在府議會健康福祉常任委員會答詢表示，將以2027年度為目標，準備對就勞繼續支援B型事業所實施總量管制。這類事業所提供工作機會給因身心障礙等因素難以一般就業的人。府所管9市町的所有區域，供給量都已超過需求量；實施後，府可以拒絕新的指定申請。大阪市已先實施，2026年8月1日至2027年7月1日的指定案停止受理新申請。",
     "url": "https://www.nikkei.com/article/DGXZQOUF14ACF0U6A011C2000000/",
     "region": "日本"
   },
@@ -15626,22 +15626,6 @@
     "summary": "泰國工業部與TGI於2026-10-15舉行年度「工業5.0」產業能力提升計畫結案典禮，計畫培訓逾990人、創造經濟價值逾2.16億泰銖、參與廠商生產力平均提升28%，並表揚6家示範企業。",
     "url": "https://tgi.or.th/news-detail/581",
     "region": "東南亞"
-  },
-  {
-    "id": "wk-60bac01d4504",
-    "kind": "news",
-    "line": "tw",
-    "tags": [
-      "跨國勞動力與移工",
-      "勞動條件與工時",
-      "社會保障"
-    ],
-    "doc_type": "新聞",
-    "date": "2026-10-15",
-    "source": "公民行動影音紀錄資料庫",
-    "title": "移工團體赴臺灣勞動部開記者會 批「假履約、真聘僱」制度漏洞",
-    "summary": "台灣移工聯盟與台灣人權促進會預告10/15上午11時於勞動部召開記者會，指離岸風電供應商5名印尼籍銲接工以「履約」名義來台，原約月薪新臺幣48,000元，來台後遭換成時薪100多元契約，且未依法給付加班費、未納社會保險。團體要求全面調查「假履約、真聘僱」、補償工人並檢討制度，並籲經濟部及開發商落實供應鏈人權盡職調查。",
-    "url": "https://www.civilmedia.tw/event/%e3%80%90%e6%8e%a1%e8%a8%aa%e9%80%9a%e7%9f%a5%e3%80%91%e5%8b%9e%e5%8b%95%e9%83%a8%e7%b8%b1%e5%ae%b9%e9%9b%87%e4%b8%bb%e9%91%bd%e6%b3%95%e5%be%8b%e6%bc%8f%e6%b4%9e%ef%bc%8c%e5%8f%b0%e7%81%a3%e7%b6%a0"
   },
   {
     "id": "wk-59cb9ebffe3f",
@@ -15913,7 +15897,8 @@
     "source": "UNESCAP",
     "title": "UNESCAP將於12月召開亞太身心障礙者經濟賦權區域論壇",
     "summary": "UNESCAP官網刊登「Asia-Pacific Regional Forum on Investing in Economic Empowerment of Persons with Disabilities」活動頁，訂於2026年12月9日於曼谷聯合國會議中心舉行，採邀請制。論壇以亞太身心障礙者十年（2023–2032）雅加達宣言為基礎，聚焦正式與非正式就業、創業、包容性採購、價值鏈及身障資料監測等議題。",
-    "url": "https://www.unescap.org/events/2026/asia-pacific-regional-forum-investing-economic-empowerment-persons-disabilities"
+    "url": "https://www.unescap.org/events/2026/asia-pacific-regional-forum-investing-economic-empowerment-persons-disabilities",
+    "dateKind": "captured"
   },
   {
     "id": "wk-23703eca185a",
@@ -16105,6 +16090,22 @@
     "summary": "前部長Bärbel Bas請辭後，Alexander Schweitzer於10/13獲任命為聯邦勞動暨社會部長，同日續任國會政務次長Kerstin Griese、Katja Mast及移民、難民與融合專員Natalie Pawlik。聯邦議會宣誓程序待後續進行。",
     "url": "https://www.bmas.de/DE/Service/Presse/Pressemitteilungen/2026/bundesminister-schweitzer-ernennt-staatssekretaere-integrationsbeauftragte.html",
     "region": "歐盟成員國"
+  },
+  {
+    "id": "wk-60bac01d4504",
+    "kind": "news",
+    "line": "tw",
+    "tags": [
+      "跨國勞動力與移工",
+      "勞動條件與工時",
+      "社會保障"
+    ],
+    "doc_type": "新聞",
+    "date": "2026-10-13",
+    "source": "公民行動影音紀錄資料庫",
+    "title": "移工團體預告10月15日到臺灣勞動部開記者會，批「假履約、真聘僱」制度漏洞",
+    "summary": "台灣移工聯盟與台灣人權促進會預告10/15上午11時於勞動部召開記者會，指離岸風電供應商5名印尼籍銲接工以「履約」名義來台，原約月薪新臺幣48,000元，來台後遭換成時薪100多元契約，且未依法給付加班費、未納社會保險。團體要求全面調查「假履約、真聘僱」、補償工人並檢討制度，並籲經濟部及開發商落實供應鏈人權盡職調查。",
+    "url": "https://www.civilmedia.tw/event/%e3%80%90%e6%8e%a1%e8%a8%aa%e9%80%9a%e7%9f%a5%e3%80%91%e5%8b%9e%e5%8b%95%e9%83%a8%e7%b8%b1%e5%ae%b9%e9%9b%87%e4%b8%bb%e9%91%bd%e6%b3%95%e5%be%8b%e6%bc%8f%e6%b4%9e%ef%bc%8c%e5%8f%b0%e7%81%a3%e7%b6%a0"
   },
   {
     "id": "wk-45c2084f8f80",
@@ -18175,7 +18176,7 @@
     "kind": "report",
     "line": "intl",
     "tags": [
-      "就業服務"
+      "職業訓練與技能"
     ],
     "doc_type": "研究報告",
     "date": "2026-10",
