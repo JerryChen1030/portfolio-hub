@@ -200,6 +200,11 @@ class InsightsPage(unittest.TestCase):
         self.assertTrue(h["noSlope"]["hrDiff"][1] < 0 and h["noSlope"]["hr"] > m["hr"])
         for v in ("排序的提升多半在加條件時就出現", "機率誤差變小主要來自前一層", f"不加這一層是 {h['noSlope']['hr']:.3f}，加了是 {m['hr']:.3f}", "沒有做多重比較校正"):
             self.assertIn(v, text)
+        # 對「沒有明顯勝過」不利的兩個結果，也要寫在頁面上
+        j = h["adj"]
+        self.assertTrue(j["ci"][0] < 0 < j["fineCi"][0] < 0.001 and 0 < j["splitCi"][0] < 0.001)
+        self.assertIn(f"共 {j['splitTries']} 種一起校正，排序仍略高於簡單模型（差距 {j['splitCi'][0]}～{j['splitCi'][1]:.3f}）", text)
+        self.assertIn(f"校正後的差距是 {j['fineCi'][0]}～{j['fineCi'][1]:.3f}，剛好不含 0", self.section("method").text)
 
     def test_methods_tried_and_not_tried_do_not_overlap(self):
         done, todo = ([r[0] for r in self.table(k)] for k in ("done", "untried"))
