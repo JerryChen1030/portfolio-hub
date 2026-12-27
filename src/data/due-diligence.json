@@ -151,14 +151,14 @@
    "p": "臺灣",
    "g": "盡職調查政策與企業揭露",
    "n": "臺灣企業與人權國家行動計畫 2.0",
-   "o": "Taiwan National Action Plan on Business and Human Rights 2.0",
+   "o": "National Action Plan on Business & Human Rights (NAP 2.0)",
    "b": "行政院核定、經濟部研擬",
    "f": "soft",
    "y": "2026",
    "w": "各部會；人權盡職調查由具一定規模的企業率先推動，未訂數字門檻",
    "k": "12 項跨部會行動，含防制強迫勞動、推動人權盡職調查與設置國家聯絡點。",
    "r": "12 項跨部會行動：防制強迫勞動；推動具一定規模的企業率先做人權盡職調查並帶動供應鏈；盡職調查納入永續報告書揭露，另研議立法的可行性與必要性；由經濟部設國家聯絡點（單一申訴窗口，聚焦企業人權案件，與 OECD 國家聯絡點的處理範圍不同）；每半年定期回報執行情形。",
-   "s": "2026-12-10 行政院核定並公布，接續 2020 年第一版",
+   "s": "2026-12-10 行政院核定，經濟部公布，接續 2020 年第一版",
    "i": "明文引用 ILO 第 29 號公約",
    "u": "https://investtaiwan.nat.gov.tw/bhr/export/sites/bhr/.file_galleries/ncp/NAP2.pdf",
    "q": 1,
@@ -201,7 +201,8 @@
    "u": "https://www.fsc.gov.tw/ch/home.jsp?id=96&parentpath=0%2C2&mcustomize=news_view.jsp&dataserno=202606020002&dtable=News",
    "q": 1,
    "links": [
-    "https://investtaiwan.nat.gov.tw/bhr/announcement/5708efc7-f8f7-11f1-b4e1-70a8d3204220/"
+    "https://investtaiwan.nat.gov.tw/bhr/announcement/5708efc7-f8f7-11f1-b4e1-70a8d3204220/",
+    "https://twse-regulation.twse.com.tw/m/LawContent.aspx?FID=FL075209"
    ]
   },
   {
@@ -218,7 +219,10 @@
    "s": "最近修正 2025-12-19",
    "i": "可對照聯合國指導原則的人權風險揭露",
    "u": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=G0400022",
-   "q": 1
+   "q": 1,
+   "links": [
+    "https://law.moj.gov.tw/ENG/LawClass/LawAll.aspx?pcode=G0400022"
+   ]
   },
   {
    "p": "臺灣",
@@ -250,7 +254,10 @@
    "s": "2026-07-30 發布；2026-12-27 查閱時未查到已有貨品被公告",
    "i": "行動計畫說明此制度時引用 ILO 第 29 號公約",
    "u": "https://www.mol.gov.tw/1607/1632/1633/96419/post",
-   "q": 1
+   "q": 1,
+   "links": [
+    "https://investtaiwan.nat.gov.tw/bhr/export/sites/bhr/.file_galleries/ncp/NAP2.pdf"
+   ]
   },
   {
    "p": "臺灣",
@@ -284,7 +291,8 @@
    "u": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=D0080177",
    "q": 1,
    "links": [
-    "https://www.immigration.gov.tw/5385/5388/7178/225325/cp_news"
+    "https://www.immigration.gov.tw/5385/5388/7178/225325/cp_news",
+    "https://law.moj.gov.tw/ENG/LawClass/LawAll.aspx?pcode=D0080177"
    ]
   },
   {
@@ -336,7 +344,8 @@
    "q": 1,
    "links": [
     "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=A0030057&flno=103",
-    "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=A0030057&flno=101"
+    "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=A0030057&flno=101",
+    "https://law.moj.gov.tw/ENG/LawClass/LawAll.aspx?pcode=A0030057"
    ]
   },
   {
@@ -356,7 +365,8 @@
    "q": 1,
    "links": [
     "https://announcement.mol.gov.tw/",
-    "https://law.moj.gov.tw/LawClass/LawHistory.aspx?pcode=N0030001"
+    "https://law.moj.gov.tw/LawClass/LawHistory.aspx?pcode=N0030001",
+    "https://law.moj.gov.tw/ENG/LawClass/LawAll.aspx?pcode=N0030001"
    ]
   },
   {
@@ -370,12 +380,12 @@
    "w": "招募或僱用員工的雇主、聘僱外國人的雇主、私立就業服務機構",
    "k": "禁止強制移工勞動、非法扣留證件，也禁止就業歧視。",
    "r": "對聘僱的外國人，不得以強暴脅迫或其他非法方法強制其從事勞動，不得非法扣留或侵占其護照、居留證件或財物（第 57 條）。招募僱用不得就業歧視；不得違反本人意願留置身分證、工作憑證等文件；經常性薪資未達新臺幣 4 萬元的職缺，須公開揭示或告知薪資範圍（第 5 條）。",
-   "s": "最近修正 2025-01-20，現行有效。行政院 2026-04-09 通過的修正草案見下一列",
+   "s": "最近修正 2025-01-20，現行有效。修正草案見下一列",
    "i": "可對照 ILO 強迫勞動指標與第 111 號公約",
    "u": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0090001",
    "q": 1,
    "links": [
-    "https://www.mol.gov.tw/1607/1632/1633/89926/post"
+    "https://law.moj.gov.tw/ENG/LawClass/LawAll.aspx?pcode=N0090001"
    ]
   },
   {
@@ -387,8 +397,8 @@
    "f": "draft",
    "y": "2026",
    "w": "雇主、私立就業服務機構及其從業人員",
-   "k": "擬改為一律不得代管勞工證件，雇主與仲介都不得收保證金。",
-   "r": "現行法已禁止違反本人意願留置證件與收取保證金，違者罰 6 萬至 30 萬元（第 5、67 條）。草案改為：雇主或仲介於招募、僱用或從事就業服務業務時，不得留置身分證明文件、侵占或扣留財物、收取保證金。雇主與仲介即使經當事人同意，也不得代為保管身分證、護照、居留證等重要文件，違者罰 6 萬至 30 萬元。",
+   "k": "擬刪去「違反本人意願」的條件，當事人同意也不得留置證件。",
+   "r": "現行法已禁止違反本人意願留置證件，也禁止雇主收保證金、仲介收推介就業保證金，違者罰 6 萬至 30 萬元（第 5、40、67 條）。草案刪去「違反意願」的條件：雇主與仲介即使經當事人同意，也不得留置證件；保證金與侵占財物同樣禁止。雇主協助辦理居留延期、掛號就醫等事項，或依法須在工作場所揭露專業證照，不算留置。雇主在申請日前二年內曾留置證件、侵占扣留財物或收取保證金的，聘僱外國人許可應不予核發一部或全部（修正第 54 條；其中非法扣留或侵占護照、居留證件或財物，現行法已列入）。",
    "s": "2026-04-09 行政院通過；2026-04-21 院會交付社會福利及衛生環境委員會審查；2026-12-27 查閱時未見三讀公布，尚未施行",
    "i": "勞動部說明此次修法接軌 ILO 公平招募倡議與強迫勞動 11 項指標",
    "u": "https://www.mol.gov.tw/1607/1632/1633/89926/post",
@@ -396,7 +406,8 @@
    "links": [
     "https://ppg.ly.gov.tw/ppg/bills/201110206470000/details",
     "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0090001",
-    "https://www.ey.gov.tw/Page/9277F759E41CCD91/33e490b7-e949-4dd1-becb-ef6df2326e35"
+    "https://www.ey.gov.tw/Page/9277F759E41CCD91/33e490b7-e949-4dd1-becb-ef6df2326e35",
+    "https://ppg.ly.gov.tw/ppg/download/agenda1/02/pdf/11/05/07/LCEWA01_110507_00249.pdf"
    ]
   },
   {
@@ -409,13 +420,15 @@
    "y": "2026",
    "w": "聘僱移工的製造業、漁撈業雇主與仲介；不含家庭雇主",
    "k": "臺灣在臺美協定承諾禁向製造業與漁撈業移工收招募費；協定尚未生效。",
-   "r": "臺灣在臺美對等貿易協定中的承諾：禁止向製造業與漁撈業移工收取招募相關費用，也不得扣留其護照證件；勞動部表示將於協定生效起 3 年調適期內，依企業規模由大至小推動。家庭雇主不適用。勞動部另發布《企業防制強迫勞動參考指引》，並規劃公平招募輔導團。收費禁令目前還不是法定義務。",
-   "s": "臺美協定尚未生效，3 年期限自生效起算。勞動部 2026-10-29 聲明重申家庭雇主不適用，並表示 2026 年底前成立輔導團",
+   "r": "臺灣在臺美對等貿易協定中的承諾：禁止向製造業與漁撈業移工收取招募相關費用，也不得扣留其護照證件；勞動部表示將於協定生效起 3 年調適期內，依企業規模由大至小推動。家庭雇主不適用。勞動部另發布《企業防制強迫勞動參考指引》，並規劃公平招募輔導團。製造業與境內漁撈業移工的收費禁令目前還不是法定義務；境外僱用的遠洋船員已另有法規禁止（見該列）。",
+   "s": "臺美協定 2026-02-12（美東時間）簽署、尚未生效，3 年期限自生效起算。勞動部 2026-10-29 聲明重申家庭雇主不適用，並表示規劃成立公平招募輔導團；勞動部公平招募專區表示將於 2026 年底前成立，2026-12-27 查閱時未查到已成立",
    "i": "對應 ILO 公平招募原則的雇主付費原則",
    "u": "https://www.mol.gov.tw/1607/1632/2660/99871/post",
    "q": 1,
    "links": [
-    "https://fw.wda.gov.tw/wda-employer/home/hcw"
+    "https://fw.wda.gov.tw/wda-employer/home/hcw",
+    "https://www.ey.gov.tw/Page/9277F759E41CCD91/472c4eba-b7c3-4a7d-8b39-e482e5a1548d",
+    "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=M0050061"
    ]
   },
   {
@@ -432,7 +445,10 @@
    "s": "最近修正 2025-12-30，現行有效",
    "i": "可對照 ILO 工資保護與移工住宿保障",
    "u": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0090027",
-   "q": 1
+   "q": 1,
+   "links": [
+    "https://law.moj.gov.tw/ENG/LawClass/LawAll.aspx?pcode=N0090027"
+   ]
   },
   {
    "p": "臺灣",
@@ -467,7 +483,10 @@
    "s": "最近修正 2017-04-06，現行有效",
    "i": "現行仍准向移工收服務費，與 ILO 雇主付費原則有落差",
    "u": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0090028",
-   "q": 1
+   "q": 1,
+   "links": [
+    "https://law.moj.gov.tw/ENG/LawClass/LawAll.aspx?pcode=N0090028"
+   ]
   },
   {
    "p": "臺灣",
@@ -483,7 +502,10 @@
    "s": "最近修正 2024-01-30，現行有效",
    "i": "可對照 ILO 第 181 號公約對私立就業服務機構的管理",
    "u": "https://laws.mol.gov.tw/FLAW/FLAWDAT0201.aspx?id=FL015129",
-   "q": 1
+   "q": 1,
+   "links": [
+    "https://law.moj.gov.tw/ENG/LawClass/LawAll.aspx?pcode=N0090002"
+   ]
   },
   {
    "p": "臺灣",
@@ -518,7 +540,10 @@
    "s": "2026-04-11 修正",
    "i": "可對照 ILO 強迫勞動指標中的行動受限與受暴保護",
    "u": "https://laws.mol.gov.tw/FLAW/FLAWDAT0202.aspx?id=FL026615",
-   "q": 1
+   "q": 1,
+   "links": [
+    "https://law.moj.gov.tw/ENG/LawClass/LawAll.aspx?pcode=N0090023"
+   ]
   },
   {
    "p": "臺灣",
@@ -536,7 +561,8 @@
    "u": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0090064",
    "q": 1,
    "links": [
-    "https://www.mol.gov.tw/1607/1632/1633/87352/"
+    "https://www.mol.gov.tw/1607/1632/1633/87352/",
+    "https://law.moj.gov.tw/ENG/LawClass/LawAll.aspx?pcode=N0090064"
    ]
   },
   {
@@ -553,7 +579,10 @@
    "s": "2026 年增設高雄、彰化 2 處直聘服務據點",
    "i": "直接聘僱可減輕雇主與移工的負擔",
    "u": "https://fw.wda.gov.tw/wda-employer/home/hcw",
-   "q": 1
+   "q": 1,
+   "links": [
+    "https://dhsc.wda.gov.tw/en/Home/About"
+   ]
   },
   {
    "p": "臺灣",
@@ -604,7 +633,10 @@
    "s": "最近修正 2026-04-11，現行有效",
    "i": "可對照 ILO 第 181 號公約與移工招募保護",
    "u": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0090029",
-   "q": 1
+   "q": 1,
+   "links": [
+    "https://law.moj.gov.tw/ENG/LawClass/LawAll.aspx?pcode=N0090029"
+   ]
   },
   {
    "p": "臺灣",
@@ -616,7 +648,7 @@
    "y": "2017 年修正",
    "w": "地方主管機關、安置單位與需安置的移工",
    "k": "遇勞資爭議、受虐或雇主歇業的移工可獲臨時安置。",
-   "r": "安置對象包括：等待轉換雇主或遣返期間雇主無法妥善照顧、雇主關廠歇業或負責人行蹤不明而膳宿乏人照顧、勞資爭議不宜留在雇主處、遭雇主或被看護者等不當對待的移工，以及他們的未成年子女；安置期限最長 2 個月，必要時得延長一次。",
+   "r": "安置對象包括：等待轉換雇主或遣返期間雇主無法妥善照顧、雇主關廠歇業或負責人行蹤不明而膳宿乏人照顧、勞資爭議不宜留在雇主處、遭雇主或被看護者等不當對待的移工，以及他們的未成年子女；安置期限最長 2 個月，必要時得延長一次，延長以 2 個月為限；訴訟、職災、重大傷病等情形可再申請延長（第 7 點）。",
    "s": "2017-06-19 修正",
    "i": "移工受害時的保護與救濟",
    "u": "https://laws.mol.gov.tw/FLAW/FLAWDAT0202.aspx?id=FL045535",
@@ -639,7 +671,8 @@
    "q": 1,
    "links": [
     "https://www.fa.gov.tw/view.php?theme=Press_release&subtheme=&id=2285",
-    "https://www.moa.gov.tw/ws.php?id=2517544"
+    "https://www.moa.gov.tw/ws.php?id=2517544",
+    "https://law.moj.gov.tw/ENG/LawClass/LawAll.aspx?pcode=M0050061"
    ]
   },
   {
@@ -656,7 +689,10 @@
    "s": "第二期 2026 年 10 月啟動。漁業署 2026-12-24 指出美國勞工部清單仍列有臺灣遠洋漁獲",
    "i": "國家人權行動的子計畫，可對照 ILO 第 188 號漁撈工作公約",
    "u": "https://www.fa.gov.tw/view.php?theme=Press_release&subtheme=&id=2285",
-   "q": 1
+   "q": 1,
+   "links": [
+    "https://www.fa.gov.tw/view.php?id=27&subtheme=&theme=Rights_for_Foreign_Crews"
+   ]
   },
   {
    "p": "臺灣",
@@ -669,12 +705,13 @@
    "w": "漁船經營者與漁船船員",
    "k": "擬以施行法讓 ILO 第 188 號漁撈工作公約在臺實施。",
    "r": "擬以制定施行法的方式，讓 ILO 第 188 號漁撈工作公約在臺實施。公約涵蓋最低年齡、工作條件、居住與膳食、醫療、職業安全與健康保護、社會保障，以及遵守與執行。",
-   "s": "2024-05-14 行政院表示已責成農業部主政；2024-08-23 至 2024-09-22 預告；2026-12-27 查閱時未查到已送立法院的紀錄",
+   "s": "2024-05-14 行政院表示已責成農業部主政；2024-08-23 至 2024-09-22 預告；2024-12-30 農業部會議紀錄提及後續由行政院召開草案審查會議；2026-12-27 查閱時未查到已送立法院的紀錄",
    "i": "對應 ILO 第 188 號漁撈工作公約",
    "u": "https://www.fa.gov.tw/view.php?theme=Advancenoticeofdraftregulationsandorders&subtheme=&id=76",
    "q": 1,
    "links": [
-    "https://www.ey.gov.tw/Page/9277F759E41CCD91/31f9d7dc-96d8-48f2-a033-0ec1254fc7e0"
+    "https://www.ey.gov.tw/Page/9277F759E41CCD91/31f9d7dc-96d8-48f2-a033-0ec1254fc7e0",
+    "https://www.moa.gov.tw/redirect_files.php?id=55782"
    ]
   },
   {
@@ -693,7 +730,8 @@
    "u": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0030001",
    "q": 1,
    "links": [
-    "https://www.mol.gov.tw/1607/28690/2282/2284/2290/7134/"
+    "https://www.mol.gov.tw/1607/28690/2282/2284/2290/7134/",
+    "https://law.moj.gov.tw/ENG/LawClass/LawAll.aspx?pcode=N0030001"
    ]
   },
   {
@@ -707,14 +745,15 @@
    "w": "適用勞動基準法的雇主與勞工；家事移工不適用勞基法，因此也不適用",
    "k": "約定工資不得低於最低工資；2027 年起月薪 30,900 元。",
    "r": "約定工資不得低於最低工資；違者處新臺幣 2 萬至 100 萬元罰鍰，可依規模、人數或情節加重，並公布名稱。勞工、雇主的定義依勞動基準法；家庭看護等家事移工不適用勞動基準法，工資依勞雇約定。",
-   "s": "2027-01-01 起每月最低工資 30,900 元、每小時 205 元",
+   "s": "2024-01-01 施行。2027-01-01 起每月最低工資 30,900 元、每小時 205 元",
    "i": "可對照 ILO 第 131 號公約",
    "u": "https://laws.mol.gov.tw/FLAW/FLAWDAT0202.aspx?id=FL102659",
    "q": 1,
    "links": [
     "https://www.mol.gov.tw/1607/1632/1633/102791/post",
     "https://www.mol.gov.tw/1607/28690/2282/2284/2290/7134/",
-    "https://law.moj.gov.tw/ENG/LawClass/LawAll.aspx?pcode=N0030028"
+    "https://law.moj.gov.tw/ENG/LawClass/LawAll.aspx?pcode=N0030028",
+    "https://www.mol.gov.tw/1607/1632/1633/65855/post"
    ]
   },
   {
@@ -731,7 +770,10 @@
    "s": "最近修正 2024-07-31，現行有效",
    "i": "可對照 ILO 第 138 號最低年齡公約與第 182 號最惡劣形式童工公約",
    "u": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0030001",
-   "q": 1
+   "q": 1,
+   "links": [
+    "https://law.moj.gov.tw/ENG/LawClass/LawAll.aspx?pcode=N0030001"
+   ]
   },
   {
    "p": "臺灣",
@@ -747,7 +789,11 @@
    "s": "現行有效。2026-12-02 修正公布部分條文，2027-01-01 施行（見下一列）",
    "i": "可對照 ILO 第 100、111、190 號公約",
    "u": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0030014",
-   "q": 1
+   "q": 1,
+   "links": [
+    "https://law.moj.gov.tw/LawClass/LawHistory.aspx?pcode=N0030014",
+    "https://law.moj.gov.tw/ENG/LawClass/LawAll.aspx?pcode=N0030014"
+   ]
   },
   {
    "p": "臺灣",
@@ -768,18 +814,22 @@
   {
    "p": "臺灣",
    "g": "工作條件與平等",
-   "n": "就業保險法 2026 年修正（育兒留職停薪津貼）",
+   "n": "就業保險法 2026 年修正",
    "o": "Employment Insurance Act",
    "b": "勞動部",
    "f": "soon",
    "y": "2026",
    "w": "參加就業保險的受僱者與投保單位",
-   "k": "2027 年起育兒留職停薪津貼新制上路，雙親情形最長合併 9 個月。",
-   "r": "保險年資合計滿 6 個月、於子女 8 歲以下依法辦理育兒留職停薪者可請領津貼，期間至子女滿 9 歲止；津貼按育兒留職停薪當月起前 6 個月平均月投保薪資 60% 計算，每一子女最長 6 個月；雙親均領滿 6 個月等法定情形，合併最長發給 9 個月。",
+   "k": "2027 年起父母各自領滿 6 個月後，每人可再領 3 個月育兒津貼。",
+   "r": "保險年資合計滿 6 個月、於子女 8 歲以下依法辦理育兒留職停薪者可請領津貼，期間至子女滿 9 歲止；按育兒留職停薪當月起前 6 個月平均月投保薪資 60% 計算，每一子女最長 6 個月。父母均領滿 6 個月後（另一方參加公教或軍人保險亦可），每人可再領 3 個月，每人最長 9 個月；一方死亡等無法共同撫育時，另一方領滿 6 個月後也適用。同次修正刪除 65 歲投保年齡上限，失業給付等待期由 14 日縮短為 7 日。",
    "s": "2026-12-02 修正公布，2027-01-01 施行",
    "i": "可對照 ILO 第 156 號公約",
    "u": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0050021",
-   "q": 1
+   "q": 1,
+   "links": [
+    "https://www.mol.gov.tw/media/kt5pvclc/%E9%99%84%E4%BB%B6_2027%E5%B9%B41%E6%9C%88%E8%B5%B7%E6%96%B0%E5%AF%A6%E6%96%BD%E4%B9%8B%E9%87%8D%E5%A4%A7%E6%94%BF%E7%AD%96%E6%88%96%E6%83%A0-%E4%BE%BF-%E6%B0%91%E6%8E%AA%E6%96%BD.pdf",
+    "https://law.moj.gov.tw/ENG/LawClass/LawAll.aspx?pcode=N0050021"
+   ]
   },
   {
    "p": "臺灣",
@@ -797,7 +847,8 @@
    "u": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0030019",
    "q": 1,
    "links": [
-    "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0030014"
+    "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0030014",
+    "https://law.moj.gov.tw/ENG/LawClass/LawAll.aspx?pcode=N0030019"
    ]
   },
   {
@@ -814,7 +865,10 @@
    "s": "2025-12-09 修正（2026-01-01 施行）；2026-09-30 再修正（2026-10-01 施行）",
    "i": "可對照 ILO 第 156 號公約",
    "u": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0030006",
-   "q": 1
+   "q": 1,
+   "links": [
+    "https://law.moj.gov.tw/ENG/LawClass/LawAll.aspx?pcode=N0030006"
+   ]
   },
   {
    "p": "臺灣",
@@ -830,7 +884,10 @@
    "s": "最近修正 2024-07-31，現行有效",
    "i": "可對照 ILO 第 111 號公約及第 162 號建議書",
    "u": "https://laws.mol.gov.tw/FLAW/FLAWDAT0201.aspx?id=FL092435",
-   "q": 1
+   "q": 1,
+   "links": [
+    "https://law.moj.gov.tw/ENG/LawClass/LawAll.aspx?pcode=N0090055"
+   ]
   },
   {
    "p": "臺灣",
@@ -864,7 +921,8 @@
    "u": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=D0050046",
    "q": 1,
    "links": [
-    "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=D0050046&flno=38"
+    "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=D0050046&flno=38",
+    "https://law.moj.gov.tw/ENG/LawClass/LawAll.aspx?pcode=D0050046"
    ]
   },
   {
@@ -878,7 +936,7 @@
    "w": "機關、學校、事業機構、法人或團體",
    "k": "擬要求招考、教育等事項提供合理調整。",
    "r": "辦理教育、招考等權益事項時，應依身心障礙者個別需求提供必要及適當的合理調整；未辦理協商程序者有罰責。",
-   "s": "2025-12-18 行政院通過送立法院；2026-01-30 社會福利及衛生環境委員會提出審查報告；2026-12-27 查閱時未見三讀公布，通過版本可能與行政院版不同",
+   "s": "2025-12-18 行政院通過送立法院；2026-01-30 社會福利及衛生環境委員會提出審查報告；最近一次黨團協商 2026-12-18；2026-12-27 查閱時未見三讀公布，通過版本可能與行政院版不同",
    "i": "可對照身心障礙者權利公約的合理調整與 ILO 第 159 號公約",
    "u": "https://www.ey.gov.tw/Page/9277F759E41CCD91/6ad4b44c-3015-4325-9533-5deeb444fed7",
    "q": 1,
@@ -913,12 +971,15 @@
    "w": "外送平臺業者",
    "k": "外送每單有最低報酬，平臺須為外送員投保。",
    "r": "每筆訂單基本報酬不低於按服務時間換算最低時薪的 1.25 倍，保障金額 45 元（2027-01-01 起 47.1 元）；平臺須為外送員投保團體傷害保險及責任保險；須處理申訴，不得因申訴而為不利決定。",
-   "s": "2026-01-21 公布，公布後 6 個月施行",
+   "s": "已施行（2026-07-21 起；2026-01-21 公布，公布後 6 個月施行）",
    "i": "對應平臺經濟的尊嚴勞動議題；可對照 ILO 第 193 號《平臺經濟尊嚴勞動公約》（2026 年 6 月通過）",
    "u": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0020024",
    "q": 1,
    "links": [
-    "https://www.mol.gov.tw/1607/1632/1633/102791/post"
+    "https://www.mol.gov.tw/1607/1632/1633/102791/post",
+    "https://www.mol.gov.tw/1607/1632/1633/95651/",
+    "https://www.ilo.org/resource/news/international-labour-conference-ends-adoption-first-convention-decent-work",
+    "https://law.moj.gov.tw/ENG/LawClass/LawAll.aspx?pcode=N0020024"
    ]
   },
   {
@@ -983,23 +1044,30 @@
    "s": "最近修正 2023-12-15，現行有效",
    "i": "可對照聯合國指導原則的司法救濟可及性",
    "u": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=B0010064",
-   "q": 1
+   "q": 1,
+   "links": [
+    "https://law.moj.gov.tw/ENG/LawClass/LawAll.aspx?pcode=B0010064"
+   ]
   },
   {
    "p": "臺灣",
    "g": "工作條件與平等",
-   "n": "公益揭弊者保護法（公部門與受政府控制事業）",
+   "n": "公益揭弊者保護法",
    "o": "Public Interest Whistleblower Protection Act",
    "b": "法務部",
    "f": "law",
    "y": "2025 年制定",
    "w": "公務員，以及受政府機關（構）、國營事業或受政府控制的事業、團體或機構僱用、定作、委任、派遣、承攬或特約而提供勞務的人及其員工（含承包商及其員工）",
    "k": "保護檢舉公部門與受政府控制事業弊案的人，承包商及其員工也受保護。",
-   "r": "弊案指公務員或政府機關（構）、受政府控制的事業等人員涉有的法定違法行為，一般民營企業內部的弊案不適用本法；違反勞動基準法、勞動檢查法、職業安全衛生法、就業服務法等勞動法規而危害公共利益且情節重大者屬之（第 3 條）。以僱用、定作、委任、派遣、承攬、特約或其他契約關係提供勞務的相對人及其員工也是揭弊者（第 5 條）；政府機關（構）、法人、團體或個人不得因其具名揭弊而解職、解約、降調、減薪或為其他不利措施（第 8 條）。",
-   "s": "2025-01-22 公布，公布後 6 個月施行",
+   "r": "弊案指公務員或政府機關（構）、受政府控制的事業等人員涉有的法定違法行為；違反勞動基準法、勞動檢查法、職業安全衛生法、就業服務法等勞動法規而危害公共利益且情節重大者屬之（第 3 條）。以僱用、定作、委任、派遣、承攬、特約或其他契約關係提供勞務的相對人及其員工也是揭弊者（第 5 條）；政府機關（構）、法人、團體或個人不得因其具名揭弊而解職、解約、降調、減薪或為其他不利措施（第 8 條）。檢舉一般民營企業本身的違法行為，不在本法範圍。",
+   "s": "已施行（2025-07-22 起；2025-01-22 公布，公布後 6 個月施行）",
    "i": "對應聯合國指導原則的申訴與反報復保護",
    "u": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=I0070012",
-   "q": 1
+   "q": 1,
+   "links": [
+    "https://www.ttb.moj.gov.tw/357151/357463/357464/1632751/",
+    "https://law.moj.gov.tw/ENG/LawClass/LawAll.aspx?pcode=I0070012"
+   ]
   },
   {
    "p": "臺灣",
@@ -1017,7 +1085,8 @@
    "u": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0060001",
    "q": 1,
    "links": [
-    "https://www.mol.gov.tw/1607/1632/1633/96581/"
+    "https://www.mol.gov.tw/1607/1632/1633/96581/",
+    "https://law.moj.gov.tw/ENG/LawClass/LawAll.aspx?pcode=N0060001"
    ]
   },
   {
@@ -1067,8 +1136,8 @@
    "f": "law",
    "y": "2026 年修正",
    "w": "勞工 300 人以上或特別危害健康作業 50 人以上的事業單位；50 人以上未達 300 人者",
-   "k": "依規模配置或特約醫護人員辦理健康服務。",
-   "r": "300 人以上或特別危害健康作業 50 人以上：僱用或特約醫護人員辦理；50 人以上未達 300 人：由特約醫護人員臨場服務。",
+   "k": "依規模配置醫師與護理人員。",
+   "r": "300 人以上或特別危害健康作業 50 人以上：僱用或特約醫師，並僱用護理人員；50 人以上未達 300 人：由特約醫護人員臨場服務。",
    "s": "2026-06-26 修正，多數 2026-07-01 施行；部分條文及附表 2027-07-01、2028-01-01 施行",
    "i": "可對照 ILO 第 161 號職業衛生服務公約",
    "u": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0060022",
@@ -1109,7 +1178,8 @@
    "u": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0050031",
    "q": 1,
    "links": [
-    "https://www.mol.gov.tw/1607/1632/1640/50670/post"
+    "https://www.mol.gov.tw/1607/1632/1640/50670/post",
+    "https://law.moj.gov.tw/ENG/LawClass/LawAll.aspx?pcode=N0050031"
    ]
   },
   {
@@ -1215,7 +1285,10 @@
    "s": "2026-07-21 修正，2026-08-03 發布",
    "i": "平臺經濟中非受僱者的職業安全保護；可對照 ILO 第 193 號《平臺經濟尊嚴勞動公約》（2026 年 6 月通過）",
    "u": "https://www.osha.gov.tw/48110/48713/48735/60264/post",
-   "q": 1
+   "q": 1,
+   "links": [
+    "https://www.ilo.org/resource/news/international-labour-conference-ends-adoption-first-convention-decent-work"
+   ]
   },
   {
    "p": "臺灣",
@@ -1248,7 +1321,7 @@
    "k": "依風險與人數設安衛組織，達一定規模須建管理系統。",
    "r": "雇主依事業規模與性質設安全衛生組織與人員；第一類事業 100 人以上設直屬雇主的專責一級管理單位；應設職業安全衛生委員會者，勞工代表占三分之一以上；第一類事業 200 人以上、第二類事業 500 人以上等事業單位依 CNS 45001 同等以上規定建置管理系統，並建立採購管理程序與承攬管理計畫。",
    "s": "2026-06-29 修正，2026-07-01 施行",
-   "i": "可對照 ILO 第 155 號公約與第 187 號公約",
+   "i": "要求一定規模事業單位把安全衛生納入採購與承攬管理，對應供應鏈盡職調查；可對照 ILO 第 155 號公約與第 187 號公約",
    "u": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0060027",
    "q": 1,
    "links": [
@@ -1268,11 +1341,12 @@
    "k": "雇主不得因工會活動解僱、減薪或為其他不利待遇。",
    "r": "不得因勞工組織或加入工會、參加活動或擔任職務而拒絕僱用、解僱、降調、減薪或為其他不利待遇，及其他不當勞動行為（第 35 條）。",
    "s": "最近修正 2022-11-30，現行有效",
-   "i": "可對照 ILO 第 87、98 號公約。臺美對等貿易協定（尚未生效）承諾 5 年內逐步提升勞工結社權",
+   "i": "可對照 ILO 第 87、98 號公約。臺美對等貿易協定承諾 5 年內逐步提升勞工結社權（協定尚未生效，見臺美協定列）",
    "u": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0020001",
    "q": 1,
    "links": [
-    "https://www.ey.gov.tw/Page/9277F759E41CCD91/472c4eba-b7c3-4a7d-8b39-e482e5a1548d"
+    "https://www.ey.gov.tw/Page/9277F759E41CCD91/472c4eba-b7c3-4a7d-8b39-e482e5a1548d",
+    "https://law.moj.gov.tw/ENG/LawClass/LawAll.aspx?pcode=N0020001"
    ]
   },
   {
@@ -1308,7 +1382,10 @@
    "s": "最近修正 2015-07-01，現行有效",
    "i": "可對照 ILO 第 98、154 號公約",
    "u": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0020006",
-   "q": 1
+   "q": 1,
+   "links": [
+    "https://law.moj.gov.tw/ENG/LawClass/LawAll.aspx?pcode=N0020006"
+   ]
   },
   {
    "p": "臺灣",
@@ -1324,7 +1401,10 @@
    "s": "最近修正 2021-04-28，現行有效",
    "i": "可對照 ILO 第 98 號公約的有效救濟",
    "u": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0020007",
-   "q": 1
+   "q": 1,
+   "links": [
+    "https://law.moj.gov.tw/ENG/LawClass/LawAll.aspx?pcode=N0020007"
+   ]
   },
   {
    "p": "臺灣",
@@ -1340,7 +1420,10 @@
    "s": "最近修正 2014-04-14，現行有效",
    "i": "勞資對話與勞工代表諮商",
    "u": "https://laws.mol.gov.tw/FLAW/FLAWDAT0202.aspx?id=FL014925",
-   "q": 1
+   "q": 1,
+   "links": [
+    "https://law.moj.gov.tw/ENG/LawClass/LawAll.aspx?pcode=N0020008"
+   ]
   },
   {
    "p": "臺灣",
@@ -1356,7 +1439,10 @@
    "s": "最近修正 2015-07-01，現行有效",
    "i": "可對照 ILO 第 158 號公約及裁員諮商",
    "u": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0020012",
-   "q": 1
+   "q": 1,
+   "links": [
+    "https://law.moj.gov.tw/ENG/LawClass/LawAll.aspx?pcode=N0020012"
+   ]
   },
   {
    "p": "臺灣",

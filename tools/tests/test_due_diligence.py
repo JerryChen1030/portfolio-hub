@@ -10,7 +10,7 @@ FIELDS = ("g", "n", "b", "f", "y", "w", "k", "r", "s", "i", "u")
 # 法規官方全名照原文寫；只有這裡列名的名稱可以含「我國」。
 OFFICIAL_TITLES = ("境外僱用非我國籍船員許可及管理辦法",)
 BASIS = Path(__file__).with_name("due_diligence_universal.json")
-UNIVERSAL = re.compile(r"一律|不適用|不包含|所有|任何|不分|不限|全體|各業")
+UNIVERSAL = re.compile(r"一律|不適用|不包含|不算|不在本法範圍|所有|任何|不分|不限|全體|各業")
 # 依據要寫得出條、款、點、要點，或引一句官方原文。
 CLAUSE = re.compile(r"第\s*\d+\s*[條款點項]|要點（|「.+」")
 # 民國年是 100 到 129 這種三位數接「年」；本頁給各國讀者看，一律用西元。
