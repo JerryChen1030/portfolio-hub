@@ -357,6 +357,21 @@ class SiteData(unittest.TestCase):
                             or (len(r) == 17 and (r[15] == 0 or r[15] > r[12]) and r[16]), r[2])       # the 17th column: subjects shown on the official page
 
 
+class SourceNames(unittest.TestCase):
+    def test_host_becomes_the_publisher(self):
+        names = {"cna.com.tw": "中央社"}
+        for source, url, want in (
+            ("www.cna.com.tw", "https://www.cna.com.tw/news/1.aspx", "中央社"),
+            ("cna.com.tw", "https://www.cna.com.tw/news/1.aspx", "中央社"),
+            ("unknown.example", "https://unknown.example/1", "unknown.example"),
+            ("行政院主計總處", "https://www.cna.com.tw/news/1.aspx", "行政院主計總處"),
+            ("www.cna.com.tw", "https://other.example/1", "www.cna.com.tw"),
+        ):
+            e = {"source": source, "url": url}
+            feed_fix.name_source(e, names)
+            self.assertEqual(e["source"], want)
+
+
 class PageDates(unittest.TestCase):
     def test_where_a_date_is_read(self):
         for page, url, want in (
