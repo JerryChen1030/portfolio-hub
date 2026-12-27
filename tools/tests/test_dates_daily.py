@@ -370,6 +370,17 @@ class Script(unittest.TestCase):
         late = f"import os, subprocess\nsubprocess.run([os.environ['REAL_GIT'], '--git-dir', os.environ['SIM'] + '/origin.git', 'branch', '-f', '{vm}', 'main'], check=True)\n"
         self.check((0, []), "on", change=late)
 
+    def test_main_moved_while_the_pages_were_read(self):
+        def moved(path):
+            return ("import os, subprocess\nS, G = os.environ['SIM'], os.environ['REAL_GIT']\n"
+                    "if pathlib.Path(S, 'other').exists():          # it is called for each feed\n    raise SystemExit\n"
+                    "subprocess.run([G, 'clone', '-q', S + '/origin.git', S + '/other'], check=True)\n"
+                    f"pathlib.Path(S, 'other', '{path}').write_text('[1]\\n')\n"
+                    "g = [G, '-C', S + '/other', '-c', 'user.name=t', '-c', 'user.email=t@example.org']\n"
+                    "subprocess.run([*g, 'add', '-A'], check=True)\nsubprocess.run([*g, 'commit', '-qm', 'three'], check=True)\nsubprocess.run([G, '--git-dir', S + '/origin.git', 'fetch', '-q', S + '/other', 'main:main'], check=True)\n")
+        self.check((0, []), "on", change=moved("src/data/feed-vm.json"))
+        self.check((0, [f"push auto/dates-{self.day}", "merge 50"]), "on", change=moved("README.md"))
+
     def test_forks_do_not_count_and_a_pr_made_by_hand_does(self):
         mine = [f"push auto/dates-{self.day}", "merge 50"]
         self.check((0, mine), "on", ("auto/dates-x", "OPEN", True), (f"auto/dates-{self.day}", "CLOSED", True), ("patch-1", "OPEN", True, "src/data/feed-vm.json"))

@@ -14,7 +14,7 @@
 #     after it was made. This is looked at again just before the push.
 # While automatic merging is on, a dates PR that is still open is closed (label superseded) and everything is done again from main,
 # so only what was just checked is ever merged.
-# An open PR made by hand that changes one of the same files: the dates PR is opened and left to the owner.
+# An open PR made by hand that changes one of the same files: the dates PR is opened and left to the owner; the next run makes it again.
 # PRs from forks are not looked at: anybody could open one with any branch name.
 # Any failed check or command ends with an error and nothing is pushed or merged.
 set -euo pipefail
@@ -89,6 +89,8 @@ main() {
     waiting="$(feed_waiting)"
     if [ -n "$waiting" ]; then echo "::notice::dates_daily: $(tr '\n' ' ' <<< "$waiting")came in meanwhile; the dates wait for the next run"; exit 0; fi
   fi
+  git fetch -q origin main
+  if ! git diff --quiet HEAD origin/main -- "${FILES[@]}"; then echo "::notice::dates_daily: the feed files changed on main meanwhile; the dates wait for the next run"; exit 0; fi
 
   taken="$(cut -d' ' -f1 <<< "$prs"; git ls-remote --heads origin "auto/dates-$DAY*" | sed 's#.*refs/heads/##')"
   branch="auto/dates-$DAY" n=2
