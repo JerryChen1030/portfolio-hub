@@ -1232,9 +1232,9 @@
    "b": "勞動部",
    "f": "law",
    "y": "2021 年制定",
-   "w": "僱用年滿 15 歲以上勞工的雇主",
+   "w": "僱用年滿 15 歲以上勞工的雇主；依勞動基準法受僱的未滿 15 歲工作者亦適用",
    "k": "雇主須投保職災保險，協助職災勞工復工。",
-   "r": "雇主須為年滿 15 歲以上受僱勞工加保；職災勞工醫療終止後，依復工計畫協助恢復原工作；除法定情形外，不得預告終止職災勞工的勞動契約。",
+   "r": "雇主須為年滿 15 歲以上受僱勞工加保，依法受僱的未滿 15 歲工作者亦同；職災勞工醫療終止後，依復工計畫協助恢復原工作；除法定情形外，不得預告終止職災勞工的勞動契約。",
    "s": "2021-04-30 公布，2022-05-01 施行",
    "i": "可對照 ILO 第 121 號公約",
    "u": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0050031",
@@ -1254,7 +1254,7 @@
    "y": "2026 年修正",
    "w": "勞動檢查機構的認定基準；涉及工程業主、主施工者、原事業單位、承攬人、再承攬人",
    "k": "發包前要做風險評估，不能只發危害告知單。",
-   "r": "交付承攬前須做危害辨識與風險評估並採預防措施，不得僅以危害告知單取代；業主以書面或電子文件指定主施工者，負統合管理責任。",
+   "r": "交付承攬前須做危害辨識與風險評估並採預防措施，不得僅以危害告知單取代；一定規模以上工程交付 2 個以上施工者時，業主須以書面或電子文件指定其中一者為主施工者，負統合管理責任。",
    "s": "2026-10-30 修正，屬檢查注意事項",
    "i": "供應鏈、承攬鏈的風險辨識與預防",
    "u": "https://laws.mol.gov.tw/FLAW/FLAWDAT0202.aspx?id=FL015066",
@@ -1292,7 +1292,7 @@
    "y": "2026 年修正",
    "w": "高風險或一定規模、依法須建置安全衛生管理系統的事業單位；其他事業單位可參照",
    "k": "採購程序要納入安全衛生要求。",
-   "r": "把安全衛生要求納入採購程序；高風險或一定規模事業單位依 CNS 45001 同等以上規定建置管理系統並落實採購管理，其他事業單位可依風險建立適合的採購管理措施。",
+   "r": "把安全衛生要求納入採購程序；高風險或一定規模事業單位依 CNS 45001 同等以上規定建置管理系統並落實採購管理，其他事業單位應依風險評估結果及實際需求，建立適合的採購管理措施。",
    "s": "2026-12-18 發布，由「採購管理技術指引」改名",
    "i": "以採購要求管理供應商的職業安全風險",
    "u": "https://www.osha.gov.tw/48110/48713/48735/220446/post",
@@ -1308,7 +1308,7 @@
    "y": "2026 年修正",
    "w": "各業雇主；100 人以上應訂預防計畫",
    "k": "防範顧客等他人對勞工的身心侵害。",
-   "r": "雇主須採暴力預防措施：辨識評估危害、配置作業場所、建立行為規範、辦理訓練、設申訴管道與調查處理程序、協助受害者，紀錄留存 3 年；100 人以上訂預防計畫（職業安全衛生設施規則第 324-3 條）。霸凌案件優先依專法規定處理。",
+   "r": "雇主須採暴力預防措施：辨識評估危害、配置作業場所、建立行為規範、辦理訓練、設申訴管道與調查處理程序、協助受害者，紀錄留存 3 年；100 人以上訂預防計畫（職業安全衛生設施規則第 324-3 條）。性騷擾、跟蹤騷擾、就業歧視及職場霸凌事件，優先依各自的專屬法規處理。",
    "s": "2026-07-14 公告第五版",
    "i": "可對照 ILO 第 190 號公約（含第三方暴力）",
    "u": "https://www.mol.gov.tw/1607/1632/1633/95463/",
@@ -1327,8 +1327,8 @@
    "f": "soft",
    "y": "2025 年修正",
    "w": "事業單位所有工作者，含自營作業者與派遣勞工",
-   "k": "高溫作業要訂熱危害預防計畫。",
-   "r": "高氣溫作業應訂定熱危害預防計畫並執行，包括熱適應訓練等措施。",
+   "k": "戶外高氣溫作業要訂熱危害預防計畫。",
+   "r": "雇主使勞工在高氣溫環境下從事戶外作業時，應訂定熱危害預防計畫並執行，包括熱適應訓練等措施。",
    "s": "2025-06-20 修正",
    "i": "對應氣候熱壓力下的職業安全衛生",
    "u": "https://laws.mol.gov.tw/FLAW/FLAWDAT0202.aspx?id=FL090703",
@@ -1460,7 +1460,7 @@
    "f": "law",
    "y": "2021 年修正",
    "w": "勞資爭議當事人（雇主與勞工）",
-   "k": "爭議處理期間雇主不得停工解僱，勞方也不得罷工。",
+   "k": "爭議處理期間雇主不得因該爭議停工解僱，勞方也不得因此罷工。",
    "r": "調解、仲裁或裁決期間，資方不得因該爭議事件歇業、停工、終止勞動契約或為其他不利勞工的行為；勞方不得因該爭議事件罷工或為其他爭議行為（第 8 條）。不當勞動行為可申請裁決。",
    "s": "最近修正 2021-04-28，現行有效",
    "i": "可對照 ILO 第 98 號公約的有效救濟",
@@ -1486,7 +1486,8 @@
    "u": "https://laws.mol.gov.tw/FLAW/FLAWDAT0202.aspx?id=FL014925",
    "q": 1,
    "links": [
-    "https://law.moj.gov.tw/ENG/LawClass/LawAll.aspx?pcode=N0020008"
+    "https://law.moj.gov.tw/ENG/LawClass/LawAll.aspx?pcode=N0020008",
+    "https://laws.gov.taipei/Law/LawSearch/LawArticleContent/FL014925"
    ]
   },
   {
@@ -1557,7 +1558,10 @@
    "s": "2025-06-30 公布；條文明定自雙方較遲簽署之日起生效，任一方得以 90 日書面通知終止",
    "i": "貿易協定常見的不降低勞動標準條款",
    "u": "https://www.gov.uk/government/publications/uk-and-taiwan-enhanced-trade-partnership-arrangement-pillars/investment-pillar-of-the-uk-taiwan-etp",
-   "q": 1
+   "q": 1,
+   "links": [
+    "https://www.ey.gov.tw/Page/9277F759E41CCD91/0c9f004b-72c9-4b65-b51e-3a98feaf59f1"
+   ]
   },
   {
    "p": "歐洲",
@@ -1599,7 +1603,11 @@
    "s": "規則 2024-12-13 生效，禁令 2027-12-14 起適用；執委會 2026 年 6 月發布指引並開設入口網站",
    "i": "採 ILO 第 29 號公約的強迫勞動定義",
    "u": "https://single-market-economy.ec.europa.eu/single-market/goods/forced-labour-regulation_en",
-   "q": 1
+   "q": 1,
+   "links": [
+    "https://www.efta.int/eea-lex/32024R3015",
+    "https://oeil.europarl.europa.eu/oeil/en/document-summary?id=1799238"
+   ]
   },
   {
    "p": "歐洲",
@@ -1650,7 +1658,11 @@
    "s": "現行有效。政府另提草案刪除報告義務、只罰重大違反，2026-01-16 一讀後交委員會，之後進度未查到",
    "i": "附件列出 ILO 基本公約",
    "u": "https://www.gesetze-im-internet.de/lksg/",
-   "q": 1
+   "q": 1,
+   "links": [
+    "https://www.gesetze-im-internet.de/lksg/BJNR295910021.html",
+    "https://www.bundestag.de/dokumente/textarchiv/2026/kw03-de-lieferketten-1136308"
+   ]
   },
   {
    "p": "歐洲",
@@ -1664,7 +1676,11 @@
    "s": "現行有效，條文已移到商法典 L.225-102-1",
    "i": "涵蓋子公司與供應商的勞工權益",
    "u": "https://www.assemblee-nationale.fr/dyn/17/questions/QANR5L17QE8797",
-   "q": 0
+   "q": 0,
+   "links": [
+    "https://www.assemblee-nationale.fr/14/ta/ta0924.asp",
+    "https://consultation.avocat.fr/blog/laurent-gimalac/article-2979915-le-devoir-de-vigilance--quand-le-fantome-prend-corps-devant-le-juge.html"
+   ]
   },
   {
    "p": "歐洲",
@@ -1673,7 +1689,7 @@
    "b": "挪威",
    "f": "law",
    "y": "2021",
-   "w": "超過下列任兩項的企業：營業額 7,000 萬克朗、總資產 3,500 萬克朗、全職員工 50 人",
+   "w": "會計法所定的公共利益實體，或超過下列任兩項的企業：營業額 7,000 萬克朗、總資產 3,500 萬克朗、全職員工 50 人",
    "r": "做人權與體面勞動盡職調查，每年 6 月 30 日前公布，並在 3 週內回覆外界詢問",
    "s": "2022-07-01 起適用",
    "i": "條文直接以「體面勞動條件」為目標",
@@ -1692,7 +1708,10 @@
    "s": "2026-11-25 送國會。現行法自 2022 年起，已要求涉及童工與衝突礦產的企業做盡職調查",
    "i": "童工盡職調查為現行義務",
    "u": "https://www.bj.admin.ch/de/nachhaltige-unternehmensfuehrung-zum-schutz-von-mensch-und-umwelt",
-   "q": 1
+   "q": 1,
+   "links": [
+    "https://www.admin.ch/de/newnsb/Prvb4ekrdHsH"
+   ]
   },
   {
    "p": "歐洲",
@@ -1703,10 +1722,13 @@
    "y": "2026",
    "w": "員工 5,000 人且營業額超過 15 億歐元",
    "r": "把歐盟盡職調查指令轉為國內法，由消費者與市場管理局監督",
-   "s": "2026-11-27 送國務委員會，預計 2027 年送國會。2019 年通過的童工盡職調查法一直沒有施行",
+   "s": "2026-11-27 送國務委員會，預計 2027 年送國會；若兩院通過，企業義務自 2029-07-26 起適用。2019 年通過的童工盡職調查法一直沒有施行",
    "i": "與歐盟指令相同",
    "u": "https://www.rijksoverheid.nl/actueel/nieuws/2026/11/27/wetsvoorstel-over-internationaal-verantwoord-ondernemen-naar-raad-van-state",
-   "q": 1
+   "q": 1,
+   "links": [
+    "https://ondernemersplein.overheid.nl/wet-zorgplicht-kinderarbeid/"
+   ]
   },
   {
    "p": "歐洲",
@@ -1717,10 +1739,15 @@
    "y": "2015",
    "w": "在英國營業、年營業額達 3,600 萬英鎊的企業",
    "r": "每年公布防範奴役與人口販運的聲明",
-   "s": "現行有效。2026-06-30 提出的法案將規定聲明必備內容、擴及公部門，並增訂罰款，最高 100 萬英鎊；審議中",
+   "s": "現行有效。2026-06-30 提出的《移民與庇護法案》將規定聲明必備內容、擴及公部門，並增訂罰款，上限為 100 萬英鎊或總營業額 1%（公部門按總預算），取較高者；2026 年 11 月通過下議院，將送上議院",
    "i": "處理強迫勞動與人口販運",
    "u": "https://www.legislation.gov.uk/ukpga/2015/30/section/54",
-   "q": 1
+   "q": 1,
+   "links": [
+    "https://www.legislation.gov.uk/uksi/2015/1833/regulation/2/made",
+    "https://www.skadden.com/insights/publications/2026/07/proposed-amendments-to-the-uk-modern-slavery-act",
+    "https://www.gov.uk/government/news/home-secretarys-landmark-immigration-reforms-clear-latest-hurdle"
+   ]
   },
   {
    "p": "亞太與美洲",
@@ -1734,7 +1761,11 @@
    "s": "2023 年 4 月另發布實務參考資料，未查到修訂",
    "i": "以國際公認的人權為範圍，包括 ILO 基本權利",
    "u": "https://www.meti.go.jp/policy/economy/business-jinken/index.html",
-   "q": 0
+   "q": 0,
+   "links": [
+    "https://www.jil.go.jp/kokunai/blt/backnumber/2022/11/k_01.html",
+    "https://www.pwc.com/jp/ja/knowledge/news/legal-news/legal-20220926-1.html"
+   ]
   },
   {
    "p": "亞太與美洲",
@@ -1839,7 +1870,9 @@
    "q": 1,
    "links": [
     "https://www.ag.gov.au/crime/modern-slavery/modern-slavery-and-australias-response",
-    "https://www.antislaverycommissioner.gov.au/what-commissioner-does"
+    "https://www.antislaverycommissioner.gov.au/what-commissioner-does",
+    "https://www.antislaverycommissioner.gov.au/about",
+    "https://consultations.ag.gov.au/crime/modern-slavery/"
    ]
   },
   {
@@ -1849,7 +1882,7 @@
    "b": "紐西蘭",
    "f": "draft",
    "y": "2026",
-   "w": "前兩個會計期的合併營收都超過 1 億紐元的企業",
+   "w": "前兩個會計期的合併營收都達 1 億紐元以上的企業",
    "r": "公開報告怎麼找出、處理與補救營運和供應鏈裡的現代奴役；已依澳洲現代奴役法提出聲明的，可以沿用。未依規定申報最高罰 60 萬紐元，明知不實的聲明最高罰 20 萬紐元；董事與高階主管也有個人責任",
    "s": "草案，沒有拘束力，目前已失效。2026 年 2 月提出，4 月一讀通過，8 月底委員會建議修正後通過；還沒二讀，國會就在 2026-10-01 解散，法案隨之失效，要新國會決議恢復才會繼續審。沒有查到已恢復的消息。適用對象、罰則與失效說明取自律師事務所的整理",
    "i": "處理供應鏈裡的現代奴役",
@@ -1872,7 +1905,10 @@
    "s": "2026-07-22 發布，09-05 生效，列入禁止進口貨品清單",
    "i": "處理強迫勞動",
    "u": "https://en.baochinhphu.vn/viet-nam-bans-import-of-goods-produced-by-forced-labor-111260722215616973.htm",
-   "q": 1
+   "q": 1,
+   "links": [
+    "https://en.baochinhphu.vn/outstanding-policies-take-effect-from-september-2026-111260830142959128.htm"
+   ]
   },
   {
    "p": "亞太與美洲",
@@ -1952,7 +1988,7 @@
    "b": "加拿大",
    "f": "law",
    "y": "2023",
-   "w": "上市公司，或近兩年有一年符合兩項的企業：資產 2,000 萬加元、營收 4,000 萬加元、員工 250 人；另含政府機構",
+   "w": "生產、銷售、配銷貨品或進口貨品到加拿大的企業（含控制這類企業者），且在加拿大上市，或在加拿大有營業處所、營業或資產並於近兩個會計年度有一年符合兩項：資產 2,000 萬加元、營收 4,000 萬加元、員工 250 人；另含政府機構",
    "r": "每年公布防範措施報告；違反者罰金最高 25 萬加元",
    "s": "2024-01-01 起適用。各單位的報告經初步檢查後，收進公共安全部的線上目錄，可用機構、產業或關鍵字查；已公開的名單每季更新，要另外索取。進口禁令另有 C-35 法案，見下一列",
    "i": "處理強迫勞動與童工",
@@ -1976,7 +2012,8 @@
    "u": "https://www.parl.ca/legisinfo/en/bill/45-1/c-35",
    "q": 1,
    "links": [
-    "https://www.parl.ca/DocumentViewer/en/45-1/bill/C-35/first-reading"
+    "https://www.parl.ca/DocumentViewer/en/45-1/bill/C-35/first-reading",
+    "https://www.canada.ca/en/global-affairs/news/2021/01/backgrounder---measures-related-to-the-human-rights-situation-in-the-xinjiang-uyghur-autonomous-region.html"
    ]
   },
   {

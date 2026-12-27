@@ -56,14 +56,14 @@ const held = (m: { y: string; w: string }) => {
 
       <section>
         <h2>治理與報告架構</h2>
-        <ol class="chain">{d.chain.map((x) => <li><a href={x.u}>{x.n}</a><span>{x.s}</span></li>)}</ol>
+        <ol class="chain">{d.chain.map((x) => <li><a href={x.u}>{x.n}</a><span>{x.s}{x.su && <>（<a class="ref" href={x.su}>2019 年工作計畫</a>）</>}</span></li>)}</ol>
         <div class="nets">
           {d.nets.map((n) => (
             <article>
               <h3><b>{n.k}</b>{n.n}</h3>
               <dl>
                 <div><dt>職掌</dt><dd><a href={n.u}>{n.scope}</a></dd></div>
-                <div><dt>主持</dt><dd>{n.lead}</dd></div>
+                <div><dt>主持</dt><dd>{n.lu ? <a href={n.lu}>{n.lead}</a> : n.lead}</dd></div>
                 <div><dt>計畫</dt><dd><a href={n.pu}>{n.plan}</a></dd></div>
                 <div><dt>常合作</dt><dd><a href={n.wu}>{n.with_}</a></dd></div>
               </dl>

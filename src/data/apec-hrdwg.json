@@ -51,6 +51,7 @@
   {
    "n": "經濟暨技術合作指導委員會（SCE）",
    "s": "監督 14 個論壇，核可各小組的策略計畫與年度工作計畫",
+   "su": "https://www.apec.org/-/media/APEC/Publications/2019/12/APEC-Senior-Officials-Report-on-Economic-and-Technical-Cooperation-2019/TOC/Annex-1---SCE-Work-Plan-2019.pdf",
    "u": "https://www.apec.org/groups/som-steering-committee-on-economic-and-technical-cooperation"
   },
   {
@@ -80,7 +81,7 @@
   },
   {
    "k": "每任兩年",
-   "s": "主席可續一次，協調人最多兩任；共同主席由當年主辦經濟體派，任期一年",
+   "s": "主席經全體同意可續一次，協調人最多兩任，上限都可經共識調整；共同主席由當年主辦經濟體派，任期一年",
    "p": "第 3 條",
    "u": "https://www.apec.org/docs/default-source/groups/hrd/2026/tor-for-hrdwg_cbn_ednet_lspn_2026-2029.pdf"
   },
@@ -128,7 +129,7 @@
    "scope": "勞動市場、社會保障、職業安全衛生、勞資對話",
    "lead": "協調人 2025～2026 年：中華臺北勞動部",
    "plan": "行動計畫 2025～2026：性別平等、勞動就業與社會保障、跨論壇合作、研究；計畫寫明 2026 年修訂",
-   "with_": "2024 年與能源工作小組談公正能源轉型；近年國際勞工組織、OECD 參與",
+   "with_": "2024 年與能源工作小組談公正能源轉型，國際勞工組織、太平洋經濟合作理事會也與會",
    "wu": "https://report.ndc.gov.tw/ReportFront/PageSystem/reportFileDownload/C11301205/001",
    "u": "https://www.apec.org/docs/default-source/groups/hrd/2026/tor-for-hrdwg_cbn_ednet_lspn_2026-2029.pdf",
    "pu": "https://www.apec.org/docs/default-source/groups/hrd/2024/apec-hrdwg-lspn-action-plan-2025-2026.pdf",
@@ -156,6 +157,7 @@
    "f": 3,
    "scope": "優質教育、跨境教育合作、教師、資歷與就業銜接",
    "lead": "協調人 2025～2026 年：中國大陸，聯合國教科文組織國際農村教育研究與培訓中心",
+   "lu": "https://inruled.bnu.edu.cn/informationservice/meetingsandevents/0dfe13b0cff5400da476eee181e5e801.html",
    "plan": "APEC 教育策略 2016～2030 與 2022 年更新的行動計畫；2025 年完成期中檢討",
    "with_": "職權範圍寫明與 CBN 在技職教育互補；夥伴有 UNESCO、OECD、世界銀行",
    "wu": "https://www.apec.org/EDNET/Partnership",
@@ -203,8 +205,8 @@
    "d": "2026/11",
    "by": "領袖",
    "t": "數位與新興科技促進就業聲明",
-   "p": "第 4 段",
-   "s": "擴大數位素養與技能訓練，含技能再造、提升與職業訓練；就業服務運用新科技",
+   "p": "第 3～4 段",
+   "s": "保護勞工權利、改善勞動條件與職業安全衛生；擴大數位素養與技能訓練，含技能再造、提升與職業訓練；就業服務運用新科技",
    "n": [
     "CBN",
     "LSPN"
@@ -241,8 +243,8 @@
    "d": "2026/9",
    "by": "人力部長",
    "t": "南京聲明（第 8 屆）",
-   "p": "第 23 段",
-   "s": "透過 HRDWG 與三個分組，並與身心障礙政策主席之友合作，加強跨論壇協作、檢視進展",
+   "p": "第 8、23 段",
+   "s": "為所有人提供訓練與就業機會，特別關注身心障礙者；透過 HRDWG 與三個分組，並與身心障礙政策主席之友合作，加強跨論壇協作、檢視進展",
    "n": [
     "全體"
    ],
@@ -266,8 +268,8 @@
    "d": "2026/9",
    "by": "人力部長",
    "t": "南京聲明（第 8 屆）",
-   "p": "第 17～22 段",
-   "s": "社會保障：新型態就業與高齡化、精算能力、數位化、經驗分享",
+   "p": "第 9～10、17～22 段",
+   "s": "改善就業服務、保護勞工權利；社會保障：新型態就業與高齡化、精算能力、數位化、經驗分享",
    "n": [
     "LSPN"
    ],
@@ -278,8 +280,8 @@
    "d": "2025/11",
    "by": "領袖",
    "t": "人口變化合作架構 2026～2030",
-   "p": "前言、執行與檢視",
-   "s": "因應出生率下降、人口老化與加速都市化；鼓勵 HRDWG、衛生、婦女等論壇把架構納入工作計畫，2030 年最終檢視",
+   "p": "前言、行動、執行與檢視",
+   "s": "因應出生率下降、人口老化與加速都市化；行動含銀髮經濟、健康與照顧；鼓勵 HRDWG、衛生、婦女等論壇把架構納入工作計畫，2030 年最終檢視",
    "n": [
     "全體"
    ],

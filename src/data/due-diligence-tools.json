@@ -39,6 +39,7 @@
    "fee": "免費",
    "s": "每年更新。屬工會立場的資料，資料不足的國家沒有列入",
    "u": "https://www.ituc-csi.org/global-rights-index",
+   "links": ["https://news.industriall-europe.eu/documents/upload/2026/6/639159852713552724_ITUC_global_rights_index_2026.pdf"],
    "q": 1
   },
   {
@@ -81,6 +82,7 @@
    "fee": "",
    "s": "",
    "u": "https://www.responsiblesourcingtool.org/",
+   "links": ["https://verite.org/resource/responsible-sourcing-tool/"],
    "q": 1
   },
   {
@@ -147,10 +149,11 @@
    "v": "2025 年修訂版",
    "get": "判斷個案是否構成強迫勞動的指標與說明",
    "use": "勞檢、訪談或申訴處理時逐項比對",
-   "zh": "舊版有簡體中文，新版未確認",
+   "zh": "舊版有簡體中文，新版頁面也列有中文版",
    "fee": "免費",
    "s": "2012 年版已被 2025 年版取代",
    "u": "https://www.ilo.org/publications/ilo-indicators-forced-labour-1",
+   "links": ["https://assuranceinaction.intertek.com/post/102ly7s/the-ilos-2025-forced-labour-indicator-update-what-stood-out-to-me"],
    "q": 1
   },
   {
@@ -179,6 +182,7 @@
    "fee": "",
    "s": "資源庫有中國大陸的報告，沒有臺灣",
    "u": "https://www.globallivingwage.org/",
+   "links": ["https://www.globallivingwage.org/announcements/benchmark-updates/"],
    "q": 1
   },
   {
@@ -187,7 +191,7 @@
    "o": "Innovative Pathways",
    "b": "樂施會",
    "v": "2025 年 2 月",
-   "get": "比較三種做法：和公司合做、整個產業一起做、快速評估",
+   "get": "比較三種做法：多家公司聯合做、整個產業一起做、快速評估",
    "use": "決定要用哪一種評估方式",
    "zh": "",
    "fee": "免費",
@@ -201,12 +205,13 @@
    "o": "Dhaka Principles、Employer Pays Principle",
    "b": "人權與企業研究所（IHRB）",
    "v": "2012 年",
-   "get": "移工招募的 12 項原則，核心是工人不付招募費",
+   "get": "移工從招募、僱用到返國的 12 項原則，其中原則 1 是不向移工收招募與安置費",
    "use": "訂招募政策、和仲介簽約時當底稿",
    "zh": "繁體與簡體都有",
    "fee": "免費",
    "s": "推動小組於 2026 年任滿，由 IHRB 接續",
    "u": "https://dhakaprinciples.org/",
+   "links": ["https://ihrb.org/projects/employer-pays-principle", "https://ihrb.org/projects/leadership-group-for-responsible-recruitment"],
    "q": 1
   },
   {
@@ -215,12 +220,13 @@
    "o": "ETI Human Rights Due Diligence Framework",
    "b": "道德貿易倡議（ETI）",
    "v": "2016 年",
-   "get": "從政策、評估、改善到補救的步驟，對照 ETI 基本守則",
+   "get": "評估風險、釐清影響力與責任、減緩與補救、監督與改善四個步驟，對照 ETI 基本守則",
    "use": "建立供應鏈盡職調查流程",
    "zh": "",
    "fee": "免費，完整版要登記",
-   "s": "架構本身沒有改版",
+   "s": "",
    "u": "https://www.ethicaltrade.org/insights/resources/human-rights-due-diligence-framework",
+   "links": ["https://www.ethicaltrade.org/resources/blog/turkiye-and-syria-earthquake-briefing-etis-expectations-responsible-business"],
    "q": 1
   },
   {
@@ -230,7 +236,7 @@
    "b": "國際雇主組織（IOE）",
    "v": "2025 年 11 月",
    "get": "逐步做法與範本：人權政策承諾、供應商行為準則、改善計畫、申訴機制；並介紹相關法規",
-   "use": "各種規模的企業逐步做盡職調查時參考，特別照顧中小企業和下游供應商",
+   "use": "各種規模的企業逐步做盡職調查時參考，特別照顧中小企業和供應鏈較下層的供應商",
    "zh": "",
    "fee": "",
    "s": "雇主團體編寫，另有西班牙文版。另和 ILO 合出《打擊強迫勞動》雇主手冊第三版",
@@ -258,11 +264,12 @@
    "b": "責任商業聯盟（產業團體）",
    "v": "8.0 版，2024 年生效",
    "get": "行為準則，以及 93 項的現場查核",
-   "use": "電子業供應鏈最常用",
+   "use": "起於電子業，其他產業也採用",
    "zh": "繁體與簡體都有",
    "fee": "準則免費，稽核付費",
    "s": "",
    "u": "https://www.responsiblebusiness.org/code-of-conduct/",
+   "links": ["https://www.responsiblebusiness.org/vap/about-vap/"],
    "q": 1
   },
   {
@@ -275,8 +282,9 @@
    "use": "工廠申請認證，或當自評底稿",
    "zh": "簡體中文對照",
    "fee": "標準免費，認證付費",
-   "s": "2027 年起新認證一律用新版，舊證書 2029 年 5 月底前轉換",
+   "s": "2027 年起新認證一律用新版，已獲證組織要在 2026 年底前完成新版入門課程與自評，2029 年 5 月底前轉換",
    "u": "https://sa-intl.org/sa80002026-standard-transition/",
+   "links": ["https://sa-intl.org/wp-content/uploads/2026/01/SA8000-2026_final_CHN-1.pdf", "https://sa-intl.org/resources/sa8000-certification-costs/"],
    "q": 1
   },
   {
@@ -305,6 +313,7 @@
    "fee": "免費下載",
    "s": "2027 年起，WBA 改用一套整合評估取代各項基準",
    "u": "https://www.worldbenchmarkingalliance.org/corporate-human-rights-benchmark/",
+   "links": ["https://www.worldbenchmarkingalliance.org/integrated-transition-assessment"],
    "q": 1
   },
   {
@@ -312,7 +321,7 @@
    "n": "KnowTheChain 強迫勞動評比",
    "o": "KnowTheChain Benchmarks",
    "b": "企業與人權資源中心",
-   "v": "兩年一輪",
+   "v": "最新各為：食品飲料 2026、資通訊 2025、成衣鞋類 2023",
    "get": "資通訊、食品飲料、成衣鞋類公司的供應鏈強迫勞動分數（0 到 100）",
    "use": "查大型買方與同業的分數",
    "zh": "",
@@ -333,6 +342,7 @@
    "fee": "免費",
    "s": "勞動主題正在換新編號，見下一項",
    "u": "https://globalreporting.org/how-to-use-the-gri-standards/gri-standards-traditional-chinese-translations/",
+   "links": ["https://twse-regulation.twse.com.tw/m/LawContent.aspx?FID=FL075209"],
    "q": 1
   },
   {
@@ -359,8 +369,9 @@
    "use": "當企業人權揭露的問卷，或用來審查報告",
    "zh": "簡體中文",
    "fee": "免費",
-   "s": "網站 2018 年後沒有更新",
+   "s": "網站的消息停在 2018 年",
    "u": "https://www.ungpreporting.org/framework-guidance/",
+   "links": ["https://www.ungpreporting.org/wp-content/uploads/2017/07/UNGPRF-Chinese-July2017.pdf"],
    "q": 1
   },
   {
@@ -375,6 +386,7 @@
    "fee": "免費",
    "s": "2027 會計年度起適用，簡化版比舊版少了約七成資料點",
    "u": "https://knowledgehub.efrag.org/interactive/simplified-esrs/esrs-s2",
+   "links": ["https://finance.ec.europa.eu/news/commission-adopts-revised-sustainability-reporting-standards-2026-07-03_en", "https://sustainablefutures.linklaters.com/post/102o1ou/eu-csrd-revised-esrs-and-voluntary-reporting-standard-are-published-in-the-offic"],
    "q": 1
   },
   {
@@ -389,6 +401,7 @@
    "fee": "",
    "s": "2026 年 11 月會議沒有作決定，原名「人力資本」",
    "u": "https://www.ifrs.org/projects/work-plan/human-capital/",
+   "links": ["https://www.fsc.gov.tw/ch/home.jsp?id=96&parentpath=0%2C2&mcustomize=news_view.jsp&dataserno=202601200001&dtable=News"],
    "q": 1
   },
   {
@@ -397,7 +410,7 @@
    "o": "TISFD Framework",
    "b": "TISFD 工作小組",
    "v": "測試版 0.2，2026 年 12 月",
-   "get": "員工、消費者與社區影響的揭露建議",
+   "get": "企業對人的影響與依賴，以及由此產生的風險與機會的揭露建議",
    "use": "提意見或試用，還不能當正式標準引用",
    "zh": "",
    "fee": "",
@@ -417,6 +430,7 @@
    "fee": "付費",
    "s": "取代 2018 年版",
    "u": "https://committee.iso.org/sites/tc260/home/news/content-left-area/news-and-updates/iso-30414-2025-strengthening-hum.html",
+   "links": ["https://committee.iso.org/standard/30414"],
    "q": 1
   }
  ]

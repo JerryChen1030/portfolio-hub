@@ -134,6 +134,7 @@ class ApecTopicPages(unittest.TestCase):
                 items = box.find(lambda n: n.attrs.get("data-item") == "task")
                 got = [(links(li)[0], li.find(lambda n: n.tag == "a")[0].text, li.find(lambda n: n.tag == "p")[2].text) for li in items]
                 self.assertEqual(sorted(got), sorted(want))
+                self.assertEqual(sorted(li.find(lambda n: n.tag == "p")[0].text.split("・", 2)[2] for li in items), sorted(x.get("pp", x["p"]) for x in rules))
                 for li in items:
                     self.assertTrue(links(li)[0].startswith("https://www.apec.org/"))
                     self.assertTrue(li.text.endswith("來源：官方"))
