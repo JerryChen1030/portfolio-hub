@@ -40,6 +40,8 @@ export function flow({ eco, forums, issues, cases: K }) {
   const F = issues.flatMap((_, i) => col.map((_, j) => ({ i, j, q: K.filter((r) => r[6].includes(i + 1) && at(r) === j) }))).filter((f) => f.q.length);
   const ST = ['未獲原則核定', '已獲原則核定', '執行中', '已完成', '已撤案', '核定後撤銷', '狀態未載明'];
   const sum = (fn) => F.filter(fn).reduce((n, f) => n + f.q.length, 0), name = (j) => (j === 13 ? '其他論壇' : col[j][0]);
+  // 分組與論壇的件數不重複：一件案子歸兩個議題就有兩條線，sum() 會算兩次（畫線的高度仍用 sum）
+  const unique = (j) => new Set(F.filter((f) => f.j === j).flatMap((f) => f.q)).size;
   let pick = null, svg;
   const same = (f) => !pick || ((pick.i == null || f.i === pick.i) && (pick.j == null || f.j === pick.j));
   const caseRow = (r) => add(el('li'), add(el('p'), link(r[2], `https://pdb.apec.org/Lists/${r[8][0] === 'p' ? 'Proposals' : 'Concept%20Notes'}/DispForm.aspx?ID=${r[8].slice(1)}`)), el('p', 'sub', [r[0], forums[r[1]][0] + (r[7] ? `（${col[r[7] - 1][0]}）` : ''), '提案：' + (r[3].map(nm).join('、') || '未載明'), ST[r[5]]].join('・')));
@@ -53,9 +55,9 @@ export function flow({ eco, forums, issues, cases: K }) {
     F.forEach((f) => { const h = f.q.length * k, a = ol[f.i] + h / 2, b = or[f.j] + h / 2, m = (xl + xr) / 2; ol[f.i] += h; or[f.j] += h;
       f.e = s('path', { class: 'fl', d: `M${xl + 6} ${a}C${m} ${a} ${m} ${b} ${xr - 6} ${b}`, 'stroke-width': Math.max(1.2, h), stroke: f.j < 4 ? 'var(--mark)' : 'var(--alt)', 'data-tip': `${issues[f.i]}・${name(f.j)}：${f.q.length} 件` }); f.e.onclick = () => choose({ i: f.i, j: f.j }); gl.append(f.e); });
     nodes = [];
-    const node = (key, v, x, y0, n, t1, t2, right) => { const h = Math.max(2, n * k), g = s('g', { class: 'fn', 'data-tip': `${t1}${t2 ? ' ' + t2 : ''}：${n} 件` }, s('rect', { x: right ? x - 6 : 0, y: y0 + h / 2 - Math.max(h + 6, 24) / 2, width: right ? W - x + 6 : x + 6, height: Math.max(h + 6, 24), fill: 'transparent' }), s('rect', { class: 'b', x: right ? x - 6 : x, y: y0, width: 6, height: h }));
+    const node = (key, v, x, y0, n, t1, t2, right, cases = n) => { const h = Math.max(2, n * k), g = s('g', { class: 'fn', 'data-tip': `${t1}${t2 ? ' ' + t2 : ''}：${cases} 件${cases < n ? `（不重複；連線合計 ${n} 件）` : ''}` },s('rect', { x: right ? x - 6 : 0, y: y0 + h / 2 - Math.max(h + 6, 24) / 2, width: right ? W - x + 6 : x + 6, height: Math.max(h + 6, 24), fill: 'transparent' }), s('rect', { class: 'b', x: right ? x - 6 : x, y: y0, width: 6, height: h }));
       const tx = s('text', { x: right ? x + 7 : x - 7, y: y0 + h / 2 + 4.5, 'text-anchor': right ? 'start' : 'end' }); tx.textContent = t1; if (t2 && !slim) { const u = s('tspan', { dx: 6 }); u.style.fill = 'var(--sub)'; u.textContent = t2; tx.append(u); } g.append(tx); g.onclick = () => choose(pick && pick[key] === v && pick[key === 'i' ? 'j' : 'i'] == null ? null : { [key]: v }); nodes.push({ key, v, g }); gn.append(g); };
-    issues.forEach((t, i) => node('i', i, xl, yl[i], sum((f) => f.i === i), t, '', false)); col.forEach(([t, u], j) => node('j', j, xr, yr[j], sum((f) => f.j === j), t, u, true));
+    issues.forEach((t, i) => node('i', i, xl, yl[i], sum((f) => f.i === i), t, '', false)); col.forEach(([t, u], j) => node('j', j, xr, yr[j], sum((f) => f.j === j), t, u, true, unique(j)));
     svg = s('svg', { viewBox: `0 0 ${W} ${H}`, height: H, role: 'img', 'aria-label': '十個議題和各分組、論壇的案件數，旁邊清單有同樣的內容' }, gl, gn); $('flow-box').replaceChildren(svg); show();
   }
   let nodes = [];
@@ -67,7 +69,7 @@ export function flow({ eco, forums, issues, cases: K }) {
     if (pick.i != null && pick.j != null) { const q = [...sel[0].q].sort((a, b) => b[0] - a[0]); B.replaceChildren(el('h3', '', `${issues[pick.i]}・${name(pick.j)}：${q.length} 件`), docs(q, caseRow), back(`回到${issues[pick.i]}`, () => choose({ i: pick.i })), back('看全部', () => choose(null))); return; }
     const byI = pick.i != null, q = [...sel].sort((a, b) => b.q.length - a.q.length).map((f) => [byI ? name(f.j) + (f.j !== 13 && f.j !== 3 && f.j > 3 ? ' ' + col[f.j][1] : '') : issues[f.i], f.q.length, () => choose({ i: f.i, j: f.j })]);
     const outs = byI ? new Set(K.filter((r) => r[6].includes(pick.i + 1) && r[1]).map((r) => r[1])).size : 0;
-    B.replaceChildren(el('h3', '', byI ? issues[pick.i] : name(pick.j) + (pick.j === 3 ? '（同時屬於兩個以上分組）' : ' ' + (pick.j === 13 ? '' : col[pick.j][1]))), el('p', 'sub', byI ? `HRDWG 之外，還有 ${outs} 個論壇在做。點一列看案件。` : '在做這些議題，點一列看案件。'), rows(q), back('看全部', () => choose(null)));
+    B.replaceChildren(el('h3', '', byI ? issues[pick.i] : `${name(pick.j)}${pick.j === 3 ? '（同時屬於兩個以上分組）' : pick.j === 13 ? '' : ' ' + col[pick.j][1]}：${unique(pick.j)} 件`), el('p', 'sub', byI ? `HRDWG 之外，還有 ${outs} 個論壇在做。點一列看案件。` : `在做這些議題，點一列看案件。件數不重複；一件案子最多歸兩個議題，下面各列相加可能大於 ${unique(pick.j)}。`), rows(q), back('看全部', () => choose(null)));
   }
   show();
   watch($('flow-box'), draw);
@@ -165,7 +167,10 @@ export function relation(id, { eco, names, themes, docs: ties }) {
     if (S) { N.forEach((n) => { n.g.classList.toggle('on', f ? n === f || f.nb.has(n.id) : !!line && (line.a === n || line.b === n)); n.g.classList.toggle('me', n === f); }); L.forEach((l) => l.e.classList.toggle('on', f ? l.a === f || l.b === f : l === line)); }
     if (line) { const q = [...line.q].sort((x, y) => (x.d < y.d ? 1 : -1)); side.replaceChildren(el('h3', '', `${zn(line.a.id)}與${zn(line.b.id)}：${q.length} 筆`), docs(q, (d) => add(el('li'), el('p', 'sub n', d.d.replaceAll('-', '/')), add(el('p'), link(d.t, d.u)), el('p', 'sub', (d.mu ? '' : `${zn(d.a[0])} → ${zn(d.a[1])}・`) + d.k))), back('返回', () => { pick = prev; line = prev = null; show(); })); return; }
     if (f) { const q = L.filter((l) => l.a === f || l.b === f).sort((x, y) => y.q.length - x.q.length); side.replaceChildren(el('h3', '', `${zn(f.id)}：${q.length} 個對象`), el('p', 'sub', q.length ? '數字是筆數，點一列看文件。' : '這個條件下沒有收錄。'), rows(q.map((l) => [zn((l.a === f ? l.b : l.a).id), l.q.length, () => { prev = f.id; line = l; pick = null; show(); }])), back('看全部', () => { pick = null; show(); })); return; }
-    side.replaceChildren(el('h3', '', '對象最多的'), el('p', 'sub', '數字是有往來的對象數。點一列，或點圖上的圓點。'), rows([...N].sort((a, b) => b.deg - a.deg).filter((n) => n.deg).slice(0, 10).map((n) => [zn(n.id), n.deg, () => { pick = n.id; show(); }])));
+    // 不做「對象最多的」排行：各地收錄深度不同，不能比。名單固定順序：APEC 經濟體照 APEC 順序，其餘照英文名
+    const at = (n) => (isEco.has(n.id) ? isEco.get(n.id) : eco.length);
+    const list = [...N].sort((a, b) => at(a) - at(b) || (a.id < b.id ? -1 : 1)).map((n) => { const b = el('button', 'ac-btn', zn(n.id)); b.type = 'button'; b.onclick = () => { pick = n.id; show(); }; return add(el('li'), b); });
+    side.replaceChildren(el('h3', '', '選一個看往來對象'), el('p', 'sub', '點名稱，或點圖上的圓點。APEC 經濟體在前，照 APEC 順序。'), add(el('ul', 'ac-pick'), ...list));
   }
   function all() {
     build(); const kinds = themes.filter((t) => D.some((d) => d.tp.includes(t)));
