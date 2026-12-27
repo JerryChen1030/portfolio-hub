@@ -157,8 +157,15 @@ test('三張圖收合時不畫，旁邊的清單與按鈕照樣完整；展開�
   assert.deepEqual([ids['net-body'].hidden, ids['net-none'].hidden], [false, true]);
 
   assert.deepEqual(['nations-box', 'net-box', 'flow-box'].map(drawn), [0, 0, 0]);
-  assert.equal(items('nations-side'), 10);
   assert.match(ids['nations-n'].textContent, /目前 \d+ 個國家或組織、\d+ 組關係。/);
+  // 不做跨經濟體排行（收錄深度不同）：列出全部對象、固定順序、不寫筆數
+  const names = [...ids['nations-side'].walk()].filter((n) => n.tag === 'button').map((n) => n.textContent);
+  assert.equal(items('nations-side'), 0);
+  assert.equal(names.length, +/目前 (\d+) 個/.exec(ids['nations-n'].textContent)[1]);
+  const present = cases.e.filter((n) => names.includes(n)); // APEC 經濟體照 APEC 順序排在最前面
+  assert.ok(present.length > 0);
+  assert.deepEqual(names.slice(0, present.length), present);
+  assert.doesNotMatch(ids['nations-side'].textContent, /最多/);
   assert.equal(ids['nations-year'].children.length, 3);
   assert.equal(items('flow-side'), 10);
   assert.ok(items('net-side') > 0);

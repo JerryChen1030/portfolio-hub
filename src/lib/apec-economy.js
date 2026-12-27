@@ -2,6 +2,7 @@
 // 資料由呼叫端傳入，tools/tests 可以直接用 node 執行。提案數、聯署數與分母一律由 apec-counts.js 算。
 import { DEFAULT_FROM, counts, involved, partnerShare } from './apec-counts.js';
 import { byPair, tieDocs, why } from './apec-ties.js';
+import { TOPIC_SLUGS } from './apec-topics.js';
 
 export const CASE_LIMIT = 20;
 export const EMPTY = '目前沒有收錄，不代表沒有發生。';
@@ -54,6 +55,8 @@ export function economy(i, { cases, feed, mou }) {
   return {
     i, en, zh: cases.e[i],
     counts: counts(rows, i), total: all.length, proposed, cosigned, forums,
+    // [議題序號, 件數]：提案或聯署過的案件依議題分。議題照固定順序，不依件數排
+    topics: TOPIC_SLUGS.map((_, k) => [k, all.filter((r) => r[8].includes(k + 1)).length]).filter((x) => x[1]),
     gave, got, ownSigned: own.of, ownSignedH: own.hof,
     events, kindCounts: KINDS.map((_, k) => events.filter((v) => v.k === k).length),
     pacts, partners,

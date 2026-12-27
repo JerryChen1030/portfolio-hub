@@ -5,6 +5,7 @@ import TimeRange from '../../../components/TimeRange.astro';
 import { ISSUES, cols, matrix, forums, at, total, hrdwg, crossCount, otherForums, recentHrdwg } from '../../../lib/apec-cases';
 import raw from '../../../data/apec-cases.json';
 import { METHOD } from '../../../lib/apec-counts.js';
+import { topicPage } from '../../../lib/apec-topics.js';
 import '../../../styles/apec-charts.css';
 
 const top = Math.max(...matrix.flatMap((m) => m.cells));
@@ -21,7 +22,7 @@ const STATES = ['未獲原則核定', '已獲原則核定', '執行中', '已完
 
       <section>
         <h2>議題與論壇對照表</h2>
-        <p class="sub">數字固定是 2022～2026 年的案件數，不跟下面的時間段改變，顏色越深越多。點數字，下面只列那些案件。一件案子最多歸兩個議題。</p>
+        <p class="sub">數字固定是 2022～2026 年的案件數，不跟下面的時間段改變，顏色越深越多。點數字或議題名稱，下面只列那些案件；「專頁」整理該議題的政策指引、分組論壇與經濟體。一件案子最多歸兩個議題。</p>
         <div class="scroll" tabindex="0" role="region" aria-label="議題與論壇對照表">
           <table id="mx">
             <thead>
@@ -31,7 +32,7 @@ const STATES = ['未獲原則核定', '已獲原則核定', '執行中', '已完
             <tbody>
               {ISSUES.map(([n, d], i) => (
                 <tr>
-                  <th scope="row"><button type="button" data-i={i + 1} data-f="" title={d}>{n}</button><span>{matrix[i].total}</span></th>
+                  <th scope="row"><button type="button" data-i={i + 1} data-f="" title={d}>{n}</button><span>{matrix[i].total}</span><a class="tp" href={topicPage(i)} aria-label={`${n}議題專頁`}>專頁</a></th>
                   {matrix[i].cells.map((v, j) => <td>{v ? <button type="button" data-i={i + 1} data-f={cols[j].k} style={`background:color-mix(in srgb,var(--link) ${Math.round(10 + (v / top) * 50)}%,transparent)`} aria-label={`${n}，${cols[j].n}，${v} 件`}>{v}</button> : <i>·</i>}</td>)}
                 </tr>
               ))}
@@ -67,7 +68,7 @@ const STATES = ['未獲原則核定', '已獲原則核定', '執行中', '已完
         <details class="ac-fold">
         <summary><h2>議題與論壇圖</h2><span class="sub">點開看圖與清單</span></summary>
         <div class="ac-in">
-        <div><p class="sub">左邊是議題，右邊是在做的分組或論壇，線越粗案件越多。圖固定是 2022～2026 年，不跟上面「查案件」的時間段改變。點議題、論壇或線，看是哪些案件。</p></div>
+        <div><p class="sub">左邊是議題，右邊是在做的分組或論壇，線越粗案件越多。圖固定是 2022～2026 年，不跟上面「查案件」的時間段改變。點議題、論壇或線，看是哪些案件。</p><p class="sub">分組與論壇的件數是不重複的案件數。一件案子最多歸兩個議題，會各畫一條線，所以連到同一個分組或論壇的線加起來，可能大於它的件數。</p></div>
         <div class="ac-key"><span><i style="background:var(--mark)"></i>HRDWG 的分組</span><span><i style="background:var(--alt)"></i>其他論壇</span></div>
         <div class="ac-two"><div class="ac-box" id="flow-box"></div><div class="ac-side" id="flow-side" aria-live="polite"></div></div>
         </div>
@@ -86,6 +87,8 @@ const STATES = ['未獲原則核定', '已獲原則核定', '執行中', '已完
   <script>
     import '../../../scripts/apec-fold.js';
     import '../../../scripts/apec-cases.js';
+    import { scrollHint } from '../../../scripts/scroll-hint.js';
+    scrollHint(document.querySelector('.scroll:has(> #mx)'));
   </script>
 </BaseLayout>
 
@@ -101,6 +104,8 @@ const STATES = ['未獲原則核定', '已獲原則核定', '執行中', '已完
   .grp { border-bottom: 1px solid var(--line); text-align: left; color: var(--fg-strong); }
   tbody th { position: sticky; left: 0; background: var(--bg); z-index: 1; text-align: left; font-weight: 500; white-space: nowrap; padding-right: .8rem; }
   tbody th span { color: var(--soft); margin-left: .5rem; font-variant-numeric: tabular-nums; }
+  .tp { display: inline-flex; align-items: center; justify-content: center; min-height: 34px; margin-left: .4rem; padding: 0 .3rem; font-size: .82rem; color: var(--soft); text-decoration: underline; text-decoration-color: var(--link); text-underline-offset: 3px; }
+  .tp:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
   tbody th button { background: none; border: 0; padding: .3rem 0; color: var(--fg-strong); font: inherit; cursor: pointer; text-decoration: underline; text-decoration-color: var(--link); text-underline-offset: 3px; }
   td { min-width: 3.3rem; text-align: center; font-variant-numeric: tabular-nums; }
   td button { width: 100%; min-height: 34px; border: 0; border-radius: 4px; color: var(--fg-strong); font: inherit; cursor: pointer; }
@@ -127,6 +132,8 @@ const STATES = ['未獲原則核定', '已獲原則核定', '執行中', '已完
   .how { border-top: 1px solid var(--line); padding-top: 1.4rem; }
   .how p { font-size: .95rem; margin: .4rem 0; line-height: 1.7; }
   @media (max-width: 640px) {
+    /* 固定欄不能太寬：「專頁」換到名稱下面 */
+    .tp { display: flex; justify-content: flex-start; margin: 0; padding: 0; min-height: 28px; }
     #list :global(li) { grid-template-columns: minmax(0, 1fr); }
     #list :global(.st) { text-align: left; }
   }
