@@ -70,6 +70,24 @@
  ],
  "events": [
   {
+   "d": "2026-12-16",
+   "k": 2,
+   "t": "美國海關修改對臺灣巨大機械的暫扣令，准許進口",
+   "s": "美國海關公告修改2025年9月24日發布的暫扣令，自2026年12月16日起准許巨大機械製造的自行車、零件與配件進口美國，貨品仍須符合美國其他法規。",
+   "a": [
+    "United States",
+    "Chinese Taipei"
+   ],
+   "lv": "政府",
+   "st": "已生效",
+   "src": "官方",
+   "u": "https://content.govdelivery.com/accounts/USDHSCBP/bulletins/436a7c6",
+   "m": [
+    "https://www.cbp.gov/newsroom/national-media-release/cbp-modifies-withhold-release-order-giant-manufacturing-co-ltd",
+    "https://www.strtrade.com/trade-news-resources/str-trade-report/december/forced-labor-import-restrictions-on-bicycles-lifted"
+   ]
+  },
+  {
    "d": "2026-12-11",
    "k": 2,
    "t": "香港刊憲改組僱員再培訓局",
@@ -289,6 +307,20 @@
    ]
   },
   {
+   "d": "2026-09-29",
+   "k": 2,
+   "t": "美國海關對印尼兩家棕櫚油業者發布暫扣令",
+   "s": "美國海關2026年9月29日公告，在各入境口岸扣留Mitra Aneka Rezeki與Hardaya Inti Plantation生產的棕櫚油及衍生產品，理由是有證據合理顯示使用強迫勞動，依據為關稅法第307條。",
+   "a": [
+    "United States",
+    "Indonesia"
+   ],
+   "lv": "政府",
+   "st": "已生效",
+   "src": "官方",
+   "u": "https://content.govdelivery.com/accounts/USDHSCBP/bulletins/42d0ee3"
+  },
+  {
    "d": "2026-09-03",
    "k": 2,
    "t": "越南總理核定2026-2031高齡社會因應計畫",
@@ -414,6 +446,19 @@
    ]
   },
   {
+   "d": "2026-07-30",
+   "k": 2,
+   "t": "臺灣建立限制強迫勞動貨品輸入審定機制",
+   "s": "經濟部與勞動部2026年7月30日分別發布作業要點與審定會設置要點。就合作國家認定的強迫勞動貨品召開審定會，經審定確認者公告限制輸入，由海關在邊境查驗。審定期間也採暫行限制輸入措施。",
+   "a": [
+    "Chinese Taipei"
+   ],
+   "lv": "政府",
+   "st": "已頒布",
+   "src": "官方",
+   "u": "https://www.mol.gov.tw/1607/1632/1633/96419/post"
+  },
+  {
    "d": "2026-07-29",
    "k": 1,
    "t": "越南與阿爾巴尼亞簽署勞工赴阿工作備忘錄",
@@ -467,6 +512,56 @@
    ]
   },
   {
+   "d": "2026-07-24",
+   "k": 2,
+   "t": "菲律賓三部會簽署行政命令，禁止進口強迫勞動貨品",
+   "s": "貿工部、勞動就業部與財政部2026年7月24日簽署聯合行政命令，訂出調查與禁止進口強迫勞動貨品的規則，並設跨機關委員會，由貿工部主持、勞動就業部副主持。官方新聞稿沒有寫生效日。",
+   "a": [
+    "Philippines"
+   ],
+   "lv": "政府",
+   "st": "已頒布",
+   "src": "官方",
+   "u": "https://www.dti.gov.ph/dti-latest-news/dti-dole-dof-sign-jao-prohibit-imports-produced-forced-labor",
+   "m": [
+    "https://www.gmanetwork.com/news/money/economy/996044/dti-dole-dof-set-rules-vs-forced-labor-imports-after-us-tariff-hike/story/"
+   ]
+  },
+  {
+   "d": "2026-07-23",
+   "k": 2,
+   "t": "美國以未訂定並有效執行強迫勞動貨品進口禁令為由，對60個經濟體加徵關稅",
+   "s": "美國貿易代表署依貿易法第301條採取行動，7月24日起課徵。已有或承諾訂定禁令的加拿大、印尼、馬來西亞、墨西哥等加徵10%；歐盟、臺灣部分貨品以10%扣除最惠國稅率計算，日本、韓國、瑞士以12.5%扣除最惠國稅率計算，最惠國稅率已達上限的不另課；其他經濟體12.5%。部分貨品豁免。",
+   "a": [
+    "United States"
+   ],
+   "lv": "政府",
+   "st": "已生效",
+   "src": "官方",
+   "u": "https://ustr.gov/about/policy-offices/press-office/press-releases/2026/july/ustr-takes-action-forced-labor-section-301-investigations",
+   "m": [
+    "https://ustr.gov/about/policy-offices/press-office/fact-sheets/2026/july/fact-sheet-ustr-section-301-action-response-failure-60-economies-ban-imports-produced-forced-labor",
+    "https://www.federalregister.gov/documents/2026/07/28/2026-15181/notice-of-actions-in-section-301-investigations-of-acts-policies-and-practices-of-various-economies",
+    "https://www.thomsonreuters.com/en-us/help/onesource-global-trade/regulatory-insights/2026/july-24th/us-imposes-section-301-forced-labor-tariffs-60"
+   ]
+  },
+  {
+   "d": "2026-07-22",
+   "k": 2,
+   "t": "越南發布議定禁止進口強迫勞動貨品",
+   "s": "政府2026年7月22日發布第292/2026/NĐ-CP號議定，禁止進口全部或部分以強迫勞動開採、生產或製造的貨品，依越南參加的相關國際條約辦理；9月5日生效。",
+   "a": [
+    "Viet Nam"
+   ],
+   "lv": "政府",
+   "st": "已生效",
+   "src": "官方",
+   "u": "https://en.baochinhphu.vn/viet-nam-bans-import-of-goods-produced-by-forced-labor-111260722215616973.htm",
+   "m": [
+    "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/8/tcbcvbqpplthang07.2026-bh.signed.pdf"
+   ]
+  },
+  {
    "d": "2026-07-16",
    "k": 2,
    "t": "澳洲宣布擬增訂未防範現代奴役罪",
@@ -517,6 +612,22 @@
    ]
   },
   {
+   "d": "2026-06-23",
+   "k": 2,
+   "t": "泰國內閣同意設委員會，訂定強迫勞動風險進口貨品標準",
+   "s": "泰國內閣2026年6月23日同意勞動部提案，設置由勞動部長主持的委員會，負責訂定查核標準，並向內閣提出風險貨品清單。目前還沒有進口禁令；委員會結論經內閣同意後，才由商業部外貿廳公告施行。",
+   "a": [
+    "Thailand"
+   ],
+   "lv": "政府",
+   "st": "已宣布",
+   "src": "官方",
+   "u": "https://prd.go.th/main/article/06d30e61-15df-4cf0-82da-338a3c565065",
+   "m": [
+    "https://en.thairath.co.th/news/politic/2941485"
+   ]
+  },
+  {
    "d": "2026-06-19",
    "k": 0,
    "t": "泰國勞工部長與ILO重申夥伴關係",
@@ -534,6 +645,22 @@
    ],
    "fm": [
     "雙邊"
+   ]
+  },
+  {
+   "d": "2026-06-12",
+   "k": 2,
+   "t": "加拿大提出禁止進口強迫勞動產品法案（C-35）",
+   "s": "政府法案2026年6月12日在眾議院一讀，12月3日進行二讀辯論，尚未表決。草案禁止進口全部或部分以強迫勞動生產的貨品，並授權外交部長列出可疑貨品清單。",
+   "a": [
+    "Canada"
+   ],
+   "lv": "國會",
+   "st": "草案審議",
+   "src": "官方",
+   "u": "https://www.parl.ca/legisinfo/en/bill/45-1/c-35",
+   "m": [
+    "https://www.parl.ca/DocumentViewer/en/45-1/bill/C-35/first-reading"
    ]
   },
   {
@@ -587,6 +714,22 @@
    "u": "https://www.arabnews.com/node/2641455/amp",
    "tp": [
     "移工"
+   ]
+  },
+  {
+   "d": "2026-04-15",
+   "k": 2,
+   "t": "印尼公布強迫勞動製品進口規定",
+   "s": "貿易部長2026年第9號規定於4月14日訂定、15日公布，規範以強迫勞動生產的貨品進口；經調查證實的貨品禁止進口，施行前已裝運的不適用。",
+   "a": [
+    "Indonesia"
+   ],
+   "lv": "政府",
+   "st": "已生效",
+   "src": "官方",
+   "u": "https://jdih.kemendag.go.id/peraturan/peraturan-menteri-perdagangan-republik-indonesia-nomor-9-tahun-2026-tentang-impor-barang-yang-dihasilkan-dari-kegiatan-usaha-dengan-kerja-paksa",
+   "m": [
+    "https://siplawfirm.id/resources/forced-labor-risks-for-importers-under-indonesias-permendag-9-2026"
    ]
   },
   {
@@ -703,6 +846,37 @@
    "tp": [
     "就業服務",
     "勞資關係"
+   ]
+  },
+  {
+   "d": "2026-01-29",
+   "k": 2,
+   "t": "美國海關對墨西哥一處農場的咖啡發布暫扣令",
+   "s": "美國海關2026年1月29日公告，在各入境口岸扣留Finca Monte Grande採收的咖啡，理由是有證據合理顯示使用強迫勞動，依據為關稅法第307條。",
+   "a": [
+    "United States",
+    "Mexico"
+   ],
+   "lv": "政府",
+   "st": "已生效",
+   "src": "官方",
+   "u": "https://content.govdelivery.com/accounts/USDHSCBP/bulletins/406a50d"
+  },
+  {
+   "d": "2026-01-15",
+   "k": 2,
+   "t": "美國海關修改對馬來西亞一家棕櫚油業者的暫扣令，准許進口",
+   "s": "美國海關宣布修改2020年9月30日對FGV Holdings Berhad棕櫚油及其產品發布的暫扣令，自2026年1月15日起准許進口，貨品仍須符合美國其他法規。",
+   "a": [
+    "United States",
+    "Malaysia"
+   ],
+   "lv": "政府",
+   "st": "已生效",
+   "src": "官方",
+   "u": "https://www.cbp.gov/newsroom/national-media-release/cbp-modifies-withhold-release-order-fgv-holdings-berhad-malaysia",
+   "m": [
+    "https://kpmg.com/us/en/taxnewsflash/news/2026/01/us-cbp-modifies-wro-palm-oil-malaysia.html"
    ]
   },
   {
@@ -909,6 +1083,23 @@
    ]
   },
   {
+   "d": "2025-09-24",
+   "k": 2,
+   "t": "美國海關對臺灣巨大機械產製的自行車發布暫扣令（2026年12月已修改，准許進口）",
+   "s": "美國海關公告，自2025年9月24日起在各入境口岸扣留巨大機械在臺灣製造的自行車、零件與配件，理由是有資訊合理顯示使用強迫勞動，依據為關稅法第307條。2026年12月16日已修改暫扣令，准許進口。",
+   "a": [
+    "United States",
+    "Chinese Taipei"
+   ],
+   "lv": "政府",
+   "st": "已生效",
+   "src": "官方",
+   "u": "https://content.govdelivery.com/accounts/USDHSCBP/bulletins/3f3f8a1",
+   "m": [
+    "https://www.strtrade.com/trade-news-resources/str-trade-report/december/forced-labor-import-restrictions-on-bicycles-lifted"
+   ]
+  },
+  {
    "d": "2025-09-23",
    "k": 1,
    "t": "歐盟與印尼完成全面經濟夥伴協定談判",
@@ -1076,6 +1267,20 @@
    ]
   },
   {
+   "d": "2025-05-28",
+   "k": 2,
+   "t": "美國海關對一艘中國大陸籍漁船的漁獲發布暫扣令",
+   "s": "美國海關公告，自2025年5月28日起在各入境口岸扣留「Zhen Fa 7」捕撈的魷魚等海產，理由是有資訊合理顯示使用強迫勞動，依據為關稅法第307條。",
+   "a": [
+    "United States",
+    "China"
+   ],
+   "lv": "政府",
+   "st": "已生效",
+   "src": "官方",
+   "u": "https://content.govdelivery.com/accounts/USDHSCBP/bulletins/3e282c2"
+  },
+  {
    "d": "2025-05-14",
    "k": 2,
    "t": "紐西蘭收緊同工同酬申訴門檻並終止舊案",
@@ -1170,6 +1375,20 @@
    "tp": [
     "移工"
    ]
+  },
+  {
+   "d": "2025-04-02",
+   "k": 2,
+   "t": "美國海關對韓國一處鹽田的海鹽發布暫扣令",
+   "s": "美國海關公告，自2025年4月2日起在各入境口岸扣留Taepyung Salt Farm生產的海鹽產品，理由是有資訊合理顯示使用強迫勞動，依據為關稅法第307條。",
+   "a": [
+    "United States",
+    "Korea"
+   ],
+   "lv": "政府",
+   "st": "已生效",
+   "src": "官方",
+   "u": "https://content.govdelivery.com/accounts/USDHSCBP/bulletins/3da4b2d"
   },
   {
    "d": "2025-04-01",
@@ -2110,6 +2329,22 @@
    ]
   },
   {
+   "d": "2023-05-11",
+   "k": 2,
+   "t": "加拿大頒布《供應鏈打擊強迫勞動與童工法》",
+   "s": "S-211法案2023年5月11日獲御准，2024年1月1日生效。達一定規模的企業與政府機構每年要報告防範供應鏈強迫勞動與童工的措施，違反者可處最高25萬加元罰金；同時修正關稅法規，把童工製造的貨品納入進口禁令。",
+   "a": [
+    "Canada"
+   ],
+   "lv": "國會",
+   "st": "已生效",
+   "src": "官方",
+   "u": "https://www.parl.ca/legisinfo/en/bill/44-1/s-211",
+   "m": [
+    "https://www.parl.ca/DocumentViewer/en/44-1/bill/S-211/royal-assent"
+   ]
+  },
+  {
    "d": "2023-05-05",
    "k": 1,
    "t": "澳洲與英國自由貿易協定宣布5月31日生效",
@@ -2173,6 +2408,22 @@
    "u": "https://www.ekon.go.id/publikasi/detail/5065/the-bill-on-the-determination-of-the-job-creation-perpu-is-officially-approved-by-the-house-of-representatives-to-become-law",
    "tp": [
     "就業服務"
+   ]
+  },
+  {
+   "d": "2023-02-17",
+   "k": 2,
+   "t": "墨西哥公布強迫勞動製品進口管制規定",
+   "s": "經濟部與勞動部2023年2月17日在官方公報公布協議，90天後（2023年5月18日）生效，程序針對美墨加協定區域以外企業產製的貨品。勞動部可依職權或申請調查，認定使用強迫勞動的貨品列入清單後不得進口。",
+   "a": [
+    "Mexico"
+   ],
+   "lv": "政府",
+   "st": "已生效",
+   "src": "官方",
+   "u": "https://dof.gob.mx/nota_detalle.php?codigo=5679955&fecha=17/02/2023",
+   "m": [
+    "https://idconline.mx/comercio-exterior/2023/05/19/mercancias-de-importacion-producidas-con-trabajo-forzoso-u-obligatorio"
    ]
   },
   {
@@ -2644,6 +2895,22 @@
    ]
   },
   {
+   "d": "2021-12-23",
+   "k": 2,
+   "t": "美國頒布《維吾爾強迫勞動預防法》",
+   "s": "公法117-78於2021年12月23日簽署。第3節把全部或部分在新疆製造、或由清單上實體製造的貨品，推定為強迫勞動產品而禁止進口，由進口商舉證推翻；該節自頒布後180天起適用，即2022年6月21日。",
+   "a": [
+    "United States"
+   ],
+   "lv": "國會",
+   "st": "已生效",
+   "src": "官方",
+   "u": "https://www.govinfo.gov/content/pkg/PLAW-117publ78/html/PLAW-117publ78.htm",
+   "m": [
+    "https://www.federalregister.gov/documents/2026/10/29/2026-22094/notice-regarding-the-uyghur-forced-labor-prevention-act-entity-list"
+   ]
+  },
+  {
    "d": "2021-12-19",
    "k": 1,
    "t": "馬來西亞與孟加拉簽署五年期外籍勞工招募備忘錄",
@@ -3015,6 +3282,22 @@
    "st": "已頒布",
    "src": "官方",
    "u": "https://trumpwhitehouse.archives.gov/briefings-statements/bill-announcement-93"
+  },
+  {
+   "d": "2020-03-13",
+   "k": 2,
+   "t": "加拿大修法禁止進口強迫勞動貨品",
+   "s": "美墨加協定施行法2020年3月13日獲御准，在關稅法規增列禁止進口全部或部分以強迫勞動開採、製造或生產的貨品，2020年7月1日起生效。",
+   "a": [
+    "Canada"
+   ],
+   "lv": "國會",
+   "st": "已生效",
+   "src": "官方",
+   "u": "https://publicsafety.gc.ca/cnt/trnsprnc/brfng-mtrls/prlmntry-bndrs/20210625/10-en.aspx",
+   "m": [
+    "https://www.canada.ca/en/global-affairs/news/2026/06/canada-tables-legislation-to-strengthen-prohibition-on-goods-produced-with-forced-labour.html"
+   ]
   },
   {
    "d": "2020-02-04",
@@ -3442,6 +3725,23 @@
    "tp": [
     "移工",
     "技能與職訓"
+   ]
+  },
+  {
+   "d": "2018-12-10",
+   "k": 2,
+   "t": "澳洲頒布《2018年現代奴役法》",
+   "s": "2018年12月10日獲御准，主要條文自2019年1月1日起施行。年合併營收達1億澳幣的企業，每年要提交聲明，說明營運與供應鏈的現代奴役風險與因應，由政府公開登錄。",
+   "a": [
+    "Australia"
+   ],
+   "lv": "國會",
+   "st": "已生效",
+   "src": "官方",
+   "u": "https://www.legislation.gov.au/C2018A00153/latest/text",
+   "m": [
+    "https://www.ag.gov.au/crime/people-smuggling-and-human-trafficking/modern-slavery",
+    "https://legislation.gov.au/F2018N00189/asmade/2018-12-14/text/original/epub/OEBPS/document_1/document_1.html"
    ]
   },
   {
@@ -4037,7 +4337,7 @@
   "Australia": "外交貿易部、公平工作署網站的資料，本站只取得一部分；2022～2025 年修法收得不全。",
   "New Zealand": "本站未能取得法規網站資料，修法收得不全。",
   "Papua New Guinea": "本站未能取得政府與勞工部網站資料；國際公約批准取自國際勞工組織，國內勞動立法未查到。",
-  "United States": "沒有查到勞工部長雙邊會談的紀錄；自由貿易協定勞動專章未逐一收。",
+  "United States": "沒有查到勞工部長雙邊會談的紀錄；自由貿易協定勞動專章未逐一收。海關暫扣令只收 2025 年起、涉及 APEC 經濟體的公告，已在 2026-12-27 與海關執法公告頁核對。",
   "Canada": "沒有查到部長級會談的官方頁；雙邊勞務協議另見下方。",
   "Mexico": "2016～2017 年的資料與部長級會談未查到。",
   "Chile": "部長級會談未查到；修法收得不全。",

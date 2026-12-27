@@ -18,7 +18,7 @@ export function timeRange(onChange, root = document.querySelector('[data-tr]')) 
 
   const own = () => !!(state.from || state.to);
   // 兩格都空白就用這一頁的預設範圍。
-  const range = () => (own() ? effective(state) : { from: defFrom, to: '', swapped: false });
+  const range = () => (own() ? (yearly ? wholeYears : (r) => r)(effective(state)) : { from: defFrom, to: '', swapped: false });
   const target = (name) => (name === 'all' ? { from: allFrom, to: '' } : preset(name, anchor));
   const isAll = () => !!allFrom && state.from === allFrom && !state.to;
   const label = () => (isAll() ? '全部' : yearly ? yearText(range()) : rangeText(range()));
@@ -81,9 +81,9 @@ export function timeRange(onChange, root = document.querySelector('[data-tr]')) 
     reset: () => { clearTimeout(wait); wait = 0; set({ from: '', to: '', sort: sorts[0] }); note(); },
     match: (date) => overlaps(date, range()),
     unsure: (date) => cuts(date, range(), anchor),
-    params: (p) => writeState(p, state),
+    params: (p) => writeState(p, state, sorts[0]),
     /** 只改網址裡的 from、to、sort，其他參數保留。 */
-    save: () => { const p = writeState(new URLSearchParams(location.search), state).toString(); history.replaceState(null, '', location.pathname + (p ? `?${p}` : '') + location.hash); },
+    save: () => { const p = writeState(new URLSearchParams(location.search), state, sorts[0]).toString(); history.replaceState(null, '', location.pathname + (p ? `?${p}` : '') + location.hash); },
   };
 }
 

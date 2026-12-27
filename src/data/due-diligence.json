@@ -6,6 +6,10 @@
    "臺灣：最低工資每月 30,900 元；性別平等工作法、就業保險法修正施行；危險作業通報上路"
   ],
   [
+   "2027-01-01",
+   "歐盟新普惠制開始適用，印尼不再受惠"
+  ],
+  [
    "2027-02",
    "聯合國公約更新草案，預定月底前提出"
   ],
@@ -28,6 +32,10 @@
   [
    "2028-07-26",
    "歐盟會員國完成盡職調查指令立法"
+  ],
+  [
+   "2028-12-31",
+   "歐盟現有 GSP+ 受惠方重新申請的寬限期結束"
   ],
   [
    "2029-07-26",
@@ -1545,6 +1553,24 @@
   },
   {
    "p": "歐洲",
+   "n": "歐盟普惠制（2027–2036）",
+   "o": "Generalised Scheme of Preferences, Regulation (EU) 2026/1395",
+   "b": "歐盟",
+   "f": "soon",
+   "y": "2026",
+   "w": "享有歐盟關稅優惠的 65 個開發中經濟體",
+   "r": "受惠方要遵守 32 項國際公約的原則，涵蓋人權、勞動、環境、氣候與良善治理，嚴重且有系統地違反可撤回優惠；在接回本國國民上合作不足，也可能被撤回。申請 GSP+（更優惠的一級）要批准這 32 項並提出執行計畫",
+   "s": "2026-06-22 公布，2027-01-01 起適用到 2036-12-31。印尼 2027-01-01 起不再受惠。現有 GSP+ 受惠方要重新申請，寬限到 2028 年底",
+   "i": "這次新納入 ILO 第 81 號與第 144 號公約",
+   "u": "https://policy.trade.ec.europa.eu/development-and-sustainability/generalised-scheme-preferences_en",
+   "q": 1,
+   "links": [
+    "https://trade.ec.europa.eu/access-to-markets/en/news/eus-renewed-gsp-scheme-key-updates-2027",
+    "https://policy.trade.ec.europa.eu/development-and-sustainability/generalised-scheme-preferences/questions-answers-new-eu-generalised-scheme-preferences_en"
+   ]
+  },
+  {
+   "p": "歐洲",
    "n": "德國供應鏈盡職調查法（LkSG）",
    "o": "Lieferkettensorgfaltspflichtengesetz",
    "b": "德國",
@@ -1677,8 +1703,8 @@
    "f": "law",
    "y": "2026",
    "w": "所有進口商",
-   "r": "禁止進口全部或部分以強迫勞動開採、生產或製造的貨品",
-   "s": "2026-07-22 發布，列入禁止進口貨品清單",
+   "r": "禁止進口全部或部分以強迫勞動開採、生產或製造的貨品，依越南參加的相關國際條約辦理",
+   "s": "2026-07-22 發布，09-05 生效，列入禁止進口貨品清單",
    "i": "處理強迫勞動",
    "u": "https://en.baochinhphu.vn/viet-nam-bans-import-of-goods-produced-by-forced-labor-111260722215616973.htm",
    "q": 1
@@ -1695,7 +1721,10 @@
    "s": "現行有效。2016 年刪除「國內產量不足」的例外",
    "i": "強迫勞動包含強迫或契約童工",
    "u": "https://www.govinfo.gov/content/pkg/USCODE-2023-title19/html/USCODE-2023-title19-chap4-subtitleII-partI-sec1307.htm",
-   "q": 1
+   "q": 1,
+   "links": [
+    "https://www.cbp.gov/newsroom/stats/trade/withhold-release-orders-findings-dashboard"
+   ]
   },
   {
    "p": "亞太與美洲",
@@ -1706,10 +1735,32 @@
    "y": "2021",
    "w": "所有進口商",
    "r": "新疆製造或實體清單業者的貨品，推定為強迫勞動產品而禁止進口，由進口商舉證推翻",
-   "s": "2022-06-21 起適用。實體清單有 190 個，2026 年 7 月一次增加 43 個",
+   "s": "2022-06-21 起適用。實體清單 2026-08-03 新增 43 家，10-29 再增 3 家（聯邦公報刊登日），10-29 公告載明清單共 190 家",
    "i": "處理強迫勞動",
    "u": "https://www.govinfo.gov/content/pkg/PLAW-117publ78/html/PLAW-117publ78.htm",
-   "q": 1
+   "q": 1,
+   "links": [
+    "https://www.dhs.gov/uflpa-entity-list",
+    "https://www.federalregister.gov/documents/2026/08/03/2026-15628/notice-regarding-the-uyghur-forced-labor-prevention-act-entity-list",
+    "https://www.federalregister.gov/documents/2026/10/29/2026-22094/notice-regarding-the-uyghur-forced-labor-prevention-act-entity-list"
+   ]
+  },
+  {
+   "p": "亞太與美洲",
+   "n": "美墨加協定廠區快速反應勞動機制",
+   "o": "USMCA Chapter 31 Annex, Facility-Specific Rapid Response Labor Mechanism",
+   "b": "美國、墨西哥",
+   "f": "law",
+   "y": "2020",
+   "w": "美國與墨西哥之間，以單一廠區為對象",
+   "r": "一方認為廠區勞工的結社或集體協商權被剝奪時，先請對方審查並設法補救；特定情況可由專家小組審理。認定不遵守主要勞動義務，才可暫停協定的關稅優惠或採其他處罰，屢次違反的可禁止貨品進口",
+   "s": "現行有效。連結是美國貿易代表署的案件專區，列的是美國與墨西哥之間的案件，頁上最新文件 2026-12-23。加拿大與墨西哥之間另有附件 31-B",
+   "i": "處理結社自由與集體協商權",
+   "u": "https://ustr.gov/trade-topics/enforcement/dispute-settlement-proceedings/fta-dispute-settlement/usmca/chapter-31-annex-facility-specific-rapid-response-labor-mechanism",
+   "q": 1,
+   "links": [
+    "https://www.canada.ca/en/employment-social-development/services/labour-relations/international/agreements/guidelines-denial-rights-claims.html"
+   ]
   },
   {
    "p": "亞太與美洲",
@@ -1719,11 +1770,15 @@
    "f": "law",
    "y": "2026",
    "w": "60 個經濟體的貨品，包括臺灣",
-   "r": "對沒有實施強迫勞動進口禁令的經濟體加徵關稅",
-   "s": "2026 年 7 月決定加徵 10% 或 12.5%；臺灣、日本、韓國、歐盟、瑞士的部分貨品扣除最惠國稅率後計算",
+   "r": "對沒有訂定並有效執行強迫勞動貨品進口禁令的經濟體加徵關稅",
+   "s": "2026-07-23 決定，07-24 起課徵，部分貨品豁免。已有或承諾訂定禁令的加拿大、印尼、馬來西亞、墨西哥等 10%；歐盟、臺灣部分貨品以 10% 扣除最惠國稅率計算，日本、韓國、瑞士以 12.5% 扣除最惠國稅率計算，最惠國稅率已達上限的不另課；其他經濟體 12.5%",
    "i": "各國近期訂定進口禁令的背景",
    "u": "https://ustr.gov/about/policy-offices/press-office/press-releases/2026/july/ustr-takes-action-forced-labor-section-301-investigations",
-   "q": 1
+   "q": 1,
+   "links": [
+    "https://www.federalregister.gov/documents/2026/07/28/2026-15181/notice-of-actions-in-section-301-investigations-of-acts-policies-and-practices-of-various-economies",
+    "https://www.thomsonreuters.com/en-us/help/onesource-global-trade/regulatory-insights/2026/july-24th/us-imposes-section-301-forced-labor-tariffs-60"
+   ]
   },
   {
    "p": "亞太與美洲",
@@ -1734,10 +1789,27 @@
    "y": "2023",
    "w": "上市公司，或近兩年有一年符合兩項的企業：資產 2,000 萬加元、營收 4,000 萬加元、員工 250 人；另含政府機構",
    "r": "每年公布防範措施報告；違反者罰金最高 25 萬加元",
-   "s": "2024-01-01 起適用。另一項進口禁令法案（C-35）2026 年 12 月仍在眾議院二讀",
+   "s": "2024-01-01 起適用。進口禁令另有 C-35 法案，見下一列",
    "i": "處理強迫勞動與童工",
    "u": "https://www.parl.ca/DocumentViewer/en/44-1/bill/S-211/royal-assent",
    "q": 1
+  },
+  {
+   "p": "亞太與美洲",
+   "n": "加拿大禁止進口強迫勞動產品法案（C-35）",
+   "o": "Bill C-35 (Ban on Importing Goods Made with Forced Labour Act)",
+   "b": "加拿大",
+   "f": "draft",
+   "y": "2026",
+   "w": "把貨品進口到加拿大的人與企業；條文寫明也拘束政府",
+   "r": "全部或部分以強迫勞動生產的貨品禁止進口。外交部長可列出可疑貨品，進口清單上的貨品要應海關要求提供資料，否則視為禁止進口",
+   "s": "草案，沒有拘束力。2026-06-12 眾議院一讀，12-03 二讀辯論，還沒表決。現行進口禁令自 2020 年 7 月起訂在關稅法規",
+   "i": "採 ILO 第 29 號公約的強迫勞動定義",
+   "u": "https://www.parl.ca/legisinfo/en/bill/45-1/c-35",
+   "q": 1,
+   "links": [
+    "https://www.parl.ca/DocumentViewer/en/45-1/bill/C-35/first-reading"
+   ]
   }
  ],
  "tw_as_of": "2026-12-27"
