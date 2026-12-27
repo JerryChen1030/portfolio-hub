@@ -1,0 +1,507 @@
+{
+ "editions": {
+  "https://www.oecd.org/fr/publications/perspectives-de-l-emploi-de-l-ocde-2026_f8a23d95-fr.html": {
+   "date": "2026-07-07",
+   "title": "2026 OECD 就業展望：就業與所得的地理差距",
+   "orig": "OECD Employment Outlook 2026: Geographic Disparities in Jobs and Incomes",
+   "type": "研究報告",
+   "url": "https://www.oecd.org/en/publications/oecd-employment-outlook-2026_7e710f54-en.html",
+   "tags": []
+  },
+  "https://www.oecd.org/fr/publications/perspectives-de-l-emploi-de-l-ocde-2025_79445578-fr.html": {
+   "date": "2025-07-09",
+   "title": "2025 OECD 就業展望：能否安度人口結構危機？",
+   "orig": "OECD Employment Outlook 2025: Can We Get Through the Demographic Crunch?",
+   "type": "研究報告",
+   "url": "https://www.oecd.org/en/publications/oecd-employment-outlook-2025_194a947b-en.html",
+   "tags": [
+    "中高齡就業"
+   ]
+  },
+  "https://www.oecd.org/fr/publications/les-adultes-possedent-ils-les-competences-necessaires-pour-s-epanouir-dans-un-monde-en-mutation_e8d52c02-fr.html": {
+   "date": "2024-12-10",
+   "title": "成人是否具備在變動世界中發展所需的技能？：2023 年成人能力調查",
+   "orig": "Do Adults Have the Skills They Need to Thrive in a Changing World?: Survey of Adult Skills 2023",
+   "type": "研究報告",
+   "url": "https://www.oecd.org/en/publications/do-adults-have-the-skills-they-need-to-thrive-in-a-changing-world_b263dc5d-en.html",
+   "tags": [
+    "職業訓練與技能"
+   ]
+  },
+  "https://www.oecd.org/fr/publications/regards-sur-l-education-2024_05ccd939-fr/france_8c196d74-fr.html": {
+   "date": "2024-09-10",
+   "title": "2024 教育概覽：法國",
+   "orig": "Education at a Glance 2024: France",
+   "type": "研究報告",
+   "url": "https://www.oecd.org/en/publications/education-at-a-glance-2024-country-notes_fab77ef0-en/france_7deeac76-en.html",
+   "tags": []
+  },
+  "https://www.oecd.org/fr/publications/perspectives-de-l-emploi-de-l-ocde-2024_a859bbac-fr.html": {
+   "date": "2024-07-09",
+   "title": "2024 OECD 就業展望：淨零轉型與勞動市場",
+   "orig": "OECD Employment Outlook 2024: The Net-Zero Transition and the Labour Market",
+   "type": "研究報告",
+   "url": "https://www.oecd.org/en/publications/oecd-employment-outlook-2024_ac8b3538-en.html",
+   "tags": [
+    "再訓練與轉職"
+   ]
+  },
+  "https://www.oecd.org/fr/publications/etudes-economiques-de-l-ocde-pays-bas-2023-version-abregee_cafb5604-fr.html": {
+   "date": "2023-06-29",
+   "title": "OECD 經濟調查：荷蘭 2023",
+   "orig": "OECD Economic Surveys: Netherlands 2023",
+   "type": "研究報告",
+   "url": "https://www.oecd.org/en/publications/oecd-economic-surveys-netherlands-2023_dbda2baf-en.html",
+   "tags": []
+  },
+  "https://www.oecd.org/fr/publications/perspectives-de-l-emploi-de-l-ocde-2023_aae5dba0-fr.html": {
+   "date": "2023-07-11",
+   "title": "2023 OECD 就業展望：人工智慧與勞動市場",
+   "orig": "OECD Employment Outlook 2023: Artificial Intelligence and the Labour Market",
+   "type": "研究報告",
+   "url": "https://www.oecd.org/en/publications/oecd-employment-outlook-2023_08785bba-en.html",
+   "tags": [
+    "職務與技能需求"
+   ]
+  },
+  "https://www.oecd.org/fr/publications/panorama-des-pensions-2025_58bd74b1-fr.html": {
+   "date": "2025-11-27",
+   "title": "2025 年金概覽：OECD 與 G20 指標",
+   "orig": "Pensions at a Glance 2025: OECD and G20 Indicators",
+   "type": "研究報告",
+   "url": "https://www.oecd.org/en/publications/pensions-at-a-glance-2025_e40274c1-en.html",
+   "tags": [
+    "社會保障"
+   ]
+  },
+  "https://www.oecd.org/fr/publications/panorama-des-pensions-2023-version-abregee_91c89a7c-fr.html": {
+   "date": "2023-12-13",
+   "title": "2023 年金概覽：OECD 與 G20 指標",
+   "orig": "Pensions at a Glance 2023: OECD and G20 Indicators",
+   "type": "研究報告",
+   "url": "https://www.oecd.org/en/publications/pensions-at-a-glance-2023_678055dd-en.html",
+   "tags": [
+    "社會保障"
+   ]
+  },
+  "https://www.oecd.org/fr/publications/panorama-des-pensions-2021-version-abregee_878b2235-fr.html": {
+   "date": "2021-12-08",
+   "title": "2021 年金概覽：OECD 與 G20 指標",
+   "orig": "Pensions at a Glance 2021: OECD and G20 Indicators",
+   "type": "研究報告",
+   "url": "https://www.oecd.org/en/publications/pensions-at-a-glance-2021_ca401ebd-en.html",
+   "tags": [
+    "社會保障"
+   ]
+  },
+  "https://www.oecd.org/fr/publications/perspectives-de-l-emploi-de-l-ocde-2022_f4bcd6ab-fr.html": {
+   "date": "2022-09-09",
+   "title": "2022 OECD 就業展望：重建更具包容性的勞動市場",
+   "orig": "OECD Employment Outlook 2022: Building Back More Inclusive Labour Markets",
+   "type": "研究報告",
+   "url": "https://www.oecd.org/en/publications/oecd-employment-outlook-2022_1bb305a6-en.html",
+   "tags": []
+  },
+  "https://www.oecd.org/fr/publications/etudes-economiques-de-l-ocde-belgique-2022_702dd253-fr.html": {
+   "date": "2022-06-14",
+   "title": "OECD 經濟調查：比利時 2022",
+   "orig": "OECD Economic Surveys: Belgium 2022",
+   "type": "研究報告",
+   "url": "https://www.oecd.org/en/publications/oecd-economic-surveys-belgium-2022_01c0a8f0-en.html",
+   "tags": []
+  },
+  "https://www.oecd.org/fr/publications/etudes-economiques-de-l-ocde-italie-2017-version-abregee_8219de7f-fr.html": {
+   "date": "2017-02-15",
+   "title": "OECD 經濟調查：義大利 2017",
+   "orig": "OECD Economic Surveys: Italy 2017",
+   "type": "研究報告",
+   "url": "https://www.oecd.org/en/publications/oecd-economic-surveys-italy-2017_eco_surveys-ita-2017-en.html",
+   "tags": []
+  },
+  "https://www.oecd.org/fr/publications/etudes-economiques-de-l-ocde-estonie-2017-version-abregee_0a84d7ff-fr.html": {
+   "date": "2017-09-15",
+   "title": "OECD 經濟調查：愛沙尼亞 2017",
+   "orig": "OECD Economic Surveys: Estonia 2017",
+   "type": "研究報告",
+   "url": "https://www.oecd.org/en/publications/oecd-economic-surveys-estonia-2017_eco_surveys-est-2017-en.html",
+   "tags": []
+  },
+  "https://www.oecd.org/fr/publications/etudes-economiques-de-l-ocde-danemark-2019-version-abregee_eco_surveys-dnk-2019-fr.html": {
+   "date": "2019-01-15",
+   "title": "OECD 經濟調查：丹麥 2019",
+   "orig": "OECD Economic Surveys: Denmark 2019",
+   "type": "研究報告",
+   "url": "https://www.oecd.org/en/publications/oecd-economic-surveys-denmark-2019_eco_surveys-dnk-2019-en.html",
+   "tags": []
+  },
+  "https://www.oecd.org/fr/publications/etudes-economiques-de-l-ocde-turquie-2018-version-abregee_eco_surveys-tur-2018-fr.html": {
+   "date": "2018-07-13",
+   "title": "OECD 經濟調查：土耳其 2018",
+   "orig": "OECD Economic Surveys: Turkey 2018",
+   "type": "研究報告",
+   "url": "https://www.oecd.org/en/publications/oecd-economic-surveys-turkey-2018_eco_surveys-tur-2018-en.html",
+   "tags": []
+  },
+  "https://www.oecd.org/fr/publications/etudes-economiques-de-l-ocde-pologne-2018-version-abregee_eco_surveys-pol-2018-fr.html": {
+   "date": "2018-03-19",
+   "title": "OECD 經濟調查：波蘭 2018",
+   "orig": "OECD Economic Surveys: Poland 2018",
+   "type": "研究報告",
+   "url": "https://www.oecd.org/en/publications/oecd-economic-surveys-poland-2018_eco_surveys-pol-2018-en.html",
+   "tags": []
+  },
+  "https://www.oecd.org/fr/publications/cooperer-avec-les-employeurs-pour-promouvoir-l-emploi-des-refugies_769cac84-fr.html": {
+   "date": "2018-04-24",
+   "title": "與雇主合作促進難民就業：給雇主、難民、政府與公民社會的 10 點多方行動計畫",
+   "orig": "Engaging With Employers in the Hiring of Refugees: A 10-Point Multi-Stakeholder Action Plan for Employers, Refugees, Governments and Civil Society",
+   "type": "研究報告",
+   "url": "https://www.oecd.org/en/publications/engaging-with-employers-in-the-hiring-of-refugees_d6e62c02-en.html",
+   "tags": [
+    "跨國勞動力與移工"
+   ]
+  },
+  "https://www.oecd.org/fr/publications/l-importance-des-competences_9789264259492-fr.html": {
+   "date": "2016-06-28",
+   "title": "技能的重要性：成人能力調查進一步結果",
+   "orig": "Skills Matter: Further Results from the Survey of Adult Skills",
+   "type": "研究報告",
+   "url": "https://www.oecd.org/en/publications/skills-matter_9789264258051-en.html",
+   "tags": [
+    "職業訓練與技能"
+   ]
+  }
+ },
+ "english_in_catalogue": {
+  "https://www.oecd.org/fr/publications/perspectives-de-l-ocde-sur-les-pensions-2026-version-abregee_9d8a8489-fr.html": "https://www.oecd.org/en/publications/oecd-pensions-outlook-2026_a51aa775-en.html",
+  "https://www.oecd.org/fr/publications/etudes-economiques-de-l-ocde-norvege-2026-version-abregee_432a2f4e-fr.html": "https://www.oecd.org/en/publications/oecd-economic-surveys-norway-2026_5cc02644-en.html",
+  "https://www.oecd.org/fr/publications/perspectives-de-l-emploi-de-l-ocde-2026_ce873078-fr/france_2864c7f4-fr.html": "https://www.oecd.org/en/publications/oecd-employment-outlook-2026_9c4f5c3e-en/france_cec18f90-en.html",
+  "https://www.oecd.org/fr/publications/perspectives-de-l-emploi-de-l-ocde-2026_ce873078-fr/canada_832ea689-fr.html": "https://www.oecd.org/en/publications/oecd-employment-outlook-2026_9c4f5c3e-en/canada_63e26c6c-en.html",
+  "https://www.oecd.org/es/publications/perspectivas-del-empleo-de-la-ocde-2026_310e70a0-es/mexico_c4bf4b21-es.html": "https://www.oecd.org/en/publications/oecd-employment-outlook-2026_9c4f5c3e-en/mexico_d78d86e8-en.html",
+  "https://www.oecd.org/es/publications/perspectivas-del-empleo-de-la-ocde-2026_310e70a0-es/espana_d6c2151b-es.html": "https://www.oecd.org/en/publications/oecd-employment-outlook-2026_9c4f5c3e-en/spain_1b574b65-en.html",
+  "https://www.oecd.org/de/publications/oecd-beschaftigungsausblick-2026_2f4115b8-de/deutschland_07f35002-de.html": "https://www.oecd.org/en/publications/oecd-employment-outlook-2026_9c4f5c3e-en/germany_6614a6a7-en.html",
+  "https://www.oecd.org/it/publications/un-nuovo-modello-per-rafforzare-i-partenariati-pubblico-privati-nei-servizi-per-l-impiego-in-italia_d0c73d3b-it.html": "https://www.oecd.org/en/publications/a-new-model-for-strengthening-public-private-partnerships-in-employment-services-in-italy_35b815ef-en.html",
+  "https://www.oecd.org/fr/publications/perspectives-des-migrations-internationales-2025_695789d1-fr.html": "https://www.oecd.org/en/publications/international-migration-outlook-2025_ae26c893-en.html",
+  "https://www.oecd.org/es/publications/mejorando-las-politicas-activas-del-mercado-laboral-en-espana_5ac0c11d-es.html": "https://www.oecd.org/en/publications/improving-active-labour-market-policies-in-spain_745e0cdd-en.html",
+  "https://www.oecd.org/it/publications/prospettive-dell-occupazione-ocse-2025_948ceed7-it/italia_9571f483-it.html": "https://www.oecd.org/en/publications/oecd-employment-outlook-2025-country-notes_f91531f7-en/italy_7e806b33-en.html",
+  "https://www.oecd.org/fr/publications/perspectives-de-l-emploi-de-l-ocde-2025_1d95b87c-fr/france_40234da9-fr.html": "https://www.oecd.org/en/publications/oecd-employment-outlook-2025-country-notes_f91531f7-en/france_32a23b25-en.html",
+  "https://www.oecd.org/fr/publications/perspectives-de-l-emploi-de-l-ocde-2025_1d95b87c-fr/canada_29a78aa3-fr.html": "https://www.oecd.org/en/publications/oecd-employment-outlook-2025-country-notes_f91531f7-en/canada_7843efa6-en.html",
+  "https://www.oecd.org/es/publications/perspectivas-del-empleo-de-la-ocde-2025_87a5a7e2-es/mexico_19625315-es.html": "https://www.oecd.org/en/publications/oecd-employment-outlook-2025-country-notes_f91531f7-en/mexico_f25e36c5-en.html",
+  "https://www.oecd.org/es/publications/perspectivas-del-empleo-de-la-ocde-2025_87a5a7e2-es/espana_d8a141ff-es.html": "https://www.oecd.org/en/publications/oecd-employment-outlook-2025-country-notes_f91531f7-en/spain_ded48eec-en.html",
+  "https://www.oecd.org/ja/publications/oecd-2025_1c69dd03-ja/8af00ced-ja.html": "https://www.oecd.org/en/publications/oecd-employment-outlook-2025-country-notes_f91531f7-en/japan_7672bd00-en.html",
+  "https://www.oecd.org/de/publications/oecd-beschaftigungsausblick-2025_beb68137-de/deutschland_145e48e0-de.html": "https://www.oecd.org/en/publications/oecd-employment-outlook-2025-country-notes_f91531f7-en/germany_7a8d6d9d-en.html",
+  "https://www.oecd.org/ko/publications/oecd-2025_16dfef1f-ko/5f2a1693-ko.html": "https://www.oecd.org/en/publications/oecd-employment-outlook-2025-country-notes_f91531f7-en/korea-republic-of_b0b5d16b-en.html",
+  "https://www.oecd.org/fr/publications/faire-face-au-vieillissement-de-la-fonction-publique-grace-a-des-politiques-ciblant-les-agents-seniors_0a83629c-fr.html": "https://www.oecd.org/en/publications/managing-an-ageing-public-service-through-tailored-policies-for-older-workers_c65d0aba-en.html",
+  "https://www.oecd.org/fr/publications/differences-entre-les-genres-en-matiere-d-education-de-competences-et-de-carrieres-dans-le-domaine-des-stim-en-amerique-latine-et-dans-les-caraibes_5eca830e-fr.html": "https://www.oecd.org/en/publications/gender-differences-in-education-skills-and-stem-careers-in-latin-america-and-the-caribbean_4ea07281-en.html",
+  "https://www.oecd.org/fr/publications/etudes-economiques-de-l-ocde-luxembourg-2025_18720180-fr.html": "https://www.oecd.org/en/publications/oecd-economic-surveys-luxembourg-2025_803b3ea1-en.html",
+  "https://www.oecd.org/fr/publications/l-emploi-a-bas-salaire-en-france_8b481c6b-fr.html": "https://www.oecd.org/en/publications/low-wage-employment-in-france_82539f44-en.html",
+  "https://www.oecd.org/ja/publications/2023_77244de4-ja/802640e0-ja.html": "https://www.oecd.org/en/publications/survey-of-adults-skills-2023-country-notes_ab4f6b8c-en/japan_91adbde1-en.html",
+  "https://www.oecd.org/fr/publications/boite-a-outils-de-l-ocde-sur-les-politiques-en-faveur-des-jeunes_cc247543-fr/subventions-a-l-emploi-des-jeunes-pays-divers_dfb857a5-fr.html": "https://www.oecd.org/en/publications/oecd-youth-policy-toolkit_41fab624-en/youth-employment-subsidies-multiple-countries_ab8de30c-en.html",
+  "https://www.oecd.org/fr/publications/boite-a-outils-de-l-ocde-sur-les-politiques-en-faveur-des-jeunes_cc247543-fr/programme-national-pour-l-emploi-costa-rica_aa96e8fc-fr.html": "https://www.oecd.org/en/publications/oecd-youth-policy-toolkit_41fab624-en/national-employment-programme-costa-rica_132b70d6-en.html",
+  "https://www.oecd.org/fr/publications/boite-a-outils-de-l-ocde-sur-les-politiques-en-faveur-des-jeunes_cc247543-fr/non-prise-en-consideration-des-revenus-des-parents-isoles-beneficiaires-de-l-aide-sociale-pays-bas_0a228fb9-fr.html": "https://www.oecd.org/en/publications/oecd-youth-policy-toolkit_41fab624-en/earnings-disregard-for-single-parents-on-welfare-netherlands_63e0f05a-en.html",
+  "https://www.oecd.org/fr/publications/boite-a-outils-de-l-ocde-sur-les-politiques-en-faveur-des-jeunes_cc247543-fr/initiatives-vertes-pays-divers_fc95a129-fr.html": "https://www.oecd.org/en/publications/oecd-youth-policy-toolkit_41fab624-en/green-initiatives-multiple-countries_88c6a40d-en.html",
+  "https://www.oecd.org/fr/publications/boite-a-outils-de-l-ocde-sur-les-politiques-en-faveur-des-jeunes_cc247543-fr/futurebos-etats-unis-boston-massachusetts_3b92c05b-fr.html": "https://www.oecd.org/en/publications/oecd-youth-policy-toolkit_41fab624-en/futurebos-united-states-boston-massachusetts_309235bc-en.html",
+  "https://www.oecd.org/fr/publications/boite-a-outils-de-l-ocde-sur-les-politiques-en-faveur-des-jeunes_cc247543-fr/friendly-work-space-job-stress-analysis-suisse_b038410f-fr.html": "https://www.oecd.org/en/publications/oecd-youth-policy-toolkit_41fab624-en/friendly-work-space-job-stress-analysis-switzerland_e6b3ba40-en.html",
+  "https://www.oecd.org/fr/publications/boite-a-outils-de-l-ocde-sur-les-politiques-en-faveur-des-jeunes_cc247543-fr/enseignement-prescolaire-public-gratuit-pour-les-enfants-de-3-et-4-ans-israel_1465c5f5-fr.html": "https://www.oecd.org/en/publications/oecd-youth-policy-toolkit_41fab624-en/free-public-pre-school-for-3-4-year-olds-israel_95de7a44-en.html",
+  "https://www.oecd.org/fr/publications/boite-a-outils-de-l-ocde-sur-les-politiques-en-faveur-des-jeunes_cc247543-fr/duo-for-a-job-belgique-france-et-pays-bas_d989e4c4-fr.html": "https://www.oecd.org/en/publications/oecd-youth-policy-toolkit_41fab624-en/duo-for-a-job-belgium-france-and-the-netherlands_7c38f444-en.html",
+  "https://www.oecd.org/fr/publications/boite-a-outils-de-l-ocde-sur-les-politiques-en-faveur-des-jeunes_cc247543-fr/centres-d-orientation-uniques-pour-les-jeunes-finlande_c870f2d4-fr.html": "https://www.oecd.org/en/publications/oecd-youth-policy-toolkit_41fab624-en/one-stop-guidance-centres-for-young-people-finland_a70d9c6b-en.html",
+  "https://www.oecd.org/fr/publications/boite-a-outils-de-l-ocde-sur-les-politiques-en-faveur-des-jeunes_cc247543-fr/back-to-work-family-dividend-irlande_e1afa3eb-fr.html": "https://www.oecd.org/en/publications/oecd-youth-policy-toolkit_41fab624-en/back-to-work-family-dividend-ireland_5f3b8d16-en.html",
+  "https://www.oecd.org/fr/publications/perspectives-des-migrations-internationales-2024_4fa9de98-fr.html": "https://www.oecd.org/en/publications/international-migration-outlook-2024_50b0353e-en.html",
+  "https://www.oecd.org/fr/publications/l-equite-dans-le-monde-de-l-education-et-sur-le-marche-du-travail_ffe337b2-fr.html": "https://www.oecd.org/en/publications/equity-in-education-and-on-the-labour-market_b502b9a6-en.html",
+  "https://www.oecd.org/it/publications/prospettive-dell-occupazione-ocse-2024-nota-paese_4668c6a8-it/italia_d27f7855-it.html": "https://www.oecd.org/en/publications/oecd-employment-outlook-2024-country-notes_d6c84475-en/italy_f8469085-en.html",
+  "https://www.oecd.org/fr/publications/perspectives-de-l-emploi-de-l-ocde-2024-notes-pays_09c324db-fr/france_a811efb9-fr.html": "https://www.oecd.org/en/publications/oecd-employment-outlook-2024-country-notes_d6c84475-en/france_1352ec7a-en.html",
+  "https://www.oecd.org/fr/publications/perspectives-de-l-emploi-de-l-ocde-2024-notes-pays_09c324db-fr/canada_b4c0d22d-fr.html": "https://www.oecd.org/en/publications/oecd-employment-outlook-2024-country-notes_d6c84475-en/canada_15eb6bfa-en.html",
+  "https://www.oecd.org/es/publications/perspectivas-del-empleo-de-la-ocde-2024-nota-de-pais_7af876a7-es/mexico_e4d6969a-es.html": "https://www.oecd.org/en/publications/oecd-employment-outlook-2024-country-notes_d6c84475-en/mexico_6ff7c0af-en.html",
+  "https://www.oecd.org/es/publications/perspectivas-del-empleo-de-la-ocde-2024-nota-de-pais_7af876a7-es/espana_aa3b1b42-es.html": "https://www.oecd.org/en/publications/oecd-employment-outlook-2024-country-notes_d6c84475-en/spain_b237abc0-en.html",
+  "https://www.oecd.org/ja/publications/oecd-2024_7ac228c3-ja/0136d2ef-ja.html": "https://www.oecd.org/en/publications/oecd-employment-outlook-2024-country-notes_d6c84475-en/japan_ba997ec7-en.html",
+  "https://www.oecd.org/de/publications/oecd-beschaftigungsausblick-2024-landernotiz_b7e302d1-de/deutschland_d33330d3-de.html": "https://www.oecd.org/en/publications/oecd-employment-outlook-2024-country-notes_d6c84475-en/germany_10dd9f73-en.html",
+  "https://www.oecd.org/ko/publications/oecd-2024_91899572-ko/0b2eb64f-ko.html": "https://www.oecd.org/en/publications/oecd-employment-outlook-2024-country-notes_d6c84475-en/korea_636e4c7a-en.html",
+  "https://www.oecd.org/fr/publications/etudes-economiques-de-l-ocde-suisse-2024_03597fee-fr.html": "https://www.oecd.org/en/publications/oecd-economic-surveys-switzerland-2024_070d119b-en.html",
+  "https://www.oecd.org/fr/publications/perspectives-des-migrations-internationales-2023_87c79978-fr.html": "https://www.oecd.org/en/publications/international-migration-outlook-2023_b0f40584-en.html",
+  "https://www.oecd.org/fr/publications/promouvoir-les-talents-a-bruxelles-belgique_c1f728f8-fr.html": "https://www.oecd.org/en/publications/unleashing-talent-in-brussels-belgium_7a495020-en.html",
+  "https://www.oecd.org/de/publications/bildung-auf-einen-blick-2023_34087b82-de.html": "https://www.oecd.org/en/publications/education-at-a-glance-2023_e13bef63-en.html",
+  "https://www.oecd.org/fr/publications/outils-enseignements-et-pratiques-de-la-cooperation-pour-le-developpement_97e9f347-fr/aborder-les-compromis-politiques-le-dispositif-de-la-nouvelle-zelande-sur-la-mobilite-de-la-main-d-uvre-dans-la-region-du-pacifique_14a05da0-fr.html": "https://www.oecd.org/en/publications/development-co-operation-tips-tools-insights-practices_be69e0cf-en/addressing-policy-trade-offs-new-zealand-s-pacific-regional-labour-mobility-scheme_36f4c676-en.html",
+  "https://www.oecd.org/de/publications/verringerung-der-prekaritat-wissenschaftlicher-laufbahnen_f8314967-de.html": "https://www.oecd.org/en/publications/reducing-the-precarity-of-academic-research-careers_0f8bd468-en.html",
+  "https://www.oecd.org/fr/publications/emploi-et-gestion-publics-2023_d90a3d11-fr.html": "https://www.oecd.org/en/publications/public-employment-and-management-2023_5b378e11-en.html",
+  "https://www.oecd.org/it/publications/job-creation-and-local-economic-development-2023_69e36cf5-en/italia_15ba2d43-it.html": "https://www.oecd.org/en/publications/job-creation-and-local-economic-development-2023_69e36cf5-en/italy_0cea6d79-en.html",
+  "https://www.oecd.org/fr/publications/perspectives-des-migrations-internationales-2022_7244fc44-fr.html": "https://www.oecd.org/en/publications/international-migration-outlook-2022_30fe16d2-en.html",
+  "https://www.oecd.org/fr/publications/etudes-economiques-de-l-ocde-slovenie-2022-version-abregee_a42e7a8a-fr.html": "https://www.oecd.org/en/publications/oecd-economic-surveys-slovenia-2022_d63f5a2f-en.html",
+  "https://www.oecd.org/fr/publications/emploi-et-gestion-publics-2021_e6645a1d-fr.html": "https://www.oecd.org/en/publications/public-employment-and-management-2021_938f0d65-en.html",
+  "https://www.oecd.org/bg/publications/79b4d96b-bg.html": "https://www.oecd.org/en/publications/reaching-out-and-activating-inactive-and-unemployed-persons-in-bulgaria_7b91154a-en.html",
+  "https://www.oecd.org/fr/publications/pourquoi-les-jeunes-femmes-sont-elles-plus-nombreuses-que-les-jeunes-hommes-a-faire-des-etudes-superieures_64d276d6-fr.html": "https://www.oecd.org/en/publications/why-do-more-young-women-than-men-go-on-to-tertiary-education_6f7209d1-en.html",
+  "https://www.oecd.org/fr/publications/comment-les-jeunes-diplomes-s-integrent-ils-sur-le-marche-du-travail_5507ee18-fr.html": "https://www.oecd.org/en/publications/how-are-young-graduates-settling-into-the-labour-market_0cae6ba1-en.html",
+  "https://www.oecd.org/fr/publications/perspectives-de-l-emploi-de-l-ocde-2021_40fac915-fr.html": "https://www.oecd.org/en/publications/oecd-employment-outlook-2021_5a700c4b-en.html",
+  "https://www.oecd.org/fr/publications/perspectives-des-migrations-internationales-2021_da2bbd99-fr.html": "https://www.oecd.org/en/publications/international-migration-outlook-2021_29f23e9d-en.html",
+  "https://www.oecd.org/es/publications/preparando-a-los-adultos-para-el-futuro_98d148c3-es.html": "https://www.oecd.org/en/publications/future-ready-adult-learning-in-latin-america_18d2f2f1-en.html",
+  "https://www.oecd.org/de/publications/die-auswirkungen-von-ki-auf-die-arbeitsmarkte-was-wir-bislang-wissen_540444e1-de.html": "https://www.oecd.org/en/publications/the-impact-of-artificial-intelligence-on-the-labour-market_7c895724-en.html",
+  "https://www.oecd.org/es/publications/que-han-hecho-los-paises-para-apoyar-a-los-jovenes-durante-la-crisis-de-covid-19_2ff4c74b-es.html": "https://www.oecd.org/en/publications/what-have-countries-done-to-support-young-people-in-the-covid-19-crisis_ac9f056c-en.html",
+  "https://www.oecd.org/fr/publications/quelles-mesures-ont-ete-adoptees-par-les-pays-pour-aider-les-jeunes-face-a-la-crise-du-covid-19_c1d692cb-fr.html": "https://www.oecd.org/en/publications/what-have-countries-done-to-support-young-people-in-the-covid-19-crisis_ac9f056c-en.html",
+  "https://www.oecd.org/fr/publications/aspirations-des-jeunes-et-realite-de-l-emploi-en-afrique_6a14eee9-fr.html": "https://www.oecd.org/en/publications/youth-aspirations-and-the-reality-of-jobs-in-africa_2d089001-en.html",
+  "https://www.oecd.org/es/publications/una-evaluacion-del-impacto-del-covid-19-en-la-demanda-de-empleo-y-competencias-utilizando-datos-de-vacantes-de-empleo-en-linea_1db3a550-es.html": "https://www.oecd.org/en/publications/an-assessment-of-the-impact-of-covid-19-on-job-and-skills-demand-using-online-job-vacancy-data_20fff09e-en.html",
+  "https://www.oecd.org/fr/publications/soutenir-l-emploi-et-les-entreprises-une-des-cles-de-la-reprise_4cb4c30c-fr.html": "https://www.oecd.org/en/publications/supporting-jobs-and-companies-a-bridge-to-the-recovery-phase_08962553-en.html",
+  "https://www.oecd.org/fr/publications/dynamiques-du-developpement-en-afrique-2021_cd08eac8-fr.html": "https://www.oecd.org/en/publications/africa-s-development-dynamics-2021_0a5c9314-en.html",
+  "https://www.oecd.org/fr/publications/perspectives-de-l-emploi-de-l-ocde-2020_b1547de3-fr.html": "https://www.oecd.org/en/publications/oecd-employment-outlook-2020_1686c758-en.html",
+  "https://www.oecd.org/fr/publications/perspectives-des-migrations-internationales-2020_6b4c9dfc-fr.html": "https://www.oecd.org/en/publications/international-migration-outlook-2020_ec98f531-en.html",
+  "https://www.oecd.org/fr/publications/les-dispositifs-de-maintien-dans-l-emploi-pendant-la-periode-de-confinement-de-la-crise-du-covid-19-et-au-dela_d315c5f1-fr.html": "https://www.oecd.org/en/publications/job-retention-schemes-during-the-covid-19-lockdown-and-beyond_0853ba1d-en.html",
+  "https://www.oecd.org/fr/publications/mettre-la-relance-verte-au-service-de-l-emploi-des-revenus-et-de-la-croissance_899c5467-fr.html": "https://www.oecd.org/en/publications/making-the-green-recovery-work-for-jobs-income-and-growth_a505f3e7-en.html",
+  "https://www.oecd.org/fr/publications/statistiques-de-l-ocde-de-la-population-active-2020_bfa553cf-fr.html": "https://www.oecd.org/en/publications/oecd-labour-force-statistics-2020_5842cc7f-en.html",
+  "https://www.oecd.org/fr/publications/l-importance-des-competences_176f15d3-fr.html": "https://www.oecd.org/en/publications/skills-matter_1f029d8f-en.html",
+  "https://www.oecd.org/fr/publications/panorama-des-pensions-2019_b88511bc-fr.html": "https://www.oecd.org/en/publications/pensions-at-a-glance-2019_b6d3dcfc-en.html",
+  "https://www.oecd.org/es/publications/servicios-publicos-de-empleo-en-primera-linea-para-solicitantes-de-empleo-trabajadores-y-empleadores_7a921e6c-es.html": "https://www.oecd.org/en/publications/public-employment-services-in-the-frontline-for-employees-jobseekers-and-employers_c986ff92-en.html",
+  "https://www.oecd.org/pt/publications/parceria-social-nos-tempos-da-pandemia-covid-19_cf20df55-pt.html": "https://www.oecd.org/en/publications/social-partnership-in-the-times-of-the-covid-19-pandemic_c9fb0c9d-en.html",
+  "https://www.oecd.org/fr/publications/repondre-aux-defis-du-marche-du-travail-en-belgique_cd98d0d9-fr.html": "https://www.oecd.org/en/publications/addressing-labour-market-challenges-in-belgium_8a542d68-en.html",
+  "https://www.oecd.org/es/publications/apoyar-a-las-personas-y-las-empresas-para-combatir-el-covid-19-opciones-para-una-respuesta-inmediata-en-materia-de-empleo-y-politica-social_4752b583-es.html": "https://www.oecd.org/en/publications/supporting-people-and-companies-to-deal-with-the-covid-19-virus-options-for-an-immediate-employment-and-social-policy-response_d33dffe6-en.html",
+  "https://www.oecd.org/fr/publications/en-quoi-le-niveau-de-formation-des-jeunes-et-leur-situation-sur-le-marche-du-travail-different-ils-d-une-entite-infranationale-a-l-autre_40dbeed6-fr.html": "https://www.oecd.org/en/publications/how-do-young-people-s-educational-attainment-and-labour-market-outcomes-differ-across-regions_c9fcfd45-en.html",
+  "https://www.oecd.org/fr/publications/competences-et-situation-sur-le-marche-du-travail-de-la-population-issue-de-l-immigration_b9689be0-fr.html": "https://www.oecd.org/en/publications/skills-proficiency-and-the-labour-market-outcomes-of-migrants_c29deaea-en.html",
+  "https://www.oecd.org/fr/publications/investissements-en-faveur-des-competences-de-la-population-adulte-immigree_8a0dcff5-fr.html": "https://www.oecd.org/en/publications/investing-in-the-skills-of-adult-immigrants_79990b8c-en.html",
+  "https://www.oecd.org/es/publications/educacion-superior-en-mexico_a93ed2b7-es.html": "https://www.oecd.org/en/publications/higher-education-in-mexico_9789264309432-en.html",
+  "https://www.oecd.org/es/publications/perspectivas-de-empleo-de-la-ocde-2019_bb5fff5a-es.html": "https://www.oecd.org/en/publications/oecd-employment-outlook-2019_9ee00155-en.html",
+  "https://www.oecd.org/fr/publications/etudes-economiques-de-l-ocde-suisse-2019_1848adb9-fr.html": "https://www.oecd.org/en/publications/oecd-economic-surveys-switzerland-2019_7e6fd372-en.html",
+  "https://www.oecd.org/fr/publications/etudes-economiques-de-l-ocde-lettonie-2019-version-abregee_ad5ab309-fr.html": "https://www.oecd.org/en/publications/oecd-economic-surveys-latvia-2019_f8c2f493-en.html",
+  "https://www.oecd.org/fr/publications/perspectives-des-migrations-internationales-2019_60811ed3-fr.html": "https://www.oecd.org/en/publications/international-migration-outlook-2019_c3e35eec-en.html",
+  "https://www.oecd.org/fr/publications/statistiques-de-l-ocde-de-la-population-active-2019_g2g9fb40-fr.html": "https://www.oecd.org/en/publications/oecd-labour-force-statistics-2019_g2g9fb3e-en.html",
+  "https://www.oecd.org/fr/publications/perspectives-de-l-emploi-de-l-ocde-2019_b7e9e205-fr.html": "https://www.oecd.org/en/publications/oecd-employment-outlook-2019_9ee00155-en.html",
+  "https://www.oecd.org/fr/publications/des-emplois-de-qualite-pour-tous-dans-un-monde-du-travail-en-mutation_4e6a92fa-fr.html": "https://www.oecd.org/en/publications/good-jobs-for-all-in-a-changing-world-of-work_9789264308817-en.html",
+  "https://www.oecd.org/de/publications/was-geschieht-mit-dem-mittleren-qualifikationssegment_5e6467ee-fr.html": "https://www.oecd.org/en/publications/what-is-happening-to-middle-skill-workers_a934f8fa-en.html",
+  "https://www.oecd.org/de/publications/bewahrte-praxis-fur-gute-arbeitsplatze-in-der-fruhkindlichen-bildung-betreuung-und-erziehung_cb63ff14-de.html": "https://www.oecd.org/en/publications/good-practice-for-good-jobs-in-early-childhood-education-and-care_64562be6-en.html",
+  "https://www.oecd.org/fr/publications/temps-consacre-par-les-adultes-a-l-evaluation-piaac-et-importance-de-cette-donnee_4fdeb19b-fr.html": "https://www.oecd.org/en/publications/how-much-time-do-adults-spend-on-the-piaac-assessment-and-why-does-it-matter_11a4be1d-en.html",
+  "https://www.oecd.org/fr/publications/perspectives-de-l-emploi-de-l-ocde-2018_g2g9ed68-fr.html": "https://www.oecd.org/en/publications/oecd-employment-outlook-2018_empl_outlook-2018-en.html",
+  "https://www.oecd.org/fr/publications/niveau-de-formation-et-resultats-sur-le-marche-du-travail_b952a74a-fr.html": "https://www.oecd.org/en/publications/how-do-the-educational-attainment-and-labour-market-outcomes-of-foreign-born-adults-compare-to-their-native-born-peers_cf52bacd-en.html",
+  "https://www.oecd.org/fr/publications/transition-des-etudes-au-marche-du-travail_e30b1bf2-fr.html": "https://www.oecd.org/en/publications/transition-from-school-to-work_1e604198-en.html",
+  "https://www.oecd.org/fr/publications/competences-en-litteratie-et-configurations-familiales_0bb5c996-fr.html": "https://www.oecd.org/en/publications/literacy-skills-and-family-configurations_509d788a-en.html",
+  "https://www.oecd.org/fr/publications/quelles-disparites-entre-les-sexes-et-quels-debouches-professionnels-dans-les-differents-domaines-d-etudes_db2f011c-fr.html": "https://www.oecd.org/en/publications/what-are-the-gender-differences-and-the-labour-market-outcomes-across-the-different-fields-of-study_7913d157-en.html",
+  "https://www.oecd.org/fr/publications/la-demande-du-marche-du-travail-suit-elle-le-rythme-de-l-elevation-du-niveau-de-formation-de-la-population_b7cb619b-fr.html": "https://www.oecd.org/en/publications/is-labour-market-demand-keeping-pace-with-the-rising-educational-attainment-of-the-population_1410f36e-en.html",
+  "https://www.oecd.org/fr/publications/acces-aux-services-d-education-et-d-accueil-des-jeunes-enfants_197fe9c5-fr.html": "https://www.oecd.org/en/publications/how-does-access-to-early-childhood-education-services-affect-the-participation-of-women-in-the-labour-market_232211ca-en.html",
+  "https://www.oecd.org/fr/publications/statistiques-de-l-ocde-de-la-population-active-2018_oecd_lfs-2018-fr.html": "https://www.oecd.org/en/publications/oecd-labour-force-statistics-2018_oecd_lfs-2018-en.html",
+  "https://www.oecd.org/fr/publications/panorama-des-pensions-2017_pension_glance-2017-fr.html": "https://www.oecd.org/en/publications/pensions-at-a-glance-2017_pension_glance-2017-en.html",
+  "https://www.oecd.org/fr/publications/les-pratiques-et-les-competences-des-adultes-en-numeratie_3545c222-fr.html": "https://www.oecd.org/en/publications/numeracy-practices-and-numeracy-skills-among-adults_8f19fc9f-en.html",
+  "https://www.oecd.org/fr/publications/dynamiques-du-developpement-en-afrique-2018_9789264302525-fr.html": "https://www.oecd.org/en/publications/africa-s-development-dynamics-2018_9789264302501-en.html",
+  "https://www.oecd.org/fr/publications/perspectives-des-migrations-internationales-2018_migr_outlook-2018-fr.html": "https://www.oecd.org/en/publications/international-migration-outlook-2018_migr_outlook-2018-en.html",
+  "https://www.oecd.org/fr/publications/agriculture-alimentation-et-emploi-en-afrique-de-l-ouest_56d463a9-fr.html": "https://www.oecd.org/en/publications/agriculture-food-and-jobs-in-west-africa_dc152bc0-en.html",
+  "https://www.oecd.org/fr/publications/principales-mesures-pour-promouvoir-l-allongement-de-la-vie-professionnelle-notes-pays_a6d5766a-fr/luxembourg_872a8ced-fr.html": "https://www.oecd.org/en/publications/key-policies-to-promote-longer-working-live-country-notes_90dd6777-en/luxembourg_c376424b-en.html",
+  "https://www.oecd.org/fr/publications/principales-mesures-pour-promouvoir-l-allongement-de-la-vie-professionnelle-notes-pays_a6d5766a-fr/france_a697b700-fr.html": "https://www.oecd.org/en/publications/key-policies-to-promote-longer-working-live-country-notes_90dd6777-en/france_3b3e5aee-en.html",
+  "https://www.oecd.org/fr/publications/principales-mesures-pour-promouvoir-l-allongement-de-la-vie-professionnelle-notes-pays_a6d5766a-fr/belgique_5be8c771-fr.html": "https://www.oecd.org/en/publications/key-policies-to-promote-longer-working-live-country-notes_90dd6777-en/belgium_00bca4ea-en.html",
+  "https://www.oecd.org/fr/publications/etudes-economiques-de-l-ocde-tunisie-2018_eco_surveys-tun-2018-fr.html": "https://www.oecd.org/en/publications/oecd-economic-surveys-tunisia-2018_eco_surveys-tun-2018-en.html",
+  "https://www.oecd.org/fr/publications/statistiques-de-l-ocde-de-la-population-active-2017_oecd_lfs-2017-fr.html": "https://www.oecd.org/en/publications/oecd-labour-force-statistics-2017_oecd_lfs-2017-en.html",
+  "https://www.oecd.org/fr/publications/favoriser-le-developpement-des-entreprises-sociales_9789264288157-fr.html": "https://www.oecd.org/en/publications/boosting-social-enterprise-development_9789264268500-en.html",
+  "https://www.oecd.org/fr/publications/vers-un-rattrapage-la-mobilite-intergenerationnelle-et-les-enfants-d-immigres_9789264189744-fr.html": "https://www.oecd.org/en/publications/catching-up-country-studies-on-intergenerational-mobility-and-children-of-immigrants_9789264301030-en.html",
+  "https://www.oecd.org/fr/publications/perspectives-de-l-emploi-de-l-ocde-2017_empl_outlook-2017-fr.html": "https://www.oecd.org/en/publications/oecd-employment-outlook-2017_empl_outlook-2017-en.html",
+  "https://www.oecd.org/fr/publications/dans-quelle-mesure-les-competences-en-litteratie-de-la-population-en-age-de-travailler-vont-elles-changer-d-ici-2022_5eca659c-fr.html": "https://www.oecd.org/en/publications/how-much-will-the-literacy-level-of-the-working-age-population-change-from-now-to-2022_3fbc48a8-en.html",
+  "https://www.oecd.org/fr/publications/l-autonomisation-economique-des-femmes-dans-la-region-mena_9789264280434-fr.html": "https://www.oecd.org/en/publications/women-s-economic-empowerment-in-selected-mena-countries_9789264279322-en.html",
+  "https://www.oecd.org/fr/publications/etudes-economiques-de-l-ocde-france-2017_eco_surveys-fra-2017-fr.html": "https://www.oecd.org/en/publications/oecd-economic-surveys-france-2017_eco_surveys-fra-2017-en.html",
+  "https://www.oecd.org/fr/publications/recommandation-de-2013-du-conseil-de-l-ocde-sur-l-egalite-hommes-femmes-en-matiere-d-education-d-emploi-et-d-entrepreneuriat_9789264279407-fr.html": "https://www.oecd.org/en/publications/2013-oecd-recommendation-of-the-council-on-gender-equality-in-education-employment-and-entrepreneurship_9789264279391-en.html",
+  "https://www.oecd.org/fr/publications/pourquoi-les-adultes-immigres-sont-ils-moins-competents-en-litteratie-que-leurs-pairs-autochtones_bc5c81e1-fr.html": "https://www.oecd.org/en/publications/why-are-immigrants-less-proficient-in-literacy-than-native-born-adults_30b23d82-en.html",
+  "https://www.oecd.org/fr/publications/statistiques-de-l-ocde-de-la-population-active-2016_oecd_lfs-2016-fr.html": "https://www.oecd.org/en/publications/oecd-labour-force-statistics-2016_oecd_lfs-2016-en.html",
+  "https://www.oecd.org/fr/publications/montreal-metropole-de-talent_9789264264458-fr.html": "https://www.oecd.org/en/publications/city-of-talent-montreal_9789264268661-en.html",
+  "https://www.oecd.org/fr/publications/etudes-economiques-de-l-ocde-islande-2023-version-abregee_4d8affee-fr.html": "https://www.oecd.org/en/publications/oecd-economic-surveys-iceland-2023_b3880f1a-en.html"
+ },
+ "duplicates": {
+  "https://www.oecd.org/en/publications/what-happened-to-jobs-at-high-risk-of-automation_f0cfd282-en.html": "https://www.oecd.org/en/publications/what-happened-to-jobs-at-high-risk-of-automation_10bc97f4-en.html",
+  "https://www.oecd.org/en/publications/employment-protection-information-2019-country-notes_b94abb7a-en/czech-republic_1f8372d9-en.html": "https://www.oecd.org/en/publications/employment-protection-information-2019-country-notes_b94abb7a-en/czech-republic_e975ec58-en.html"
+ },
+ "set": {
+  "https://www.oecd.org/lv/publications/cilveku-sasaiste-ar-darbavietam_ce74856f-lv.html": {
+   "title": "讓人與工作接軌",
+   "type": "研究報告",
+   "tags": [
+    "就業服務"
+   ]
+  },
+  "https://www.oecd.org/en/publications/safe-pathways-for-refugees-2026-update_9f1cf74a-en.html": {
+   "title": "難民安全途徑 2026 年更新版：OECD 與聯合國難民署關於難民透過家庭團聚、就學計畫與勞動移動途徑（2019 至 2024 年）的研究"
+  },
+  "https://www.oecd.org/en/data/insights/statistical-releases/2025/11/unemployment-rates-updated-november-2025.html": {
+   "title": "OECD 失業率：2025 年 9 月更新（11 月發布、9 月資料）"
+  },
+  "https://www.oecd.org/en/publications/safe-pathways-for-refugees-v_03ec9a7e-en.html": {
+   "title": "難民安全途徑五：OECD 與聯合國難民署關於難民透過家庭團聚、就學計畫與勞動移動途徑（2019 至 2023 年）的研究"
+  },
+  "https://www.oecd.org/en/publications/survey-of-adults-skills-2023-country-notes_ab4f6b8c-en/korea-republic-of_5f95963c-en.html": {
+   "tags": [
+    "職業訓練與技能"
+   ]
+  },
+  "https://www.oecd.org/en/publications/survey-of-adults-skills-2023-country-notes_ab4f6b8c-en/spain_2b60c427-en.html": {
+   "tags": [
+    "職業訓練與技能"
+   ]
+  },
+  "https://www.oecd.org/en/publications/survey-of-adults-skills-2023-country-notes_ab4f6b8c-en/portugal_dc35a4c5-en.html": {
+   "tags": [
+    "職業訓練與技能"
+   ]
+  },
+  "https://www.oecd.org/en/publications/survey-of-adults-skills-2023-country-notes_ab4f6b8c-en/netherlands_bdaa68d1-en.html": {
+   "tags": [
+    "職業訓練與技能"
+   ]
+  },
+  "https://www.oecd.org/en/publications/survey-of-adults-skills-2023-country-notes_ab4f6b8c-en/united-kingdom_02bc78e4-en.html": {
+   "tags": [
+    "職業訓練與技能"
+   ]
+  },
+  "https://www.oecd.org/en/publications/survey-of-adults-skills-2023-country-notes_ab4f6b8c-en/finland_f8ab67af-en.html": {
+   "tags": [
+    "職業訓練與技能"
+   ]
+  },
+  "https://www.oecd.org/en/publications/survey-of-adults-skills-2023-country-notes_ab4f6b8c-en/italy_b03d6066-en.html": {
+   "tags": [
+    "職業訓練與技能"
+   ]
+  },
+  "https://www.oecd.org/en/publications/survey-of-adults-skills-2023-country-notes_ab4f6b8c-en/united-states_427d6aac-en.html": {
+   "tags": [
+    "職業訓練與技能"
+   ]
+  },
+  "https://www.oecd.org/en/publications/survey-of-adults-skills-2023-country-notes_ab4f6b8c-en/new-zealand_d67971ff-en.html": {
+   "tags": [
+    "職業訓練與技能"
+   ]
+  },
+  "https://www.oecd.org/en/publications/survey-of-adults-skills-2023-country-notes_ab4f6b8c-en/lithuania_1b6cddce-en.html": {
+   "tags": [
+    "職業訓練與技能"
+   ]
+  },
+  "https://www.oecd.org/en/publications/survey-of-adults-skills-2023-country-notes_ab4f6b8c-en/switzerland_c6e580a6-en.html": {
+   "tags": [
+    "職業訓練與技能"
+   ]
+  },
+  "https://www.oecd.org/en/publications/survey-of-adults-skills-2023-country-notes_ab4f6b8c-en/sweden_743ccd1f-en.html": {
+   "tags": [
+    "職業訓練與技能"
+   ]
+  },
+  "https://www.oecd.org/en/publications/survey-of-adults-skills-2023-country-notes_ab4f6b8c-en/poland_9d76682b-en.html": {
+   "tags": [
+    "職業訓練與技能"
+   ]
+  },
+  "https://www.oecd.org/en/publications/survey-of-adults-skills-2023-country-notes_ab4f6b8c-en/france_09034ae3-en.html": {
+   "tags": [
+    "職業訓練與技能"
+   ]
+  },
+  "https://www.oecd.org/en/publications/survey-of-adults-skills-2023-country-notes_ab4f6b8c-en/belgium_7187249a-en.html": {
+   "tags": [
+    "職業訓練與技能"
+   ]
+  },
+  "https://www.oecd.org/en/publications/survey-of-adults-skills-2023-country-notes_ab4f6b8c-en/chile_61180e3a-en.html": {
+   "tags": [
+    "職業訓練與技能"
+   ]
+  },
+  "https://www.oecd.org/en/publications/survey-of-adults-skills-2023-country-notes_ab4f6b8c-en/japan_91adbde1-en.html": {
+   "tags": [
+    "職業訓練與技能"
+   ]
+  },
+  "https://www.oecd.org/en/publications/survey-of-adults-skills-2023-country-notes_ab4f6b8c-en/singapore_382e963a-en.html": {
+   "tags": [
+    "職業訓練與技能"
+   ]
+  },
+  "https://www.oecd.org/en/publications/survey-of-adults-skills-2023-country-notes_ab4f6b8c-en/slovak-republic_23a92628-en.html": {
+   "tags": [
+    "職業訓練與技能"
+   ]
+  },
+  "https://www.oecd.org/en/publications/survey-of-adults-skills-2023-country-notes_ab4f6b8c-en/czechia_7ed38300-en.html": {
+   "tags": [
+    "職業訓練與技能"
+   ]
+  },
+  "https://www.oecd.org/en/publications/survey-of-adults-skills-2023-country-notes_ab4f6b8c-en/norway_a4f65d7b-en.html": {
+   "tags": [
+    "職業訓練與技能"
+   ]
+  },
+  "https://www.oecd.org/en/publications/survey-of-adults-skills-2023-country-notes_ab4f6b8c-en/latvia_38269859-en.html": {
+   "tags": [
+    "職業訓練與技能"
+   ]
+  },
+  "https://www.oecd.org/en/publications/survey-of-adults-skills-2023-country-notes_ab4f6b8c-en/ireland_5c86961b-en.html": {
+   "tags": [
+    "職業訓練與技能"
+   ]
+  },
+  "https://www.oecd.org/en/publications/survey-of-adults-skills-2023-country-notes_ab4f6b8c-en/estonia_60a7b919-en.html": {
+   "tags": [
+    "職業訓練與技能"
+   ]
+  },
+  "https://www.oecd.org/en/publications/survey-of-adults-skills-2023-country-notes_ab4f6b8c-en/germany_5f81cb66-en.html": {
+   "tags": [
+    "職業訓練與技能"
+   ]
+  },
+  "https://www.oecd.org/en/publications/survey-of-adults-skills-2023-country-notes_ab4f6b8c-en/austria_19e61a75-en.html": {
+   "tags": [
+    "職業訓練與技能"
+   ]
+  },
+  "https://www.oecd.org/en/publications/survey-of-adults-skills-2023-country-notes_ab4f6b8c-en/hungary_c8c395ed-en.html": {
+   "tags": [
+    "職業訓練與技能"
+   ]
+  },
+  "https://www.oecd.org/en/publications/survey-of-adults-skills-2023-country-notes_ab4f6b8c-en/canada_5ecab9d9-en.html": {
+   "tags": [
+    "職業訓練與技能"
+   ]
+  },
+  "https://www.oecd.org/en/publications/survey-of-adults-skills-2023-country-notes_ab4f6b8c-en/croatia_54711e68-en.html": {
+   "tags": [
+    "職業訓練與技能"
+   ]
+  },
+  "https://www.oecd.org/en/publications/survey-of-adults-skills-2023-country-notes_ab4f6b8c-en/israel_3915a641-en.html": {
+   "tags": [
+    "職業訓練與技能"
+   ]
+  },
+  "https://www.oecd.org/en/publications/survey-of-adults-skills-2023-country-notes_ab4f6b8c-en/denmark_abd55ade-en.html": {
+   "tags": [
+    "職業訓練與技能"
+   ]
+  },
+  "https://www.oecd.org/en/publications/safe-pathways-for-refugees-iv_cdf4c629-en.html": {
+   "title": "難民安全途徑四：OECD 與聯合國難民署關於難民透過家庭團聚、就學計畫與勞動移動途徑（2010 至 2022 年）的研究"
+  },
+  "https://www.oecd.org/en/publications/safe-pathways-for-refugees-iii_eeba6080-en.html": {
+   "title": "難民安全途徑三：OECD 與聯合國難民署關於難民透過家庭團聚、就學計畫與勞動移動途徑（2010 至 2021 年）的研究"
+  },
+  "https://www.oecd.org/en/publications/safe-pathways-for-refugees-ii_00d42762-en.html": {
+   "title": "難民安全途徑二：OECD 與聯合國難民署關於難民第三國解方的研究：2010 至 2019 年間基於家庭團聚、教育與就業目的的接收"
+  },
+  "https://www.oecd.org/en/publications/safe-pathways-for-refugees-i_0b9ac9fe-en.html": {
+   "title": "難民安全途徑一：OECD 與聯合國難民署關於難民第三國解方的研究：家庭團聚、就學計畫與勞動移動"
+  },
+  "https://www.oecd.org/en/publications/adult-skills-and-productivity_12ac6e8c-en.html": {
+   "title": "成人技能與生產力：PIAAC 2023 的新證據（2025 年 6 月版）"
+  },
+  "https://www.oecd.org/en/publications/adult-skills-and-productivity-new-evidence-from-piaac-2023_8bc2c556-en.html": {
+   "title": "成人技能與生產力：PIAAC 2023 的新證據（2024 年 12 月版）"
+  },
+  "https://www.oecd.org/en/publications/teachers-and-leaders-in-vet_a1537434-en.html": {
+   "title": "技職教育與訓練的教師與領導者（政策簡報版）"
+  },
+  "https://www.oecd.org/en/publications/the-firm-level-link-between-productivity-dispersion-and-wage-inequality_882a4055-en.html": {
+   "title": "生產力離散與薪資不平等在企業層次的連結：工作流動性低的徵兆？（2021 年 3 月版）"
+  },
+  "https://www.oecd.org/en/publications/the-firm-level-link-between-productivity-dispersion-and-wage-inequality-a-symptom-of-low-job-mobility_4c6131e3-en.html": {
+   "title": "生產力離散與薪資不平等在企業層次的連結：工作流動性低的徵兆？（2021 年 2 月版）"
+  },
+  "https://www.oecd.org/en/publications/workforce-composition-productivity-and-pay_0830227e-en.html": {
+   "title": "勞動力組成、生產力與薪資：企業在薪資不平等中的角色（2020 年 5 月版）"
+  },
+  "https://www.oecd.org/en/publications/workforce-composition-productivity-and-pay-the-role-of-firms-in-wage-inequality_52ab4e26-en.html": {
+   "title": "勞動力組成、生產力與薪資：企業在薪資不平等中的角色（2020 年 3 月版）"
+  }
+ }
+}

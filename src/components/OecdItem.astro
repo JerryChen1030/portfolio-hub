@@ -1,18 +1,19 @@
 ---
 // OECD 目錄的一筆。外框的 class 與 data 屬性跟 FeedItem 相同，feed.js 才能篩選。
-import { oecdId, type OecdEntry } from '../lib/oecd';
+import { oecdId, oecdLang, type OecdEntry } from '../lib/oecd';
 
 interface Props { entry: OecdEntry }
 const { entry: e } = Astro.props;
-// 少數出版品只有非英文版，不標語言。
-const lang = /\/(fr|es|de|it|pt|ja|ko)\//.test(e.url) ? undefined : 'en';
+// 少數出版品在目錄裡沒有英文版，標明是哪一種語言。
+const other = oecdLang(e.url);
 ---
 <li class="item intl nocover" id={oecdId(e)} data-line="intl" data-tags={e.tags.join('|')} data-region="" data-dt={e.type} data-day={e.date}>
   <div>
     <a class="title" href={e.url} rel="noopener">{e.title}</a>
-    <p class="orig" lang={lang}>{e.orig}</p>
+    <p class="orig" lang={other?.code ?? 'en'}>{e.orig}</p>
     <div class="meta">
       <span>{e.type}</span>
+      {other && <span>{other.label}</span>}
       {e.tags.map((t) => <span># {t}</span>)}
       <a href={e.url} rel="noopener">看原文</a>
     </div>

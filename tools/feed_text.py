@@ -136,6 +136,13 @@ def economy(e):
         return e["region"]
     return HOSTS.get(h.rsplit(".", 1)[-1], "") if e.get("line") == "gov" else ""
 
+# 校名裡的地名（國立臺南大學）不是「哪個經濟體」的位置，不在前面插「臺灣」。
+SCHOOL = re.compile(r"(?:市立|縣立)?(?:科技|師範|藝術|體育|教育|海洋)?(?:大學|高級中學|高中|高工|高商|高職|國中|國小|專科學校)")
+
+
+def in_school_name(t, m):
+    return t[:m.start()].endswith(("國立", "市立", "私立", "縣立")) or bool(SCHOOL.match(t, m.end()))
+
 
 def say_where(e):
     """Put the economy in front of the body or city that the reader cannot place."""
@@ -146,7 +153,8 @@ def say_where(e):
         for f in ("title", "summary"):
             t = e.get(f) or ""
             if t and not HAS_TW.search(t):
-                m = re.search(ONLY_TW.replace(r"|(?<!疲)勞保(?!護|障)|就安基金|就業安定基金", "") + "|" + BODY, t)
+                names = ONLY_TW.replace(r"|(?<!疲)勞保(?!護|障)|就安基金|就業安定基金", "") + "|" + BODY
+                m = next((x for x in re.finditer(names, t) if not in_school_name(t, x)), None)
                 if m and re.match("外交部|教育部|經濟部", m[0]) and re.search(ABROAD, t):
                     continue                                              # another economy's ministry
                 if m and t[:m.start()].count("「") > t[:m.start()].count("」"):
@@ -166,7 +174,8 @@ def say_where(e):
 
 # ---- money ---------------------------------------------------------------------------------------------------
 CUR = re.compile(r"新臺幣|新台幣|台幣|臺幣|NT\$|美元|美金|港元|港幣|澳門元|澳門幣|澳元|澳幣|加元|加幣|新元|新加坡元|新幣|坡幣|人民幣|歐元|日圓|日元|韓元|韓圜|韓幣|令吉|泰銖|披索|越南盾|印尼盾|紐元|英鎊|盧比")
-MONEY = re.compile(r"(?<![0-9.,至到－~-])(?:[0-9][0-9,.]*[萬億]?[至到－~-])?[0-9][0-9,.]*(?:[兆億萬千百]+[0-9,]*)*(?:多|餘)?元(?![旦素件月老化宵])")
+# 不從一個金額的中間起算（3萬900元），也不從範圍的後半起算（2至3萬元）；「調升至3萬900元」的「至」不是範圍。
+MONEY = re.compile(r"(?<![0-9.,兆億萬千百])(?<![0-9兆億萬千百元][至到－~-])(?:[0-9][0-9,.]*[萬億]?[至到－~-])?[0-9][0-9,.]*(?:[兆億萬千百]+[0-9,]*)*(?:多|餘)?元(?![旦素件月老化宵])")
 
 
 def currency(e):

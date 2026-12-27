@@ -37,7 +37,7 @@ if (rail && feed && active) {
       g.lastChild.append(node(i));
     });
     feed.replaceChildren(...groups);
-    if (more) { more.hidden = whole && hits.length <= limit; more.textContent = `載入更多（還有 ${hits.length - limit} 則）`; }
+    if (more) { more.hidden = whole && hits.length <= limit; more.textContent = `載入更多（還有 ${(hits.length - limit).toLocaleString('en-US')} 則）`; }
     fold();
   };
 
@@ -50,7 +50,7 @@ if (rail && feed && active) {
       b.disabled = !on && (c === 0 || (k === 'region' && !!S.line && S.line !== 'gov'));
       if (on && k === 'tag') { const d = b.closest('details'); if (d) d.open = true; }
     });
-    active.replaceChildren(...[`共 ${hits.length} 則`, S.line && (names[S.line] ?? S.line), S.tag && `# ${S.tag}`, S.region, S.dt, S.year && `${S.year} 年`, S.q && `「${S.q}」`].filter(Boolean).map((t, n) => Object.assign(document.createElement('span'), { textContent: t, className: n ? 'af' : '' })));
+    active.replaceChildren(...[`共 ${hits.length.toLocaleString('en-US')} 則`, S.line && (names[S.line] ?? S.line), S.tag && `# ${S.tag}`, S.region, S.dt, S.year && `${S.year} 年`, S.q && `「${S.q}」`].filter(Boolean).map((t, n) => Object.assign(document.createElement('span'), { textContent: t, className: n ? 'af' : '' })));
     if (filtered()) {
       const c = Object.assign(document.createElement('button'), { type: 'button', textContent: '清除篩選' });
       c.addEventListener('click', () => { if (find) find.value = ''; go({}); });

@@ -14,6 +14,12 @@ export const OECD: OecdEntry[] = catalogue.items;
 export const OECD_INPUT: number = catalogue.input;
 export const OECD_REMOVED = catalogue.removed as [string, number][];
 export const OECD_UPDATED: string = catalogue.updated;
+const LANGS: Record<string, string> = { fr: '法文版', lv: '拉脫維亞文版', es: '西班牙文版', de: '德文版', it: '義大利文版', pt: '葡萄牙文版', ja: '日文版', ko: '韓文版', bg: '保加利亞文版' };
+/** 網址最後是 -fr.html 這類代碼時，回傳語言代碼與標示；英文版回傳 undefined。 */
+export const oecdLang = (url: string) => {
+  const code = url.match(/-([a-z]{2})\.html$/)?.[1];
+  return code && LANGS[code] ? { code, label: LANGS[code] } : undefined;
+};
 /** 目錄跨十年，日期標題要帶年份。 */
 export const oecdDay = (date: string) => `${date.slice(0, 4)} 年 ${dayLabel(date)}`;
 export const oecdId =(e: OecdEntry) => `oecd-${createHash('sha256').update(e.url).digest('hex').slice(0, 12)}`;
