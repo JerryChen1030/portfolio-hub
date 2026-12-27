@@ -1,5 +1,5 @@
 // 21 個經濟體兩兩配對：本站有沒有收錄雙邊勞動文件、互相聯署幾件。/apec/insights/ 用，每次建置重算，不寫死。
-// 配對規則和 apec-charts.js 的 relation() 相同：會談與協議超過三方的不拆成兩兩；備忘錄不分現況。
+// 雙邊文件＝只有兩方的協議（k=1）加上備忘錄（不分現況）。會談不是文件，三方以上的協定不拆成兩兩，都不算；和 apec-charts.js 的 relation() 不同。
 import { inPeriod } from './apec-counts.js';
 
 const mean = (v) => v.reduce((n, x) => n + x, 0) / v.length;
@@ -11,7 +11,7 @@ export function pairStats({ cases, feed, mou }) {
   const linked = new Set();
   const link = (names) => { for (const a of names) for (const b of names) linked.add(`${E.indexOf(a)}|${E.indexOf(b)}`); };
   for (const p of mou.pacts) link([p.r, p.s]);
-  for (const v of feed.events) if (v.k < 2 && v.a.length < 4) link(v.a);
+  for (const v of feed.events) if (v.k === 1 && v.a.length === 2) link(v.a);
   const yes = [], no = [];
   for (let i = 0; i < E.length; i++) for (let j = i + 1; j < E.length; j++) {
     const n = signed.filter((r) => (r[5].includes(i) && r[6].includes(j)) || (r[5].includes(j) && r[6].includes(i))).length;

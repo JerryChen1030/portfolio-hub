@@ -23,16 +23,16 @@ for (const c of commitments) {
 }
 
 const same = commitments.filter((c) => c.g[0] === c.g[1]);
-/** 兩位查核者判定相同的項數 */
+/** 兩輪查核判定相同的項數 */
 export const agreed = same.length;
-/** 依判定分組；兩位查核者判定不同的自成一組，放最後 */
+/** 依判定分組；兩輪查核判定不同的自成一組，放最後 */
 export const groups = [
   ...data.grades.map((name, g) => ({ key: String(g), name, items: same.filter((c) => c.g[0] === g) })),
-  { key: 'd', name: '兩位查核者判定不同', items: commitments.filter((c) => c.g[0] !== c.g[1]) },
+  { key: 'd', name: '兩輪查核判定不同', items: commitments.filter((c) => c.g[0] !== c.g[1]) },
 ].filter((g) => g.items.length);
 
-// 兩位都判達成、內容是交出報告、計畫、路徑圖或架構的
-if (data.delivered.some((id) => !same.some((c) => c.id === id && c.g[0] === 0))) throw new Error('apec-insights.json：delivered 只能放兩位都判達成的項目');
+// 兩輪都判達成、內容是交出報告、計畫、路徑圖或架構的
+if (data.delivered.some((id) => !same.some((c) => c.id === id && c.g[0] === 0))) throw new Error('apec-insights.json：delivered 只能放兩輪都判達成的項目');
 
 const sum = (rows: { n: number }[]) => rows.reduce((n, r) => n + r.n, 0);
 if (sum(data.tiers) !== data.notes.n || sum(data.years) !== data.notes.n) throw new Error('apec-insights.json：分級或各年件數加起來不等於總件數');

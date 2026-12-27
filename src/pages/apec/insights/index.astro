@@ -9,7 +9,7 @@ import cases from '../../../data/apec-cases.json';
 import feed from '../../../data/feed-events.json';
 import mou from '../../../data/apec-mou.json';
 
-const M = d.model, P = d.pairs, now = pairStats({ cases, feed, mou });
+const M = d.model, P = d.pairs, V = P.versions, H = M.hr, T = M.threshold, now = pairStats({ cases, feed, mou });
 const wide = Math.max(now.yes.mean, now.no.mean) * 1.2;
 const tiers = d.tiers as { t: string; n: number; ok: number; rate: number; gap?: number; ci?: number[] }[];
 const [, t2, t3, t4, t5] = tiers;
@@ -21,19 +21,23 @@ const count = (key: string) => groups.find((g) => g.key === key)?.items.length ?
 const done = count('0');
 const reportable = commitments.filter((c) => c.report);
 const both = (...g: number[]) => reportable.filter((c) => c.g.every((x) => g.includes(x))).length;
+// 判定 2、3 是期限還沒到的；3、4 是找不到公開後續或看不出進展的
+const levels = [...new Set(commitments.map((c) => c.lv))].map((lv) => `${lv} ${commitments.filter((c) => c.lv === lv).length} 項`).join('、');
+const digital = d.policy.items[1];
 const tested = (d.years as { y: number; n: number; ok: number; rate: number; model?: number }[]).filter((y) => y.model) as { y: number; rate: number; model: number }[];
 const span = (v: number[]) => `${r0(Math.min(...v))}%～${r0(Math.max(...v))}%`;
 const share = ([a, b]: number[]) => ((100 * a) / b).toFixed(1);
 const years = d.notes.years.join('～');
 
 // 篩選：依判定、依主題。沒有符合的組整組收起來；兩個條件湊不出任何項目時顯示一句話。
+// 各組平常收合，選了篩選條件就直接攤開（瀏覽器不支援 ::details-content 時，點組名一樣打得開）。
 const lacking = d.topics.flatMap((_, t) => groups.filter((g) => !g.items.some((c) => c.tp === t)).map((g) => [t, g.key]));
 const pickG = (k: string) => `:has(#fg option[value="${k}"]:checked)`, pickT = (t: string | number) => `:has(#ft option[value="${t}"]:checked)`;
 const css = [
   ...groups.map((g) => `#follow${pickG(g.key)} .grp:not([data-g="${g.key}"])`),
   ...d.topics.map((_, t) => `#follow${pickT(t)} .grp li:not([data-t="${t}"])`),
   ...lacking.map(([t, k]) => `#follow${pickT(t)} .grp[data-g="${k}"]`),
-].join(',') + '{display:none}' + lacking.map(([t, k]) => `#follow${pickT(t)}${pickG(String(k))} .nil`).join(',') + '{display:block}';
+].join(',') + '{display:none}#follow:has(#fg option:not([value=""]):checked,#ft option:not([value=""]):checked){.hint{display:block}.grp>details::details-content{content-visibility:visible}}' + lacking.map(([t, k]) => `#follow${pickT(t)}${pickG(String(k))} .nil`).join(',') + '{display:block}';
 
 const title = 'APEC 案件與承諾：從公開資料看到什麼';
 const description = `整理 ${num(d.notes.n)} 件 APEC 概念文件和 36 項人力資源承諾：聯署多的案件較常獲原則核定，承諾裡達成的多半是交出一份文件或架構。每項附原始連結，並寫明哪些看不出來。`;
@@ -51,24 +55,33 @@ const ld = JSON.stringify({
     <div class="col apec ins" id="main">
       <header class="page-head">
         <h1>{title}</h1>
-        <p>這一頁看兩件事：哪些案件較常獲得 APEC 原則核定，以及領袖和部長做過的人力資源承諾，後來有沒有下文。用的是 {d.notes.years[0]} 年以來 {num(d.notes.n)} 件概念文件和 36 項承諾。</p>
+        <p>這一頁看兩件事：哪些案件較常獲 APEC 原則核定；領袖和部長做過的人力資源承諾，後來有沒有下文。</p>
       </header>
       <ApecTabs at="insights" />
 
       <section id="top">
+        <nav class="jump" aria-label="本頁內容"><a href="#english" lang="en">English summary</a><a href="#cases">案件核定</a><a href="#pairs">雙邊往來</a><a href="#follow">36 項承諾</a><a href="#limits">看不出來的</a><a href="#method">方法與資料</a></nav>
         <h2>先說結論</h2>
         <ol class="key">
-          <li><p><b>聯署多的案件，較常獲原則核定。</b>大約 {M.knot.at} 個以後，再多幾個的差別變小。</p><p class="sub"><span class="lv ok">較可信</span>換過幾種算法，方向都一樣；但案件資料只有一個來源。</p></li>
-          <li><p><b>過去核定率高的提案方，之後仍較常獲核定。</b>這是經濟體之間的差別。</p><p class="sub"><span class="lv ok">較可信</span>加入申請金額再算，結果相近；同樣只有一個來源。</p></li>
-          <li><p><b>36 項承諾裡，兩位查核者都認為達成的有 {done} 項，</b>多半是交出一份文件或架構。</p><p class="sub"><span class="lv">只當線索</span>件數少，而且多半是 APEC 自己評自己。</p></li>
-          <li><p><b>有雙邊勞動文件的經濟體，互相聯署看起來較多，</b>但可能只是兩邊本來就比較活躍。</p><p class="sub"><span class="lv">只當線索</span>扣掉活躍程度後，結果不夠穩定。</p></li>
-          <li><p><b>政策文件有沒有帶動案件、某一件案子會不會過，</b>這些資料回答不了。</p><p class="sub"><span class="lv no">無法判斷</span>分不出是文件還是整體趨勢；各年審查鬆緊差很多。</p></li>
+          <li><p><b>聯署多的案件，較常獲原則核定。</b>大約 {M.knot.at} 個以後，看不出再增加。這是全部 {d.notes.forums} 個論壇的結果；只看人力資源發展工作小組（HRDWG），證據較弱。</p><p class="sub"><span class="lv ok">較可信</span>換過幾種算法，方向都一樣；但案件資料只有一個來源。</p></li>
+          <li><p><b>過去核定率高的提案方，之後仍較常獲核定。</b>有些經濟體一直比較高，有些一直比較低；同一個經濟體前後的變化，看不出關係。</p><p class="sub"><span class="lv ok">較可信</span>加入申請金額再算，結果相近；同樣只有一個來源。</p></li>
+          <li><p><b>挑出來查的 36 項承諾裡，兩輪查核都判「達成」的有 {done} 項，</b>多半是交出一份文件或架構。</p><p class="sub"><span class="lv">只當線索</span>這 36 項不是全部承諾；判定靠公開文件，多半是 APEC 自己寫的。</p></li>
+          <li><p><b>有雙邊勞動協議或備忘錄的經濟體，互相聯署看起來較多，</b>但可能只是兩邊本來就比較活躍。</p><p class="sub"><span class="lv">只當線索</span>扣掉活躍程度後，換不同算法，結果強弱不一。</p></li>
+          <li><p><b>政策文件有沒有帶動案件、某一件案子會不會過，</b>這些資料回答不了。</p><p class="sub"><span class="lv no">無法判斷</span>分不出是文件還是整體趨勢；各年核定率差很多，事先估不準。</p></li>
         </ol>
+        <p class="sub">可信程度：「較可信」是換幾種算法，方向都一樣；「只當線索」是方向可以參考，但件數少、不完整或結果不穩；「無法判斷」是現有資料回答不了。</p>
+        <p class="sub">名詞：聯署（co-sponsor）是其他經濟體具名支持這件提案；論壇（forum）是 APEC 底下的工作小組、委員會等單位；概念文件（concept note）是提案方送審的簡短計畫說明。</p>
+        <div class="en" id="english" lang="en">
+          <h3>Summary in English</h3>
+          <p>Among {num(d.notes.n)} APEC concept notes ({d.notes.years.join('–')}, all fora), those with more co-sponsoring economies were more often approved in principle than others in the same forum and session. Beyond about {M.knot.at} co-sponsors no further increase is visible, but such cases are few. For the Human Resources Development Working Group alone, the evidence is weaker.</p>
+          <p>We selected 36 human resources commitments made in 2010–2024; they are not a complete list. Two separate AI-assisted checks agreed on {agreed} of them. Most of the {done} that both checks rated as achieved consisted of delivering a document or framework.</p>
+          <p>These are associations in public data. They do not show what causes approval, cannot predict a single proposal, and do not show that any policy document led to more projects.</p>
+        </div>
       </section>
 
       <section id="cases">
         <h2>什麼樣的案件較常獲原則核定</h2>
-        <p class="intro">提案方先送概念文件，審查結果是 Approved In-Principle 的，這裡稱「獲原則核定」。{years} 年共 {num(d.notes.n)} 件，獲核定的占 {d.notes.rate}%。</p>
+        <p class="intro">提案方先送概念文件，審查結果是 Approved In-Principle 的，這裡稱「獲原則核定」。同一期，是指同一年的同一次收件審查（session）。{years} 年共 {num(d.notes.n)} 件，獲核定的占 {d.notes.rate}%。</p>
         <div class="duo">
           <figure>
             <figcaption><h3>聯署越多，核定率越高</h3><p class="sub">各級的實際核定率，直接數件數，還沒有校正。</p></figcaption>
@@ -76,8 +89,8 @@ const ld = JSON.stringify({
             <p class="axis" aria-hidden="true">聯署的經濟體數</p>
           </figure>
           <figure>
-            <figcaption><h3>只和同論壇、同一期的案件比，差距還在</h3><p class="sub">比聯署 1～3 個的案件高幾個百分點。細線是可能的範圍。</p></figcaption>
-            <div class="cols" aria-hidden="true">{tiers.map((t) => <div><span class="plot">{t.gap && t.ci ? <Fragment><u style={`height:${t.gap / 0.7}%`}></u><i style={`bottom:${t.ci[0] / 0.7}%;height:${(t.ci[1] - t.ci[0]) / 0.7}%`}></i><b style={`bottom:${t.ci[1] / 0.7}%`}>+{r0(t.gap)}</b></Fragment> : <em>比較<br />基準</em>}</span><span>{t.t}<small>{num(t.n)} 件</small></span></div>)}</div>
+            <figcaption><h3>只和同論壇、同一期的案件比，差距還在</h3><p class="sub">比聯署 1～3 個的案件高幾個百分點，所以數字和前一張圖不同。細線是可能的範圍。</p></figcaption>
+            <div class="cols" aria-hidden="true">{tiers.map((t) => <div><span class="plot">{t.gap && t.ci ? <Fragment><u style={`height:${t.gap}%`}></u><i style={`bottom:${t.ci[0]}%;height:${t.ci[1] - t.ci[0]}%`}></i><b style={`bottom:${t.ci[1]}%`}>+{r0(t.gap)}</b></Fragment> : <em>比較<br />基準</em>}</span><span>{t.t}<small>{num(t.n)} 件</small></span></div>)}</div>
             <p class="axis" aria-hidden="true">聯署的經濟體數</p>
           </figure>
         </div>
@@ -87,33 +100,34 @@ const ld = JSON.stringify({
             <tbody>{tiers.map((t) => <tr><th scope="row">{t.t}</th><td>{num(t.n)}</td><td>{num(t.ok)}</td><td>{t.rate.toFixed(1)}%</td><td>{t.gap && t.ci ? <Fragment>+{t.gap.toFixed(1)} 點 <span class="sub">（{t.ci[0].toFixed(1)}～{t.ci[1].toFixed(1)}）</span></Fragment> : '比較基準'}</td></tr>)}</tbody>
           </table>
         </div>
-        <p class="sub">{M.knot.at} 個以上只有 {num(t4.n + t5.n)} 件，這兩級只看大概。</p>
+        <p class="sub">兩張圖用同一個刻度，滿格是 100。{M.knot.at} 個以上只有 {num(t4.n + t5.n)} 件，這兩級只看大概。</p>
 
         <div class="duo txt">
           <div>
             <h3>有關係的條件</h3>
             <ul class="dot">
               <li><b>聯署數。</b>同論壇同一期相比，聯署 {t2.t} 個的核定率高約 {r0(t2.gap!)} 個百分點，{t3.t} 個高約 {r0(t3.gap!)} 個百分點。</li>
-              <li><b>沒有「滿 8 個就過」的門檻。</b>核定率是逐步變高，到約 {M.knot.at} 個之後變平。</li>
-              <li><b>提案方過去的核定率。</b>過去較高的，之後仍較常獲核定。經濟體之間有差別；扣掉這個固定差別後，就看不出關係。</li>
+              <li><b>沒有看到一過某個數字就大增的情形。</b>核定率是逐步變高。和同論壇同一期的案件比，約 {M.knot.at} 個之後看不出再增加，但件數少，不確定。</li>
+              <li><b>提案方過去的核定率。</b>過去較高的，之後仍較常獲核定。經濟體之間有差別：有些一直比較高，有些一直比較低。同一個經濟體前後的變化，看不出關係。</li>
             </ul>
           </div>
           <div>
             <h3>看起來沒有明顯關係的條件</h3>
             <ul class="tags off"><li>申請金額</li><li>有沒有共同出資、占多少</li><li>提案方是當年或次年主辦</li><li>同題名重新送件</li><li>主題數</li><li>案名長短</li></ul>
             <h3 class="gapt">只看人力資源發展工作小組（HRDWG）</h3>
-            <p>2017 年起，聯署多的也較常獲核定，和全體方向一致。但能比較的只有 {M.hr[0].n} 件，沒有達到事先訂的標準，只當輔助證據。2017 年以前看不到這個關係。</p>
+            <p>2017 年起，聯署多的也較常獲核定，和全體方向一致。但能比較的只有 {H[0].n} 件，沒有達到標準，只當輔助證據。2017 年以前件數更少（{H[1].n} 件），看不出來；全期 {H[2].n} 件合起來，也沒有達到標準。</p>
+            <p class="sub">從 2017 年切開，是看過結果後才加做的。</p>
           </div>
         </div>
         <details>
           <summary>看統計數字</summary>
           <p>「勝算」是獲核定件數除以未獲核定件數。{M.cosponsor.or} 倍是勝算的倍數，不是核定率變成 {M.cosponsor.or} 倍。</p>
           <ul class="dot">
-            <li>每多 1 個聯署，勝算 {M.cosponsor.or} 倍（95% 區間 {range(M.cosponsor.ci)}；以經濟體為單位重抽是 {range(M.cosponsor.ciEconomy)}）。</li>
+            <li>每多 1 個聯署，勝算 {M.cosponsor.or} 倍（95% 區間 {range(M.cosponsor.ci)}；以經濟體為單位，逐一拿掉一個來估，是 {range(M.cosponsor.ciEconomy)}）。</li>
             <li>{M.knot.at} 個以前，每多 1 個 {M.knot.before} 倍（{range(M.knot.beforeCi)}）；之後 {M.knot.after} 倍（{range(M.knot.afterCi)}），轉折 p={M.knot.p}。轉折放在 8 到 13 個都成立，所以只寫「約 {M.knot.at} 個」。</li>
-            <li>滿 8 個另外加的效果 {M.eight.or} 倍，p={M.eight.p}，不顯著。</li>
-            <li>提案方過去核定率每高 10 個百分點，勝算 {M.past.or} 倍（{range(M.past.ci)}）；加入申請金額後 {M.past.withMoney} 倍；以經濟體為單位，區間約 {M.past.ciEconomy.join('～')}。扣掉各經濟體固定的差別後是 {M.past.within} 倍，p={M.past.withinP}。</li>
-            <li>HRDWG 2017 年起 {M.hr[0].or} 倍，p={M.hr[0].p}，校正後 q={M.hr[0].q}（標準是小於 0.05），{M.hr[0].n} 件、{M.hr[0].groups} 組；2016 年以前 {M.hr[1].or} 倍，p={M.hr[1].p}，{M.hr[1].n} 件、{M.hr[1].groups} 組。</li>
+            <li>門檻：把 {T.from}～{T.to} 個逐一當成門檻來試，差別最明顯的是滿 {T.best} 個（另外加 {T.or} 倍，p={T.p}）。一次試了 {T.to - T.from + 1} 個數字，這樣的 p 值不足以說有門檻。滿 8 個是 {M.eight.or} 倍，p={M.eight.p}。</li>
+            <li>提案方過去核定率每高 10 個百分點，勝算 {M.past.or} 倍（{range(M.past.ci)}）；加入申請金額後 {M.past.withMoney} 倍；以經濟體為單位，區間約 {M.past.ciEconomy.join('～')}（兩種算法合起來的範圍）。扣掉各經濟體固定的差別後是 {M.past.within} 倍，p={M.past.withinP}。</li>
+            <li>HRDWG（標準是校正後 q 小於 0.05）：全期 {H[2].or} 倍，p={H[2].p}，q={H[2].q}，{H[2].n} 件、{H[2].groups} 組。2017 年起 {H[0].or} 倍，p={H[0].p}，q={H[0].q}，{H[0].n} 件、{H[0].groups} 組。2016 年以前 {H[1].or} 倍，p={H[1].p}，{H[1].n} 件、{H[1].groups} 組。</li>
           </ul>
           <div class="scroll" tabindex="0" role="region" aria-label="沒有明顯關係的條件">
             <table class="tbl">
@@ -127,7 +141,7 @@ const ld = JSON.stringify({
 
       <section id="pairs">
         <h2>雙邊往來和一起提案，是不是同一回事</h2>
-        <p class="intro"><b>看起來有重疊，但還不能說有關。</b>21 個經濟體兩兩配成 {now.yes.n + now.no.n} 組，比較本站收錄有雙邊勞動文件的組，和沒有的組。</p>
+        <p class="intro"><b>看起來有重疊，但還不能說有關。</b>21 個經濟體兩兩配成 {now.yes.n + now.no.n} 組，比較本站收錄有雙邊勞動文件的組，和沒有的組。雙邊文件是指只有兩方的勞動協議或備忘錄；會談、三方以上的協定都不算。</p>
         <div class="duo">
           <figure>
             <figcaption><h3>平均互相聯署幾件</h3><p class="sub">2022 年起與人力有關的 {now.cases} 件案件，其中 {now.signed} 件列有聯署方。</p></figcaption>
@@ -136,32 +150,42 @@ const ld = JSON.stringify({
             <p class="sub">中位數：有文件 {now.yes.median} 件，沒有 {now.no.median} 件。</p>
           </figure>
           <ul class="dot">
-            <li>有些經濟體提案多、聯署多，雙邊文件也多。把這個因素扣掉後，結果落在標準邊緣，換個算法就不成立。</li>
+            <li>有些經濟體提案多、聯署多，雙邊文件也多。把這個因素扣掉後，換不同算法，有的還看得出差別，有的看不出來。</li>
             <li>所以只能說「看起來較多」。不能說簽了文件就會互相聯署，反過來也不行。</li>
             <li>沒有收錄，不代表沒有文件。收錄了哪些，見<a href="/apec/bilateral/">會談、協議與備忘錄</a>。</li>
           </ul>
         </div>
         <details>
           <summary>看統計數字</summary>
-          <p>方法是把 21 個經濟體的名稱隨機對調 20,000 次，看實際差距有多少見。規則在算任何數字之前先寫好。以下用 {slash(P.at)} 的雙邊文件計算，當時是 {P.groups} 組；上圖每次更新網站都重算，組數可能差幾組。換定義後強弱不一，全部列在這裡。</p>
-          <ul class="dot">
-            <li>直接比較：p={P.p}。校正提案數：p={P.perProposal}。提案數和聯署數都校正：p 約 {P.both}，換亂數會在 0.05 上下。</li>
-            <li>不算多邊會議、三方協議、已失效與洽商中的文件，剩 {P.strict[0]} 組：p={P.strict[1]}；兩邊都校正後 p={P.strict[2]}。</li>
-            <li>只看 HRDWG 案件：p={P.hrdwg}。只看備忘錄：p={P.mou}。</li>
-            <li>改用全部主題的概念文件 {P.all[0]} 件：p={P.all[1]}；兩邊都校正後 p={P.all[2]}。</li>
-            <li>用較早、只有 {P.older.groups} 組的版本重算，結論相同：p={P.older.p}，兩邊都校正後 p={P.older.both}。</li>
-          </ul>
+          <p>方法是把 21 個經濟體的名稱隨機對調 20,000 次，看實際差距有多少見。雙邊文件還在補收，所以用 {slash(P.at)} 的兩個版本各算一次，結論相同。上圖每次更新網站都重算，組數可能差幾組。</p>
+          <div class="scroll" tabindex="0" role="region" aria-label="雙邊文件的檢定結果">
+            <table class="tbl" id="qap">
+              <thead><tr><th scope="col">p 值</th>{V.map((v) => <th scope="col">{v.groups} 組的版本</th>)}</tr></thead>
+              <tbody>
+                <tr><th scope="row">直接比較</th>{V.map((v) => <td>{v.p}</td>)}</tr>
+                <tr><th scope="row">校正提案數</th>{V.map((v) => <td>{v.perProposal}</td>)}</tr>
+                <tr><th scope="row">提案數和聯署數都校正</th>{V.map((v) => <td>{v.both}</td>)}</tr>
+                <tr><th scope="row">去掉已失效、洽商中的文件</th>{V.map((v) => <td>{v.live[1]}（{v.live[0]} 組）</td>)}</tr>
+                <tr><th scope="row">同上，兩邊都校正</th>{V.map((v) => <td>{v.live[2]}</td>)}</tr>
+                <tr><th scope="row">只看備忘錄</th>{V.map((v) => <td>{v.mou[1]}（{v.mou[0]} 組）</td>)}</tr>
+                <tr><th scope="row">只看 HRDWG 案件</th>{V.map((v) => <td>{v.hrdwg}</td>)}</tr>
+                <tr><th scope="row">全部主題 {P.cases} 件</th>{V.map((v) => <td>{v.all[0]}</td>)}</tr>
+                <tr><th scope="row">同上，兩邊都校正</th>{V.map((v) => <td>{v.all[1]}</td>)}</tr>
+              </tbody>
+            </table>
+          </div>
+          <p>原先寫好的規則把會談和三方協定也算進去，那樣是 {P.plan.groups} 組：直接比較 p={P.plan.p}；兩邊都校正 p={P.plan.both}，剛好低於 0.05，但換亂數重跑，落在 {P.plan.seeds.join('～')} 之間。後來發現會談不是文件，才改成現在的定義。這是看過結果後才改的，所以採較保守的寫法。</p>
         </details>
       </section>
 
       <section id="follow">
         <h2>36 項承諾，有沒有後續</h2>
-        <p class="intro">範圍是 2010～2024 年領袖、部長會議和工作小組文件裡，和人力資源有關的 36 項承諾。兩位查核者分開查，{agreed} 項判定相同，{count('d')} 項不同。</p>
+        <p class="intro">這 36 項是從 2010～2024 年領袖、部長會議和工作小組文件裡挑出來的，不是全部承諾，所以不能當成 APEC 整體的達成率。查核由 AI 分兩輪各自進行，再逐項比對：{agreed} 項判定相同，{count('d')} 項不同。</p>
         <div class="duo">
-          <div>{groups.map((g) => <a class="hb" href={`#g-${g.key}`}><span>{g.name}</span><i><u class={g.key === 'd' ? 'a' : undefined} style={`width:${10 * g.items.length}%`}></u></i><b data-count={g.key}>{g.items.length}</b></a>)}</div>
+          <div>{groups.map((g) => <a class="hb" href={`#g-${g.key}`}><span>{g.name}</span><i><u class={g.key === 'd' ? 'a' : undefined} style={`width:${(100 * g.items.length) / commitments.length}%`}></u></i><b><span data-count={g.key}>{g.items.length}</span>／{commitments.length}</b></a>)}</div>
           <ul class="dot">
             <li><b>達成的 {done} 項裡，有 {d.delivered.length} 項是交出報告、計畫、路徑圖或架構。</b>另外 {done - d.delivered.length} 項是學生交流人數和設立技能促進中心。</li>
-            <li><b>要求回報的有 {reportable.length} 項，</b>兩位都判達成的只有 {both(0)} 項；另有 {both(3, 4)} 項找不到公開後續或進度。</li>
+            <li><b>要求回報進度的有 {reportable.length} 項，</b>其中 {both(2, 3)} 項期限還沒到。兩輪都判達成的有 {both(0)} 項；另有 {both(3, 4)} 項找不到公開後續或看不出進展，其中 {both(3)} 項還沒到期。</li>
             <li>達成的判定多半依據 APEC 自己的文件，不是外部評估。</li>
             <li>「找不到」是指公開網頁上找不到，不代表沒有做。</li>
           </ul>
@@ -170,16 +194,18 @@ const ld = JSON.stringify({
           <label>依判定<select id="fg"><option value="">全部判定</option>{groups.map((g) => <option value={g.key}>{g.name}（{g.items.length}）</option>)}</select></label>
           <label>依主題<select id="ft"><option value="">全部主題</option>{d.topics.map((t, k) => <option value={k}>{t}（{commitments.filter((c) => c.tp === k).length}）</option>)}</select></label>
         </form>
+        <p class="sub">點判定名稱，就會列出那一組的承諾。</p>
+        <p class="sub hint">正在篩選。要用上方長條跳到某一組，請先把兩個選單都選回「全部」。</p>
         <p class="nil">這個組合沒有項目，請換一個判定或主題。</p>
         {groups.map((g) => (
-          <div class="grp" data-g={g.key} id={`g-${g.key}`}>
-            <h3><span class={`st s${g.key}`}>{g.name}</span></h3>
-            <ol>{g.items.map((c) => (
+          <div class="grp" data-g={g.key}><details>
+            <summary><h3><span class={`st s${g.key}`}>{g.name}</span>（{g.items.length} 項）</h3></summary>
+            <ol id={`g-${g.key}`}>{g.items.map((c) => (
               <li data-t={c.tp} data-id={c.id}>
                 <p class="sub">第 {c.id} 項・{c.y} 年・{c.lv}・{d.topics[c.tp]}</p>
                 <h4>{c.p}</h4>
                 {g.key === 'd'
-                  ? <dl>{c.why.map((w, k) => <div><dt>查核者{k ? '二' : '一'}：<b>{d.grades[c.g[k]]}</b></dt><dd>{w}</dd></div>)}</dl>
+                  ? <dl>{c.why.map((w, k) => <div><dt>第{k ? '二' : '一'}輪查核：<b>{d.grades[c.g[k]]}</b></dt><dd>{w}</dd></div>)}</dl>
                   : <p>{c.why[0]}</p>}
                 {c.note && <p class="sub">要留意：{c.note}</p>}
                 <p class="src"><b>承諾原文</b><a href={c.u}>{c.doc}</a></p>
@@ -187,16 +213,16 @@ const ld = JSON.stringify({
                 {c.seen && <p class="src"><b>查過的文件</b>{c.seen.map(([t, u], k) => <Fragment>{k > 0 && '、'}<a href={u}>{t}</a></Fragment>)}</p>}
                 <details><summary>英文原句</summary><blockquote lang="en">{c.q}</blockquote></details>
               </li>))}</ol>
-          </div>))}
+          </details></div>))}
       </section>
 
       <section id="limits">
-        <h2>看不出來的，和不能說的</h2>
+        <h2>這些資料看不出來的</h2>
         <div class="three">
           <div>
             <h3>政策文件有沒有帶動案件</h3>
-            <p><b>檢查的 {d.policy.topics} 個主題，沒有一份文件能證明發布後帶動了案件。</b></p>
-            <p>例如數位技能：2008～2017 年有 {d.policy.digital.before[0]} 件，占全部的 {share(d.policy.digital.before)}%；2018～2026 年有 {d.policy.digital.after[0]} 件，占 {share(d.policy.digital.after)}%。案件變多了，但分不出是因為文件，還是整體趨勢。</p>
+            <p><b>檢查的 {d.policy.items.length} 個主題，沒有一份文件能證明發布後帶動了案件。</b></p>
+            <p>例如數位技能：2008～2017 年有 {digital.before[0]} 件，占全部的 {share(digital.before)}%；2018～2026 年有 {digital.after[0]} 件，占 {share(digital.after)}%。案件變多了，但分不出是因為文件，還是整體趨勢。</p>
           </div>
           <div>
             <h3>某一件案子會不會過</h3>
@@ -210,7 +236,7 @@ const ld = JSON.stringify({
           </div>
         </div>
         <figure class="yr">
-          <figcaption><h3>各年審查鬆緊差很多，模型抓不到</h3><p class="sub">藍色長條是實際核定率，橘色橫線是模型事先估的平均。實際在 {span(tested.map((y) => y.rate))} 之間，模型只估 {span(tested.map((y) => y.model))}，平均每年差 {d.ml.gap} 個百分點。</p></figcaption>
+          <figcaption><h3>各年核定率差很多，模型估不準</h3><p class="sub">藍色長條是實際核定率，橘色橫線是模型事先估的平均。實際在 {span(tested.map((y) => y.rate))} 之間，模型只估 {span(tested.map((y) => y.model))}，平均每年差 {d.ml.gap} 個百分點。</p></figcaption>
           <div class="cols" aria-hidden="true">{tested.map((y) => <div><span class="plot"><u style={`height:${y.rate}%`}></u><s style={`bottom:${y.model}%`}></s><b style={`bottom:${Math.max(y.rate, y.model) + 2}%`}>{r0(y.rate)}</b></span><span><i class="cc">20</i>{String(y.y).slice(2)}</span></div>)}</div>
           <p class="axis" aria-hidden="true">2017～2026 年，單位 %</p>
         </figure>
@@ -229,7 +255,7 @@ const ld = JSON.stringify({
       <section class="method" id="method">
         <h2>方法與資料</h2>
         <p>案件資料取自 <a href={d.source}>APEC 專案資料庫</a>，{slash(d.captured)} 抓取；承諾與後續取自 <a href="https://www.apec.org/">APEC 官方網站</a>等公開文件，連結在 {slash(d.checked)} 逐一開過。</p>
-        <p><a href={d.csv} download>下載 {num(d.notes.n)} 件概念文件的公開欄位（CSV，約 1 MB）</a>。每件的原始頁面，是 https://pdb.apec.org/Lists/Concept%20Notes/DispForm.aspx?ID= 後面接上檔案裡的 id。</p>
+        <p><a href={d.csv} download>下載 {num(d.notes.n)} 件概念文件的公開欄位（CSV，約 1.2 MB）</a>。每件的原始頁面在 url 欄，例如<a href="https://pdb.apec.org/Lists/Concept%20Notes/DispForm.aspx?ID=3227">第 3227 號概念文件</a>。</p>
         <details>
           <summary>案件分析怎麼做</summary>
           <ul class="dot">
@@ -239,21 +265,31 @@ const ld = JSON.stringify({
             <li>提案方過去的核定率，只用更早期別的案件算；件數少的往全體平均靠。</li>
             <li>區間：以組為單位重複抽樣 600 次，加入金額的那次是 300 次。圖上的差距用同論壇同期的線性模型，重複抽樣 1,000 次。</li>
             <li>一次檢定多個條件，用 Benjamini-Hochberg 校正。標準是校正後 q 小於 0.05，且區間不含 1。</li>
-            <li>各論壇對聯署數的最低要求不同，也改過。例如 <a href="https://www.apec.org/docs/default-source/groups/hrd/2026/tor-for-hrdwg_cbn_ednet_lspn_2026-2029.pdf?sfvrsn=90abff9d_1">HRDWG 2026～2029 年的職權範圍</a>是 4 個。只比同論壇同一期，就是為了避開這個差別。</li>
+            <li>有的論壇訂有聯署數的最低要求，例如 <a href="https://www.apec.org/docs/default-source/groups/hrd/2026/tor-for-hrdwg_cbn_ednet_lspn_2026-2029.pdf?sfvrsn=90abff9d_1">HRDWG 2026～2029 年的職權範圍</a>是至少 4 個。只比同論壇同一期，可以減少這類規定的影響。</li>
           </ul>
         </details>
         <details>
           <summary>機器學習和政策文件怎麼檢查</summary>
           <ul class="dot">
             <li>預測：用前幾年的案件估下一年，測試 {d.ml.years.join('～')} 年 {num(d.ml.n)} 件。整體排序能力（AUC，0.5 等於亂猜）是 {d.ml.auc[0].toFixed(3)}，兩個條件的簡單做法是 {d.ml.auc[1].toFixed(3)}，差距的區間 {d.ml.aucDiff.join('～')}；猜對率差 {d.ml.accDiff.join('～')} 個百分點。兩個區間都包含 0。</li>
-            <li>政策文件：檢查{d.policy.names.join('、')}，共 {d.policy.topics} 個主題。用英文案名的關鍵字找案件，比較文件發布隔年起和之前的占比。期間是 2008～2026 年，案件含沒有概念文件的計畫書，去掉同年同題名。</li>
-            <li>把長期趨勢當成曲線後，{d.policy.topics} 個主題校正後都不顯著（q 在 {d.policy.q.join('～')} 之間）。當成直線時，部分主題會變成顯著。結果隨假設改變，所以不採用。</li>
+            <li>政策文件：檢查 {d.policy.items.length} 個主題，見下表。用英文案名的關鍵字找案件，比較文件發布隔年起和之前的占比。期間是 2008～2026 年，共 {num(d.policy.total)} 件，含沒有概念文件的計畫書，去掉同年同題名；所以這一項不能只用本頁的下載檔重算。</li>
+            <li>把長期趨勢當成曲線後，{d.policy.items.length} 個主題校正後都不顯著（q 在 {d.policy.q.join('～')} 之間）。當成直線時，部分主題會變成顯著。結果隨假設改變，所以不採用。</li>
           </ul>
+          <div class="scroll" tabindex="0" role="region" aria-label="檢查了哪些政策文件">
+            <table class="tbl" id="policy">
+              <thead><tr><th scope="col">主題</th><th scope="col">文件</th><th scope="col">年</th><th scope="col">當年以前</th><th scope="col">隔年以後</th></tr></thead>
+              <tbody>{d.policy.items.map((x) => <tr><th scope="row">{x.k}</th><td><a href={x.u}>{x.doc}</a></td><td>{x.y}</td>{[x.before, x.after].map((v) => <td>{v[0]}／{num(v[1])} 件</td>)}</tr>)}</tbody>
+            </table>
+          </div>
+          <p class="sub">「資歷與技能認可」沒有對應的單一文件，取 2015 年為界；連結是當時提到要改善資歷認可的行動計畫。</p>
         </details>
         <details>
           <summary>承諾怎麼查</summary>
           <ul class="dot">
-            <li>兩位查核者各自從公開網頁找後續，再逐項比對判定。判定不同的不合併，兩種都列。</li>
+            <li>怎麼挑：和人力資源、就業、教育、婦女、身心障礙、數位技能或包容成長有關，而且在公開文件裡找得到英文原句。36 項出自 {new Set(commitments.map((c) => c.u)).size} 個公開網頁或檔案：{levels}。沒有把每份文件的承諾全部收齊。</li>
+            <li>誰查的：由 AI 分兩輪，各自從公開網頁找後續並判定，再逐項比對。判定不同的不合併，兩種都列。</li>
+            <li>「有成果，未達成或無法判定」包含兩種情況：做了但沒有照承諾做到，和有做、但公開資料不足以判定。是哪一種，看各項的說明。</li>
+            <li>「要求回報進度」是指承諾本身或它所在的文件，要求報告或檢討進度。第 22 項要交的是策略報告，不是進度，所以不算。</li>
             <li>「達成」只看承諾那句話有沒有做到。承諾是「交一份報告」，交了就算，不代表報告裡的目標做到了。</li>
             <li>第 9 項和第 30 項是同一個框架、不同出處，所以 36 項不是 36 件完全獨立的事。</li>
             <li>承諾的中文是本站改寫，不是官方譯文，請以英文原句為準。</li>
@@ -265,14 +301,10 @@ const ld = JSON.stringify({
           <ul class="dot">
             <li>只有相關，看不出因果。</li>
             <li>案件的欄位是抓取當天的樣子，沒有歷史版本。</li>
-            <li>聯署數的轉折和 8 個的檢定，是看過第一批結果後才加做的。</li>
+            <li>看過結果後才加做或修改的有：聯署數的轉折與門檻、HRDWG 從 2017 年切開、雙邊文件的定義。</li>
             <li>雙邊文件的收錄不完整，各經濟體公開程度不同。</li>
           </ul>
         </details>
-        <div class="en" lang="en">
-          <h3>Summary in English</h3>
-          <p>Among {num(d.notes.n)} APEC concept notes ({d.notes.years.join('–')}), those with more co-sponsoring economies were more often approved in principle than others in the same forum and session, and the difference levels off at around {M.knot.at} co-sponsors. Two reviewers separately checked 36 human resources commitments made in 2010–2024: they agreed on {agreed}, and most of the {done} that both rated as achieved consisted of delivering a document or framework. These are associations in public data; they do not show what causes approval, cannot predict a single proposal, and do not show that any policy document led to more projects.</p>
-        </div>
       </section>
     </div>
   </div>
@@ -280,7 +312,12 @@ const ld = JSON.stringify({
 </BaseLayout>
 
 <style>
-  .ins { overflow-wrap: anywhere; --off: color-mix(in srgb, var(--soft) 55%, transparent); }
+  .ins { overflow-wrap: anywhere; --off: color-mix(in srgb, var(--soft) 75%, transparent); }
+  :global(:root[data-theme="light"]) .ins { --alt: #c2500f; }
+  .ins .page-head { padding-block: 2rem 1.1rem; margin-bottom: -20px; }
+  .ins #top { margin-top: -24px; }
+  .jump { display: flex; gap: 0 1.3rem; overflow-x: auto; white-space: nowrap; font-size: 15px; }
+  .jump a { flex: none; color: var(--link); min-height: 44px; display: inline-flex; align-items: center; }
   .ins section { display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr); }
   .ins h2 { font-size: 22px; }
   .ins h3 { font-size: 16.5px; line-height: 1.5; }
@@ -309,7 +346,7 @@ const ld = JSON.stringify({
   .plot i::before { top: 0; }
   .plot i::after { bottom: 0; }
   .plot em { position: absolute; bottom: 6px; inset-inline: 0; font-style: normal; line-height: 1.35; }
-  .plot s { position: absolute; left: 4%; right: 4%; height: 3px; background: var(--alt); text-decoration: none; }
+  .plot s { position: absolute; left: 4%; right: 4%; height: 4px; background: var(--alt); box-shadow: 0 0 0 2px var(--bg); text-decoration: none; }
   .cols small { display: block; font-size: 13px; }
   .cc { font-style: normal; }
   .axis { font-size: 13.5px; color: var(--soft); text-align: center; }
@@ -320,6 +357,7 @@ const ld = JSON.stringify({
   .hb u.g { background: var(--off); }
   .hb u.a { background: var(--alt); }
   .hb b { text-align: right; font-variant-numeric: tabular-nums; }
+  .ins section a.hb { grid-template-columns: minmax(0, 13.5em) minmax(0, 1fr) 3.4em; }
   .ins section a.hb { text-decoration: none; }
   .ins section a.hb:hover span { text-decoration: underline; }
   .ins .dot { list-style: disc; padding-left: 1.2em; display: grid; gap: 8px; align-content: start; }
@@ -336,11 +374,12 @@ const ld = JSON.stringify({
   .ins details > * + * { margin-top: 8px; }
   .pick { display: grid; grid-template-columns: repeat(2, minmax(0, 20em)); gap: 12px; margin-top: 8px; }
   .pick label { display: grid; gap: 4px; font-size: 14.5px; color: var(--soft); }
-  .pick select { font: inherit; font-size: 16px; min-height: 44px; width: 100%; min-width: 0; border: 1px solid var(--rule); border-radius: 6px; background: var(--raise); color: var(--fg-strong); padding: 4px 10px; }
+  .pick select { font: inherit; font-size: 16px; min-height: 44px; width: 100%; min-width: 0; border: 1px solid var(--soft); border-radius: 6px; background: var(--raise); color: var(--fg-strong); padding: 4px 10px; }
   .pick select:focus-visible { outline: 3px solid var(--mark); outline-offset: 2px; }
-  .nil { display: none; }
-  .grp { scroll-margin-top: 12px; }
-  .ins .grp h3 { padding: 6px 0; border-bottom: 2px solid var(--rule); }
+  .nil, .hint { display: none; }
+  .grp > details > ol { scroll-margin-top: 64px; }
+  .grp > details > summary { border-bottom: 2px solid var(--rule); }
+  .ins .grp h3 { display: inline; }
   .st::before { content: ''; display: inline-block; width: 12px; height: 12px; margin-right: 9px; border-radius: 2px; border: 2px solid var(--mark); vertical-align: -1px; }
   .s0::before { background: var(--mark); }
   .s1::before, .s2::before { background: linear-gradient(90deg, var(--mark) 50%, transparent 50%); }
@@ -356,19 +395,23 @@ const ld = JSON.stringify({
   .three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
   .three > div { background: var(--raise); border-radius: 8px; padding: 16px 18px; display: grid; gap: 8px; align-content: start; }
   .yr { margin-top: 10px; }
-  .en { border-top: 1px solid var(--line); padding-top: 14px; max-width: 50em; }
+  .en { border-top: 1px solid var(--line); padding-top: 14px; max-width: 50em; display: grid; gap: 8px; scroll-margin-top: 12px; }
+  #policy thead th:nth-child(2) { text-align: left; }
+  #policy td:nth-child(2) { white-space: normal; text-align: left; min-width: 9em; }
   @media (max-width: 820px) {
     .key, .duo, .three, .grp ol { grid-template-columns: minmax(0, 1fr); }
     .key li, .key li:nth-child(n + 4) { grid-column: auto; }
     .duo { gap: 22px; }
     .hb { grid-template-columns: minmax(0, 9.5em) minmax(0, 1fr) 2.4em; }
+    .ins section a.hb { grid-template-columns: minmax(0, 9.5em) minmax(0, 1fr) 3.4em; }
+    .ins .page-head { padding-block: 1.1rem .8rem; }
     .tbl :is(th, td) { padding-inline: 8px; }
   }
   @media (max-width: 480px) {
     .pick { grid-template-columns: minmax(0, 1fr); }
     .cols { font-size: 13px; }
     .cc { display: none; }
-    #tiers :is(th, td) { white-space: normal; padding-inline: 5px; }
+    :is(#tiers, #qap) :is(th, td) { white-space: normal; padding-inline: 5px; }
     #tiers .sub { display: block; font-size: 13px; }
   }
 </style>
