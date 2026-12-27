@@ -55,6 +55,18 @@ class ApecCounts(unittest.TestCase):
                     self.assertIn(f"共 {both} 件", page3["panel"])
                     self.assertIn(f"共 {both} 件", page2["all"])
 
+    def test_other_forums_coverage_is_said_next_to_long_periods(self):
+        """其他論壇只收 2022 年起：選近十年、2006 年起時數字旁要講，2022 年起不講。"""
+        self.assertEqual(min(r[0] for r in ROWS if r[1] != 0), 2022)
+        for y in YEARS:
+            seen = self.seen["economies"][str(y)]
+            texts = [seen["panel"], *(x["panel"] for x in seen["eco"]), *(x["line"] for x in self.seen["projects"][str(y)])]
+            texts += [x["all"] for x in self.seen["projects"][str(y)] if x["all"].startswith("共")]
+            for t in texts:
+                self.assertEqual("其他論壇只收 2022 年起" in t, y < 2022, (y, t[:80]))
+            for x in self.seen["projects"][str(y)]:  # 只看 HRDWG 時不需要
+                self.assertNotIn("其他論壇只收", x["ph"] + x["ch"])
+
     def test_top_lists(self):
         for y in YEARS:
             text = self.seen["economies"][str(y)]["panel"]

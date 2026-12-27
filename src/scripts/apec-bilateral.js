@@ -1,10 +1,11 @@
 // /apec/bilateral/ 的互動：會談、協議、法規與勞務備忘錄。資料隨程式打包，不連外；連結只接受 https。
-import { e as zh, en } from "../data/apec-cases.json";
 import events_ from "../data/feed-events.json";
 import pacts_ from "../data/apec-mou.json";
 import { mou, mouNames } from "./apec-mou.js";
 import { relation, shape } from "./apec-charts.js";
 import { pageOf } from "../lib/apec-slugs.js";
+// 只需要經濟體名稱，由頁面帶進來，不為此載入整份案件資料。
+const [zh,en]=JSON.parse(document.getElementById("eco").dataset.names);
 const D={e:zh.map((n,i)=>[n,en[i]]),ev:events_},YN=Math.max(2026,...events_.events.map(v=>+v.d.slice(0,4)),+new Date().toLocaleDateString("en-CA",{timeZone:"Asia/Taipei"}).slice(0,4));
 const go=(a,u)=>{if(u.startsWith("https://"))a.href=u};
 const $=i=>document.getElementById(i),el=(t,c,x)=>{const n=document.createElement(t);if(c)n.className=c;if(x!=null)n.textContent=x;return n},add=(p,...k)=>(p.append(...k),p);
@@ -20,7 +21,7 @@ function events(){const i=sel,en=wide?"":D.e[i][1],A0=wide?EV.filter(v=>+v.d.sli
  const lv=add(el("div","seg lv"),...[["部長級以上",false],[`全部層級（多 ${more} 筆）`,true]].map(([x,v])=>btn(x,low===v,()=>{low=v;events();document.querySelector('#evsec .lv [aria-pressed="true"]').focus()})));lv.setAttribute("role","group");lv.setAttribute("aria-label","會談與協議的層級");hd.append(lv);
  add(chips,btn(`全部主題 ${L0.length}`,!thm,()=>{thm="";events()}),...TP.map(t=>[t,L0.filter(v=>has(v,t)).length]).filter(([t,n])=>n||t===thm).map(([t,n])=>btn(`${t} ${n}`,t===thm,()=>{thm=t===thm?"":t;events()})));
  add(hd.firstChild,el("h2","",`${wide?"21 個經濟體":nm(i)}的${thm||"會談、協議與政策"}${thm?"事件":""}`),el("p","sub",`勞動與技能領域共 ${L.length} 筆，2016 年起。會談與協議${low?"列出所有層級":"不含副部長級與司局級"}；法規以重大修法為主。`),...(gap?[el("p","sub","已知缺口："+gap)]:[]));
- if(!L.length){B.replaceChildren(hd,chips,el("p","","這段期間沒有收錄。"));return}
+ if(!L.length){B.replaceChildren(hd,chips,el("p","","這段期間沒有收錄，不代表沒有發生。"));return}
  const y0=Math.max(2016,P0),t0=y0*12,t1=YN*12+11,ps=d=>{const[y,m,q]=d.split("-").map(Number);return((y*12+m-1-t0)+((q||15)-1)/31)/(t1-t0+1)*100},N=["會談","協議","法規與政策"],tl=el("div");
  N.forEach((n,k)=>{const tr=el("div","trk"),q=L.filter(v=>v.k===k),put=[];q.forEach(v=>{const x=ps(v.d),h=put.filter(p=>Math.abs(p-x)<1.7).length;put.push(x);const a=el("a",v.st==="草案審議"?"open":"");go(a,v.u);a.style.left=x+"%";a.style.bottom=4+Math.min(h,3)*13+"px";a.title=`${v.d} ${v.t}`;a.setAttribute("aria-label",a.title);tr.append(a)});tl.append(add(el("div","lane"),el("span","",`${n} ${q.length}`),tr))});
  const tk=el("div","tick");for(let y=y0;y<=YN;y+=y0<2020?2:1){const s=el("span","n",y);s.style.left=ps(y+"-01-01")+"%";tk.append(s)}tl.append(add(el("div","lane"),el("span"),tk),el("p","sub","實心：已舉行、簽署、通過或生效。空心：草案。點圓點看原始網頁。"));

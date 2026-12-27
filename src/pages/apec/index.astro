@@ -176,9 +176,12 @@ const href = (i: number, k: string) => `/apec/projects/?i=${i}&fo=${k}`;
   .docs { display: flex; flex-wrap: wrap; gap: .3rem 1.2rem; }
   @media (max-width: 860px) { .nets { grid-template-columns: minmax(0, 1fr); } }
   .ecos { display: grid; grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr)); gap: 0 1rem; }
-  .ecos a { display: inline-flex; align-items: center; min-height: 40px; }
+  .ecos a { display: inline-flex; align-items: center; min-height: 44px; }
   @media (max-width: 640px) {
     .next li, .chain li, .rules li { grid-template-columns: minmax(0, 1fr); }
+  }
+  /* 寬表的最小寬度是 46rem（736px）加頁面邊距，780px 以下就改成卡片 */
+  @media (max-width: 780px) {
     .tb.cards { min-width: 0; }
     .cards, .cards tbody, .cards tr, .tb.cards tbody th, .tb.cards td { display: block; }
     .cards thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }

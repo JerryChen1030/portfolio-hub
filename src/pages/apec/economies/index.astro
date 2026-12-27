@@ -9,7 +9,7 @@ import { pageOf } from '../../../lib/apec-slugs.js';
 
 const pool = signed(raw.c, 2006).length;
 ---
-<BaseLayout title="APEC 人力資源發展工作小組：21 個經濟體的提案與聯署" description="APEC 人力資源發展工作小組 21 個經濟體各提過、聯署過哪些案件，參與的主題與長期變化，全部取自 APEC 專案資料庫。" hasSample={false}>
+<BaseLayout title="APEC 人力相關案件：21 個經濟體的提案與聯署" description="APEC 21 個經濟體在人力相關案件上各提過、聯署過哪些案子，取自 APEC 專案資料庫；圖和對照表只看人力資源發展工作小組。" hasSample={false}>
   <div class="page wide">
     <div class="col apec" id="main">
       <header class="page-head">
@@ -18,7 +18,7 @@ const pool = signed(raw.c, 2006).length;
       </header>
       <ApecTabs at="economies" />
 <section>
- <div class="head"><div><h2>點一個經濟體，看它參與了什麼</h2><p class="sub">方格數字是聯署件數，含所有收錄的論壇，不含自己提的案。沒有列名不等於拒絕，可能沒被邀請或沒趕上。</p></div>
+ <div class="head"><div><h2>點一個經濟體，看它參與了什麼</h2><p class="sub">方格數字是聯署件數，含所有收錄的論壇（其他論壇只收 2022 年起），不含自己提的案。沒有列名不等於拒絕，可能沒被邀請或沒趕上。</p></div>
  <div class="ctl"><div class="seg" role="group" aria-label="年份"><button type="button" data-y="2022" id="y-5" aria-pressed="true">近五年</button><button type="button" data-y="2017" id="y-10" aria-pressed="false">近十年</button><button type="button" data-y="2006" id="y-all" aria-pressed="false">2006 年起</button></div><div class="seg" role="group" aria-label="排列方式"><button type="button" id="s-az" aria-pressed="true">APEC 順序</button><button type="button" id="s-n" aria-pressed="false">依聯署數</button></div></div></div>
  <div class="grid" id="grid"></div><div class="panel" id="panel" aria-live="polite"></div>
  <noscript><p>21 個經濟體專頁：{raw.en.map((n, i) => <Fragment>{i > 0 && '、'}<a href={pageOf(n)}>{raw.e[i]}</a></Fragment>)}</p></noscript>

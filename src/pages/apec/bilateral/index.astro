@@ -27,7 +27,7 @@ const two = mou.pacts.filter((p) => 'mu' in p && p.mu).length;
  <div class="ac-two"><div class="ac-box ring" id="web-box"></div><div class="ac-side" id="web-side" aria-live="polite"></div></div>
 </section>
 <section>
- <div class="eco"><label>選一個經濟體<select id="eco"></select></label><a id="eco-page" href="/apec/economies/" hidden>看完整專頁</a></div>
+ <div class="eco"><label>選一個經濟體<select id="eco" data-names={JSON.stringify([cases.e, cases.en])}></select></label><a id="eco-page" href="/apec/economies/" hidden>看完整專頁</a></div>
  <div id="evsec"></div>
 </section>
 <section class="ac" id="nations">

@@ -12,12 +12,22 @@ class Node {
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 function html(n) {
   if (!(n instanceof Node)) return esc(n);
-  if (n.tag === 'button') return ''; // 「再看幾份」：專頁全部列出，不需要
+  if (n.tag === 'button') return ''; // 「再看幾份」：專頁用自己的勾選框
   const attrs = Object.entries({ class: n.cls, href: n.href, ...n.attrs }).filter(([, v]) => v).map(([k, v]) => ` ${k}="${esc(v)}"`).join('');
   return `<${n.tag}${attrs}>${n.kids.map(html).join('')}</${n.tag}>`;
 }
 
-/** @param en 經濟體英文名 @param zh 名稱轉中文。回傳卡片清單與共用註記的 HTML */
+// 現況的排列順序；不在清單裡的排在後面。已失效、已屆滿的一律最後。
+const ORDER = ['現行', '運作中', '洽商中', '現況未載明'];
+const ended = (s) => /^(已失效|已屆滿)/.test(s);
+const rank = (s) => (ended(s) ? ORDER.length + 1 : (ORDER.findIndex((x) => s.startsWith(x)) + ORDER.length + 1) % (ORDER.length + 1));
+/** 卡片上的現況文字 */
+const stateOf = (li) => li.kids[0].kids.find((k) => k.cls?.split(' ')[0] === 'st').kids.join('');
+
+/**
+ * @param en 經濟體英文名 @param zh 名稱轉中文。
+ * 回傳 states（[現況, 份數]）、卡片清單 list（已失效的排最後，每張帶 data-s＝states 的序號）與共用註記 notes。
+ */
 export function mouCards(en, zh) {
   const ids = {};
   const $ = (i) => (ids[i] ||= new Node());
@@ -32,5 +42,14 @@ export function mouCards(en, zh) {
   } finally {
     globalThis.document = before;
   }
-  return $('mou-list').kids.map(html).join('');
+  const [list, ...notes] = $('mou-list').kids;
+  const cards = list?.tag === 'ul' ? list.kids : [];
+  const count = new Map();
+  for (const c of cards) count.set(stateOf(c), (count.get(stateOf(c)) || 0) + 1);
+  const states = [...count].sort((a, b) => rank(a[0]) - rank(b[0]));
+  const at = new Map(states.map(([s], k) => [s, k]));
+  for (const c of cards) c.setAttribute('data-s', String(at.get(stateOf(c))));
+  // 原本依最近一次的日期排；這裡只把已失效的挪到最後，其餘順序不動
+  const sorted = [...cards].sort((a, b) => ended(stateOf(a)) - ended(stateOf(b)));
+  return { states, list: cards.length ? `<ul class="mous">${sorted.map(html).join('')}</ul>` : '', notes: notes.map(html).join('') };
 }

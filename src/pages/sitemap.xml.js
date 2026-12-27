@@ -1,4 +1,5 @@
 // 網站地圖：主選單各頁、APEC 分頁與 21 個經濟體專頁。
+// 刻意只列這些：公約全文與議題頁由上列各頁連得到，不另外列。
 import { siteConfig } from '../site.config';
 import { SLUGS, pageOf } from '../lib/apec-slugs.js';
 
