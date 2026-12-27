@@ -186,7 +186,7 @@ def say_where(e):
 # ---- money ---------------------------------------------------------------------------------------------------
 CUR = re.compile(r"新臺幣|新台幣|台幣|臺幣|NT\$|美元|美金|港元|港幣|澳門元|澳門幣|澳元|澳幣|加元|加幣|新元|新加坡元|新幣|坡幣|人民幣|歐元|日圓|日元|韓元|韓圜|韓幣|令吉|泰銖|披索|越南盾|印尼盾|紐元|英鎊|盧比")
 AMOUNT = "[0-9][0-9,.]*(?:[兆億萬千百]+[0-9,]*)*(?:多|餘)?"
-MONEY = re.compile(rf"(?<![0-9.,兆億萬千百])(?<![0-9兆億萬千百][至到－~-])(?:{AMOUNT}[至到－~-])?{AMOUNT}元(?![旦素件月老化宵])")
+MONEY = re.compile(rf"(?<![0-9.,兆億萬千百])(?<![0-9兆億萬千百][至到－～〜~-])(?:{AMOUNT}[至到－～〜~-])?{AMOUNT}元(?![旦素件月老化宵])")
 
 
 def currency(e):
@@ -229,15 +229,19 @@ def wording(e, f, t):
     if f == "summary":
         t = re.sub(r"^(1[0-2]|[1-9])(月[0-9]{1,2}日，)(1[0-2]|[1-9])(月[0-9]{1,2}日，)", lambda m: m[3] + m[4] if m[1] == m[3] else m[1] + m[2], t)      # report date, then event date
         t = re.sub(r"(^|，)主體(?=[一-鿿])", r"\1", t)
-        t = re.sub(r"(?<=[。；])\s*(?:資料)?來源[：:][^。]{0,160}。?$", "", t)        # the source is a field of its own
+        t = re.sub(r"(?<=[。；）])\s*(?:資料)?來源[：:][^。]{0,160}。?$", "", t)        # the source is a field of its own
         t = re.sub(r"(?<=。)\s*[a-z0-9.-]+\.[a-z]{2,}(?:/[!-~]*)?$", "", t)      # a source address left at the end
         t = re.sub(r"，?不[能可宜]直接(?:等同|解讀成|套用到?|推論到?)[^，。；]*(?:臺灣|台灣|我國)[^，。；]*", "", t)
     if (tw or e.get("line") == "tw") and not FOREIGN_SPEAKER.search(t):
         t = re.sub(r"(?<![自非])我國(?!際)(?:籍)?", lambda m: "臺灣籍" if m[0].endswith("籍") else "臺灣", t)
         t = re.sub("(?<![自敵])我方", "臺灣", t)
     t = re.sub(r"^MOU ?夥伴[：:｜|]? ?", "", t)                    # how the weekly report files it, not part of the news
-    t = re.sub(r"(?:中華)?民國 ?([0-9]{2,3})(?=年)((?:年[0-9]{1,2}月[0-9日底初中]{0,4}[至到－~-])(1[01][0-9])(?=年))?", lambda m: f"{int(m[1]) + 1911}" + (m[2][:-3] + str(int(m[3]) + 1911) if m[2] else ""), t)
+    if re.search("ILO|國際勞工組織", e["title"] + (e.get("summary") or "")):                    # the ILO's own Chinese documents say 總幹事
+        t = re.sub(r"(?:(?<=ILO)|(?<=ILO )|(?<=國際勞工組織)|(?<=選舉新任)|(?<=選任下一任)|(?<=：下任)|(?<=舉行下任))秘書長|秘書長(?= ?(?:Gilbert|Houngbo|洪博))", "總幹事", t)
+    t = re.sub(r"(?:中華)?民國 ?([0-9]{2,3})(?=年)((?:年[0-9]{1,2}月[0-9日底初中]{0,4}[至到－～〜~-])(1[01][0-9])(?=年))?", lambda m: f"{int(m[1]) + 1911}" + (m[2][:-3] + str(int(m[3]) + 1911) if m[2] else ""), t)
     if tw:
+        t = re.sub(r"(?<![0-9,.第共逾達約近滿])(1[01][0-9])(年[^，。；、0-9]{0,4}[至到－～〜~-](?:民國)?)(1[01][0-9])(?=年)",
+                   lambda m: str(int(m[1]) + 1911) + m[2].replace("民國", "") + str(int(m[3]) + 1911), t)                # 113年至115年: both ends or none
         t = re.sub(r"本國(?:籍)?(勞工|員工|看護|受僱者)", r"臺灣籍\1", t)
         t = re.sub(r"本國(?=及外[國籍])|本國籍", "臺灣籍", t)
         # a bare 115年 may be a duration (創立115年, 投保112年以上): changed when a month, a season or a word like 自 says that it is a date,
@@ -265,6 +269,8 @@ def tidy(e):
     for f in ("title", "summary"):
         if e.get(f):
             e[f] = outside_quotes(lambda t: wording(e, f, numbers(t)), e[f])
+        if e.get(f) and is_tw(e):                                         # the name of an event keeps its 115年, the year is added after it
+            e[f] = re.sub(r"(「(1[01][0-9])年[^」，。；]{2,40}」)(?!（20)", lambda m: f"{m[1]}（{int(m[2]) + 1911}年）", e[f])
     currency(e)
     say_where(e)
     for f in ("title", "summary"):

@@ -97,7 +97,8 @@ def parse(s, zone=None):
 
 def from_url(url):
     p = urlsplit(url).path
-    m = (re.search(r"/((?:20)\d\d)/(\d\d?)/(\d\d?)(?:/|$|[-_.])", p) or re.search(r"(?<!\d)(20\d\d)[-_](\d\d)[-_](\d\d)(?!\d)", p)
+    m = (re.search(r"/(20\d\d)([01]\d)/([0-3]\d)/", p)                                      # info.gov.hk: the number after it is the day before
+         or re.search(r"/((?:20)\d\d)/(\d\d?)/(\d\d?)(?:/|$|[-_.])", p) or re.search(r"(?<!\d)(20\d\d)[-_](\d\d)[-_](\d\d)(?!\d)", p)
          or re.search(r"(?<!\d)(20[12]\d)([01]\d)([0-3]\d)(?=\d{0,8}(?:\D|$))", p))
     return _day(*m.groups()) if m else None
 

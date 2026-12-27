@@ -1150,7 +1150,7 @@
   "date": "2026-12-14",
   "source": "dole.gov.ph",
   "title": "菲律賓獲 ILO 支持出任2027年第115屆國際勞工大會主席國",
-  "summary": "菲律賓勞動就業部（DOLE）2026年12月14日表示，ILO 政府組支持菲律賓提名出任2027年第115屆國際勞工大會主席。勞動部長 Francis N. Tolentino 感謝 ILO 秘書長 Gilbert F. Houngbo 的信任，稱此提名肯定菲律賓推動勞工權利與尊嚴勞動的角色，同時也是強化全球勞動合作、確保政府、雇主與勞工三方聲音居於未來工作形塑核心的責任。Houngbo 於2026年12月8日函覆，確認收到政府組正式提名，歡迎 Tolentino 接任，並稱此職具重大制度意義；他另稱菲律賓為長期且重要的夥伴，承諾與馬尼拉及日內瓦團隊協調籌備。第115屆大會預定2027年5月31日至6月11日在瑞士日內瓦舉行，將是菲律賓相隔26年後再度擔任大會主席。DOLE 表示將與各方密切合作，議程尚未公布。",
+  "summary": "菲律賓勞動就業部（DOLE）2026年12月14日表示，ILO 政府組支持菲律賓提名出任2027年第115屆國際勞工大會主席。勞動部長 Francis N. Tolentino 感謝 ILO 總幹事 Gilbert F. Houngbo 的信任，稱此提名肯定菲律賓推動勞工權利與尊嚴勞動的角色，同時也是強化全球勞動合作、確保政府、雇主與勞工三方聲音居於未來工作形塑核心的責任。Houngbo 於2026年12月8日函覆，確認收到政府組正式提名，歡迎 Tolentino 接任，並稱此職具重大制度意義；他另稱菲律賓為長期且重要的夥伴，承諾與馬尼拉及日內瓦團隊協調籌備。第115屆大會預定2027年5月31日至6月11日在瑞士日內瓦舉行，將是菲律賓相隔26年後再度擔任大會主席。DOLE 表示將與各方密切合作，議程尚未公布。",
   "url": "https://dole.gov.ph/news/dole-welcomes-ilo-support-for-philippine-presidency-of-115th-ilc-in-2027/",
   "dateKind": "captured"
  },
@@ -2773,6 +2773,21 @@
   "dateKind": "captured"
  },
  {
+  "id": "m319",
+  "kind": "report",
+  "line": "intl",
+  "tags": [
+   "創業",
+   "婦女就業"
+  ],
+  "doc_type": "研究報告",
+  "date": "2026-12-02",
+  "source": "ABAC",
+  "title": "ABAC 2026 報告（呈交 APEC 經濟領袖）",
+  "summary": "ABAC 2026年報告以開放、連結、協同為主題呈交APEC領袖。開放面主張更新奧特亞羅瓦行動計畫、以務實早期成果加速亞太自由貿易區、推動市場多元化與削減非關稅障礙，並指出食品貿易非關稅措施成本達關稅四倍，同時倡議數位貿易規則、女性經濟參與與同酬框架。連結面主張抗災低碳基礎設施、供應鏈韌性、無紙化貿易與航空開放天空。協同面主張以公私夥伴動員基礎設施、能源、醫療與氣候投資，推動AI與量子創新友善治理，並以AI for all使微中小企業與發展中經濟體取得數位基礎設施、技能與融資。報告定位為企業界對領袖的年度建言，強調亞太成長動能須靠開放市場與連結基礎設施維持，並提醒保護主義與供應鏈碎片化將推高成本、削弱中小企業參與區域價值鏈的機會。",
+  "url": "https://www2.abaconline.org/content/download/22643112"
+ },
+ {
   "id": "m002",
   "kind": "news",
   "line": "aiwork",
@@ -2843,7 +2858,7 @@
   "date": "2026-12-01",
   "source": "mol.gov.tw",
   "title": "臺灣勞動部第23屆金展獎表揚33家績優單位 首設就業支持組",
-  "summary": "臺灣勞動部全球資訊網12月1日報導，勞動部於2026年12月1日舉行第二十三屆金展獎頒獎典禮，由部長洪申翰頒獎，表揚33家促進身心障礙者就業及營造友善職場的績優單位。本屆首度增設「就業支持組」，表揚支持身心障礙者庇護工場營運的單位。勞動部另說明已於今年6月修正公告「推動職務再設計服務計畫」，擴大服務對象及適用階段，開放身心障礙者依個人需求申請，並調整輔具補助審查基準。（另有 2 家報導）來源：勞動部全球資訊網（2026-12-01）",
+  "summary": "臺灣勞動部全球資訊網12月1日報導，勞動部於2026年12月1日舉行第二十三屆金展獎頒獎典禮，由部長洪申翰頒獎，表揚33家促進身心障礙者就業及營造友善職場的績優單位。本屆首度增設「就業支持組」，表揚支持身心障礙者庇護工場營運的單位。勞動部另說明已於今年6月修正公告「推動職務再設計服務計畫」，擴大服務對象及適用階段，開放身心障礙者依個人需求申請，並調整輔具補助審查基準。（另有 2 家報導）",
   "url": "https://www.mol.gov.tw/1607/1632/1633/101437/"
  },
  {
@@ -2858,7 +2873,7 @@
   "date": "2026-12-01",
   "source": "udn.com",
   "title": "臺灣勞動部修正企業人力資源提升計畫及小型企業人力提升計畫，數位與淨零雙軸轉型補助最高80%",
-  "summary": "UDN 12月1日報導，臺灣勞動部於2026-12-01舉辦記者會，宣布修正發布「企業人力資源提升計畫」及「小型企業人力提升計畫」。企業配合雙軸轉型政策，辦理3門以上人工智慧或淨零碳排課程，外部訓練補助比率由70%提升至80%；辦理經勞動力發展署認證的iCAP課程，補助比率由50%提升至70%。申請受理截止日由前年度12月放寬至當年度9月30日，並將在職中高齡及退休後再就業兩項訓練補助計畫整併納入統一申辦。（另有 1 家報導）來源：UDN（2026-12-01）",
+  "summary": "UDN 12月1日報導，臺灣勞動部於2026-12-01舉辦記者會，宣布修正發布「企業人力資源提升計畫」及「小型企業人力提升計畫」。企業配合雙軸轉型政策，辦理3門以上人工智慧或淨零碳排課程，外部訓練補助比率由70%提升至80%；辦理經勞動力發展署認證的iCAP課程，補助比率由50%提升至70%。申請受理截止日由前年度12月放寬至當年度9月30日，並將在職中高齡及退休後再就業兩項訓練補助計畫整併納入統一申辦。（另有 1 家報導）",
   "url": "https://udn.com/news/story/7269/9912694"
  },
  {
@@ -2952,6 +2967,21 @@
   "summary": "Barrier Free Japan12月1日轉載TV Asahi經Yahoo! Japan發布的11月30日報導，日本，厚生勞動省11月30日在小組委員會提出方針，要訂定身心障礙就業品質指引，並把未持有手冊的難治性疾病患者計入法定雇用率；民間企業現行法定雇用率為2.7%。背景是身障雇用業者替企業承接其雇用的身障勞工，到業者農場與設施工作，協助企業達成雇用率，被指違背宗旨。品質指引不只看人數，也看能力運用與評價是否適當。業者須向國家或相關機關登記或申報，支援環境不適當時，將受包括撤銷登記在內的行政處分。對象面，現行涵蓋身體、智能、精神手冊持有者，預計納入申請手冊遭駁回的慢性病患者，例如潰瘍性結腸炎與貝塞特氏症患者。厚勞省將討論依工作困難程度認證資格與業者規範框架，目標下一個會計年度修法。",
   "region": "日本",
   "url": "https://barrierfreejapan.com/2026/12/01/registration-and-notification-to-become-mandatory-for-disability-employment-businesses-chronic-illnesses-to-be-included-in-quotas/"
+ },
+ {
+  "id": "m318",
+  "kind": "report",
+  "line": "intl",
+  "tags": [
+   "社會保障",
+   "勞動條件與工時"
+  ],
+  "doc_type": "研究報告",
+  "date": "2026-12-01",
+  "source": "OECD",
+  "title": "OECD《讓病假制度發揮成效：來自五個 OECD 國家的可行方案》",
+  "summary": "OECD12月2日發布11頁病假政策簡報，彙整奧地利、比利時、德國、荷蘭與瑞典經驗。多數OECD國家過去十年病假上升，全職員工因病未工作週數平均由2015年2.2週增至2025年2.7週，增幅23.5%；缺勤愈久愈難重返勞動市場，約4至6個月後返工機率明顯下滑。雇主負擔差異大：荷蘭最長2年至少付薪資70%，再整合努力不足可延長最多1年；奧地利6至12週、德國6週全薪、比利時最多30天、瑞典14天。有效做法包括及早介入與結構化復工計畫、明確責任、部分病假與漸進復工，以及從補償轉向職業復健；比利時職業醫師須在4週後聯絡勞工、8週後雇主須申請再整合評估，德國員工12個月內病假滿6週雇主即須提供復工支援。簡報提醒部分病假設計不良可能無法完全復工；共同經驗是在長期缺勤固化之前，將收入保障與積極復工支持配套。",
+  "url": "https://www.oecd.org/en/publications/making-sick-leave-work_8284ad10-en.html"
  },
  {
   "id": "m296",
@@ -3476,7 +3506,7 @@
   "date": "2026-11-25",
   "source": "contentplatform.info",
   "title": "臺灣基隆市府辦身障職業重建成果發表會表揚績優企業",
-  "summary": "報新聞11月25日報導，臺灣基隆市，基隆市政府法制及勞動處舉辦身障職業重建成果發表會，表揚績優企業及員工。截至10月31日累計服務229人、媒合就業62人，現場並有5家企業聯合徵才。基隆市今年獲勞動力發展署頒發身障就業促進業務考核進步獎。（另有 1 家報導）來源：報新聞（2026-11-25）",
+  "summary": "報新聞11月25日報導，臺灣基隆市，基隆市政府法制及勞動處舉辦身障職業重建成果發表會，表揚績優企業及員工。截至10月31日累計服務229人、媒合就業62人，現場並有5家企業聯合徵才。基隆市今年獲勞動力發展署頒發身障就業促進業務考核進步獎。（另有 1 家報導）",
   "url": "https://www.contentplatform.info/articles/591050/%E5%9F%BA%E9%9A%86%E8%BA%AB%E9%9A%9C%E8%81%B7%E6%A5%AD%E9%87%8D%E5%BB%BA%E6%88%90%E6%9E%9C%E7%99%BC%E8%A1%A8%E6%9C%83%E8%A1%A8%E6%8F%9A%E7%B8%BE%E5%84%AA%E4%BC%81%E6%A5%AD%E8%88%87%E5%93%A1%E5%B7%A5/"
  },
  {
@@ -4363,7 +4393,7 @@
   "date": "2026-11-04",
   "source": "ctv.com.tw",
   "title": "最低工資破3萬 外籍移工與台人同薪 勞工怒吼該脫鉤",
-  "summary": "中視新聞報導，2027年1月1日起每月最低工資將由29,500元調升至30,900元，突破3萬元；製造、營造、機構看護與海洋漁撈等部分外籍移工與臺灣籍勞工適用同一最低工資，引發薪資應否脫鉤的討論。主張脫鉤者以香港本國與外籍勞工薪資分級為例，並指臺灣生活成本高；反對者認為脫鉤可能促使企業為降低成本改聘低薪移工，排擠臺灣籍勞工並使薪資向下競爭。家事移工薪資則由勞雇雙方約定，不得低於20,000元。",
+  "summary": "中視新聞報導，2027年1月1日起每月最低工資將由新臺幣29,500元調升至30,900元，突破3萬元；製造、營造、機構看護與海洋漁撈等部分外籍移工與臺灣籍勞工適用同一最低工資，引發薪資應否脫鉤的討論。主張脫鉤者以香港本國與外籍勞工薪資分級為例，並指臺灣生活成本高；反對者認為脫鉤可能促使企業為降低成本改聘低薪移工，排擠臺灣籍勞工並使薪資向下競爭。家事移工薪資則由勞雇雙方約定，不得低於20,000元。",
   "url": "https://www.ctv.com.tw/Article/-%E7%94%9F%E6%B4%BB%E4%B8%80%E6%8A%8A%E7%BD%A9-%E6%9C%80%E4%BD%8E%E5%B7%A5%E8%B3%87-%E7%A0%B43%E8%90%AC-%E5%A4%96%E7%B1%8D%E7%A7%BB%E5%B7%A5%E8%88%87-%E5%8F%B0%E4%BA%BA%E5%90%8C%E8%96%AA-%E5%8B%9E%E5%B7%A5%E6%80%92%E5%90%BC-%E8%A9%B2%E8%84%AB%E9%89%A4-"
  },
  {
@@ -4784,8 +4814,8 @@
   "doc_type": "新聞",
   "date": "2026-11-02",
   "source": "ilo.org",
-  "title": "ILO理事會第358屆會議11/9–19舉行，11/16選舉新任秘書長",
-  "summary": "會議在日內瓦舉行，11/16選任下一任秘書長，任期2027/10/1至2032/9/30。議程包括2027–32年非正式轉正式全球路線圖草案、平台經濟尊嚴勞動標準制定後續、ILO改革進度及2028–29年計畫預算初步提案。",
+  "title": "ILO理事會第358屆會議11/9–19舉行，11/16選舉新任總幹事",
+  "summary": "會議在日內瓦舉行，11/16選任下一任總幹事，任期2027/10/1至2032/9/30。議程包括2027–32年非正式轉正式全球路線圖草案、平台經濟尊嚴勞動標準制定後續、ILO改革進度及2028–29年計畫預算初步提案。",
   "url": "https://www.ilo.org/resource/news/ilo-governing-body-hold-its-358th-session"
  },
  {
@@ -4801,8 +4831,7 @@
   "source": "UNESCO",
   "title": "UNESCO《大學推動終身學習以促進包容性社會》",
   "summary": "UNESCO終身學習研究所彙整12國案例，探討大學如何推動包容社會的終身學習。報告兩大主軸為高齡學習與邊緣社區參與：前者含彈性學習安排、跨代學習與友善高齡政策，後者涵蓋性別不平等、難民融入、原住民族知識復興、衝突後復原與監獄學習。報告主張大學應超越教學與研究，成為社區錨點機構，運用其知識、設施與公信力回應地方需求。建議包括強化社區參與的制度支持、投資邊緣群體的終身學習機會，並建立大學與社區夥伴關係的影響評估機制，使包容不流於宣示。案例顯示，大學開放校園設施、與社區組織共創課程、承認非正式學習成果，都是把邊緣群體帶進學習體系的具體做法。報告提醒，經費與評鑑若只獎勵研究產出，社區參與容易被邊緣化，制度誘因須同步調整。",
-  "url": "https://www.uil.unesco.org/en/articles/universities-driving-lifelong-learning-inclusive-societies-practical-approaches-supporting-learning",
-  "dateKind": "captured"
+  "url": "https://www.uil.unesco.org/en/articles/universities-driving-lifelong-learning-inclusive-societies-practical-approaches-supporting-learning"
  },
  {
   "id": "m321",
@@ -4817,8 +4846,7 @@
   "source": "IZA",
   "title": "IZA 討論文件 DP 19102",
   "summary": "IZA討論文件運用69國次國家層級調和數據與移動份額工具變數法，檢視技能如何中介新興數位技術的就業效果。研究發現，認知技能稟賦較強的地區，數位曝險帶來的就業效果較為正面；管理與溝通技能較高者，成果亦較有利，其中專案與流程管理、寫作等技能尤為關鍵。相對地，專精先進技術技能如機器學習、人工智慧與軟體的地區，就業成果反而較弱。作者結論指出，地區既有技能結構形塑勞動市場對數位衝擊的反應，技能政策應著重可遷移的管理與溝通能力。作者提醒，技術專精地區成果較弱不代表技術技能無價值，而是曝險衝擊集中且轉換彈性較低。政策含意在於培養跨職能的管理與溝通能力，並在數位轉型地區提前布局再培訓與職涯轉換支持。",
-  "url": "https://www.iza.org/publications/dp/19102/from-exposure-to-resilience-how-skills-mediate-the-employment-effects-of-emerging-digital-technologies",
-  "dateKind": "captured"
+  "url": "https://www.iza.org/publications/dp/19102/from-exposure-to-resilience-how-skills-mediate-the-employment-effects-of-emerging-digital-technologies"
  },
  {
   "id": "m325",
@@ -4834,8 +4862,7 @@
   "title": "成人學習者群體報告（Adult Learner Cohorts，澳洲）",
   "summary": "Jobs and Skills Australia依澳洲統計局工作相關培訓與成人學習調查，將25至64歲成人分為四群：無學習需求者占63%，約860萬人；需求已滿足者占25%，約340萬人；需求部分滿足者占6%，約86.7萬人；需求未滿足者占5%，約72.1萬人。2024至25年約160萬成人想學未學，約占12%，障礙以時間與成本為主，其次為照護責任。女性未滿足需求高於男性，尤其中階職涯與育有15歲以下子女者。無需求群體集中於低收入、低教育與低技能等級，報告指出僅移除時間與成本障礙不足，須建立學習準備度與價值感。報告建議依群體設計介入：未滿足需求者優先移除時間、成本與照護障礙；無需求者先建立學習動機與準備度，並改善數據收集以理解此一龐大群體。",
   "region": "澳紐",
-  "url": "https://www.jobsandskills.gov.au/publications/adult-learner-cohorts-unpacking-adult-learning-participation-and-demand",
-  "dateKind": "captured"
+  "url": "https://www.jobsandskills.gov.au/publications/adult-learner-cohorts-unpacking-adult-learning-participation-and-demand"
  },
  {
   "id": "m334",
@@ -4851,8 +4878,7 @@
   "title": "Jobs and Skills Roadmap for Regional Australia",
   "summary": "澳洲區域就業與技能路徑圖聚焦六大都會以外的區域澳洲，該地區約占工作年齡人口三分之一，卻占礦業與農業就業約三分之二。報告提出四項原則：包容性參與、技能發展、適當工作安排與生產力勞動市場。諮詢過程包括7次區域實地考察、14場圓桌、45份意見書與220份調查回覆。報告提出共享評估框架與儀表板，定位為機會而非建議，強調地方為本的分析，協助區域依自身產業結構與人口條件，規劃技能投資與就業服務的優先順序。區域澳洲產業以礦業、農業與相關服務為主，勞動市場條件與都會差異大，全國一致的技能政策難以對症。共享評估框架讓各地區用同一套指標診斷缺口，再依地方產業與人口結構排序投資，避免資源平均分散。",
   "region": "澳紐",
-  "url": "https://www.jobsandskills.gov.au/publications/jobs-and-skills-roadmap-regional-australia-evidence-findings-and-opportunities",
-  "dateKind": "captured"
+  "url": "https://www.jobsandskills.gov.au/publications/jobs-and-skills-roadmap-regional-australia-evidence-findings-and-opportunities"
  },
  {
   "id": "m098",
@@ -4980,19 +5006,18 @@
   "dateKind": "captured"
  },
  {
-  "id": "m177",
-  "kind": "news",
+  "id": "m327",
+  "kind": "report",
   "line": "intl",
   "tags": [
-   "社會保障"
+   "職業訓練與技能"
   ],
   "doc_type": "研究報告",
   "date": "2026-10-28",
-  "source": "adb.org",
-  "title": "ADB：亞太包容與韌性社會保障體系指導原則",
-  "summary": "亞洲開發銀行2026年9月報告提出建構包容與韌性社會保障體系之9項指導原則，涵蓋生命週期保障、平等與包容、參與、賦權與公正轉型、韌性、透明與課責、人權、國家自主及財務永續，並就政策、方案設計與執行三層次提出建議。",
-  "url": "https://www.adb.org/publications/guiding-principles-social-protection-systems",
-  "dateKind": "captured"
+  "source": "APEC",
+  "title": "APEC EWG 再生能源政策能力建構研討會報告",
+  "summary": "研討會2026年3月31日在曼谷舉行，以三場專家簡報、兩場魚缸式討論與一場世界咖啡館，交流再生能源政策的執行經驗、新商業模式與融資方式，並整理各經濟體共同面對的困難。",
+  "url": "https://apec.org/publications/2026/10/capacity-building-workshop-for-new-and-renewable-energy-policy"
  },
  {
   "id": "m122",
@@ -5695,6 +5720,22 @@
   "url": "https://www.ilo.org/resource/news/ilo-australia-and-switzerland-launch-partnership-fair-and-effective-labour-0"
  },
  {
+  "id": "m333",
+  "kind": "report",
+  "line": "gov",
+  "tags": [
+   "勞動市場統計",
+   "職業訓練與技能"
+  ],
+  "doc_type": "研究報告",
+  "date": "2026-10-14",
+  "source": "Jobs and Skills Australia",
+  "title": "Jobs and Skills Report 2026（澳洲）",
+  "summary": "澳洲就業與技能報告2026指出，澳洲參與率接近歷史高點，失業率自2021年12月起維持4.5%或以下，為1970年代以來最長期間。短缺職業占比由2023年36%降至2025年29%，但長期短缺仍存。短缺成因不一，部分源於供給管線，部分源於工作吸引力與設計、技能低估與參與障礙；33%女性與27%男性從事低於技能潛力的職業。報告主張同時處理技能供給與需求表達、職場學習、媒合與障礙排除，並以生產力、包容性、國家韌性三個視角檢視勞動市場表現。報告把短缺理解為供給、需求與媒合三面問題，單靠擴大培訓名額不足以解決工作設計與吸引力造成的缺工。女性與男性技能低估的差距，也指向職涯中斷與照護責任對技能運用的長期影響。",
+  "region": "澳紐",
+  "url": "https://www.jobsandskills.gov.au/publications/jobs-and-skills-report-2026"
+ },
+ {
   "id": "m099",
   "kind": "news",
   "line": "gov",
@@ -5797,8 +5838,8 @@
   "doc_type": "新聞",
   "date": "2026-10-12",
   "source": "ilo.org",
-  "title": "ILO 秘書長致 IMF／世界銀行年會聲明：生產力成長須惠及勞工",
-  "summary": "ILO 秘書長 Houngbo 10/12 向 IMF／世界銀行年會的發展委員會與國際貨幣金融委員會提出聲明，指出全球勞動指標表面穩定，但中東衝突外溢正以招聘放緩、實質所得下滑、非正式就業停滯（全球約 21 億人、占 58%）等方式消化。聲明認為市場集中、集體協商涵蓋不足與 AI 衝擊可能使生產力成果分配更不均，約四分之一就業屬生成式 AI 暴露職業。主張以結社與協商權、適足最低工資、競爭政策、中小企業支持及財源穩健的社會保障傳導成果，並呼籲 IMF 將就業品質納入總體分析與方案設計。",
+  "title": "ILO 總幹事致 IMF／世界銀行年會聲明：生產力成長須惠及勞工",
+  "summary": "ILO 總幹事 Houngbo 10/12 向 IMF／世界銀行年會的發展委員會與國際貨幣金融委員會提出聲明，指出全球勞動指標表面穩定，但中東衝突外溢正以招聘放緩、實質所得下滑、非正式就業停滯（全球約 21 億人、占 58%）等方式消化。聲明認為市場集中、集體協商涵蓋不足與 AI 衝擊可能使生產力成果分配更不均，約四分之一就業屬生成式 AI 暴露職業。主張以結社與協商權、適足最低工資、競爭政策、中小企業支持及財源穩健的社會保障傳導成果，並呼籲 IMF 將就業品質納入總體分析與方案設計。",
   "url": "https://www.ilo.org/resource/statement/making-productivity-growth-work-people"
  },
  {
@@ -6101,6 +6142,37 @@
   "url": "https://www.euronews.com/2026/10/06/burnout-at-work-meps-call-for-stronger-eu-protections"
  },
  {
+  "id": "m337",
+  "kind": "report",
+  "line": "gov",
+  "tags": [
+   "職業訓練與技能"
+  ],
+  "doc_type": "研究報告",
+  "date": "2026-10-06",
+  "source": "Jobs and Skills Australia",
+  "title": "Systems at Work：澳洲成人學習趨勢與成果（Jobs and Skills Australia）",
+  "summary": "Jobs and Skills Australia成人學習系統報告提出三支柱變革理論：學習培養技能、工作認可運用並獎勵技能、回報判斷影響未來投資。證據顯示，學習發生處多帶來技能提升與正向勞動市場成果，完成率與及格率普遍提升。但除法規遵循類單科職業教育註冊外，參與率中期未增，未滿足需求占比持續增長，雇主對認證與非認證訓練的滿意度下降。想學者與實際參與者之間落差顯著，顯示系統問題不在學習成效本身，而在參與誘因、認可機制與投資回報的連結。三支柱框架指出，學習投資的回報取決於工作場所是否認可與運用新技能；若職務設計不變，培訓容易流於形式。雇主滿意度下降與未滿足需求上升並存，提示供給端與需求端訊號並未對齊。",
+  "region": "澳紐",
+  "url": "https://www.jobsandskills.gov.au/publications/systems-work-trends-adult-learning-and-outcomes"
+ },
+ {
+  "id": "m332",
+  "kind": "report",
+  "line": "gov",
+  "tags": [
+   "勞動市場統計",
+   "社會保障"
+  ],
+  "doc_type": "研究報告",
+  "date": "2026-10-06",
+  "source": "Jobs and Skills Australia",
+  "title": "澳洲流離失所勞工報告（Displaced Workers）",
+  "summary": "Jobs and Skills Australia報告檢視2015至2025年澳洲流離失所勞工趨勢。十年間非自願失業下降：離職者中流離失所占比由39%降至30%，全國流離失所率約由6%降至4%，高流離失所職業由244個中的41個降至14個。重心由礦業、製造與營建轉向服務業、專業與管理職，包括ICT、媒體、金融與人資，並集中雪梨與墨爾本都會區。2022至23年裁員者一年後74%就業，返工者中位數實質收入損失由2015至16年的26%降至6%。破產相關流離失所增加且集中小型企業勞工，保護仍有缺口。報告定位為AI與外包等未來衝擊的基準。報告提醒，流離失所下降不代表風險消失，專業與都會勞工占比上升意味衝擊型態改變，支持措施須跟著調整對象與地區。",
+  "region": "澳紐",
+  "url": "https://www.jobsandskills.gov.au/publications/recent-trends-displaced-workers-australia"
+ },
+ {
   "id": "m169",
   "kind": "news",
   "line": "gov",
@@ -6177,23 +6249,6 @@
   "url": "https://www.franceinfo.fr/economie/budget/pensions-de-retraite-gel-des-allocations-familiales-taxe-sur-les-produits-sucres-ce-que-contient-le-projet-de-loi-de-financement-de-la-securite-sociale-presente-par-le-gouvernement_8217778.html"
  },
  {
-  "id": "m333",
-  "kind": "report",
-  "line": "gov",
-  "tags": [
-   "勞動市場統計",
-   "職業訓練與技能"
-  ],
-  "doc_type": "研究報告",
-  "date": "2026-10",
-  "source": "Jobs and Skills Australia",
-  "title": "Jobs and Skills Report 2026（澳洲）",
-  "summary": "澳洲就業與技能報告2026指出，澳洲參與率接近歷史高點，失業率自2021年12月起維持4.5%或以下，為1970年代以來最長期間。短缺職業占比由2023年36%降至2025年29%，但長期短缺仍存。短缺成因不一，部分源於供給管線，部分源於工作吸引力與設計、技能低估與參與障礙；33%女性與27%男性從事低於技能潛力的職業。報告主張同時處理技能供給與需求表達、職場學習、媒合與障礙排除，並以生產力、包容性、國家韌性三個視角檢視勞動市場表現。報告把短缺理解為供給、需求與媒合三面問題，單靠擴大培訓名額不足以解決工作設計與吸引力造成的缺工。女性與男性技能低估的差距，也指向職涯中斷與照護責任對技能運用的長期影響。",
-  "region": "澳紐",
-  "url": "https://www.jobsandskills.gov.au/publications/jobs-and-skills-report-2026",
-  "dateKind": "captured"
- },
- {
   "id": "m336",
   "kind": "report",
   "line": "gov",
@@ -6207,24 +6262,22 @@
   "title": "移民勞動市場報告（Labour Market Migrants，澳洲）",
   "summary": "澳洲移民勞動市場報告2026年10月版指出，澳洲趨勢失業率2026年8月為4.6%，高於2025年8月的4.3%；首都領地最低4.0%，塔斯馬尼亞最高5.2%。職缺廣告方面，醫療從業人員與護理師一年增19.2%，教育專業人員減18.5%，ICT專業人員減14.0%。新近抵達移民失業率高於久居者，北西歐出生者最低3.2%，北非與中東出生者7.2%。專題分析雇主擔保永久技術簽證對區域澳洲的貢獻，2021至22年至2025至26年雇主提名計畫占主要核發89.1%。報告把移民勞動市場放在整體失業與職缺脈絡下解讀，避免孤立看待移民就業數字。出生地別失業率差距顯示，語言、資格認可與在地經驗仍是新移民融入的關鍵門檻。",
   "region": "澳紐",
-  "url": "https://www.jobsandskills.gov.au/publications/australian-labour-market-migrants-october-2026",
-  "dateKind": "captured"
+  "url": "https://www.jobsandskills.gov.au/publications/australian-labour-market-migrants-october-2026"
  },
  {
-  "id": "m337",
+  "id": "m330",
   "kind": "report",
-  "line": "gov",
+  "line": "intl",
   "tags": [
-   "職業訓練與技能"
+   "職業訓練與技能",
+   "技能檢定與職能"
   ],
   "doc_type": "研究報告",
   "date": "2026-10",
-  "source": "Jobs and Skills Australia",
-  "title": "Systems at Work：澳洲成人學習趨勢與成果（Jobs and Skills Australia）",
-  "summary": "Jobs and Skills Australia成人學習系統報告提出三支柱變革理論：學習培養技能、工作認可運用並獎勵技能、回報判斷影響未來投資。證據顯示，學習發生處多帶來技能提升與正向勞動市場成果，完成率與及格率普遍提升。但除法規遵循類單科職業教育註冊外，參與率中期未增，未滿足需求占比持續增長，雇主對認證與非認證訓練的滿意度下降。想學者與實際參與者之間落差顯著，顯示系統問題不在學習成效本身，而在參與誘因、認可機制與投資回報的連結。三支柱框架指出，學習投資的回報取決於工作場所是否認可與運用新技能；若職務設計不變，培訓容易流於形式。雇主滿意度下降與未滿足需求上升並存，提示供給端與需求端訊號並未對齊。",
-  "region": "澳紐",
-  "url": "https://www.jobsandskills.gov.au/publications/systems-work-trends-adult-learning-and-outcomes",
-  "dateKind": "captured"
+  "source": "APEC",
+  "title": "APEC SCSC 高等教育標準化研討會報告",
+  "summary": "APEC高等教育標準化工作坊報告結合會前調查與2025年8月1日仁川工作坊成果。調查顯示，受訪經濟體皆有標準相關教育，但範疇、深度與制度支持差異顯著。共同挑戰包括課程發展不易、財務與人力有限，以及大學與國家標準機構、產業界協調不足。報告列出優先領域：共享教育資源、能力建構與持續合作機制，建議透過APEC平台交換課程模組與師資經驗，縮小各經濟體在標準教育上的落差，並強化學界參與標準制定的管道。標準教育影響未來工程師與管理者理解國際標準的能力，進而影響產業參與國際標準制定的深度。報告建議把標準素養納入相關科系課程，並建立大學、標準機構與企業之間的實習與共同研究管道，使教育供給對齊產業需求。",
+  "url": "https://apec.org/publications/2026/10/apec-workshop-on-higher-education-in-standardization"
  },
  {
   "id": "m179",
@@ -6287,21 +6340,18 @@
   "url": "https://www.ilo.org/publications/artificial-intelligence-adoption-chinese-enterprises-productivity-effects"
  },
  {
-  "id": "m332",
-  "kind": "report",
-  "line": "gov",
+  "id": "m177",
+  "kind": "news",
+  "line": "intl",
   "tags": [
-   "勞動市場統計",
    "社會保障"
   ],
   "doc_type": "研究報告",
   "date": "2026-09",
-  "source": "Jobs and Skills Australia",
-  "title": "澳洲流離失所勞工報告（Displaced Workers）",
-  "summary": "Jobs and Skills Australia報告檢視2015至2025年澳洲流離失所勞工趨勢。十年間非自願失業下降：離職者中流離失所占比由39%降至30%，全國流離失所率約由6%降至4%，高流離失所職業由244個中的41個降至14個。重心由礦業、製造與營建轉向服務業、專業與管理職，包括ICT、媒體、金融與人資，並集中雪梨與墨爾本都會區。2022至23年裁員者一年後74%就業，返工者中位數實質收入損失由2015至16年的26%降至6%。破產相關流離失所增加且集中小型企業勞工，保護仍有缺口。報告定位為AI與外包等未來衝擊的基準。報告提醒，流離失所下降不代表風險消失，專業與都會勞工占比上升意味衝擊型態改變，支持措施須跟著調整對象與地區。",
-  "region": "澳紐",
-  "url": "https://www.jobsandskills.gov.au/publications/recent-trends-displaced-workers-australia",
-  "dateKind": "captured"
+  "source": "adb.org",
+  "title": "ADB：亞太包容與韌性社會保障體系指導原則",
+  "summary": "亞洲開發銀行2026年9月報告提出建構包容與韌性社會保障體系之9項指導原則，涵蓋生命週期保障、平等與包容、參與、賦權與公正轉型、韌性、透明與課責、人權、國家自主及財務永續，並就政策、方案設計與執行三層次提出建議。",
+  "url": "https://www.adb.org/publications/guiding-principles-social-protection-systems"
  },
  {
   "id": "m342",
@@ -6428,38 +6478,6 @@
   "dateKind": "captured"
  },
  {
-  "id": "m318",
-  "kind": "report",
-  "line": "intl",
-  "tags": [
-   "社會保障",
-   "勞動條件與工時"
-  ],
-  "doc_type": "研究報告",
-  "date": "2026",
-  "source": "OECD",
-  "title": "OECD《讓病假制度發揮成效：來自五個 OECD 國家的可行方案》",
-  "summary": "OECD12月2日發布11頁病假政策簡報，彙整奧地利、比利時、德國、荷蘭與瑞典經驗。多數OECD國家過去十年病假上升，全職員工因病未工作週數平均由2015年2.2週增至2025年2.7週，增幅23.5%；缺勤愈久愈難重返勞動市場，約4至6個月後返工機率明顯下滑。雇主負擔差異大：荷蘭最長2年至少付薪資70%，再整合努力不足可延長最多1年；奧地利6至12週、德國6週全薪、比利時最多30天、瑞典14天。有效做法包括及早介入與結構化復工計畫、明確責任、部分病假與漸進復工，以及從補償轉向職業復健；比利時職業醫師須在4週後聯絡勞工、8週後雇主須申請再整合評估，德國員工12個月內病假滿6週雇主即須提供復工支援。簡報提醒部分病假設計不良可能無法完全復工；共同經驗是在長期缺勤固化之前，將收入保障與積極復工支持配套。",
-  "url": "https://www.oecd.org/en/publications/making-sick-leave-work_8284ad10-en.html",
-  "dateKind": "captured"
- },
- {
-  "id": "m319",
-  "kind": "report",
-  "line": "intl",
-  "tags": [
-   "創業",
-   "婦女就業"
-  ],
-  "doc_type": "研究報告",
-  "date": "2026",
-  "source": "ABAC",
-  "title": "ABAC 2026 報告（呈交 APEC 經濟領袖）",
-  "summary": "ABAC 2026年報告以開放、連結、協同為主題呈交APEC領袖。開放面主張更新奧特亞羅瓦行動計畫、以務實早期成果加速亞太自由貿易區、推動市場多元化與削減非關稅障礙，並指出食品貿易非關稅措施成本達關稅四倍，同時倡議數位貿易規則、女性經濟參與與同酬框架。連結面主張抗災低碳基礎設施、供應鏈韌性、無紙化貿易與航空開放天空。協同面主張以公私夥伴動員基礎設施、能源、醫療與氣候投資，推動AI與量子創新友善治理，並以AI for all使微中小企業與發展中經濟體取得數位基礎設施、技能與融資。報告定位為企業界對領袖的年度建言，強調亞太成長動能須靠開放市場與連結基礎設施維持，並提醒保護主義與供應鏈碎片化將推高成本、削弱中小企業參與區域價值鏈的機會。",
-  "url": "https://www2.abaconline.org/content/download/22643112",
-  "dateKind": "captured"
- },
- {
   "id": "m322",
   "kind": "report",
   "line": "intl",
@@ -6472,8 +6490,7 @@
   "source": "ILO",
   "title": "ILO《泰國公正轉型評估模型》",
   "summary": "泰國公正轉型評估模型由ILO、泰國國家經濟社會發展委員會、法政大學與劍橋計量經濟學合作建立，整合經濟、勞動、社會與環境數據，評估政策對GDP、投資、產業產出、生產力、就業與排放的影響。情境模擬顯示，碳稅搭配綠色補貼可使2050年排放約低於基準10%，且GDP與就業大致中性；無收入再循環的碳稅則具緊縮效果；排放交易加碳邊境調整反而使排放高於基準10%至12%，形成棕色成長。報告結論為政策設計而非氣候雄心決定成長與脫碳能否並行，就業效應可能滯後，須主動管理轉型。模型價值在於把氣候政策的總體與就業效果放在同一框架比較，避免只看減碳量而忽略分配與轉型成本。報告建議泰國以收入再循環支持受影響勞工與地區，並建立持續監測。",
-  "url": "https://www.un-page.org/knowledge-hub/just-transition-assessment-model-for-thailand-2/",
-  "dateKind": "captured"
+  "url": "https://www.un-page.org/knowledge-hub/just-transition-assessment-model-for-thailand-2/"
  },
  {
   "id": "m326",
@@ -6487,23 +6504,7 @@
   "source": "APEC",
   "title": "APEC CTI 綠色供應鏈能力建構研討會報告",
   "summary": "APEC貿易暨投資委員會2026年5月20至21日於蘇州舉辦綠色供應鏈能力建構工作坊，50名政府、產業與學術參與者出席，經濟體包括汶萊、智利、中國大陸、香港、印尼、菲律賓、美國與越南，另有世界資源研究所等機構參與。工作坊彙總家電、農食與能源領域的綠色供應鏈實務，辨識區域差距。報告指出，各經濟體與產業在技術與風險因應能力上差異顯著，微中小企業與基層生產者最需要支持，能力建構應依產業與發展程度分級設計。綠色供應鏈涉及產品碳足跡、採購標準與供應商能力，落差主要出現在中小供應商的量測與申報能力。工作坊建議以試點與技術援助協助基層生產者，並透過區域合作協調要求，避免多重標準推高合規成本。",
-  "url": "https://apec.org/publications/2026/11/capacity-building-workshop-on-green-supply-chains-to-address-environmental-challenges",
-  "dateKind": "captured"
- },
- {
-  "id": "m327",
-  "kind": "report",
-  "line": "intl",
-  "tags": [
-   "職業訓練與技能"
-  ],
-  "doc_type": "研究報告",
-  "date": "2026",
-  "source": "APEC",
-  "title": "APEC EWG 再生能源政策能力建構研討會報告",
-  "summary": "研討會2026年3月31日在曼谷舉行，以三場專家簡報、兩場魚缸式討論與一場世界咖啡館，交流再生能源政策的執行經驗、新商業模式與融資方式，並整理各經濟體共同面對的困難。",
-  "url": "https://apec.org/publications/2026/10/capacity-building-workshop-for-new-and-renewable-energy-policy",
-  "dateKind": "captured"
+  "url": "https://apec.org/publications/2026/11/capacity-building-workshop-on-green-supply-chains-to-address-environmental-challenges"
  },
  {
   "id": "m328",
@@ -6518,24 +6519,7 @@
   "source": "APEC",
   "title": "最佳實務報告：STEM 能力建設（Best Practices Report on STEM Capacity Building）",
   "summary": "APEC科技創新政策夥伴關係彙整14個經濟體的STEM能力建構貢獻，包括12份經濟體概況與中國大陸、越南兩份案例，報告共139頁。分析採七個維度：國內策略、計畫途徑、投資資助、體制夥伴、監測指標、障礙落差、公平與性別。共同模式包括策略結合創新與永續、卓越路徑與廣泛參與並行、STEAM跨領域主流化。報告指出教師能力是規模化品質的核心限制與槓桿，並強調不做經濟體排名，而是提煉可跨治理情境轉移的設計原則，供各經濟體依自身條件採用。七維度框架讓不同發展程度的經濟體能對照自身缺口，監測指標與公平性別被獨立列出，顯示STEM政策不只看參與人數，也看誰被排除、成效如何追蹤。教師專業發展與跨部門夥伴是多數經濟體共通的優先事項。",
-  "url": "https://www.apec.org/publications/2026/11/apec-best-practices-report-on-stem-capacity-building",
-  "dateKind": "captured"
- },
- {
-  "id": "m330",
-  "kind": "report",
-  "line": "intl",
-  "tags": [
-   "職業訓練與技能",
-   "技能檢定與職能"
-  ],
-  "doc_type": "研究報告",
-  "date": "2026",
-  "source": "APEC",
-  "title": "APEC SCSC 高等教育標準化研討會報告",
-  "summary": "APEC高等教育標準化工作坊報告結合會前調查與2025年8月1日仁川工作坊成果。調查顯示，受訪經濟體皆有標準相關教育，但範疇、深度與制度支持差異顯著。共同挑戰包括課程發展不易、財務與人力有限，以及大學與國家標準機構、產業界協調不足。報告列出優先領域：共享教育資源、能力建構與持續合作機制，建議透過APEC平台交換課程模組與師資經驗，縮小各經濟體在標準教育上的落差，並強化學界參與標準制定的管道。標準教育影響未來工程師與管理者理解國際標準的能力，進而影響產業參與國際標準制定的深度。報告建議把標準素養納入相關科系課程，並建立大學、標準機構與企業之間的實習與共同研究管道，使教育供給對齊產業需求。",
-  "url": "https://apec.org/publications/2026/10/apec-workshop-on-higher-education-in-standardization",
-  "dateKind": "captured"
+  "url": "https://www.apec.org/publications/2026/11/apec-best-practices-report-on-stem-capacity-building"
  },
  {
   "id": "m331",
@@ -6549,8 +6533,7 @@
   "source": "APEC",
   "title": "APEC SOM 經濟技術合作報告 2026",
   "summary": "APEC資深官員經濟技術合作報告2026記錄經濟技術合作指導委員會於廣州、上海、大連三次會議，由越南資深官員TRAN Bao Ngoc主持、中國大陸資深官員CHENG Lie副主持。委員會監督14個子論壇，並支持九場部門部長會議與高階論壇，涵蓋女性、旅遊、數位與AI、林業、糧食安全、中小企業、能源、人力資源發展與運輸。報告說明各論壇如何推進布城願景2040、奧特亞羅瓦行動計畫與經濟技術合作中期優先事項，並指出創新與數位化在合作議程中日益突出。經濟技術合作是APEC三大支柱之一，著重能力建構與縮小發展落差。2026年議程顯示，數位與AI、人力資源發展等主題在子論壇間的份量上升，合作內容由傳統貿易便利化擴及新興議題。",
-  "url": "https://www.apec.org/publications/2026/11/apec-senior-officials'-report-on-economic-and-technical-cooperation-2026",
-  "dateKind": "captured"
+  "url": "https://www.apec.org/publications/2026/11/apec-senior-officials'-report-on-economic-and-technical-cooperation-2026"
  },
  {
   "id": "m344",
@@ -6565,8 +6548,7 @@
   "source": "Cedefop",
   "title": "Cedefop《公民教育於初級職業教育》研究論文",
   "summary": "Cedefop研究回顧2014至2025年逾120份出版品，支援捷克、德國、愛沙尼亞、義大利、荷蘭、挪威、葡萄牙、羅馬尼亞八國研究。初等職業教育涵蓋歐盟高中階段約半數學習者，其公民教育較不全面、民主對話機會較少、政治知識與自我效能感較低，與早期分流與社經背景等結構不平等有關。但學習者重視包容、團結與實務參與，偏好非正式社區參與。推動因素與障礙分六個層面，批判思考與媒體素養日益重要，歐盟歷史與共同價值的教授則不均衡。研究指出，技職學習者的公民參與不低，只是形式偏向社區與實務，學校若只以傳統公民課程衡量，容易低估其參與。媒體素養與批判思考被視為因應資訊環境變化的共同優先事項。",
-  "url": "http://data.europa.eu/doi/10.2801/1918733",
-  "dateKind": "captured"
+  "url": "http://data.europa.eu/doi/10.2801/1918733"
  },
  {
   "id": "m347",
@@ -6580,8 +6562,7 @@
   "source": "Cedefop & ETF",
   "title": "Future-proofing VET in Europe 2026（Cedefop／ETF 綜述）",
   "summary": "Cedefop與歐洲訓練基金會綜述歐盟27國加冰島、挪威與五個候選國實施理事會職業教育建議六項優先事項與奧斯納布呂克宣言的進展，候選國為阿爾巴尼亞、黑山、北馬其頓、塞爾維亞與土耳其。2020至2025年歐盟27國以上約450項、候選國約100項國家措施。包容與吸引力仍需加強，治理碎片化、協調有限、能力限制與社會認可度低為結構挑戰。下一步主張整合系統性改革、永續融資、嵌入數位與綠色技能、模組化與微學分，並鞏固職業卓越中心。綜述價值在於把六項優先事項的進展放在同一張圖上比較，指出改革措施數量不少，但治理與認可等結構問題進展較慢。候選國措施與歐盟對齊，顯示技職改革也是入盟準備的一部分。",
-  "url": "http://data.europa.eu/doi/10.2801/2766978",
-  "dateKind": "captured"
+  "url": "http://data.europa.eu/doi/10.2801/2766978"
  },
  {
   "id": "m343",
@@ -6612,8 +6593,7 @@
   "title": "澳洲：Jobs and Skills Australia 年報 2025-26",
   "summary": "Jobs and Skills Australia 2025至26年報為就業與職場關係部年報附錄H。該機構依2022年法運作，為部內二級法定機構，2025至26年員工205人。2025年10月15日職業短缺清單顯示短缺職業占29%，低於2023年36%與2024年33%，但近半技術職與五分之二專業職仍短缺，醫療、教育、營建為甚；性別平衡或包容職業較不易短缺。核心技能職業清單諮詢於2025年8月25日展開，10月20日向政府提交建議。機構擴充Jobs and Skills Atlas與Atlas Pro，含AI影響指標。法案獨立審查2026年3月5日送國會，肯定其為可信權威分析來源。年報同時交代治理與財務，作為法定機構對國會與公眾的年度課責文件。",
   "region": "澳紐",
-  "url": "https://www.jobsandskills.gov.au/publications/jobs-and-skills-australia-annual-report-2025-26",
-  "dateKind": "captured"
+  "url": "https://www.jobsandskills.gov.au/publications/jobs-and-skills-australia-annual-report-2025-26"
  },
  {
   "id": "m338",
@@ -6644,8 +6624,7 @@
   "source": "APEC HRDWG",
   "title": "APEC HRDWG《線上微學分工具包》（2024 年 6 月）",
   "summary": "APEC人力資源發展工作小組2024年6月發布的線上微證書工具包，由澳洲教育部製作，供教育提供者開發線上微證書，也供政府研議最佳實務政策，以補技能缺口。工具包屬非強制性指引，依策略、營運脈絡、設計、開發、交付與持續改善等階段，附全球案例、最佳實務、檢查表與關鍵成功因素。背景是技能需求快速變化：LinkedIn 2023年報告指出，自2015年以來工作技能組合已變動25%，預計2027年達50%。工具包亦指出，微證書尚無普遍接受的定義，各經濟體制度差異仍大。工具包依開發流程拆解決策點，協助提供者處理品質保證、認可與學分銜接等常見難題，也協助政府在鼓勵創新與維護公信力之間取得平衡。微證書定位為補充而非取代完整資歷。",
-  "url": "https://www.apec.org/docs/default-source/publications/2024/6/224_hrd_online-micro-credentials-toolkit.pdf",
-  "dateKind": "captured"
+  "url": "https://www.apec.org/docs/default-source/publications/2024/6/224_hrd_online-micro-credentials-toolkit.pdf"
  },
  {
   "id": "m329",
@@ -6660,8 +6639,7 @@
   "source": "APEC",
   "title": "APEC 布城願景 2040（Putrajaya Vision 2040）",
   "summary": "布城願景2040為2020年APEC領袖宣言附件A，描繪2040年開放、動態、韌性與和平的亞太社群。三大驅動力為貿易與投資、創新與數位化、強勁平衡安全永續包容成長：貿易面追求自由開放、公平、非歧視、透明可預測的環境，支持WTO規則、亞太自由貿易區、無縫連結與韌性供應鏈；數位面強化數位基礎設施、縮小數位落差，促進數據流動與信任；成長面重視微中小企業、女性與未開發經濟潛力者。願景採自願、非約束與共識原則，附實施計畫與進度檢視機制。願景承接茂物目標與2020年後議程，把貿易投資、數位化與包容成長並列，顯示APEC議程由市場開放擴及韌性與分配。實施採奧特亞羅瓦行動計畫逐項落實，並以集體與個別行動檢視進度。",
-  "url": "https://www.apec.org/Meeting-Papers/Leaders-Declarations/2020/2020_aelm/Annex-A",
-  "dateKind": "captured"
+  "url": "https://www.apec.org/Meeting-Papers/Leaders-Declarations/2020/2020_aelm/Annex-A"
  },
  {
   "id": "m320",
@@ -6675,7 +6653,6 @@
   "source": "APEC",
   "title": "APEC CSOM 文件 2017/CSOM/006",
   "summary": "APEC網際網路與數位經濟路徑圖於2017年定稿，是一份動態文件，引導各經濟體推動數位經濟發展。路徑圖列出11個重點領域：數位基礎設施發展、促進互通性、達成普及寬頻、整體政府政策架構、監管一致與合作、賦能技術與創新採用、增進ICT使用信任與安全、尊重國內法下促進資訊與數據自由流動、改善基準衡量、提升包容性，以及促進電子商務與數位貿易合作。各領域由相關論壇分工推進，並隨技術與政策演變持續更新，作為APEC數位議程的共同框架。路徑圖不具約束力，靠各經濟體自願對齊與能力建構推進，後續APEC數位議程如AI倡議與數據流動討論皆以此為基礎。包容性與信任安全被列為獨立領域，顯示數位發展不只談基礎建設，也談參與機會與風險治理。",
-  "url": "https://www.apec.org/docs/default-source/groups/ecsg/17_csom_006.pdf",
-  "dateKind": "captured"
+  "url": "https://www.apec.org/docs/default-source/groups/ecsg/17_csom_006.pdf"
  }
 ]

@@ -62,15 +62,18 @@ def classify(it):
 
 
 def article_date(summary, brief_date):
-    """從【來源 12月9日】取月日，年份用日報日期；取不到就用日報日期。"""
+    """(日期, 是不是刊登日)。從【來源 12月9日】或「某新聞於2026-11-03報導」取；取不到就用日報日期，那只是收錄日。"""
+    iso = re.match(r"^[^。，]{0,30}?(20\d\d-\d\d-\d\d)(?:報導|發布|公布)", summary.strip())
+    if iso:
+        return iso.group(1), True
     m = re.match(r"^【[^】]*?(\d{1,2})月(\d{1,2})日】", summary.strip())
     if not m:
-        return brief_date
+        return brief_date, False
     y = int(brief_date[:4])
     mo, d = int(m.group(1)), int(m.group(2))
     if mo > int(brief_date[5:7]):  # 跨年（12 月日報引用 1 月以後不可能，反之亦然）
         y -= 1
-    return f"{y:04d}-{mo:02d}-{d:02d}"
+    return f"{y:04d}-{mo:02d}-{d:02d}", True
 
 
 def checked_items(sel):
@@ -162,13 +165,17 @@ def build(out_dir, cls, current, today, skip=(), exceptions=frozenset(), auto=No
         if len(summ) < 40:
             skipped.append((day.name, it.get("id"), f"摘要清理後只剩 {len(summ)} 字"))
             continue
+        given = next((d for d in (it.get("source_date"), it.get("date")) if re.fullmatch(r"\d{4}-\d\d-\d\d", str(d))), None)
+        date, known = (given, True) if given else article_date(it.get("summary") or "", day.name)
         e = {
             "id": "vm-" + re.sub(r"[^0-9a-z]+", "-", str(it.get("id", "")).lower()).strip("-"),
             "kind": "news", "line": c["line"], "tags": c["tags"], "doc_type": c["doc_type"],
-            "date": next((d for d in (it.get("source_date"), it.get("date")) if re.fullmatch(r"\d{4}-\d\d-\d\d", str(d))), None) or article_date(it.get("summary") or "", day.name),
+            "date": date,
             "source": str(it.get("source_name") or "").strip() or "來源未標",
             "title": str(it.get("title") or "").strip(), "summary": summ, "url": url,
         }
+        if not known:
+            e["dateKind"] = "captured"
         if c.get("region"):
             e["region"] = c["region"]
         bad = sorted({name for name, _, key in item_findings(e, today)     # 站主核可的例外（feed_exceptions.json）不算

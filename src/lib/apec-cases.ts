@@ -1,7 +1,7 @@
 // APEC 官方專案資料庫的案件（src/data/apec-cases.json）：建置時檢查，並算出「議題 × 論壇」對照表。
 import raw from '../data/apec-cases.json';
 
-// 每列：年、論壇、編號、英文案名、中文案名、提案方、聯署方、狀態、議題、分組、開始、完成、經費、自籌、官方頁（p 計畫書／c 概念文件＋編號）、總經費（自籌案或 APEC 與提案方共同出資的案件，官方頁有寫金額才有）
+// 每列：年、論壇、編號、英文案名、中文案名、提案方、聯署方、狀態、議題、分組、開始、完成、經費、自籌、官方頁（p 計畫書／c 概念文件＋編號）、總經費（自籌案的計畫經費，或補助案的 APEC 經費＋共同出資；沒有這一欄＝官方頁金額為 0，或補助案沒有共同出資）
 type Row = [number, number, string, string, string, number[], number[], number, number[], number, string, string, number, number, string, number?];
 export const ISSUES: [string, string][] = [
   ['AI 與數位技能', '人的數位與 AI 能力、AI 對工作的影響'], ['綠色技能', '能源轉型與綠色產業需要的技能與就業'], ['職訓與技能認可', '技職教育、學徒制、職能標準、證照與資歷互認'], ['學校與高等教育', '教師、課程、STEM、大學合作'], ['青年', '青年就業與培力'],

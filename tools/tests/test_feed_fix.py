@@ -181,7 +181,7 @@ class ReviewCases(unittest.TestCase):
 
     def test_amount_after_to(self):
         for text, want in (("最低工資調高到3萬5,000元", "最低工資調高到新臺幣3萬5,000元"), ("時薪至205元", "時薪至新臺幣205元"), ("月薪調至3萬900元", "月薪調至新臺幣3萬900元"),
-                           ("每月2萬至3萬元", "每月新臺幣2萬至3萬元"), ("調升至3萬0,900元", "調升至新臺幣30,900元"), ("由2萬0,008元起", "由新臺幣20,008元起")):
+                           ("每月2萬至3萬元", "每月新臺幣2萬至3萬元"), ("每月2萬～3萬元", "每月新臺幣2萬～3萬元"), ("調升至3萬0,900元", "調升至新臺幣30,900元"), ("由2萬0,008元起", "由新臺幣20,008元起")):
             with self.subTest(text):
                 self.assertEqual(tw(text), want)
 
@@ -207,6 +207,19 @@ class ReviewCases(unittest.TestCase):
             with self.subTest(s):
                 self.assertEqual(tw(s), s)
         self.assertEqual(tw("民國114年1月至115年7月"), "2025年1月至2026年7月")
+        for text, want in (("113年至115年共訓練3萬人", "2024年至2026年共訓練3萬人"), ("自113年度至115年度辦理", "自2024年度至2026年度辦理"), ("113年～115年", "2024年～2026年")):
+            with self.subTest(text):
+                self.assertEqual(tw(text), want)
+
+    def test_an_event_name_keeps_its_year(self):
+        self.assertEqual(tw("北分署辦理「115年產業趨勢高峰論壇」，主題為AI。"), "臺灣北分署辦理「115年產業趨勢高峰論壇」（2026年），主題為AI。")
+
+    def test_a_source_after_a_bracket(self):
+        self.assertEqual(tw("考核獲獎。（另有 1 家報導）來源：報新聞（2026-11-25）"), "考核獲獎。（另有 1 家報導）")
+
+    def test_head_of_the_ilo(self):
+        self.assertEqual(rule("ILO秘書長Houngbo表示支持", title="ILO聲明"), "ILO總幹事Houngbo表示支持")
+        self.assertEqual(rule("越南工商會秘書長表示支持ILO計畫", title="越南會議"), "越南工商會秘書長表示支持ILO計畫")
 
     def test_whose_country(self):
         self.assertEqual(rule("越南總理表示我國將擴大派遣", title="越南勞務", line="intl"), "越南總理表示我國將擴大派遣")
@@ -258,6 +271,12 @@ class DatesAndStale(unittest.TestCase):
         self.assertNotIn("dateKind", self.one({"id": "m900"}, dates={self.U: {"date": "2026-12-03"}})[0])
         self.assertNotIn("dateKind", self.one({"id": "wk-900"})[0])
 
+    def test_a_year_or_a_month_is_never_a_day_of_collection(self):
+        for day in ("2017", "2026-11"):
+            for dates in ({}, {self.U: {"kind": "captured", "via": "none"}}):
+                with self.subTest(day, dates=dates):
+                    self.assertNotIn("dateKind", self.one({"id": "m900", "date": day}, dates=dates)[0])
+
     def test_a_dead_link_is_replaced_and_stays_replaced(self):
         rules = {self.U: {"set": {"title": "標題二"}, "link": "https://example.org/new.pdf"}}
         row, _ = self.one({}, rules)
@@ -295,6 +314,14 @@ class SiteData(unittest.TestCase):
             for u in v.get("m", []):
                 self.assertTrue(u.startswith("https://") and u != v["u"], v["t"])
 
+    def test_ratifications_say_in_force_after_twelve_months(self):
+        """An ILO instrument is in force for a member twelve months after the ratification is registered."""
+        head = json.loads((self.DATA / "feed-events.json").read_text(encoding="utf-8"))
+        for v in head["events"]:
+            if "ILO" in v["a"] and "批准" in v["t"] and v["st"] in ("已批准", "已生效"):
+                with self.subTest(v["t"]):
+                    self.assertEqual(v["st"], "已生效" if f"{int(v['d'][:4]) + 1}{v['d'][4:]}" <= head["checked"] else "已批准")
+
     def test_total_cost_of_apec_projects(self):
         rows = {r[14]: r for r in json.loads((self.DATA / "apec-cases.json").read_text(encoding="utf-8"))["c"]}
         self.assertEqual([rows[k][15] for k in ("p7115", "p6344", "p6500", "c6039")], [60000, 227000, 50000, 125000])
@@ -307,6 +334,7 @@ class PageDates(unittest.TestCase):
     def test_where_a_date_is_read(self):
         for page, url, want in (
             ("", "https://a.example/2026/11/04/x", ("url", "2026-11-04")),
+            ("", "https://www.info.gov.hk/gia/general/202612/24/P2026122300228.htm", ("url", "2026-12-24")),
             ('<script type="application/ld+json">{"@type":"NewsArticle","datePublished":"2026-11-05T09:00:00+09:00"}</script>', "https://a.kr/x", ("jsonld", "2026-11-05")),
             ('<meta property="article:published_time" content="2026-09-29">', "https://a.example/x", ("meta", "2026-09-29")),
             ("<h1>Peer review</h1><p>29 September 2026</p>", "https://a.example/x", ("page", "2026-09-29")),

@@ -13,6 +13,7 @@ in those files is lost the next time an importer runs, so corrections live here 
 content), the old correction is not applied and the entry is reported as "stale": read the page again and renew the correction.
 Both files must exist: without them an importer would write every corrected error back, so a missing file stops the run.
 A Muse item whose link is not in feed_dates.json yet has only the day it was collected; it is marked "captured" until source_dates.py has run.
+A year or a month (2017, 2026-11) is when the document came out, never a day of collection, and is not marked.
 A summary that starts with "<source> 12月8日報導" where that is the day the item was collected follows the corrected date.
 
 Nothing here removes an entry. A link is changed only when it is dead and the rule gives "link": the same document at another official address.
@@ -103,7 +104,7 @@ def apply(entries, fixes=None, dates=None):
         if day and day.get("date"):
             e["date"] = day["date"]
             e.pop("dateKind", None)
-        elif (day and day.get("kind") == "captured") or (not day and re.fullmatch("m[0-9]+", e["id"])):
+        elif len(e["date"]) == 10 and ((day and day.get("kind") == "captured") or (not day and re.fullmatch("m[0-9]+", e["id"]))):
             e["dateKind"] = "captured"
         if day and "summary" not in fix:
             follow_date(e, was)
