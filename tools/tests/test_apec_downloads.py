@@ -12,7 +12,7 @@ from test_apec_bridges import CASES, DIST, FEED, INSIGHTS, MOU, ROOT, load, main
 
 # 代碼：(原始連結欄, 來源類型欄, 從資料檔算出的筆數；None＝由別的測試或資料流決定)
 SETS = {
-    "entries": ("原始連結", "來源類型", None),
+    "entries": ("原始連結", "來源", None),  # 每日條目只有來源名稱與文件類型
     "oecd-publications": ("原始連結", "來源類型", None),
     "ilo-instruments": ("原始連結", "來源類型", len(list((ROOT / "src/content/ilo").glob("*.md")))),
     "due-diligence": ("原始連結", "來源類型", len(load("due-diligence")["items"])),

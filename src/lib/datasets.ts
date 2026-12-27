@@ -31,6 +31,17 @@ const FORCE: Record<string, string> = { law: '有拘束力', soon: '已通過，
 const CASE_STATES = ['未獲原則核定', '已獲原則核定', '執行中', '已完成', '已撤案', '核定後撤銷', '狀態未載明'];
 const EVENT_KINDS = ['會談', '協議', '法規與政策'];
 
+// 盡職調查清單沒有來源類型欄，依網域判定；認不得的寫「其他」，不當成官方
+const INTL = /(^|\.)(ilo\.org|oecd\.org|ohchr\.org|asean\.org)$/;
+const OFFICIAL = /(\.gov(\.[a-z]{2})?|\.go\.jp|(^|\.)europa\.eu|\.admin\.ch|(^|\.)(parl\.ca|gesetze-im-internet\.de|assemblee-nationale\.fr|rijksoverheid\.nl|parliament\.nz|baochinhphu\.vn|gob\.pe))$/;
+function hostKind(url: string, site: URL) {
+  const { hostname: host, pathname } = new URL(url);
+  if (INTL.test(host) || (host === site.hostname && pathname.startsWith('/standards/'))) return '國際組織'; // 站內的勞動標準頁是 ILO 文書全文
+  if (OFFICIAL.test(host)) return '官方';
+  if (/(^|\.)lovdata\.no$/.test(host)) return '法規資料庫';
+  return /(^|\.)globalnaps\.org$/.test(host) ? '研究機構' : '其他';
+}
+
 const slash = (d: string) => d.replaceAll('-', '/');
 const span = (dates: string[]) => { const q = [...dates].sort(); return q.length ? `${slash(q[0].slice(0, 10))}～${slash(q.at(-1)!.slice(0, 10))}` : '無'; };
 const years = (ys: number[]) => `${Math.min(...ys)}～${Math.max(...ys)} 年`;
@@ -55,7 +66,7 @@ async function build(site: URL): Promise<Dataset[]> {
   const entries = ENTRIES.filter((e) => !e.sample);
   add({
     key: 'entries', name: '每日動態、報告、論文與工具', page: '/', unit: '則', update: '每天', period: span(entries.map((e) => e.date)),
-    cols: ['編號', '類型', '日期', '日期種類', '主題線', '議題標籤', '地區', '來源類型', '來源', '中文標題', '原文標題', '摘要', '原始連結'], link: '原始連結', kind: '來源類型',
+    cols: ['編號', '類型', '日期', '日期種類', '主題線', '議題標籤', '地區', '文件類型', '來源', '中文標題', '原文標題', '摘要', '原始連結'], link: '原始連結', kind: '來源', // 每日條目沒有「官方、媒體」分類，只有來源名稱與文件類型
     values: entries.map((e) => [e.id, KIND_NAME[e.kind], e.date, e.dateKind === 'captured' ? '收錄日' : '刊登日', LINE_NAME[e.line], e.tags, e.region, e.doc_type, e.source, e.title, e.original_title, e.summary, e.url ?? abs(e.note_slug ? `/notes/${e.note_slug}/` : `/#${e.id}`)]),
   });
 
@@ -75,7 +86,7 @@ async function build(site: URL): Promise<Dataset[]> {
   add({
     key: 'due-diligence', name: '企業人權盡職調查的國際準則與各國法律', page: '/standards/due-diligence/', unit: '份', update: `人工查證，查證日 ${slash(dd.as_of)}`, period: `查證日 ${slash(dd.as_of)} 的狀態`,
     cols: ['國家或組織', '名稱', '原文名', '機關', '效力', '年份', '適用對象', '要求', '現況', '與國際標準的關係', '補充連結', '來源類型', '原始連結'], link: '原始連結', kind: '來源類型',
-    values: (dd.items as any[]).map((i) => [i.p, i.n, i.o, i.b, FORCE[i.f], i.y, i.w, i.r, i.s, i.i, (i.links ?? []).map(abs), '官方原文', abs(i.u)]),
+    values: (dd.items as any[]).map((i) => [i.p, i.n, i.o, i.b, FORCE[i.f], i.y, i.w, i.r, i.s, i.i, (i.links ?? []).map(abs), hostKind(abs(i.u), site), abs(i.u)]),
   });
 
   add({
