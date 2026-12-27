@@ -18,7 +18,7 @@ import '../../../styles/apec-charts.css';
  <div class="head"><div><h2>點一個經濟體，看它參與了什麼</h2><p class="sub">數字是聯署案數，不含自己提的案。沒有列名不等於拒絕，可能沒被邀請或沒趕上。</p></div>
  <div class="ctl"><div class="seg" role="group" aria-label="年份"><button type="button" data-y="2022" id="y-5" aria-pressed="true">近五年</button><button type="button" data-y="2017" id="y-10" aria-pressed="false">近十年</button><button type="button" data-y="2006" id="y-all" aria-pressed="false">2006 年起</button></div><div class="seg" role="group" aria-label="排列方式"><button type="button" id="s-az" aria-pressed="true">APEC 順序</button><button type="button" id="s-n" aria-pressed="false">依聯署數</button></div></div></div>
  <div class="grid" id="grid"></div>
- <div class="eco-time"><TimeRange anchor={cosponsor.at.slice(0, 10)} text="案件清單跟上面的年份按鈕" all="2006-01-01" title="案件清單的時間段與排序" note="只改下面的案件清單，方格數字與圖表不跟著變。案件只標提出年份。" /></div>
+ <div class="eco-time"><TimeRange anchor={cosponsor.at.slice(0, 10)} text="案件清單跟上面的年份按鈕" all="2006-01-01" firstYear={2006} title="案件清單的時間段與排序" note="只改下面的案件清單，方格數字與圖表不跟著變。案件只標提出年份。" /></div>
  <div class="panel" id="panel" aria-live="polite"></div>
 </section>
 <section class="ac" id="net" hidden>

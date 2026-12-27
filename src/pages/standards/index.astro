@@ -36,7 +36,7 @@ const rows = sortItems(list.map((x, no) => ({ ...x, no })), 'new', (x) => x.year
         <label class="ilo-core"><input id="ilo-core" type="checkbox" />只看企業盡職調查要對照的基本公約（{list.filter(isFund).length}）</label>
         <span id="ilo-count" class="ilo-count" aria-live="polite">共 {list.length} 項</span>
       </div>
-      <TimeRange anchor={data.as_of} text="時間段：全部通過年份" sorts={[['new', '最新在前'], ['old', '最舊在前'], ['code', '依編號']]} note="文書只標通過年份。" />
+      <TimeRange anchor={data.as_of} firstYear={Math.min(...list.map((i) => Number(i.year)))} text="時間段：全部通過年份"sorts={[['new', '最新在前'], ['old', '最舊在前'], ['code', '依編號']]} note="文書只標通過年份。" />
 
       <div class="ilo-scroll">
         <table class="ilo-table">

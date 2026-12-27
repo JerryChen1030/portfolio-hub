@@ -123,6 +123,13 @@ export function entryDate(e: Entry): string {
   return isArxiv(e) ? `arXiv 公告日 ${shortDate(e.date)}` : dateLabel(e.date, e.dateKind);
 }
 
+// 工具依星數排時沒有日期標題，每則要寫出年份和日期種類。GitHub 專案的日期是匯入時的最後更新日。
+export function toolDate(e: Entry): string {
+  const [y, m, d] = e.date.split('-').map(Number);
+  const day = `${y} 年${m ? ` ${m} 月` : ''}${d ? ` ${d} 日` : ''}`;
+  return `${e.dateKind === 'captured' ? '收錄日' : e.source === 'GitHub' ? '最後更新' : '發布日'} ${day}`;
+}
+
 export function entryHref(e: Entry): string {
   if (e.note_slug) return `/notes/${e.note_slug}/`;
   if (e.url) return e.url;

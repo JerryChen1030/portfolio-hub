@@ -37,7 +37,7 @@ const topTools = [...ofKind('tool')].sort((a, b) => stars(b.note) - stars(a.note
           <h1><span class="judge"><span class="seal" aria-label="站主判斷">評</span><span>{EDITION.headline}</span></span></h1>
           <p class="more">{EDITION.more}</p>
         </>}
-        <div class="stats"><div><b>{todayN}</b>{shortDate(newest)}新增</div><div><b>{weekN}</b>近 7 天則數</div><div><b>{EDITION.picks.length}</b>本週重點</div></div>
+        <div class="stats"><div><b>{todayN}</b>{shortDate(newest)}新增</div><div><b>{weekN}</b>近 7 天則數（不含收錄日）</div><div><b>{EDITION.picks.length}</b>本週重點</div></div>
       </section>
 
       <div class="sec"><h2>本週重點</h2><p>摘要說發生什麼，「為什麼重要」說影響，「評」是站主的看法。</p></div>

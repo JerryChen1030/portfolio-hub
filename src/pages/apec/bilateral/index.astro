@@ -29,7 +29,7 @@ const two = mou.pacts.filter((p) => 'mu' in p && p.mu).length;
 </section>
 <section>
  <label class="eco">選一個經濟體<select id="eco"></select></label>
- <TimeRange anchor={events.checked} text="時間段：全部（會談與協議從 2016 年起）" note="套用到下面的會談、協議、法規清單和下方的勞務備忘錄清單；時間軸、對照表與關係圖是全部期間。備忘錄只要有一個時間點（簽署、續約、到期等）落在時間段內就列入，依最近一個時間點排序。" />
+ <TimeRange anchor={events.checked} text="時間段：全部（會談與協議從 2016 年起）" note="套用到下面的會談、協議、法規清單和下方的勞務備忘錄清單；時間軸、對照表與關係圖是全部期間。備忘錄只要有一個時間點（簽署、續約、到期等）落在時間段內就列入，依最近一個時間點排序；只有「一年半內到期」固定依到期日由近到遠排。" />
  <div id="evsec"></div>
 </section>
 <section class="ac" id="nations">

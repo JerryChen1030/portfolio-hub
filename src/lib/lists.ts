@@ -20,7 +20,8 @@ const cutoff = since.toISOString().slice(0, 10);
 
 const months = [...new Set(feed.map((e) => monthKey(e.date)))];
 export const LISTS: Record<string, Entry[]> = {
-  home: feed.filter((e) => e.date >= cutoff),
+  // 和時間段「近 30 天」的總則數同一口徑：只知道年或月、可能早於起日的不列。
+  home: feed.filter((e) => span(e.date)![0] >= cutoff),
   // 全部動態：首頁選了時間段才下載。
   all: feed,
   report: ofKind('report'), paper: ofKind('paper'), tool: ofKind('tool'), video: ofKind('video'), note: ofKind('note'),

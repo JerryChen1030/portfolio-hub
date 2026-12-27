@@ -38,17 +38,24 @@ export function overlaps(date, { from, to } = {}) {
   return !!s && (!from || s[1] >= from) && (!to || s[0] <= to);
 }
 
-/** 只知道年或月的條目，而且所選範圍只切到它的一部分（畫面要說明）。 */
-export function cuts(date, range) {
+/**
+ * 只知道年或月的條目，而且所選範圍只切到它的一部分：符合，但不能確定在不在這段期間（畫面要另外算、另外說明）。
+ * latest 是資料最新一天：訖日不早於它時，條目不會比訖日晚，只看起日那一邊。
+ */
+export function cuts(date, range, latest = '9999-12-31') {
   const x = parts(String(date));
   if (!x || x.d !== undefined || !overlaps(date, range)) return false;
   const [a, b] = span(date);
-  return (!!range.from && a < range.from) || (!!range.to && b > range.to);
+  return (!!range.from && a < range.from) || (!!range.to && range.to < latest && b > range.to);
 }
 
-/** 快選：'7'、'30'、'90'（含當天往回算）或 'year'（當年 1 月 1 日起）。anchor 是資料最新一天。 */
+/** 快選：'7'、'30'、'90'（含當天往回算）、'year'（當年 1 月 1 日起），或整年的 '1y'、'5y'、'10y'。anchor 是資料最新一天。 */
 export function preset(name, anchor) {
   if (name === 'year') return { from: `${anchor.slice(0, 4)}-01-01`, to: anchor };
+  if (name.endsWith('y')) {
+    const y = Number(anchor.slice(0, 4));
+    return { from: `${y - Number(name.slice(0, -1)) + 1}-01-01`, to: `${y}-12-31` };
+  }
   const d = new Date(`${anchor}T00:00:00Z`);
   d.setUTCDate(d.getUTCDate() - (Number(name) - 1));
   return { from: d.toISOString().slice(0, 10), to: anchor };
@@ -88,4 +95,14 @@ export function rangeText({ from, to }) {
   if (from && to) return `${slash(from)} 到 ${slash(to)}`;
   if (from) return `${slash(from)} 以後`;
   return to ? `${slash(to)} 以前` : '';
+}
+
+/** 資料只標年份的清單：起訖日一律補成整年。 */
+export const wholeYears = (s) => ({ ...s, from: s.from && `${s.from.slice(0, 4)}-01-01`, to: s.to && `${s.to.slice(0, 4)}-12-31` });
+
+export function yearText({ from, to }) {
+  const a = from.slice(0, 4), b = to.slice(0, 4);
+  if (a && b) return a === b ? `${a} 年` : `${a}～${b} 年`;
+  if (a) return `${a} 年以後`;
+  return b ? `${b} 年以前` : '';
 }

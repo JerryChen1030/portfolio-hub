@@ -40,7 +40,7 @@ src/
 │   └── ListPage.astro      # 分頁共用：頁首＋左欄篩選＋清單＋右欄探索
 ├── components/
 │   ├── FilterRail.astro    # 左欄篩選（時間段與排序、主題線、議題、地區、文件類型）
-│   ├── TimeRange.astro     # 時間段快選、自訂起訖日、排序（清單頁、APEC 四頁、ILO 清單共用）
+│   ├── TimeRange.astro     # 時間段快選、自訂起訖日、排序（清單頁、APEC 四頁、ILO 清單共用）；資料只標年份的頁（APEC 案件與經濟體、ILO 清單）填 firstYear，改用年份快選與年份選單。主要清單頁把只知年或月、不確定是否在時間段內的條目排在最後，不算進總則數
 │   ├── FeedList.astro      # 依日期分組清單，網頁裡只有前 50 則；其餘在 /data/<清單>.<雜湊>.json，由 src/scripts/feed.js 載入、篩選、排序、搜尋（網址參數 ?line=&tag=&region=&dt=&q=&from=&to=&sort=）；首頁選了時間段時改下載全部動態 /data/all.<雜湊>.json
 │   ├── FeedItem.astro      # 單則條目：摘要、為什麼重要、評、出處、看原文、配圖
 │   ├── Cover.astro         # 配圖；沒有圖片時畫主題色示意圖

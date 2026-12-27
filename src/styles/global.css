@@ -234,7 +234,7 @@ footer.site a { color: var(--link); }
 .tr label { display: grid; gap: .2rem; flex: 1 1 10rem; max-width: 18rem; min-width: 0; font-size: .85rem; color: var(--soft); }
 .tr input, .tr select { font: inherit; font-size: 1rem; width: 100%; min-width: 0; min-height: 44px; padding: .3rem .5rem; color: var(--fg-strong); background: var(--raise); border: 1px solid var(--rule); border-radius: 8px; }
 .tr .tr-line, .tr .tr-hint { margin: 0; font-size: .85rem; line-height: 1.6; color: var(--soft); }
-.tr .tr-hint { color: var(--muted); }
+.feed-unsure { margin: 2.6rem 0 -1.4rem; padding: .7rem .9rem; border: 1px dashed var(--rule); border-radius: 8px; color: var(--soft); font-size: .92rem; line-height: 1.6; }
 .lrail .tr label { flex-basis: 100%; }
 /* 工具條目的日期平常不顯示；依星數排時沒有日期標題，改在每則裡標。 */
 .item .meta .when { display: none; }

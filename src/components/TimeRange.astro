@@ -10,21 +10,32 @@ interface Props {
   sorts?: [string, string][];
   title?: string;
   note?: string;
+  firstYear?: number;        // 資料只標年份的清單：填最早的年份，快選與兩格改用整年
 }
-const { anchor, text = '時間段：全部', def, all, sorts = [['new', '最新在前'], ['old', '最舊在前']], title = '時間段與排序', note } = Astro.props;
-const quick = [['7', '近 7 天'], ['30', '近 30 天'], ['90', '近 90 天'], ['year', '今年'], ['all', '全部']];
+const { anchor, text = '時間段：全部', def, all, sorts = [['new', '最新在前'], ['old', '最舊在前']], title = '時間段與排序', note, firstYear } = Astro.props;
+const year = Number(anchor.slice(0, 4));
+const years = firstYear ? Array.from({ length: year - firstYear + 1 }, (_, i) => year - i) : undefined;
+const quick = years
+  ? [['1y', `${year} 年`], ['5y', '近 5 年'], ['10y', '近 10 年'], ['all', '全部']]
+  : [['7', '近 7 天'], ['30', '近 30 天'], ['90', '近 90 天'], ['year', `${year} 年`], ['all', '全部']];
 ---
-<fieldset class="tr" data-tr data-anchor={anchor} data-def-text={text} data-def-from={def} data-all-from={all} hidden>
+<fieldset class="tr" data-tr data-anchor={anchor} data-def-text={text} data-def-from={def} data-all-from={all} data-yearly={years ? '' : undefined} hidden>
   <legend>{title}</legend>
   <div class="tr-quick" role="group" aria-label="時間段快選">
     {quick.map(([v, n]) => <button type="button" data-preset={v} aria-pressed="false">{n}</button>)}
   </div>
   <div class="tr-fields">
-    <label>從<input type="date" name="from" min="1900-01-01" max="2100-12-31" aria-label="起日（從）" /></label>
-    <label>到<input type="date" name="to" min="1900-01-01" max="2100-12-31" aria-label="訖日（到）" /></label>
-    <label>排序<select aria-label="排序方式">{sorts.map(([v, n]) => <option value={v}>{n}</option>)}</select></label>
+    {years ? [['from', '從', '起始年（從）'], ['to', '到', '結束年（到）']].map(([name, n, aria]) => (
+      <label>{n}<select name={name} aria-label={aria}><option value="">不指定</option>{years.map((y) => <option value={y}>{y} 年</option>)}</select></label>
+    )) : (
+      <>
+        <label>從<input type="date" name="from" min="1900-01-01" max="2100-12-31" aria-label="起日（從）" /></label>
+        <label>到<input type="date" name="to" min="1900-01-01" max="2100-12-31" aria-label="訖日（到）" /></label>
+      </>
+    )}
+    <label>排序<select name="sort" aria-label="排序方式">{sorts.map(([v, n]) => <option value={v}>{n}</option>)}</select></label>
   </div>
   <p class="tr-line" aria-live="polite">{text}。</p>
-  <p class="tr-hint">快選從資料最新一天（{slash(anchor)}）往回算。{note}</p>
+  <p class="tr-hint">{years ? `快選從資料最新的年份（${year} 年）往回算。` : `快選從資料最新一天（${slash(anchor)}）往回算。`}{note}</p>
   <button type="button" class="tr-clear" hidden>清除時間段與排序</button>
 </fieldset>

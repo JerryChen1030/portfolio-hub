@@ -60,7 +60,7 @@ const STATES = ['未獲原則核定', '已獲原則核定', '執行中', '已完
           <label>狀態<select id="s"><option value="">全部</option>{STATES.map((n, i) => <option value={i}>{n}</option>)}</select></label>
           <button type="reset">清除</button>
         </form>
-        <TimeRange anchor={at.slice(0, 10)} def="2022-01-01" all="2006-01-01" text="時間段：2022/01/01 以後（預設）" title="時間段與排序" note="案件只標提出年份。" />
+        <TimeRange anchor={at.slice(0, 10)} def="2022-01-01" all="2006-01-01" firstYear={2006} text="時間段：2022 年以後（預設）" title="時間段與排序" note="案件只標提出年份。" />
         <p id="n" aria-live="polite"></p>
         <ul id="list"></ul>
         <button type="button" id="more" hidden>再看 30 件</button>

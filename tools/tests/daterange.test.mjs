@@ -1,7 +1,7 @@
 // 清單時間段與排序的純函式（src/lib/daterange.js）。跑法：node --test tools/tests/daterange.test.mjs
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { span, cleanDay, effective, overlaps, cuts, preset, sortItems, starCount, readState, writeState, rangeText } from '../../src/lib/daterange.js';
+import { span, cleanDay, effective, overlaps, cuts, preset, sortItems, starCount, readState, writeState, rangeText, wholeYears, yearText } from '../../src/lib/daterange.js';
 
 test('三種日期精度各自涵蓋的天數', () => {
   assert.deepEqual(span('2026-03-05'), ['2026-03-05', '2026-03-05']);
@@ -99,4 +99,27 @@ test('畫面上的起訖日文字', () => {
   assert.equal(rangeText({ from: '2026-01-01', to: '' }), '2026/01/01 以後');
   assert.equal(rangeText({ from: '', to: '2026-12-27' }), '2026/12/27 以前');
   assert.equal(rangeText({ from: '', to: '' }), '');
+});
+
+test('訖日不早於資料最新一天時，只知年月的條目只看起日', () => {
+  const r = { from: '2026-11-26', to: '2026-12-25' };
+  assert.ok(!cuts('2026-12', r, '2026-12-25'), '整個十二月都不早於起日');
+  assert.ok(cuts('2026-11', r, '2026-12-25'));
+  assert.ok(cuts('2026', r, '2026-12-25'));
+  // 訖日在資料最新一天之前：可能比訖日晚，仍不能確定。
+  assert.ok(cuts('2026-06', { from: '2026-06-15', to: '2026-06-15' }, '2026-12-25'));
+  assert.ok(cuts('2026-06', { from: '', to: '2026-06-15' }, '2026-12-25'));
+});
+
+test('只標年份的清單：快選與起訖日用整年', () => {
+  assert.deepEqual(preset('1y', '2026-12-26'), { from: '2026-01-01', to: '2026-12-31' });
+  assert.deepEqual(preset('5y', '2026-12-26'), { from: '2022-01-01', to: '2026-12-31' });
+  assert.deepEqual(preset('10y', '2026-12-26'), { from: '2017-01-01', to: '2026-12-31' });
+  assert.deepEqual(wholeYears({ from: '2026-12-20', to: '', sort: 'new' }), { from: '2026-01-01', to: '', sort: 'new' });
+  assert.deepEqual(wholeYears({ from: '', to: '2024-03-05' }), { from: '', to: '2024-12-31' });
+  assert.equal(yearText({ from: '2022-01-01', to: '2026-12-31' }), '2022～2026 年');
+  assert.equal(yearText({ from: '2026-01-01', to: '2026-12-31' }), '2026 年');
+  assert.equal(yearText({ from: '2022-01-01', to: '' }), '2022 年以後');
+  assert.equal(yearText({ from: '', to: '2022-12-31' }), '2022 年以前');
+  assert.equal(yearText({ from: '', to: '' }), '');
 });
