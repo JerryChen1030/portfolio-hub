@@ -73,7 +73,7 @@
    "d": "2026-12-16",
    "k": 2,
    "t": "美國海關修改對臺灣巨大機械的暫扣令，准許進口",
-   "s": "美國海關公告修改2025年9月24日發布的暫扣令，自2026年12月16日起准許巨大機械製造的自行車、零件與配件進口美國。",
+   "s": "美國海關公告修改2025年9月24日發布的暫扣令，自2026年12月16日起准許巨大機械製造的自行車、零件與配件進口美國，貨品仍須符合美國其他法規。",
    "a": [
     "United States",
     "Chinese Taipei"
@@ -83,6 +83,7 @@
    "src": "官方",
    "u": "https://content.govdelivery.com/accounts/USDHSCBP/bulletins/436a7c6",
    "m": [
+    "https://www.cbp.gov/newsroom/national-media-release/cbp-modifies-withhold-release-order-giant-manufacturing-co-ltd",
     "https://www.strtrade.com/trade-news-resources/str-trade-report/december/forced-labor-import-restrictions-on-bicycles-lifted"
    ]
   },
@@ -309,7 +310,7 @@
    "d": "2026-09-29",
    "k": 2,
    "t": "美國海關對印尼兩家棕櫚油業者發布暫扣令",
-   "s": "美國海關2026年9月29日公告，在各入境口岸扣留Mitra Aneka Rezeki與Hardaya Inti Plantation生產的棕櫚油及衍生產品，理由是有證據顯示使用強迫勞動，依據為關稅法第307條。",
+   "s": "美國海關2026年9月29日公告，在各入境口岸扣留Mitra Aneka Rezeki與Hardaya Inti Plantation生產的棕櫚油及衍生產品，理由是有證據合理顯示使用強迫勞動，依據為關稅法第307條。",
    "a": [
     "United States",
     "Indonesia"
@@ -448,7 +449,7 @@
    "d": "2026-07-30",
    "k": 2,
    "t": "臺灣建立限制強迫勞動貨品輸入審定機制",
-   "s": "經濟部與勞動部2026年7月30日分別發布作業要點與審定會設置要點。就合作國家認定的強迫勞動貨品召開審定會，經審定確認者公告限制輸入，由海關在邊境查驗。",
+   "s": "經濟部與勞動部2026年7月30日分別發布作業要點與審定會設置要點。就合作國家認定的強迫勞動貨品召開審定會，經審定確認者公告限制輸入，由海關在邊境查驗。審定期間也採暫行限制輸入措施。",
    "a": [
     "Chinese Taipei"
    ],
@@ -527,10 +528,27 @@
    ]
   },
   {
+   "d": "2026-07-23",
+   "k": 2,
+   "t": "美國以未禁止強迫勞動貨品進口為由，對60個經濟體加徵關稅",
+   "s": "美國貿易代表署依貿易法第301條，對60個經濟體加徵關稅，理由是未訂定並有效執行強迫勞動貨品進口禁令。加拿大、印尼、馬來西亞、墨西哥等適用10%；臺灣、日本、韓國部分貨品以10%或12.5%扣除最惠國稅率計算；其餘12.5%。部分貨品豁免，7月24日起課徵。",
+   "a": [
+    "United States"
+   ],
+   "lv": "政府",
+   "st": "已生效",
+   "src": "官方",
+   "u": "https://ustr.gov/about/policy-offices/press-office/press-releases/2026/july/ustr-takes-action-forced-labor-section-301-investigations",
+   "m": [
+    "https://ustr.gov/about/policy-offices/press-office/fact-sheets/2026/july/fact-sheet-ustr-section-301-action-response-failure-60-economies-ban-imports-produced-forced-labor",
+    "https://www.thomsonreuters.com/en-us/help/onesource-global-trade/regulatory-insights/2026/july-24th/us-imposes-section-301-forced-labor-tariffs-60"
+   ]
+  },
+  {
    "d": "2026-07-22",
    "k": 2,
    "t": "越南發布議定禁止進口強迫勞動貨品",
-   "s": "政府2026年7月22日發布第292/2026/NĐ-CP號議定，禁止進口全部或部分以強迫勞動開採、生產或製造的貨品，9月5日生效。",
+   "s": "政府2026年7月22日發布第292/2026/NĐ-CP號議定，禁止進口全部或部分以強迫勞動開採、生產或製造的貨品，依越南參加的相關國際條約辦理；9月5日生效。",
    "a": [
     "Viet Nam"
    ],
@@ -590,6 +608,22 @@
    "tp": [
     "社會保險",
     "高齡"
+   ]
+  },
+  {
+   "d": "2026-06-23",
+   "k": 2,
+   "t": "泰國內閣同意設委員會，訂定強迫勞動風險進口貨品標準",
+   "s": "泰國內閣2026年6月23日同意勞動部提案，設置由勞動部長主持的委員會，負責訂定查核標準，並向內閣提出風險貨品清單。目前還沒有進口禁令；委員會結論經內閣同意後，才由商業部外貿廳公告施行。",
+   "a": [
+    "Thailand"
+   ],
+   "lv": "政府",
+   "st": "已宣布",
+   "src": "官方",
+   "u": "https://prd.go.th/main/article/06d30e61-15df-4cf0-82da-338a3c565065",
+   "m": [
+    "https://en.thairath.co.th/news/politic/2941485"
    ]
   },
   {
@@ -685,7 +719,7 @@
    "d": "2026-04-15",
    "k": 2,
    "t": "印尼公布強迫勞動製品進口規定",
-   "s": "貿易部長2026年第9號規定於4月14日訂定、15日公布，規範以強迫勞動生產的貨品進口；經調查證實的貨品禁止進口。",
+   "s": "貿易部長2026年第9號規定於4月14日訂定、15日公布，規範以強迫勞動生產的貨品進口；經調查證實的貨品禁止進口，施行前已裝運的不適用。",
    "a": [
     "Indonesia"
    ],
@@ -831,7 +865,7 @@
    "d": "2026-01-15",
    "k": 2,
    "t": "美國海關修改對馬來西亞一家棕櫚油業者的暫扣令，准許進口",
-   "s": "美國海關宣布修改2020年9月30日對FGV Holdings Berhad棕櫚油及其產品發布的暫扣令，自2026年1月15日起准許進口。",
+   "s": "美國海關宣布修改2020年9月30日對FGV Holdings Berhad棕櫚油及其產品發布的暫扣令，自2026年1月15日起准許進口，貨品仍須符合美國其他法規。",
    "a": [
     "United States",
     "Malaysia"
@@ -839,7 +873,7 @@
    "lv": "政府",
    "st": "已生效",
    "src": "官方",
-   "u": "https://content.govdelivery.com/accounts/USDHSCBP/bulletins/404a794",
+   "u": "https://www.cbp.gov/newsroom/national-media-release/cbp-modifies-withhold-release-order-fgv-holdings-berhad-malaysia",
    "m": [
     "https://kpmg.com/us/en/taxnewsflash/news/2026/01/us-cbp-modifies-wro-palm-oil-malaysia.html"
    ]
@@ -1050,7 +1084,7 @@
   {
    "d": "2025-09-24",
    "k": 2,
-   "t": "美國海關對臺灣巨大機械產製的自行車發布暫扣令",
+   "t": "美國海關對臺灣巨大機械產製的自行車發布暫扣令（2026年12月已修改，准許進口）",
    "s": "美國海關公告，自2025年9月24日起在各入境口岸扣留巨大機械在臺灣製造的自行車、零件與配件，理由是有資訊合理顯示使用強迫勞動，依據為關稅法第307條。2026年12月16日已修改暫扣令，准許進口。",
    "a": [
     "United States",
@@ -2379,14 +2413,14 @@
    "d": "2023-02-17",
    "k": 2,
    "t": "墨西哥公布強迫勞動製品進口管制規定",
-   "s": "經濟部與勞動部2023年2月17日在官方公報公布協議，90天後（2023年5月18日）生效。勞動部可依職權或申請調查，認定使用強迫勞動的貨品列入清單後不得進口。",
+   "s": "經濟部與勞動部2023年2月17日在官方公報公布協議，90天後（2023年5月18日）生效，程序針對美墨加協定區域以外企業產製的貨品。勞動部可依職權或申請調查，認定使用強迫勞動的貨品列入清單後不得進口。",
    "a": [
     "Mexico"
    ],
    "lv": "政府",
    "st": "已生效",
    "src": "官方",
-   "u": "https://sidof.segob.gob.mx/notas/docFuente/5679955",
+   "u": "https://dof.gob.mx/nota_detalle.php?codigo=5679955&fecha=17/02/2023",
    "m": [
     "https://idconline.mx/comercio-exterior/2023/05/19/mercancias-de-importacion-producidas-con-trabajo-forzoso-u-obligatorio"
    ]
@@ -3247,6 +3281,22 @@
    "st": "已頒布",
    "src": "官方",
    "u": "https://trumpwhitehouse.archives.gov/briefings-statements/bill-announcement-93"
+  },
+  {
+   "d": "2020-03-13",
+   "k": 2,
+   "t": "加拿大修法禁止進口強迫勞動貨品",
+   "s": "美墨加協定施行法2020年3月13日獲御准，在關稅法規增列禁止進口全部或部分以強迫勞動開採、製造或生產的貨品，2020年7月1日起生效。",
+   "a": [
+    "Canada"
+   ],
+   "lv": "國會",
+   "st": "已生效",
+   "src": "官方",
+   "u": "https://publicsafety.gc.ca/cnt/trnsprnc/brfng-mtrls/prlmntry-bndrs/20210625/10-en.aspx",
+   "m": [
+    "https://www.canada.ca/en/global-affairs/news/2026/06/canada-tables-legislation-to-strengthen-prohibition-on-goods-produced-with-forced-labour.html"
+   ]
   },
   {
    "d": "2020-02-04",
@@ -4286,7 +4336,7 @@
   "Australia": "外交貿易部、公平工作署網站的資料，本站只取得一部分；2022～2025 年修法收得不全。",
   "New Zealand": "本站未能取得法規網站資料，修法收得不全。",
   "Papua New Guinea": "本站未能取得政府與勞工部網站資料；國際公約批准取自國際勞工組織，國內勞動立法未查到。",
-  "United States": "沒有查到勞工部長雙邊會談的紀錄；自由貿易協定勞動專章未逐一收。海關暫扣令只收 2025 年起、涉及 APEC 經濟體的公告；海關網站的總表擋自動程式，沒有逐一核對。",
+  "United States": "沒有查到勞工部長雙邊會談的紀錄；自由貿易協定勞動專章未逐一收。海關暫扣令只收 2025 年起、涉及 APEC 經濟體的公告，已在 2026-12-27 與海關執法公告頁核對。",
   "Canada": "沒有查到部長級會談的官方頁；雙邊勞務協議另見下方。",
   "Mexico": "2016～2017 年的資料與部長級會談未查到。",
   "Chile": "部長級會談未查到；修法收得不全。",
