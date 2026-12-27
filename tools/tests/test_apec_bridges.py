@@ -119,6 +119,15 @@ class Pages(unittest.TestCase):
         self.assertTrue(any(u.startswith("https://www.apec.org/docs/default-source/aboutus/") for u in links))
         self.assertEqual(self.main.find(lambda n: n.tag == "script" or "hidden" in n.attrs), [])
 
+    def test_measured_batches_memo_gaps_and_checked_date_are_readable(self):
+        text = self.main.text
+        for s in ("是量測值，不隨網站更新變動", "收錄前的 491 件候選案件", "當時 2022 年起的 134 件", "逐件對過官方頁", "不代表表現高低"):
+            with self.subTest(s):
+                self.assertIn(s, text)
+        gaps = self.main.find(lambda n: "data-gaps" in n.attrs)[0].find(lambda n: n.tag == "li")
+        self.assertEqual(len(gaps), len(MOU["gaps"]))
+        self.assertTrue(page("apec").find(lambda n: n.attrs.get("id") == "economies"))
+
     def test_every_apec_page_and_the_sitemap_lead_here(self):
         self.assertIn("/apec/methodology/</loc>", (DIST / "sitemap.xml").read_text(encoding="utf-8"))
         for p in ("apec", "apec/projects", "apec/economies", "apec/bilateral", "apec/insights", "apec/economies/chile", "apec/topics/women"):

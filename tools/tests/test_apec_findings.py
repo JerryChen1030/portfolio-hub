@@ -5,7 +5,7 @@
 import unittest
 from itertools import combinations
 
-from test_apec_bridges import CASES, DIST, FEED, INSIGHTS, MOU, main_of, page
+from test_apec_bridges import CASES, DIST, FEED, INSIGHTS, MOU, main_of, node, page
 
 PAGES = ("apec", "apec/projects", "apec/economies", "apec/bilateral", "apec/insights")
 RECENT = [r for r in CASES["c"] if r[0] >= 2022]
@@ -28,8 +28,63 @@ def memo_live():
     return sum(p["st"] == "運作中" or (p["st"] == "現行" and not (past(p) and p.get("ar") != 1)) for p in MOU["pacts"])
 
 
+class Titles(unittest.TestCase):
+    """圖表與清單標題要寫明母體（執行網站程式，不需要建置）。"""
+
+    def test_bar_titles_say_hrdwg(self):
+        t = node()["titles"]
+        by_year = {}
+        for r in CASES["c"]:
+            if r[0] >= 2022 and r[1] == 0 and r[6]:
+                by_year[r[0]] = by_year.get(r[0], 0) + 1
+        top = max(by_year.values())
+        first = [y for y, n in by_year.items() if n == top]
+        want = f"HRDWG 列出聯署方的案，{first[0]} 年最多，有 {top} 件" if len(first) == 1 else "全部經濟體的 HRDWG 聯署變化"
+        self.assertEqual(t["none"]["bars"], want)
+        self.assertIn("件 HRDWG 案", t["co"]["bars"])
+
+    def test_ring_title_follows_the_mode(self):
+        t = node()["titles"]
+        japan = CASES["en"].index("Japan")
+        signed = [r for r in CASES["c"] if r[0] >= 2022 and r[1] == 0 and r[6]]
+        ties = {c for r in signed if japan in r[5] for c in r[6]} | {p for r in signed if japan in r[6] for p in r[5]}
+        self.assertEqual(t["co"]["ring"], f"{CASES['e'][japan]}自 2022 年起和 {len(ties - {japan})} 個經濟體有 HRDWG 聯署往來")
+        first = min(int(e["d"][:4]) for e in FEED["events"] if e["k"] < 2)
+        for key, start in (("ev", 2022), ("evAll", first)):
+            with self.subTest(key):
+                who = {n for e in FEED["events"] if e["k"] < 2 and int(e["d"][:4]) >= start and "Japan" in e["a"] for n in e["a"]} - {"Japan"}
+                self.assertEqual(t[key]["ring"], f"{CASES['e'][japan]}自 {start} 年起的會談與協議，收錄到 {len(who)} 個對象")
+                self.assertNotIn("聯署", t[key]["ring"])
+
+    def test_talk_list_titles_name_the_pool_and_level(self):
+        h = node()["heads"]
+        for key in ("all", "one"):
+            with self.subTest(key):
+                if "最多" in h[key]:
+                    self.assertRegex(h[key], r"：收錄的 \d+ 筆（部長級以上）裡，.+最多（\d+ 筆）$")
+        self.assertIn("最多", h["all"])
+        theme = node()["params"]["theme"]["title"]
+        if "最多" in theme:
+            self.assertIn("筆（全部層級）裡", theme)
+
+    def test_tied_second_memo_categories_are_all_listed(self):
+        got = node()["tied"]
+        for name in "甲乙丙":
+            self.assertIn(f"類別列「{name}」", got)
+
+
 @unittest.skipUnless((DIST / "apec/methodology/index.html").exists(), "還沒 npm run build，沒有 dist/ 可檢查")
 class Findings(unittest.TestCase):
+    def test_wording_years_and_the_static_bar_title(self):
+        classified = sum(bool(r[8]) for r in RECENT)
+        self.assertIn(f"{classified} 件歸入本站的 10 類議題（一件最多兩類），另有 {len(RECENT) - classified} 件不屬於這 10 類", findings("apec")[1])
+        first, second, third = findings("apec/insights")
+        self.assertTrue(first.endswith("這不代表因果。"))
+        years = [int(c["y"]) for c in INSIGHTS["commitments"]]
+        self.assertIn(f"（{min(years)}～{max(years)} 年）", second)
+        self.assertTrue(third.startswith("2022 年起"))
+        self.assertIn("HRDWG", heading("apec/economies", "bars-h"))
+
     def test_three_on_each_page_without_naming_an_economy(self):
         for p in PAGES:
             with self.subTest(p):

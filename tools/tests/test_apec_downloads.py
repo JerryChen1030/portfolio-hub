@@ -7,6 +7,7 @@ import io
 import json
 import re
 import unittest
+from datetime import datetime, timedelta, timezone
 
 from test_apec_bridges import CASES, DIST, FEED, INSIGHTS, MOU, ROOT, load, main_of, node, page
 
@@ -67,6 +68,34 @@ class Downloads(unittest.TestCase):
         hrefs = {a.attrs.get("href") for a in main.find(lambda n: n.tag == "a")}
         for key in SETS:
             self.assertLessEqual({f"/download/{key}.json", f"/download/{key}.csv"}, hrefs)
+
+    def test_memo_file_uses_the_page_state_and_marks_two_way_and_computed_expiry(self):
+        got = rows("apec-memos")
+        today = datetime.now(timezone(timedelta(hours=8))).strftime("%Y-%m-%d")
+        basis = {"甲": "在載明的期限內", "乙": "條文寫明由一方通知才終止，或會自動延長；沒有查到終止"}
+        at = 0
+        for p in MOU["pacts"]:
+            notes = [n for n in MOU["notes"] if n["r"] == p["r"] and n["p"] == p["p"]]
+            size = len(p["e"]) + len(p.get("q") or []) + sum(len(n["q"]) for n in notes)
+            mine, at = got[at : at + size], at + size
+            past = bool(p.get("x")) and p["x"] < today[: len(p["x"])]
+            state = "期限已過，現況待查" if p["st"] == "現行" and past and p.get("ar") != 1 else p["st"] + ("（依官方頁）" if p["st"] == "運作中" else "")
+            why = (p.get("w") or basis["乙" if past else p["b"]]) if p.get("b") and state.startswith(("現行", "運作中")) else ""
+            r = mine[0]
+            with self.subTest(pact=(p["r"], p["s"], p["p"])):
+                self.assertEqual((r["現況"], r["現況依據"]), (state, why))
+                self.assertIn(p.get("n") or "", r["註記"])
+                self.assertEqual("依條文推算" in r["到期日依據"], bool(p.get("xc")))
+                self.assertEqual([r[k].endswith("（雙向）") for k in ("接收方", "派遣方")], [bool(p.get("mu"))] * 2)
+                self.assertEqual(r["雙向"], "是，不分派遣與接收" if p.get("mu") else "")
+        self.assertEqual(at, len(got))
+
+    def test_about_states_one_entry_count_and_names_links_back_to_this_site(self):
+        text = main_of(page("about")).text
+        self.assertIn(f"共 {len(rows('entries')):,} 則條目", text)
+        own = sum("portfolio-hub" in r[link] and "github.com" not in r[link] for key, (link, _, _) in SETS.items() for r in rows(key))
+        self.assertIn(f"其中 {own} 列" if own else "連到原始網頁", text)
+        self.assertIn("其他論壇只收 2022 年起", text)
 
     def test_no_sample_entries_are_downloadable(self):
         sample = {e["id"] for e in load("entries") if isinstance(e, dict) and e.get("sample")}

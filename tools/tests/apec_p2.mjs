@@ -100,4 +100,34 @@ params.memo = { memos: memos(), note: $('mou-cat').textContent, hidden: $('mou-c
 all($('mou-cat'), (n) => n.tag === 'button')[0].onclick();
 params.cleared = { memos: memos(), hidden: $('mou-cat').hidden, url: saved };
 
-process.stdout.write(JSON.stringify({ bridges: BRIDGES, mutations, csv, params }));
+/* 會談清單標題：件數的母體與層級要寫在標題裡，全部與單一經濟體都一樣 */
+await page('');
+const heads = { all: title() };
+await page(`?e=${data.cases.en.indexOf('Japan')}`);
+heads.one = title();
+
+/* 直條圖與圓環圖標題：實際跑 economy()，讀標題；圓環圖再切到「會談與協議」 */
+const { economy: chart, shape } = await import('../../src/scripts/apec-charts.js');
+const { signed } = await import('../../src/lib/apec-counts.js');
+ids.clear();
+const draw = chart({
+  eco: data.cases.e.map((n, i) => [n, data.cases.en[i]]), names: {}, pick() {}, meet: async () => shape.events(data.feed.events),
+  cosponsor: shape.cosponsor(signed(data.cases.c, 2006).map((r) => ({ y: r[0], p: r[5], c: r[6], s: r[7], self: r[13] }))),
+});
+const who = data.cases.en.indexOf('Japan'), head = () => ({ bars: $('bars-h').textContent, ring: $('net-h').textContent });
+const titles = {};
+draw(-1, 2022, -1);
+titles.none = head();
+draw(who, 2022, -1);
+titles.co = head();
+await all($('net-m'), (n) => n.tag === 'button' && n.textContent === '會談與協議')[0].onclick();
+titles.ev = head();
+draw(who, 2006, -1);
+titles.evAll = head();
+
+/* 核心發現：備忘錄類別第二名並列時一起列 */
+const { bilateralFindings } = await import('../../src/lib/apec-findings.js');
+const pact = (c) => ({ c, st: '現況未載明' });
+const tied = bilateralFindings({ feed: data.feed, mou: { checked: data.mou.checked, pacts: [pact(['甲']), pact(['甲']), pact(['甲']), pact(['乙']), pact(['丙']), pact([])] } })[2];
+
+process.stdout.write(JSON.stringify({ bridges: BRIDGES, mutations, csv, params, heads, titles, tied }));
