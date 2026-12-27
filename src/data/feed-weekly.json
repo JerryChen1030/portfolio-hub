@@ -745,6 +745,20 @@
     "url": "https://www.ilo.org/resource/news/mongolia-establishes-national-database-self-employed-workers-support"
   },
   {
+    "id": "wk-db15540b6926",
+    "kind": "news",
+    "line": "tw",
+    "tags": [
+      "跨國勞動力與移工"
+    ],
+    "doc_type": "新聞",
+    "date": "2026-12-21",
+    "source": "中央社",
+    "title": "時代力量公布移工認知測驗結果並促臺灣勞動部加快移工政策改革",
+    "summary": "12月21日，臺灣時代力量公布「聽說移工……真的假的？！」線上測驗結果：882人首次作答，平均58.8分，答錯最多的是失聯移工比例（75.7%）、就業安定費用途（71.3%）與外籍看護新聘月薪（59.8%）。作答且聘有家庭看護的294名雇主中，46.9%最常遇到看護請假或換人時家中臨時無人照顧。黨主席王婉諭呼籲勞動部加快改革、衛福部不能置身事外；測驗為自願參加，不代表全體民眾。",
+    "url": "https://www.cna.com.tw/news/aipl/202612210116.aspx"
+  },
+  {
     "id": "wk-dae150b25c0a",
     "kind": "news",
     "line": "gov",
@@ -954,6 +968,21 @@
     "url": "http://documents.worldbank.org/curated/en/099122126072012641"
   },
   {
+    "id": "wk-535c67fdf021",
+    "kind": "news",
+    "line": "tw",
+    "tags": [
+      "跨國勞動力與移工",
+      "勞動條件與工時"
+    ],
+    "doc_type": "新聞",
+    "date": "2026-12-21",
+    "source": "關鍵評論網",
+    "title": "臺灣勞動部回應移工雇主北車集會，擬免30日空窗期",
+    "summary": "12月20日，臺灣臺北車站，外籍家庭看護工團體與家庭雇主團體分別在兩側集會，移工方訴求納入勞動基準法、休假與合理公平薪資，雇主方訴求拒當提款機與照護零空窗。勞動部當日提出四大方向：預計1個月內研提修法草案，擬免除家庭雇主30日法定空窗期；增加支持家庭雇主的資源與經費，尤其是外籍看護照顧技巧的多元培訓補助；減少家庭雇主的行政程序義務與負擔；銜接長照替代人力。勞動部指累計失聯移工自2026年起逐月下降，截至11月底減少6,752人，為近7年來首度由增轉減；調薪幅度與時程未提出，也未承諾立法保障固定休假。",
+    "url": "https://www.thenewslens.com/article/271865"
+  },
+  {
     "id": "wk-50d160a196bf",
     "kind": "news",
     "line": "gov",
@@ -1043,20 +1072,6 @@
     "summary": "12月18日，英國格拉斯哥，蘇格蘭會展中心Irn-Bru嘉年華的Jumpin’ Frog遊樂設施發生事故，健康與安全執行署（Health and Safety Executive, HSE）已展開調查。事故造成44歲及21歲女性各1名、9歲女童1名，共3人受傷。HSE派出機械工程及電氣控制系統專業檢查員到場，檢視監視器影像，並勘查設施與事故地點。首席檢查員Hazel Yuill表示，調查仍在初期階段，HSE正與蘇格蘭警方及會展中心密切聯繫，並呼籲外界勿臆測。",
     "url": "https://press.hse.gov.uk/2026/12/21/update-on-hse-investigation-into-glasgow-carnival-incident/",
     "region": "英國"
-  },
-  {
-    "id": "wk-0f3c6c868852",
-    "kind": "news",
-    "line": "tw",
-    "tags": [
-      "跨國勞動力與移工"
-    ],
-    "doc_type": "新聞",
-    "date": "2026-12-21",
-    "source": "民眾新聞網",
-    "title": "時代力量公布移工認知測驗結果並促臺灣勞動部加快移工政策改革",
-    "summary": "臺灣時代力量公布移工議題線上測驗結果，882人作答平均58.8分，答錯率最高的是失聯比例（75.7%）、就業安定基金去向（71.3%）與外籍看護新聘月薪（59.8%）。時代力量呼籲勞動部加快移工政策改革，加強雇主喘息服務與移工勞動權益。",
-    "url": "https://mypeoplevol.com/2026/politics/124234/"
   },
   {
     "id": "wk-d6cc2897b896",
@@ -1681,22 +1696,6 @@
     "region": "韓國"
   },
   {
-    "id": "wk-b26f910f7e77",
-    "kind": "news",
-    "line": "gov",
-    "tags": [
-      "身心障礙就業",
-      "職業訓練與技能"
-    ],
-    "doc_type": "新聞",
-    "date": "2026-12-17",
-    "source": "소셜포커스",
-    "title": "韓國身心障礙者僱用公團與電梯安全公團合作擴大就業與安全文化",
-    "summary": "韓國身心障礙者僱用公團與韓國電梯安全公團12月16日簽署協議，擴大身心障礙者就業機會、支持安全的工作與生活環境；內容包括發掘適合職務、客製化職業訓練與長期就業支持，並為輪椅使用者與視障者設計安全教育。",
-    "url": "https://www.socialfocus.co.kr/news/articleView.html?idxno=24562",
-    "region": "韓國"
-  },
-  {
     "id": "wk-acf96c800879",
     "kind": "news",
     "line": "tw",
@@ -1741,22 +1740,6 @@
     "title": "臺灣桃分署攜手企業學校培育產業人才",
     "summary": "12月17日，臺灣桃園，勞動部勞動力發展署桃竹苗分署持續推動連結重點產業暨提升國高中學生就業準備計畫。2026年度分署共協助659位青年累積職場經驗，其中50位順利銜接職場。計畫透過政府、學校、企業三方合作，建立職涯探索至企業實習的人才培育管道。分署將持續整合產學資源協助青年就業準備。",
     "url": "https://tw.news.yahoo.com/%E6%A1%83%E5%88%86%E7%BD%B2%E6%94%9C%E6%89%8B%E4%BC%81%E6%A5%AD%E8%88%87%E5%AD%B8%E6%A0%A1%E5%9F%B9%E8%82%B2%E7%94%A2%E6%A5%AD%E4%BA%BA%E6%89%8D-%E5%8A%A9%E4%BC%81%E6%A5%AD%E8%A7%A3%E7%BC%BA%E5%B7%A5-%E9%9D%92%E5%B9%B4%E6%8E%A5%E8%BB%8C%E8%81%B7%E5%A0%B4-111639703.html"
-  },
-  {
-    "id": "wk-a4f87578376c",
-    "kind": "news",
-    "line": "gov",
-    "tags": [
-      "身心障礙就業",
-      "職業訓練與技能"
-    ],
-    "doc_type": "新聞",
-    "date": "2026-12-17",
-    "source": "미디어생활",
-    "title": "韓國身心障礙者僱用公團與電梯安全公團合作強化就業與安全",
-    "summary": "韓國身心障礙者僱用公團與韓國電梯安全公團12月16日簽署協議，擴大身心障礙者就業基礎並推廣電梯安全文化；雙方將發掘適合職務、擴大招募，並提供職務分析與客製化職業訓練。",
-    "url": "https://www.imedialife.co.kr/news/articleView.html?idxno=71999",
-    "region": "韓國"
   },
   {
     "id": "wk-a359a143594d",
@@ -1882,22 +1865,6 @@
     "url": "https://tw.news.yahoo.com/%E5%8B%9E%E5%8B%95%E9%83%A8%E9%AB%98%E5%88%86%E7%BD%B2%E6%94%AF%E6%8C%81%E8%BA%AB%E9%9A%9C%E6%9C%8B%E5%8F%8B%E5%B0%B1%E6%A5%AD-%E5%8A%A9%E4%BC%81%E6%A5%AD%E6%89%93%E9%80%A0%E5%8F%8B%E5%96%84%E8%81%B7%E5%A0%B4-082047486.html"
   },
   {
-    "id": "wk-517fc4afe791",
-    "kind": "news",
-    "line": "tw",
-    "tags": [
-      "職業訓練與技能",
-      "就業服務",
-      "職務與技能需求"
-    ],
-    "doc_type": "新聞",
-    "date": "2026-12-17",
-    "source": "台灣民眾電子報",
-    "title": "臺灣臺南市勞工局推數位求職協助服務提升銀髮人才自主就業職能",
-    "summary": "12月17日，臺灣臺南，台南市政府勞工局設置銀髮人才服務據點提供就業諮詢、職缺推介及就業媒合服務。勞工局將於明年推動中高齡者數位求職協助服務，協助長輩熟悉手機功能、網路求職平台及政府就業資源。預計於2027年第一季試辦兩場次採預約登記方式提供30分鐘操作指導。2026年度累計協助696人次成功就業媒合並提供逾1,300人次勞動法令與職涯發展諮詢。",
-    "url": "https://www.allnews.tw/news/98308"
-  },
-  {
     "id": "wk-4fc45ad15ab1",
     "kind": "news",
     "line": "tw",
@@ -1908,7 +1875,7 @@
     "date": "2026-12-17",
     "source": "公民新聞（PeoPo）",
     "title": "臺灣：潤泰集團支持身障就業",
-    "summary": "12月17日，潤泰集團攜手唐氏症基金會舉辦公益捐血活動。本次活動共吸引120人參與，募集169袋熱血。活動首次採購唐氏症基金會庇護工場的點心以支持身心障礙者就業。這份善意串連起捐血助人與友善就業的社會關懷。",
+    "summary": "12月16日，臺灣臺北市，潤泰集團攜手台北捐血中心舉辦第三屆公益捐血活動，吸引120人參與，募集169袋熱血。集團今年首次採購唐氏症基金會「愛不囉嗦」庇護工場的點心提供捐血者，以實際採購支持庇護工場營運與身心障礙者就業。",
     "url": "https://www.peopo.org/news/867687"
   },
   {
@@ -1955,6 +1922,22 @@
     "title": "臺灣：退休男子提早請領勞工保險老年給付興訟遭法院駁回",
     "summary": "臺灣一名退休男子主張勞工保險老年年金應依較低的法定請領年齡計算、減給比例過高，提起行政訴訟。高雄高等行政法院認定請領年齡以實際滿足年齡時的法定標準為準，判他敗訴確定；他的月領金額由原本的2萬1,120元依法減給11.68%為1萬8,653元（新臺幣）。",
     "url": "https://www.chinatimes.com/realtimenews/20261217002651-260402"
+  },
+  {
+    "id": "wk-25cb4ebaafa0",
+    "kind": "news",
+    "line": "tw",
+    "tags": [
+      "職業訓練與技能",
+      "就業服務",
+      "職務與技能需求"
+    ],
+    "doc_type": "新聞",
+    "date": "2026-12-17",
+    "source": "ETtoday新聞雲",
+    "title": "臺灣臺南市勞工局推數位求職協助服務提升銀髮人才自主就業職能",
+    "summary": "12月17日，臺灣臺南，台南市銀髮人才服務據點規劃2027年推出「中高齡者數位求職協助服務」，第1季先試辦2場，採預約制，每人安排30分鐘操作指導，內容包括手機基本操作、LINE應用、職缺搜尋與求職App，並導入AI輔助履歷、自我介紹及面試練習，加強求職防騙。據點2026年累計協助696人次成功就業媒合，另提供逾1,300人次勞動法令與職涯諮詢。",
+    "url": "https://www.ettoday.net/news/20261217/3290678.htm"
   },
   {
     "id": "wk-1eb21183b5bf",
@@ -2200,6 +2183,21 @@
     "region": "韓國"
   },
   {
+    "id": "wk-7828c8046b3b",
+    "kind": "news",
+    "line": "tw",
+    "tags": [
+      "技能檢定與職能",
+      "職業訓練與技能"
+    ],
+    "doc_type": "新聞",
+    "date": "2026-12-16",
+    "source": "民視新聞網",
+    "title": "臺灣新北市全國技能競賽奪11金 獲獎數居六都之冠",
+    "summary": "臺灣新北市教育局表揚技能及技藝競賽選手。新北市在第56屆全國技能競賽拿下76個獎項，含11金、13銀、12銅，獲獎數居六都之冠；市府8年來投入新臺幣12億元推動技職教育。",
+    "url": "https://tw.news.yahoo.com/%E5%85%A8%E5%9C%8B%E6%8A%80%E8%83%BD%E7%AB%B6%E8%B3%BD%E6%96%B0%E5%8C%97%E7%8B%82%E6%8E%8311%E9%87%9113%E9%8A%8012%E9%8A%85-%E7%8D%B2%E7%8D%8E%E6%95%B8%E5%85%AD%E9%83%BD%E4%B9%8B%E5%86%A0-221002673.html"
+  },
+  {
     "id": "wk-71bad09308f5",
     "kind": "news",
     "line": "tw",
@@ -2247,22 +2245,6 @@
     "url": "https://hdl.handle.net/10986/45983"
   },
   {
-    "id": "wk-5f7f6d1c3138",
-    "kind": "news",
-    "line": "gov",
-    "tags": [
-      "身心障礙就業",
-      "就業服務"
-    ],
-    "doc_type": "政策計畫",
-    "date": "2026-12-16",
-    "source": "中都日報（중도일보）",
-    "title": "韓國身心障礙者僱用公團忠南支部與忠南經濟振興院簽署合作備忘錄",
-    "summary": "12月15日，韓國忠清南道，韓國身心障礙者僱用公團（한국장애인고용공단）忠南支部與忠南經濟振興院（충남경제진흥원）簽署身障者雇用企業支援業務合作協議。此協議針對忠南地區身障者雇用企業提供支援。公團可對振興院連結的企業提供身障者標準事業場設立諮詢、獎勵金發放、輔助工學器材支援、勞動支援人配置，以及改善作業環境的無償支援與融資支援。公團忠南支部長許成周（허성주）表示，將透過兩機關合作，協助地方身障者雇用企業經營穩定並擴大身障者就業機會。",
-    "url": "https://m.joongdo.co.kr/view.php?key=20261216010005373",
-    "region": "韓國"
-  },
-  {
     "id": "wk-586549755fce",
     "kind": "news",
     "line": "tw",
@@ -2292,23 +2274,6 @@
     "url": "https://news111.com.tw/news/47/14060"
   },
   {
-    "id": "wk-51d0a9b6e3f2",
-    "kind": "news",
-    "line": "gov",
-    "tags": [
-      "身心障礙就業",
-      "就業服務",
-      "職業訓練與技能"
-    ],
-    "doc_type": "新聞",
-    "date": "2026-12-16",
-    "source": "首爾新聞（서울신문）",
-    "title": "韓國身心障礙者僱用公團與電梯安全公團簽署協議",
-    "summary": "12月16日，韓國身心障礙者僱用公團與韓國電梯安全公團簽署了促進障礙者就業及推廣電梯安全文化的業務合作協議。該協議旨在擴大障礙者就業基礎並支援障礙者安全的工作與日常生活。雙方將合作發掘障礙者適宜職務、擴大招聘，並連結公團的就業支援基礎設施。此外，將針對輪椅使用者及視障者等弱勢群體推動客製化安全教育與內容開發。",
-    "url": "https://go.seoul.co.kr/news/prnewsView.php?id=462668",
-    "region": "韓國"
-  },
-  {
     "id": "wk-30546c916e87",
     "kind": "news",
     "line": "tw",
@@ -2336,7 +2301,7 @@
     "date": "2026-12-16",
     "source": "에이블뉴스",
     "title": "韓國身心障礙者僱用公團與電梯安全公團簽署業務協定",
-    "summary": "12月16日，韓國身心障礙者僱用公團與韓國電梯安全公團簽署業務協定。該協定旨在擴大身障者就業基礎並實踐公部門的社會責任。雙方將合作發掘身障者適任職務、擴大招聘，並提供職務分析與職訓等就業支援。此外，將針對使用輪椅或視障等弱勢身障者推動客製化安全教育與內容開發。",
+    "summary": "12月16日，韓國身心障礙者僱用公團與韓國電梯安全公團簽署身心障礙者僱用促進及電梯安全文化推廣業務協定，以擴大身心障礙者就業基礎、落實公部門社會責任。雙方將發掘身心障礙者適合職務、擴大招募，連結職務分析、客製化職業訓練與僱用環境改善等支援，協助身心障礙勞工穩定任職與適應職場；另針對輪椅使用者、視覺障礙者等開發推廣客製化電梯安全教育與宣導內容。",
     "url": "https://www.ablenews.co.kr/news/articleView.html?idxno=235337",
     "region": "韓國"
   },
@@ -2357,7 +2322,7 @@
   {
     "id": "wk-0175fdf81db7",
     "kind": "news",
-    "line": "gov",
+    "line": "tw",
     "tags": [
       "就業服務",
       "勞動條件與工時",
@@ -2368,8 +2333,7 @@
     "source": "自由時報",
     "title": "陳亭妃公布施貞仰出任臺灣臺南市勞工局長",
     "summary": "12月15日，臺灣臺南市長當選人陳亭妃公布人事，由監察院衛環委員會主任秘書施貞仰出任勞工局長。施貞仰提出五大勞動政策方向，涵蓋AI與科技、健康安全、青年回流、婦女就業與中高齡世代共融。",
-    "url": "https://news.ltn.com.tw/news/life/paper/1782455",
-    "region": "其他"
+    "url": "https://news.ltn.com.tw/news/life/paper/1782455"
   },
   {
     "id": "wk-ece6ce59fd94",
@@ -2443,6 +2407,22 @@
     "title": "國際勞工組織參與G20創業圓桌會回顧十年成果",
     "summary": "12月4日，中國大陸北京，國際勞工組織（ILO）與清華大學及20國集團（G20）夥伴共同舉辦2026年G20創業圓桌會。會議總結《G20創業行動計畫》實施十年的進展並發布報告，探討因應數位科技、綠色轉型與市場變遷的創業生態系建構。中國人力資源和社會保障部與清華大學代表分別提出融資、稅收與孵化等扶持政策，並呼籲重視創業所創造就業機會的品質與包容性。ILO亦於會中介紹其包容性創業生態系發展分析架構，強調創業核心不僅是促進企業創立，更應著眼於擴大優質就業與推動包容性發展。",
     "url": "https://www.ilo.org/resource/article/ilo-joins-g20-partners-reflect-ten-years-entrepreneurship-action"
+  },
+  {
+    "id": "wk-b66c52198928",
+    "kind": "news",
+    "line": "tw",
+    "tags": [
+      "跨國勞動力與移工",
+      "職業安全衛生",
+      "青年就業"
+    ],
+    "doc_type": "新聞",
+    "date": "2026-12-15",
+    "source": "中時新聞網",
+    "title": "民眾黨批台糖合宜宅轉作移工宿舍並稱其說謊",
+    "summary": "12月14日，臺灣高雄市橋頭區，民眾黨主席黃國昌指台糖公司把原規畫供青年承租的合宜住宅轉作外籍移工宿舍，且高雄區處長說法不實。該案投資新臺幣4億元，台糖10月2日與人力仲介公司簽約，8月28日該公司計畫書已載明作移工宿舍。台糖12月11日才向黃國昌提交租約資料，至截稿前未回應。據知情人士說法，該案因周邊科技大廠反映缺乏移工安置場所，經董事會核准變更用途，癥結在得標仲介管理不善。",
+    "url": "https://tw.news.yahoo.com/%E5%90%88%E5%AE%9C%E5%AE%85%E8%AE%8A%E7%A7%BB%E5%B7%A5%E5%AE%BF%E8%88%8D-%E5%8F%B0%E7%B3%96%E6%8C%A8%E8%BD%9F%E5%85%AC%E7%84%B6%E8%AA%AA%E8%AC%8A-201000819.html"
   },
   {
     "id": "wk-b1365f0ed421",
@@ -2540,21 +2520,6 @@
     "summary": "韓國身心障礙者僱用公團與韓國水產資源公團12月15日在釜山簽署協議，依水產資源公團的業務發掘身心障礙者適合職務、推薦人才與就業支援，並協助長期留任。",
     "url": "https://www.ablenews.co.kr/news/articleView.html?idxno=235315",
     "region": "韓國"
-  },
-  {
-    "id": "wk-7828c8046b3b",
-    "kind": "news",
-    "line": "tw",
-    "tags": [
-      "技能檢定與職能",
-      "職業訓練與技能"
-    ],
-    "doc_type": "新聞",
-    "date": "2026-12-15",
-    "source": "民視新聞網",
-    "title": "臺灣新北市全國技能競賽奪11金 獲獎數居六都之冠",
-    "summary": "臺灣新北市教育局表揚技能及技藝競賽選手。新北市在第56屆全國技能競賽拿下76個獎項，含11金、13銀、12銅，獲獎數居六都之冠；市府8年來投入新臺幣12億元推動技職教育。",
-    "url": "https://tw.news.yahoo.com/%E5%85%A8%E5%9C%8B%E6%8A%80%E8%83%BD%E7%AB%B6%E8%B3%BD%E6%96%B0%E5%8C%97%E7%8B%82%E6%8E%8311%E9%87%9113%E9%8A%8012%E9%8A%85-%E7%8D%B2%E7%8D%8E%E6%95%B8%E5%85%AD%E9%83%BD%E4%B9%8B%E5%86%A0-221002673.html"
   },
   {
     "id": "wk-703995ce58ab",
@@ -2673,7 +2638,7 @@
     "date": "2026-12-15",
     "source": "報新聞",
     "title": "臺灣臺中市勞工局依性平法裁罰永豐金證券20萬元",
-    "summary": "臺灣臺中市勞工局公告，永豐金證券把女性員工安胎假、產假及育嬰留職停薪期間列入年度考績，違反《性別平等工作法》第21條第2項，11月5日裁罰新臺幣20萬元。當事人是一名資深副理；永豐金證券已提起訴願。",
+    "summary": "臺灣臺中市勞工局12月14日公告，永豐金證券把女性員工安胎假、產假及育嬰留職停薪期間列入年度考績，違反《性別平等工作法》第21條第2項，11月5日裁罰新臺幣20萬元。當事人是一名資深副理，2025年1月懷孕、4月住院安胎、7月生產後育嬰留職停薪、10月復職，該年度考績被評乙等，她質疑考評區間只算5至9月。公司已提起行政救濟，案件仍在程序中。",
     "url": "https://n.yam.com/Article/20261215404216"
   },
   {
@@ -2993,22 +2958,6 @@
     "url": "https://focusnews.com.tw/2026/12/739159/"
   },
   {
-    "id": "wk-b66c52198928",
-    "kind": "news",
-    "line": "tw",
-    "tags": [
-      "跨國勞動力與移工",
-      "職業安全衛生",
-      "青年就業"
-    ],
-    "doc_type": "新聞",
-    "date": "2026-12-14",
-    "source": "中時新聞網",
-    "title": "民眾黨批台糖合宜宅轉作移工宿舍並稱其說謊",
-    "summary": "12月14日，臺灣高雄市橋頭區，民眾黨主席黃國昌指台糖公司把原規畫供青年承租的合宜住宅轉作外籍移工宿舍，且高雄區處長說法不實。該案投資新臺幣4億元，台糖10月2日與人力仲介公司簽約，8月28日該公司計畫書已載明作移工宿舍。台糖12月11日才向黃國昌提交租約資料，至截稿前未回應。據知情人士說法，該案因周邊科技大廠反映缺乏移工安置場所，經董事會核准變更用途，癥結在得標仲介管理不善。",
-    "url": "https://tw.news.yahoo.com/%E5%90%88%E5%AE%9C%E5%AE%85%E8%AE%8A%E7%A7%BB%E5%B7%A5%E5%AE%BF%E8%88%8D-%E5%8F%B0%E7%B3%96%E6%8C%A8%E8%BD%9F%E5%85%AC%E7%84%B6%E8%AA%AA%E8%AC%8A-201000819.html"
-  },
-  {
     "id": "wk-b215bba1db96",
     "kind": "news",
     "line": "tw",
@@ -3115,37 +3064,6 @@
     "url": "https://www.ilo.org/resource/article/new-pressures-old-inequalities-how-women-and-men-view-barriers-decent-work"
   },
   {
-    "id": "wk-731a3eab2e6f",
-    "kind": "news",
-    "line": "tw",
-    "tags": [
-      "勞動條件與工時",
-      "勞資關係",
-      "婦女就業"
-    ],
-    "doc_type": "新聞",
-    "date": "2026-12-14",
-    "source": "中央社",
-    "title": "臺灣臺中市勞工局因懷孕請假考績乙等裁罰證券公司20萬元",
-    "summary": "12月14日，臺灣臺中市，台中市勞工局公告一家證券公司因女員工懷孕請假致考績列乙等，違反性別平等工作法的處分結果。該公司將安胎假、產假及育嬰留職停薪期間列入年度考績計算，經10月12日市府性別平等工作會審議認定違法，11月5日裁處新臺幣20萬元罰鍰。",
-    "url": "https://www.cna.com.tw/news/aloc/202612140173.aspx"
-  },
-  {
-    "id": "wk-7119da5f611f",
-    "kind": "news",
-    "line": "tw",
-    "tags": [
-      "勞動條件與工時",
-      "婦女就業"
-    ],
-    "doc_type": "新聞",
-    "date": "2026-12-14",
-    "source": "華視新聞網",
-    "title": "金控證券副理控請產假遭考績乙等並冷處理",
-    "summary": "臺灣臺中一家金控證券公司的資深女副理指控，因懷孕安胎請產假而考績被評乙等。臺中市勞工局認定違反《性別平等工作法》裁罰新臺幣20萬元；公司表示已向勞動部申請審議。",
-    "url": "https://news.cts.com.tw/cts/general/202612/202612143111928.html"
-  },
-  {
     "id": "wk-6f35f2be3cb9",
     "kind": "news",
     "line": "tw",
@@ -3192,7 +3110,7 @@
   {
     "id": "wk-675449d05857",
     "kind": "report",
-    "line": "aiwork",
+    "line": "gov",
     "tags": [
       "職務與技能需求",
       "職業訓練與技能",
@@ -3203,7 +3121,8 @@
     "source": "NBER",
     "title": "學者發表部分自動化對工作影響研究",
     "summary": "美國國家經濟研究局工作論文，學者Tianyu Fan與Pascual Restrepo提出部分自動化理論：自動化職務的核心工作會壓縮薪資差距、讓資深高技能者受損；自動化周邊工作則擴大薪資差距。研究用1980至2020年各職業的工作內容資料驗證。",
-    "url": "https://www.nber.org/papers/w36136"
+    "url": "https://www.nber.org/papers/w36136",
+    "region": "美國"
   },
   {
     "id": "wk-66da5bccbc27",
@@ -3370,21 +3289,6 @@
     "summary": "12月11日，韓國京畿道，韓國身心障礙者僱用公團（한국장애인고용공단）於地區社會貢獻認定日活動獲保健福祉部（보건복지부）長官獎。公團繼去年A+等級後，今年取得最高等級S級，連續2年獲選地區社會貢獻認定機構，並獲生命保險社會貢獻財團特別獎。該制度由保健福祉部與韓國社會福利協議會主辦，評估社會貢獻推動體系、地區合作及活動成果等面向。公團以員工志工團為核心，推動身障者無障礙資訊蒐集、以回收物捐贈創造重度身障者工作機會等活動。",
     "url": "https://www.asiae.co.kr/article/2026121408215369799",
     "region": "韓國"
-  },
-  {
-    "id": "wk-17580f1d5b24",
-    "kind": "news",
-    "line": "tw",
-    "tags": [
-      "勞動條件與工時",
-      "婦女就業"
-    ],
-    "doc_type": "新聞",
-    "date": "2026-12-14",
-    "source": "聯合新聞網",
-    "title": "臺灣臺中市勞工局認定證券公司孕期考績違法罰新臺幣20萬元",
-    "summary": "12月14日，臺灣臺中市，臺中市勞工局公告證券公司將副理安胎假、產假及育嬰留停期間列入考績計算之裁罰結果。案經10月12日中市府性別平等工作會審議，認定違反性別平等工作法第21條第2項，於11月5日裁處新臺幣20萬元罰鍰，目前仍在行政救濟程序中。該副理去年1月懷孕、4月住院安胎、7月生產後育嬰留職停薪，10月復職，當事人表示考評期間為去年5至9月，致其考績列乙等。產後復職不利對待爭議已於7月29日調解不成立，勞工局表示當事人可提民事訴訟，符合資格者可申請勞工權益涉訟補助。",
-    "url": "https://udn.com/news/story/7269/9939902"
   },
   {
     "id": "wk-156fde181973",
@@ -3886,7 +3790,7 @@
     "line": "intl",
     "tags": [
       "跨國勞動力與移工",
-      "青年就業",
+      "婦女就業",
       "職業訓練與技能"
     ],
     "doc_type": "新聞",
@@ -4041,7 +3945,7 @@
     "tags": [
       "青年就業"
     ],
-    "doc_type": "研究報告",
+    "doc_type": "政策計畫",
     "date": "2026-12-11",
     "source": "documents.worldbank.org",
     "title": "世界銀行發布社會安全網與青年就業計畫實施報告",
@@ -4242,7 +4146,6 @@
     "line": "tw",
     "tags": [
       "跨國勞動力與移工",
-      "青年就業",
       "勞動條件與工時"
     ],
     "doc_type": "新聞",
@@ -4759,8 +4662,7 @@
     "line": "tw",
     "tags": [
       "勞動條件與工時",
-      "跨國勞動力與移工",
-      "青年就業"
+      "跨國勞動力與移工"
     ],
     "doc_type": "新聞",
     "date": "2026-12-10",
@@ -6102,7 +6004,7 @@
   {
     "id": "wk-31509a66f53a",
     "kind": "news",
-    "line": "aiwork",
+    "line": "intl",
     "tags": [
       "職業訓練與技能",
       "職務與技能需求",
@@ -6244,7 +6146,7 @@
     "line": "tw",
     "tags": [
       "就業服務",
-      "青年就業"
+      "婦女就業"
     ],
     "doc_type": "新聞",
     "date": "2026-12-08",
@@ -6259,7 +6161,7 @@
     "line": "tw",
     "tags": [
       "就業服務",
-      "青年就業"
+      "婦女就業"
     ],
     "doc_type": "新聞",
     "date": "2026-12-08",
@@ -6922,7 +6824,7 @@
     "kind": "news",
     "line": "tw",
     "tags": [
-      "青年就業"
+      "婦女就業"
     ],
     "doc_type": "新聞",
     "date": "2026-12-02",
@@ -6934,7 +6836,7 @@
   {
     "id": "wk-303605e2a05c",
     "kind": "news",
-    "line": "aiwork",
+    "line": "gov",
     "tags": [
       "職業訓練與技能",
       "職務與技能需求",
@@ -6945,7 +6847,8 @@
     "source": "www.cedefop.europa.eu",
     "title": "現代化職訓綠色與數位經濟的未來已啟動",
     "summary": "Cedefop於2026年12月2日發布相關資訊。",
-    "url": "https://www.cedefop.europa.eu/en/news/modernising-vet-green-digital-economy-future-has-already-started"
+    "url": "https://www.cedefop.europa.eu/en/news/modernising-vet-green-digital-economy-future-has-already-started",
+    "region": "歐盟成員國"
   },
   {
     "id": "wk-201bc31995f9",
@@ -7725,7 +7628,7 @@
     "tags": [
       "職業訓練與技能"
     ],
-    "doc_type": "研究報告",
+    "doc_type": "政策計畫",
     "date": "2026-11-30",
     "source": "documents.worldbank.org",
     "title": "世界銀行薩爾瓦多促進就業機會與技能發展計畫之採購計畫",
@@ -8147,7 +8050,7 @@
     "line": "intl",
     "tags": [
       "勞動條件與工時",
-      "青年就業"
+      "婦女就業"
     ],
     "doc_type": "新聞",
     "date": "2026-11-27",
@@ -8656,7 +8559,7 @@
   {
     "id": "wk-927a410b1af4",
     "kind": "news",
-    "line": "aiwork",
+    "line": "gov",
     "tags": [
       "身心障礙就業",
       "就業服務",
@@ -8667,7 +8570,8 @@
     "source": "www.ablenews.co.kr",
     "title": "韓國肌肉障礙者協會辦神經肌肉障礙者工作權座談",
     "summary": "11月25日，韓國光州，韓國肌肉障礙者協會（한국근육장애인협회）召開神經肌肉障礙者工作權保障與職缺多元化政策座談會。本場為保健福祉部（보건복지부）後援之2026年地區政策座談會第3場，前兩場聚焦地方條例，本場擴及進行性疾病特性下的勞動權與職缺多元。韓國身障者雇用公團（한국장애인고용공단）光州地區本部金秀吉（김수길）部長就勞動權實態與客製化雇用支援發表報告。另有光州障礙藝術人協會會長發表數位轉型期職務開發與彈性工作模式，4名當事人分享職場障礙與雇用經驗。",
-    "url": "https://www.ablenews.co.kr/news/articleView.html?idxno=234907"
+    "url": "https://www.ablenews.co.kr/news/articleView.html?idxno=234907",
+    "region": "韓國"
   },
   {
     "id": "wk-9097babdaf87",
@@ -9090,22 +8994,6 @@
     "title": "最高法院駁回謝宜容上訴 臺灣勞動部將予免職",
     "summary": "11月25日，臺灣，最高法院駁回勞動部勞動力發展署北分署前分署長謝宜容上訴，維持二審有期徒刑4年6月、褫奪公權2年，全案定讞。勞動部表示，收受判決書後將自判決確定之日起予以免職。",
     "url": "https://www.cna.com.tw/news/ahel/202611250267.aspx"
-  },
-  {
-    "id": "wk-a527fffe14fc",
-    "kind": "news",
-    "line": "tw",
-    "tags": [
-      "勞動條件與工時",
-      "社會保障",
-      "婦女就業"
-    ],
-    "doc_type": "新聞",
-    "date": "2026-11-25",
-    "source": "www.myhousing.com.tw",
-    "title": "臺灣立法院三讀產假延至14週，雙親津貼最多18個月",
-    "summary": "11月13日，臺灣，立法院三讀通過《性別平等工作法》及《就業保險法》修正案，產假由8週延長至14週，陪產檢及陪產假增至14日。育兒留職停薪適用由子女未滿3歲放寬至未滿9歲，雙親育兒留停津貼採6＋3制，合計最多18個月，按平均月投保薪資80%計算。據住展雜誌試算，雙親平均月投保薪資各新臺幣40,000元並各領9個月，家庭合計576,000元",
-    "url": "https://www.myhousing.com.tw/p/p04/308473/"
   },
   {
     "id": "wk-9fb7841a05c8",
@@ -9836,7 +9724,7 @@
     "line": "gov",
     "tags": [
       "中高齡就業",
-      "青年就業",
+      "婦女就業",
       "就業服務"
     ],
     "doc_type": "新聞",
@@ -10404,6 +10292,22 @@
     "url": "https://www.technice.com.tw/work-place/solving-talent-shortage/331202/"
   },
   {
+    "id": "wk-a527fffe14fc",
+    "kind": "news",
+    "line": "tw",
+    "tags": [
+      "勞動條件與工時",
+      "社會保障",
+      "婦女就業"
+    ],
+    "doc_type": "新聞",
+    "date": "2026-11-17",
+    "source": "www.myhousing.com.tw",
+    "title": "臺灣立法院三讀產假延至14週，雙親津貼最多18個月",
+    "summary": "11月13日，臺灣，立法院三讀通過《性別平等工作法》及《就業保險法》修正案，產假由8週延長至14週，陪產檢及陪產假增至14日。育兒留職停薪適用由子女未滿3歲放寬至未滿9歲，雙親育兒留停津貼採6＋3制，合計最多18個月，按平均月投保薪資80%計算。據住展雜誌試算，雙親平均月投保薪資各新臺幣40,000元並各領9個月，家庭合計576,000元",
+    "url": "https://www.myhousing.com.tw/p/p04/308473/"
+  },
+  {
     "id": "wk-a35fa8b439b2",
     "kind": "news",
     "line": "gov",
@@ -10774,7 +10678,7 @@
   {
     "id": "wk-d6d513b16599",
     "kind": "news",
-    "line": "aiwork",
+    "line": "intl",
     "tags": [
       "職業訓練與技能",
       "職務與技能需求"
@@ -10938,7 +10842,7 @@
   {
     "id": "wk-576111644e84",
     "kind": "news",
-    "line": "aiwork",
+    "line": "intl",
     "tags": [
       "職務與技能需求"
     ],
@@ -10968,7 +10872,7 @@
   {
     "id": "wk-3777fb59405b",
     "kind": "report",
-    "line": "aiwork",
+    "line": "intl",
     "tags": [
       "職業訓練與技能",
       "職務與技能需求"
@@ -10998,7 +10902,7 @@
   {
     "id": "wk-18b1a2cd8af4",
     "kind": "news",
-    "line": "aiwork",
+    "line": "gov",
     "tags": [
       "身心障礙就業",
       "職業訓練與技能",
@@ -11009,7 +10913,8 @@
     "source": "hk.on.cc",
     "title": "香港團體倡加強身心障礙者數位技能培訓",
     "summary": "11月16日，香港，社會工作人員協會李婉芬主持就業論壇，探討身心障礙者就業。勞福局預計至2028年短缺約13萬人，關志健指身障失業率多年仍為2020年的11%。扶康會呼籲政府與企業推動數位技能培訓，拓展身心障礙者職業選擇。",
-    "url": "https://hk.on.cc/hk/bkn/cnt/news/20261116/bkn-20261116171425774-1116_00822_001.html"
+    "url": "https://hk.on.cc/hk/bkn/cnt/news/20261116/bkn-20261116171425774-1116_00822_001.html",
+    "region": "其他"
   },
   {
     "id": "wk-ffc7b26d62dd",
@@ -11358,7 +11263,7 @@
   {
     "id": "wk-720bbe8a1c9b",
     "kind": "news",
-    "line": "aiwork",
+    "line": "gov",
     "tags": [
       "職業訓練與技能",
       "職務與技能需求"
@@ -11368,7 +11273,8 @@
     "source": "www.cedefop.europa.eu",
     "title": "葡萄牙提出提升數位技能新協議",
     "summary": "",
-    "url": "https://www.cedefop.europa.eu/en/news/portugal-new-pact-boost-digital-skills"
+    "url": "https://www.cedefop.europa.eu/en/news/portugal-new-pact-boost-digital-skills",
+    "region": "歐盟成員國"
   },
   {
     "id": "wk-475807d316b0",
@@ -11438,7 +11344,7 @@
       "職業訓練與技能",
       "青年就業"
     ],
-    "doc_type": "研究報告",
+    "doc_type": "政策計畫",
     "date": "2026-11-12",
     "source": "documents.worldbank.org",
     "title": "世界銀行公開象牙海岸青年就業與技能發展計畫第三期重組文件",
@@ -11862,7 +11768,7 @@
   {
     "id": "wk-aff63b23d2be",
     "kind": "news",
-    "line": "aiwork",
+    "line": "intl",
     "tags": [
       "職業訓練與技能",
       "職務與技能需求",
@@ -11896,7 +11802,7 @@
     "tags": [
       "職業訓練與技能",
       "職務與技能需求",
-      "青年就業"
+      "婦女就業"
     ],
     "doc_type": "研究報告",
     "date": "2026-11-10",
@@ -12363,7 +12269,7 @@
   {
     "id": "wk-6697d60c7ab4",
     "kind": "report",
-    "line": "aiwork",
+    "line": "gov",
     "tags": [
       "職業訓練與技能",
       "職務與技能需求"
@@ -12373,7 +12279,8 @@
     "source": "doi.org",
     "title": "CILEX學徒契約檢核的召回率與精確率",
     "summary": "作者Howard,Justin於2026年11月7日在Zenodo發布預印本，就CILEX學徒契約以自然語言處理對照人工審查，在50份已標註PDF上記載召回率91%、精確率85%。該篇標明為獨立分析且未經同儕審查，討論重點包括2026年哪些條款類型適合自動化。",
-    "url": "https://doi.org/10.5281/zenodo.24045326"
+    "url": "https://doi.org/10.5281/zenodo.24045326",
+    "region": "英國"
   },
   {
     "id": "wk-2cd4b346382d",
@@ -12732,7 +12639,7 @@
   {
     "id": "wk-a75b2f0a8243",
     "kind": "news",
-    "line": "aiwork",
+    "line": "intl",
     "tags": [
       "職務與技能需求",
       "再訓練與轉職"
@@ -13202,7 +13109,7 @@
   {
     "id": "wk-b5d085116e59",
     "kind": "report",
-    "line": "aiwork",
+    "line": "intl",
     "tags": [
       "勞動條件與工時",
       "職業訓練與技能",
@@ -13850,7 +13757,7 @@
     "kind": "report",
     "line": "gov",
     "tags": [
-      "青年就業"
+      "婦女就業"
     ],
     "doc_type": "研究報告",
     "date": "2026-10-28",
@@ -13880,7 +13787,7 @@
     "kind": "report",
     "line": "gov",
     "tags": [
-      "青年就業",
+      "婦女就業",
       "就業服務"
     ],
     "doc_type": "研究報告",
@@ -14472,7 +14379,7 @@
   {
     "id": "wk-185f2ae97ac3",
     "kind": "news",
-    "line": "aiwork",
+    "line": "intl",
     "tags": [
       "職務與技能需求"
     ],
@@ -14501,7 +14408,7 @@
   {
     "id": "wk-f35969bcfb80",
     "kind": "report",
-    "line": "aiwork",
+    "line": "gov",
     "tags": [
       "就業服務",
       "職務與技能需求"
@@ -14511,7 +14418,8 @@
     "source": "www.jff.org",
     "title": "美國就業品質研究第二年結果顯示六成勞工仍未處於優質工作",
     "summary": "Jobs for the Future會同Gallup、Families & Workers Fund等研究夥伴發布美國就業品質研究第二年結果，這是涵蓋全體美國勞動力的全國代表性就業品質調查。結果顯示，六成美國勞工仍未處於優質工作；有逮捕或監禁紀錄者處於優質工作的比例為36%，有監禁紀錄者為31%，皆低於平均，Z世代勞工的就業品質也低於全國平均，過去一年轉換雇主者占23%。2025年處於非優質工作的勞工，一年後改由其他雇主僱用的比例為15%，優質工作勞工則為8%。第二份報告依據2026年初新蒐集、超過18,000名18至75歲勞工的資料，每週至少使用人工",
-    "url": "https://www.jff.org/idea/the-american-job-quality-study/"
+    "url": "https://www.jff.org/idea/the-american-job-quality-study/",
+    "region": "美國"
   },
   {
     "id": "wk-f1439e8e516f",
@@ -14758,7 +14666,7 @@
   {
     "id": "wk-6d76f9f3f265",
     "kind": "report",
-    "line": "aiwork",
+    "line": "intl",
     "tags": [
       "職務與技能需求",
       "青年就業"
@@ -15015,7 +14923,7 @@
   {
     "id": "wk-1993628ece18",
     "kind": "news",
-    "line": "aiwork",
+    "line": "intl",
     "tags": [
       "勞資關係",
       "職務與技能需求",
@@ -15480,6 +15388,20 @@
     "region": "東南亞"
   },
   {
+    "id": "wk-75283651789e",
+    "kind": "news",
+    "line": "tw",
+    "tags": [
+      "跨國勞動力與移工"
+    ],
+    "doc_type": "新聞",
+    "date": "2026-10-18",
+    "source": "tw.news.yahoo.com",
+    "title": "中時：臺灣勞動部提案以公平招募換移工膳宿費可扣至新臺幣5000元",
+    "summary": "臺灣勞動部的構想是，雇主採「公平招募」、移工零付費時，每月膳宿費最高可扣新臺幣5,000元，宿舍每人不低於3.6平方公尺。臺美貿易協定要求3年內製造業與漁撈業移工零付費；移工團體與學者反對以膳宿費交換。",
+    "url": "https://tw.news.yahoo.com/%E6%8B%BF%E9%A3%9F%E5%AE%BF%E4%BA%A4%E6%8F%9B%E5%85%AC%E5%B9%B3-%E6%B0%91%E5%9C%98%E8%BD%9F%E5%A4%A7%E9%8C%AF%E7%89%B9%E9%8C%AF-201000436.html"
+  },
+  {
     "id": "wk-17b6570319c0",
     "kind": "news",
     "line": "tw",
@@ -15492,20 +15414,6 @@
     "title": "勞工團體10/19凱道集結，訴求提高勞工退休金雇主提撥",
     "summary": "勞工團體10/19凱道集結，提出全面加薪、提高勞工退休金雇主提撥、分潤制度、安全網革新四大訴求，美光、中華電信等工會參與。",
     "url": "https://udn.com/news/story/7269/9821802"
-  },
-  {
-    "id": "wk-75283651789e",
-    "kind": "news",
-    "line": "tw",
-    "tags": [
-      "跨國勞動力與移工"
-    ],
-    "doc_type": "新聞",
-    "date": "2026-10-17",
-    "source": "tw.news.yahoo.com",
-    "title": "中時：臺灣勞動部提案以公平招募換移工膳宿費可扣至新臺幣5000元",
-    "summary": "臺灣勞動部的構想是，雇主採「公平招募」、移工零付費時，每月膳宿費最高可扣新臺幣5,000元，宿舍每人不低於3.6平方公尺。臺美貿易協定要求3年內製造業與漁撈業移工零付費；移工團體與學者反對以膳宿費交換。",
-    "url": "https://tw.news.yahoo.com/%E6%8B%BF%E9%A3%9F%E5%AE%BF%E4%BA%A4%E6%8F%9B%E5%85%AC%E5%B9%B3-%E6%B0%91%E5%9C%98%E8%BD%9F%E5%A4%A7%E9%8C%AF%E7%89%B9%E9%8C%AF-201000436.html"
   },
   {
     "id": "wk-f79b083becfa",
@@ -15935,7 +15843,7 @@
   {
     "id": "wk-4fc87e3ea3ce",
     "kind": "news",
-    "line": "aiwork",
+    "line": "intl",
     "tags": [
       "職務與技能需求",
       "青年就業"
@@ -16784,7 +16692,7 @@
   {
     "id": "wk-48d253fb7a00",
     "kind": "report",
-    "line": "aiwork",
+    "line": "gov",
     "tags": [
       "身心障礙就業",
       "職務與技能需求"
@@ -16794,7 +16702,8 @@
     "source": "www.suse.org.uk",
     "title": "蘇格蘭 SUSE「Apt Making It Work」身障留任就業計畫成果報告與四份雇主指引",
     "summary": "蘇格蘭政府資助、SUSE執行之「Apt Making It Work」計畫發布成果報告，協助19家雇主改善身障者進用與留任。同步推出四份雇主指引，主題為職場導入與在職支持、職場溝通、數位無障礙及職場諮商，部長Tom Arthur到場。",
-    "url": "https://www.suse.org.uk/blog/employers-showcase-inclusive-employment-progress-as-suse-launches-new-workplace-guides/"
+    "url": "https://www.suse.org.uk/blog/employers-showcase-inclusive-employment-progress-as-suse-launches-new-workplace-guides/",
+    "region": "英國"
   },
   {
     "id": "wk-3fc7135c4161",
@@ -16953,7 +16862,7 @@
   {
     "id": "wk-b07f79862266",
     "kind": "news",
-    "line": "aiwork",
+    "line": "intl",
     "tags": [
       "身心障礙就業",
       "職務與技能需求",
@@ -17147,7 +17056,7 @@
   {
     "id": "wk-ed7eeda5eb3e",
     "kind": "news",
-    "line": "aiwork",
+    "line": "intl",
     "tags": [
       "職務與技能需求",
       "青年就業"
@@ -17335,7 +17244,7 @@
   {
     "id": "wk-6c7510e61558",
     "kind": "news",
-    "line": "aiwork",
+    "line": "intl",
     "tags": [
       "職務與技能需求",
       "青年就業"
@@ -17673,7 +17582,7 @@
   {
     "id": "wk-0dc81823914d",
     "kind": "report",
-    "line": "aiwork",
+    "line": "intl",
     "tags": [
       "平台與零工經濟",
       "社會保障",
@@ -17752,7 +17661,7 @@
   {
     "id": "wk-f092be4510c7",
     "kind": "news",
-    "line": "aiwork",
+    "line": "gov",
     "tags": [
       "職務與技能需求"
     ],
@@ -17761,7 +17670,8 @@
     "source": "www.tgi.or.th",
     "title": "泰國TGI與Mitsubishi Electric Factory Automation (Thailand)簽署MOU",
     "summary": "",
-    "url": "https://www.tgi.or.th/newstotal/6"
+    "url": "https://www.tgi.or.th/newstotal/6",
+    "region": "東南亞"
   },
   {
     "id": "wk-ed832f802c18",
@@ -18263,7 +18173,7 @@
   {
     "id": "wk-5f73bd6c7db8",
     "kind": "report",
-    "line": "aiwork",
+    "line": "intl",
     "tags": [
       "就業服務",
       "職務與技能需求",
@@ -18293,7 +18203,7 @@
   {
     "id": "wk-5b093e53afc7",
     "kind": "report",
-    "line": "aiwork",
+    "line": "gov",
     "tags": [
       "職業安全衛生",
       "職務與技能需求",
@@ -18304,7 +18214,8 @@
     "source": "osha.europa.eu",
     "title": "EU-OSHA與Cedefop聯合文章：更安全健康的職場有助因應缺工",
     "summary": "歐洲多項關鍵職業持續缺工，影響綠色與數位轉型。Cedefop與EU-OSHA指出，改善工作品質（含職業安全衛生）是因應缺工的重要一環。",
-    "url": "https://osha.europa.eu/en/oshnews/safer-and-healthier-workplaces-can-help-tackle-labour-shortages"
+    "url": "https://osha.europa.eu/en/oshnews/safer-and-healthier-workplaces-can-help-tackle-labour-shortages",
+    "region": "歐盟成員國"
   },
   {
     "id": "wk-48b67ace71ab",
@@ -18327,7 +18238,7 @@
     "tags": [
       "勞動條件與工時",
       "社會保障",
-      "青年就業"
+      "婦女就業"
     ],
     "doc_type": "研究報告",
     "date": "2026-10",
@@ -18383,7 +18294,7 @@
   {
     "id": "wk-a767599dd053",
     "kind": "report",
-    "line": "aiwork",
+    "line": "intl",
     "tags": [
       "職務與技能需求"
     ],
@@ -18397,7 +18308,7 @@
   {
     "id": "wk-a0116713832a",
     "kind": "report",
-    "line": "aiwork",
+    "line": "intl",
     "tags": [
       "社會保障",
       "平台與零工經濟",
@@ -18472,7 +18383,7 @@
   {
     "id": "wk-f00082317128",
     "kind": "report",
-    "line": "aiwork",
+    "line": "gov",
     "tags": [
       "職業訓練與技能",
       "就業服務",
@@ -18483,7 +18394,8 @@
     "source": "歐盟執委會就業社會事務總署",
     "title": "EC DG EMPL：Lifelong career guidance for a new world of work",
     "summary": "歐盟公立就業服務網絡（PES Network）2026年9月29日發布研究，盤點各國公立就業服務機構（PES）終身職涯輔導現況並提出8項前瞻建議。主要發現包括：各國體系多元且分散，多數將職涯輔導納入積極勞動市場方案，僅少數國家有專法；PES轉向以個人能動性與職涯發展為先之模式；數位自助工具結合個別諮詢之混合模式已成常態，諮詢人員須具數位與資料判讀能力；PES漸成整合輔導、技能評估、勞動市場情報與訓練之策略中介，惟成效評估仍具挑戰。",
-    "url": "https://employment-social-affairs.ec.europa.eu/news/lifelong-career-guidance-new-world-work-2026-09-29_en"
+    "url": "https://employment-social-affairs.ec.europa.eu/news/lifelong-career-guidance-new-world-work-2026-09-29_en",
+    "region": "歐盟成員國"
   },
   {
     "id": "wk-e0e500e86966",
@@ -19068,7 +18980,7 @@
   {
     "id": "wk-b58d8cbf2d72",
     "kind": "news",
-    "line": "aiwork",
+    "line": "intl",
     "tags": [
       "職務與技能需求"
     ],
@@ -19177,7 +19089,7 @@
     "line": "intl",
     "tags": [
       "勞動條件與工時",
-      "青年就業",
+      "婦女就業",
       "社會保障"
     ],
     "doc_type": "新聞",
@@ -19204,7 +19116,7 @@
   {
     "id": "wk-7bd0dfcf2001",
     "kind": "news",
-    "line": "aiwork",
+    "line": "intl",
     "tags": [
       "職務與技能需求"
     ],
@@ -19707,7 +19619,7 @@
   {
     "id": "wk-cb277f164821",
     "kind": "news",
-    "line": "aiwork",
+    "line": "intl",
     "tags": [
       "身心障礙就業",
       "職務與技能需求",
@@ -19870,7 +19782,7 @@
   {
     "id": "wk-a1d597a3854d",
     "kind": "report",
-    "line": "aiwork",
+    "line": "intl",
     "tags": [
       "中高齡就業",
       "職務與技能需求"
@@ -19915,7 +19827,7 @@
   {
     "id": "wk-f5e7dd92dedd",
     "kind": "news",
-    "line": "aiwork",
+    "line": "intl",
     "tags": [
       "職務與技能需求"
     ],
@@ -19944,7 +19856,7 @@
   {
     "id": "wk-a1197352af05",
     "kind": "news",
-    "line": "aiwork",
+    "line": "gov",
     "tags": [
       "職業訓練與技能",
       "職務與技能需求",
@@ -19953,9 +19865,10 @@
     "doc_type": "法規",
     "date": "2026-09-01",
     "source": "www.partena-professional.be",
-    "title": "佛拉芒訓練假新規則（含VDAB短缺課程）",
+    "title": "比利時：佛拉芒訓練假新規則（含VDAB短缺課程）",
     "summary": "佛拉芒「訓練假」（Flemish training leave）施行細則自2026-09-01起適用新規則，合格課程含VDAB最新短缺職業清單所列課程及數位／氣候轉型等。",
-    "url": "https://www.partena-professional.be/en/our-insights/infoflashes/flemish-training-leave-implementing-decree-finally-published-heres-whats"
+    "url": "https://www.partena-professional.be/en/our-insights/infoflashes/flemish-training-leave-implementing-decree-finally-published-heres-whats",
+    "region": "歐盟成員國"
   },
   {
     "id": "wk-a03f895bb2f6",
@@ -20065,7 +19978,7 @@
   {
     "id": "wk-707d4c972633",
     "kind": "report",
-    "line": "aiwork",
+    "line": "intl",
     "tags": [
       "職業訓練與技能",
       "職務與技能需求"
@@ -20432,7 +20345,7 @@
   {
     "id": "wk-7f943e8bd367",
     "kind": "report",
-    "line": "aiwork",
+    "line": "intl",
     "tags": [
       "職業安全衛生",
       "職務與技能需求"
@@ -20523,7 +20436,7 @@
   {
     "id": "wk-9cb5f7641b16",
     "kind": "report",
-    "line": "aiwork",
+    "line": "intl",
     "tags": [
       "社會保障",
       "職務與技能需求"
@@ -20883,7 +20796,7 @@
   {
     "id": "wk-a5e48b2974db",
     "kind": "paper",
-    "line": "aiwork",
+    "line": "gov",
     "tags": [
       "職務與技能需求"
     ],
@@ -20892,7 +20805,8 @@
     "source": "Cedefop",
     "title": "Digital tools for the portability of learning outcomes",
     "summary": "Cedefop於2026-07-03發布（ReferNet調查，Cedefop Insights）：涵蓋27國共28套系統，全數認同數位工具對學習成果可攜性的價值，但數位證書的發行與儲存較發展，分享與驗證工具有限，多數國家僅部分實施，建議加強歐盟層級合作與治理。",
-    "url": "https://www.cedefop.europa.eu/en/publications/7103"
+    "url": "https://www.cedefop.europa.eu/en/publications/7103",
+    "region": "歐盟成員國"
   },
   {
     "id": "wk-8218afe6ebc4",
@@ -21245,7 +21159,7 @@
   {
     "id": "wk-d2eaf5ee8b9a",
     "kind": "news",
-    "line": "aiwork",
+    "line": "intl",
     "tags": [
       "勞動條件與工時",
       "職務與技能需求"
@@ -21290,7 +21204,7 @@
   {
     "id": "wk-69c380c50ca5",
     "kind": "report",
-    "line": "aiwork",
+    "line": "intl",
     "tags": [
       "就業服務",
       "職務與技能需求"
@@ -21319,7 +21233,7 @@
   {
     "id": "wk-c2eed816cbf7",
     "kind": "report",
-    "line": "aiwork",
+    "line": "intl",
     "tags": [
       "勞資關係",
       "職務與技能需求"
@@ -21926,7 +21840,7 @@
   {
     "id": "wk-d05dd2445b9e",
     "kind": "report",
-    "line": "aiwork",
+    "line": "intl",
     "tags": [
       "身心障礙就業",
       "職務與技能需求"
@@ -22119,7 +22033,7 @@
   {
     "id": "wk-9d5b7430f3d4",
     "kind": "report",
-    "line": "aiwork",
+    "line": "intl",
     "tags": [
       "勞資關係",
       "職務與技能需求",
@@ -22241,7 +22155,7 @@
   {
     "id": "wk-b8a5104d4764",
     "kind": "report",
-    "line": "aiwork",
+    "line": "intl",
     "tags": [
       "就業服務",
       "跨國勞動力與移工",
@@ -22300,7 +22214,7 @@
   {
     "id": "wk-4fd2a18d3066",
     "kind": "paper",
-    "line": "aiwork",
+    "line": "intl",
     "tags": [
       "勞動條件與工時",
       "勞資關係",
@@ -22364,7 +22278,7 @@
   {
     "id": "wk-e335a2923490",
     "kind": "report",
-    "line": "aiwork",
+    "line": "intl",
     "tags": [
       "職務與技能需求",
       "青年就業",
@@ -22459,7 +22373,7 @@
   {
     "id": "wk-7accfff3dec1",
     "kind": "paper",
-    "line": "aiwork",
+    "line": "intl",
     "tags": [
       "職業訓練與技能",
       "職務與技能需求"
@@ -22705,7 +22619,7 @@
   {
     "id": "wk-8208920fb0f3",
     "kind": "report",
-    "line": "aiwork",
+    "line": "intl",
     "tags": [
       "職務與技能需求"
     ],
@@ -22858,7 +22772,7 @@
   {
     "id": "wk-07730f63e52c",
     "kind": "report",
-    "line": "aiwork",
+    "line": "intl",
     "tags": [
       "跨國勞動力與移工",
       "職業訓練與技能",
@@ -22903,7 +22817,7 @@
   {
     "id": "wk-cce30cbecea1",
     "kind": "report",
-    "line": "aiwork",
+    "line": "intl",
     "tags": [
       "就業服務",
       "職務與技能需求",
@@ -23332,7 +23246,7 @@
   {
     "id": "wk-2232de5a345a",
     "kind": "report",
-    "line": "aiwork",
+    "line": "intl",
     "tags": [
       "職務與技能需求",
       "中高齡就業",
@@ -23627,7 +23541,7 @@
   {
     "id": "wk-a05c447ce319",
     "kind": "news",
-    "line": "aiwork",
+    "line": "intl",
     "tags": [
       "職業訓練與技能",
       "就業服務",
@@ -23764,7 +23678,7 @@
   {
     "id": "wk-84bee91842f9",
     "kind": "news",
-    "line": "aiwork",
+    "line": "intl",
     "tags": [
       "職業訓練與技能",
       "職務與技能需求"
@@ -24049,7 +23963,7 @@
     "tags": [
       "職業訓練與技能",
       "職務與技能需求",
-      "青年就業"
+      "婦女就業"
     ],
     "doc_type": "研究報告",
     "date": "2026",
@@ -24152,7 +24066,7 @@
   {
     "id": "wk-257e50e44b2e",
     "kind": "news",
-    "line": "aiwork",
+    "line": "intl",
     "tags": [
       "職業訓練與技能",
       "職務與技能需求"
@@ -24211,7 +24125,7 @@
   {
     "id": "wk-1d2f129e1b1b",
     "kind": "news",
-    "line": "aiwork",
+    "line": "intl",
     "tags": [
       "勞資關係",
       "職務與技能需求",
@@ -24422,7 +24336,7 @@
   {
     "id": "wk-e47f71c66dda",
     "kind": "report",
-    "line": "aiwork",
+    "line": "intl",
     "tags": [
       "職業訓練與技能",
       "職務與技能需求",
@@ -24724,7 +24638,7 @@
   {
     "id": "wk-a8bdad0652e8",
     "kind": "report",
-    "line": "aiwork",
+    "line": "intl",
     "tags": [
       "職業訓練與技能",
       "職務與技能需求"
@@ -24970,7 +24884,7 @@
   {
     "id": "wk-0f601d26c35f",
     "kind": "report",
-    "line": "aiwork",
+    "line": "gov",
     "tags": [
       "就業服務",
       "職務與技能需求"
@@ -24980,7 +24894,8 @@
     "source": "Bundesministerium für Arbeit und Soziales (BMAS)",
     "title": "Fachkräftemonitoring für das BMAS – Mittelfristprognose bis 2029",
     "summary": "本期中期預測延伸至2029年，將安全情勢、貿易不確定性及德國基礎建設與國防支出變化納入情境。報告指出即使景氣疲弱、部分職類就業減少，預測出現缺工的職業仍較上期增加，資訊科技及醫療需求維持高檔。",
-    "url": "https://www.bmas.de/SharedDocs/Downloads/DE/Publikationen/Forschungsberichte/fb-670-mittelfristprognose-2025-2029.html"
+    "url": "https://www.bmas.de/SharedDocs/Downloads/DE/Publikationen/Forschungsberichte/fb-670-mittelfristprognose-2025-2029.html",
+    "region": "歐盟成員國"
   },
   {
     "id": "wk-69ad0b97dac8",
@@ -25000,7 +24915,7 @@
   {
     "id": "wk-63a4bbda04f6",
     "kind": "report",
-    "line": "aiwork",
+    "line": "gov",
     "tags": [
       "職業安全衛生",
       "職務與技能需求"
@@ -25010,7 +24925,8 @@
     "source": "Health and Safety Executive (HSE)",
     "title": "英國：The Health and Safety Executive Annual Report and Accounts 2024 to 2025",
     "summary": "年報整理2024/25年度HSE職安衛監管及組織績效。官方摘要涵蓋風險導向檢查、案件管理數位化、建築安全及化學品監管，並報告執法、調查與財務表現。",
-    "url": "https://www.gov.uk/government/publications/the-health-and-safety-executive-annual-report-and-accounts-2024-to-2025"
+    "url": "https://www.gov.uk/government/publications/the-health-and-safety-executive-annual-report-and-accounts-2024-to-2025",
+    "region": "英國"
   },
   {
     "id": "wk-1659fa4ef4d6",
@@ -25211,7 +25127,7 @@
   {
     "id": "wk-82d5908e6cc3",
     "kind": "news",
-    "line": "aiwork",
+    "line": "intl",
     "tags": [
       "就業服務",
       "跨國勞動力與移工",
@@ -25317,7 +25233,7 @@
   {
     "id": "wk-638bdf65935a",
     "kind": "report",
-    "line": "aiwork",
+    "line": "gov",
     "tags": [
       "職業訓練與技能",
       "職務與技能需求",
@@ -25328,7 +25244,8 @@
     "source": "Kementerian Ketenagakerjaan Republik Indonesia",
     "title": "Peraturan Menteri Ketenagakerjaan Nomor 9 Tahun 2025 tentang Rencana Strategis Kementerian Ketenagakerjaan Tahun 2025–2029",
     "summary": "印尼勞動部2025至2029年策略計畫將職業訓練轉型、技能供需落差及就業媒合列為工作重點。文件規劃以勞動力預測、產業與區域技能需求及雇主參與支持需求導向訓練，並強化訓練品質監測、認證與綠色及數位技能。",
-    "url": "https://ppid.kemnaker.go.id/uploads/informasi_publik/551882144.pdf"
+    "url": "https://ppid.kemnaker.go.id/uploads/informasi_publik/551882144.pdf",
+    "region": "東南亞"
   },
   {
     "id": "wk-b158f9173816",
@@ -25377,7 +25294,7 @@
   {
     "id": "wk-04c355385ef9",
     "kind": "news",
-    "line": "aiwork",
+    "line": "intl",
     "tags": [
       "身心障礙就業",
       "職務與技能需求",
@@ -25513,7 +25430,7 @@
   {
     "id": "wk-9a79d2991550",
     "kind": "report",
-    "line": "aiwork",
+    "line": "gov",
     "tags": [
       "職業安全衛生",
       "職務與技能需求",
@@ -25524,7 +25441,8 @@
     "source": "European Agency for Safety and Health at Work (EU-OSHA)",
     "title": "OSH Pulse 2025: Occupational safety and health in the era of climate and digital change",
     "summary": "報告呈現2025年OSH Pulse調查結果，涵蓋歐盟各國、冰島、挪威與瑞士逾2萬8千名就業者。調查分析工作中的數位技術、心理社會因素、氣候相關風險及工作相關健康結果。",
-    "url": "https://osha.europa.eu/en/publications/osh-pulse-2025-occupational-safety-and-health-era-climate-and-digital-change"
+    "url": "https://osha.europa.eu/en/publications/osh-pulse-2025-occupational-safety-and-health-era-climate-and-digital-change",
+    "region": "歐盟成員國"
   },
   {
     "id": "wk-7d71ac8e2bfd",
@@ -25545,7 +25463,7 @@
   {
     "id": "wk-31452e832ff0",
     "kind": "report",
-    "line": "aiwork",
+    "line": "gov",
     "tags": [
       "職務與技能需求",
       "再訓練與轉職"
@@ -25555,7 +25473,8 @@
     "source": "Eurofound",
     "title": "Company restructuring and the twin transitions: Evidence from the European Restructuring Monitor",
     "summary": "Eurofound（2025-09-18）研究報告分析ERM 2021–2024年大型企業重組公告：綠色與數位轉型多以各自重組出現，而非雙轉型；轉型帶來的工作機會新增多於流失；數位轉型較少促成地理遷移，綠色轉型則有一定影響。",
-    "url": "https://www.eurofound.europa.eu/en/publications/all/company-restructuring-and-the-twin-transitions-evidence-from-the-european-restructuring-monitor"
+    "url": "https://www.eurofound.europa.eu/en/publications/all/company-restructuring-and-the-twin-transitions-evidence-from-the-european-restructuring-monitor",
+    "region": "歐盟成員國"
   },
   {
     "id": "wk-203970048ca2",
@@ -25668,7 +25587,7 @@
   {
     "id": "wk-8a020fa7dfec",
     "kind": "paper",
-    "line": "aiwork",
+    "line": "gov",
     "tags": [
       "職業訓練與技能",
       "職務與技能需求"
@@ -25678,12 +25597,13 @@
     "source": "Eurofound",
     "title": "Job tasks in the EU: Implications for skills and labour shortages",
     "summary": "本研究以工作任務為分析單位，整理歐盟就業結構、技能使用及勞動力短缺的證據。內容比較不同職務的任務特徵，並說明任務方法如何用於理解自動化、外包及遠距工作的可能影響。",
-    "url": "https://www.eurofound.europa.eu/en/publications/all/job-tasks-eu-implications-skills-and-labour-shortages"
+    "url": "https://www.eurofound.europa.eu/en/publications/all/job-tasks-eu-implications-skills-and-labour-shortages",
+    "region": "歐盟成員國"
   },
   {
     "id": "wk-d621f6a69182",
     "kind": "paper",
-    "line": "aiwork",
+    "line": "intl",
     "tags": [
       "職務與技能需求"
     ],
@@ -26168,7 +26088,7 @@
   {
     "id": "wk-38e6ab77b84e",
     "kind": "news",
-    "line": "aiwork",
+    "line": "intl",
     "tags": [
       "職務與技能需求",
       "再訓練與轉職",
@@ -26333,7 +26253,7 @@
   {
     "id": "wk-8f2c1d458777",
     "kind": "report",
-    "line": "aiwork",
+    "line": "intl",
     "tags": [
       "職業訓練與技能",
       "職務與技能需求"
@@ -26544,7 +26464,7 @@
   {
     "id": "wk-0d3b5979e624",
     "kind": "news",
-    "line": "aiwork",
+    "line": "gov",
     "tags": [
       "職業訓練與技能",
       "職務與技能需求"
@@ -26554,12 +26474,13 @@
     "source": "Cedefop",
     "title": "Skills forecast insights for a future-proof Europe",
     "summary": "Cedefop於2025-06-06發布，介紹國別技能預測報告與2025技能預測工具，涵蓋至2035年歐盟會員國依產業與職業的就業與技能需求變化。",
-    "url": "https://www.cedefop.europa.eu/en/news/skills-forecast-insights-future-proof-europe"
+    "url": "https://www.cedefop.europa.eu/en/news/skills-forecast-insights-future-proof-europe",
+    "region": "歐盟成員國"
   },
   {
     "id": "wk-518c68278142",
     "kind": "news",
-    "line": "aiwork",
+    "line": "intl",
     "tags": [
       "跨國勞動力與移工",
       "勞動條件與工時",
@@ -26621,7 +26542,7 @@
   {
     "id": "wk-431dcb630391",
     "kind": "report",
-    "line": "aiwork",
+    "line": "intl",
     "tags": [
       "就業服務",
       "職務與技能需求"
@@ -26650,7 +26571,7 @@
   {
     "id": "wk-29c2c8ffd5bd",
     "kind": "report",
-    "line": "aiwork",
+    "line": "intl",
     "tags": [
       "職業訓練與技能",
       "職務與技能需求"
@@ -26790,7 +26711,7 @@
   {
     "id": "wk-3ffc98a7f32a",
     "kind": "report",
-    "line": "aiwork",
+    "line": "gov",
     "tags": [
       "職業訓練與技能",
       "社會保障",
@@ -26801,7 +26722,8 @@
     "source": "Eurofound",
     "title": "Living and working in Europe 2024",
     "summary": "本年報整理2024年勞動及技能短缺、工作品質與綠色數位轉型的研究。內容也分析持續的生活成本壓力、社會保障缺口及遠距工作機會變化，呈現不同群體的就業與生活處境。",
-    "url": "https://www.eurofound.europa.eu/en/publications/all/living-and-working-europe-2024"
+    "url": "https://www.eurofound.europa.eu/en/publications/all/living-and-working-europe-2024",
+    "region": "歐盟成員國"
   },
   {
     "id": "wk-e40e66e246fd",
@@ -27096,7 +27018,7 @@
   {
     "id": "wk-fd1e9da1b167",
     "kind": "news",
-    "line": "aiwork",
+    "line": "intl",
     "tags": [
       "職業訓練與技能",
       "職務與技能需求"
@@ -27385,7 +27307,7 @@
   {
     "id": "wk-bfe019fb2d37",
     "kind": "report",
-    "line": "aiwork",
+    "line": "gov",
     "tags": [
       "身心障礙就業",
       "職務與技能需求"
@@ -27395,7 +27317,8 @@
     "source": "日本高齢・障害・求職者雇用支援機構（JEED）／障害者職業総合センター（NIVR）",
     "title": "日本：職場における情報共有の課題に関する研究－オンラインコミュニケーションの広がりなど職場環境の変化を踏まえて－",
     "summary": "研究同時調查企業與身心障礙勞工，分析工作指示及職場資訊分享的困難。結果顯示雙方對困難程度的認知可能不同，應依資訊情境與個人特性調整傳達方式。報告彙整簡化指示、確認理解與運用數位工具等作法，也保留面對面溝通的價值。",
-    "url": "https://www.nivr.jeed.go.jp/research/report/houkoku/houkoku179.html"
+    "url": "https://www.nivr.jeed.go.jp/research/report/houkoku/houkoku179.html",
+    "region": "日本"
   },
   {
     "id": "wk-b9526028d528",
@@ -27493,7 +27416,7 @@
   {
     "id": "wk-7cdfbf26b969",
     "kind": "paper",
-    "line": "aiwork",
+    "line": "intl",
     "tags": [
       "社會保障",
       "就業服務",
@@ -27712,7 +27635,7 @@
   {
     "id": "wk-5ea2c9af2c20",
     "kind": "report",
-    "line": "aiwork",
+    "line": "gov",
     "tags": [
       "職業訓練與技能",
       "職務與技能需求"
@@ -27722,7 +27645,8 @@
     "source": "European Training Foundation",
     "title": "Torino Process 2024 - Kazakhstan",
     "summary": "監測報告顯示哈薩克初始職訓的入學可近性較高，成人參與則受雇主資金支持減少等因素影響。雙軌教育與雇主合作有助就業連結，但數位技能、師資及設備資源仍有不足。",
-    "url": "https://www.etf.europa.eu/en/publications-and-resources/publications/trp-assessment-reports/kazakhstan-2024-0"
+    "url": "https://www.etf.europa.eu/en/publications-and-resources/publications/trp-assessment-reports/kazakhstan-2024-0",
+    "region": "歐盟成員國"
   },
   {
     "id": "wk-c399fd07d418",
@@ -27847,7 +27771,7 @@
   {
     "id": "wk-9fa55462dbed",
     "kind": "report",
-    "line": "aiwork",
+    "line": "gov",
     "tags": [
       "職業安全衛生",
       "職務與技能需求"
@@ -27857,7 +27781,8 @@
     "source": "European Agency for Safety and Health at Work (EU-OSHA)",
     "title": "First findings of the Fourth European Survey of Enterprises on New and Emerging Risks (ESENER 2024)",
     "summary": "本報告整理第四次ESENER調查初步結果，涵蓋30國逾4萬1千家不同規模與產業的事業單位。研究關注職安衛管理、推動因素與障礙及勞工參與，並加強數位技術與心理社會風險議題，提供與2014及2019年的比較。",
-    "url": "https://osha.europa.eu/en/publications/first-findings-fourth-european-survey-enterprises-new-and-emerging-risks-esener-2024"
+    "url": "https://osha.europa.eu/en/publications/first-findings-fourth-european-survey-enterprises-new-and-emerging-risks-esener-2024",
+    "region": "歐盟成員國"
   },
   {
     "id": "wk-0169fecf5793",
@@ -28181,7 +28106,7 @@
   {
     "id": "wk-fd8328a13a9a",
     "kind": "news",
-    "line": "aiwork",
+    "line": "intl",
     "tags": [
       "職業訓練與技能",
       "職務與技能需求"
@@ -28227,7 +28152,7 @@
   {
     "id": "wk-f07561c25e63",
     "kind": "news",
-    "line": "aiwork",
+    "line": "intl",
     "tags": [
       "職業訓練與技能",
       "職務與技能需求",
@@ -28301,7 +28226,7 @@
   {
     "id": "wk-d869a0586b20",
     "kind": "news",
-    "line": "aiwork",
+    "line": "intl",
     "tags": [
       "職業訓練與技能",
       "職務與技能需求"
@@ -28344,7 +28269,7 @@
   {
     "id": "wk-c804233ace88",
     "kind": "news",
-    "line": "aiwork",
+    "line": "intl",
     "tags": [
       "職業訓練與技能",
       "職務與技能需求"
@@ -28466,7 +28391,7 @@
   {
     "id": "wk-a8da531e5911",
     "kind": "news",
-    "line": "aiwork",
+    "line": "intl",
     "tags": [
       "職業訓練與技能",
       "職務與技能需求",
@@ -28618,7 +28543,7 @@
   {
     "id": "wk-833f8c6b7520",
     "kind": "report",
-    "line": "aiwork",
+    "line": "intl",
     "tags": [
       "職務與技能需求"
     ],
@@ -28675,7 +28600,7 @@
   {
     "id": "wk-744ca8917573",
     "kind": "news",
-    "line": "aiwork",
+    "line": "intl",
     "tags": [
       "社會保障",
       "職務與技能需求",
@@ -28753,7 +28678,7 @@
   {
     "id": "wk-616181beff2c",
     "kind": "report",
-    "line": "aiwork",
+    "line": "intl",
     "tags": [
       "職業訓練與技能",
       "職務與技能需求",
@@ -28868,7 +28793,7 @@
   {
     "id": "wk-26bac1b3cac7",
     "kind": "news",
-    "line": "aiwork",
+    "line": "intl",
     "tags": [
       "職業訓練與技能",
       "職務與技能需求"
@@ -28911,7 +28836,7 @@
   {
     "id": "wk-20c3d9334ea3",
     "kind": "news",
-    "line": "aiwork",
+    "line": "intl",
     "tags": [
       "社會保障",
       "職務與技能需求",
@@ -28941,7 +28866,7 @@
   {
     "id": "wk-1c7d8a4d67fa",
     "kind": "news",
-    "line": "aiwork",
+    "line": "intl",
     "tags": [
       "職業訓練與技能",
       "職務與技能需求"
@@ -29016,7 +28941,7 @@
   {
     "id": "wk-12f9ee8f292e",
     "kind": "report",
-    "line": "aiwork",
+    "line": "intl",
     "tags": [
       "平台與零工經濟",
       "勞資關係",
@@ -29032,7 +28957,7 @@
   {
     "id": "wk-10a72de97e38",
     "kind": "news",
-    "line": "aiwork",
+    "line": "intl",
     "tags": [
       "職務與技能需求",
       "職業訓練與技能"
@@ -29062,7 +28987,7 @@
   {
     "id": "wk-0d9da2d49ea7",
     "kind": "report",
-    "line": "aiwork",
+    "line": "gov",
     "tags": [
       "職業訓練與技能",
       "職務與技能需求",
@@ -29073,7 +28998,8 @@
     "source": "European Training Foundation",
     "title": "From skills anticipation to skills action",
     "summary": "本出版品集結ETF技能實驗室專家網絡的六篇研究，分析歐盟鄰近國家不同產業與職業的技能需求、供給及落差。另以導論連結各研究，回顧數位及綠色轉型對就業與技能的影響。",
-    "url": "https://www.etf.europa.eu/en/publications-and-resources/publications/skills-anticipation-skills-action"
+    "url": "https://www.etf.europa.eu/en/publications-and-resources/publications/skills-anticipation-skills-action",
+    "region": "歐盟成員國"
   },
   {
     "id": "wk-08d6415e1f70",
@@ -29092,7 +29018,7 @@
   {
     "id": "wk-01ea31bb4f15",
     "kind": "news",
-    "line": "aiwork",
+    "line": "intl",
     "tags": [
       "職業訓練與技能",
       "就業服務",
@@ -29679,7 +29605,7 @@
   {
     "id": "wk-981814156b59",
     "kind": "news",
-    "line": "aiwork",
+    "line": "intl",
     "tags": [
       "跨國勞動力與移工",
       "就業服務",
@@ -30159,7 +30085,7 @@
   {
     "id": "wk-d7853620bd0b",
     "kind": "report",
-    "line": "aiwork",
+    "line": "intl",
     "tags": [
       "社會保障",
       "職務與技能需求",
@@ -30391,7 +30317,7 @@
   {
     "id": "wk-db30db367bc4",
     "kind": "report",
-    "line": "aiwork",
+    "line": "intl",
     "tags": [
       "職務與技能需求",
       "再訓練與轉職",
@@ -31030,7 +30956,7 @@
   {
     "id": "wk-748aff4e0e2e",
     "kind": "report",
-    "line": "aiwork",
+    "line": "intl",
     "tags": [
       "職務與技能需求",
       "職業訓練與技能"
@@ -31313,7 +31239,7 @@
   {
     "id": "wk-a02ffd4621d7",
     "kind": "report",
-    "line": "aiwork",
+    "line": "gov",
     "tags": [
       "職業訓練與技能",
       "職務與技能需求"
@@ -31323,12 +31249,13 @@
     "source": "Department of Employment and Workplace Relations",
     "title": "Digital and Tech Skills Compact and Working Group Final Report",
     "summary": "澳洲就業與工作場所關係部於2024年5月30日發布報告。為實現120萬個科技工作目標，工作小組就「邊賺邊學」模式提出建言，透過結合就業與培訓助勞工進入科技業並提升多元性，後續由未來技能組織接續落實報告成果。",
-    "url": "https://www.dewr.gov.au/skills-reform/resources/digital-and-tech-skills-compact-and-working-group-final-report"
+    "url": "https://www.dewr.gov.au/skills-reform/resources/digital-and-tech-skills-compact-and-working-group-final-report",
+    "region": "澳紐"
   },
   {
     "id": "wk-fcccb1109d5a",
     "kind": "report",
-    "line": "aiwork",
+    "line": "intl",
     "tags": [
       "再訓練與轉職",
       "職務與技能需求"
@@ -31571,7 +31498,7 @@
   {
     "id": "wk-d26a49eacbaa",
     "kind": "news",
-    "line": "aiwork",
+    "line": "intl",
     "tags": [
       "職業訓練與技能",
       "職務與技能需求"
@@ -31928,7 +31855,7 @@
   {
     "id": "wk-3f936c2cf784",
     "kind": "news",
-    "line": "aiwork",
+    "line": "gov",
     "tags": [
       "身心障礙就業",
       "職務與技能需求"
@@ -31938,7 +31865,8 @@
     "source": "日本高齢・障害・求職者雇用支援機構（JEED）／障害者職業総合センター（NIVR）",
     "title": "日本：デジタル技術を活用した障害者の業務の状況と具体例",
     "summary": "實務資料介紹不同產業中，身心障礙員工運用數位技術的8類工作案例。內容依新型數位工作及既有工作數位化區分4種模式，涵蓋應用程式開發、資料標註、生產管理及輔助紀錄等。案例可協助理解數位工具、工作分工與就業領域拓展的具體連結。",
-    "url": "https://www.nivr.jeed.go.jp/research/kyouzai/kyouzai82.html"
+    "url": "https://www.nivr.jeed.go.jp/research/kyouzai/kyouzai82.html",
+    "region": "日本"
   },
   {
     "id": "wk-38e0e23ad85f",
@@ -31974,7 +31902,7 @@
   {
     "id": "wk-2d130022b5db",
     "kind": "report",
-    "line": "aiwork",
+    "line": "intl",
     "tags": [
       "職務與技能需求",
       "中高齡就業",
@@ -32005,7 +31933,7 @@
   {
     "id": "wk-07f8991fa5d1",
     "kind": "paper",
-    "line": "aiwork",
+    "line": "gov",
     "tags": [
       "職業訓練與技能",
       "職務與技能需求"
@@ -32015,7 +31943,8 @@
     "source": "Cedefop（與 JRC 合作）",
     "title": "What drives workers’ participation in digital skills training? Evidence from Cedefop's second European skills and jobs survey",
     "summary": "",
-    "url": "https://www.cedefop.europa.eu/de/publications/2238"
+    "url": "https://www.cedefop.europa.eu/de/publications/2238",
+    "region": "歐盟成員國"
   },
   {
     "id": "wk-05587641000d",
@@ -32082,7 +32011,7 @@
   {
     "id": "wk-50ad4f2fa2c4",
     "kind": "news",
-    "line": "aiwork",
+    "line": "gov",
     "tags": [
       "職業訓練與技能",
       "職務與技能需求"
@@ -32092,12 +32021,13 @@
     "source": "Department of Employment and Workplace Relations",
     "title": "Consultation now open: Skills for Education and Employment Program – First Nations delivery",
     "summary": "澳洲就業及職場關係部於2024年2月13日宣布，針對重新設計的「教育與就業技能計畫」第二組別（支援原住民社區語言與數位等技能培訓）補助指引草案展開公眾諮詢，意見提交截止日延長至2024年3月19日。",
-    "url": "https://www.dewr.gov.au/skills-education-and-employment/announcements/consultation-now-open-skills-education-and-employment-program-first-nations-delivery"
+    "url": "https://www.dewr.gov.au/skills-education-and-employment/announcements/consultation-now-open-skills-education-and-employment-program-first-nations-delivery",
+    "region": "澳紐"
   },
   {
     "id": "wk-4fef041e904d",
     "kind": "report",
-    "line": "aiwork",
+    "line": "gov",
     "tags": [
       "職業安全衛生",
       "職務與技能需求",
@@ -32108,7 +32038,8 @@
     "source": "EU-OSHA",
     "title": "Mental health at work after the COVID-19 pandemic – What European figures reveal",
     "summary": "歐洲疫情前中後調查呈現心理風險的行業、性別及數位化差異，組織預防應納入職安管理。",
-    "url": "https://osha.europa.eu/en/publications/mental-health-work-after-covid-pandemic"
+    "url": "https://osha.europa.eu/en/publications/mental-health-work-after-covid-pandemic",
+    "region": "歐盟成員國"
   },
   {
     "id": "wk-cd9482c4994a",
@@ -32390,7 +32321,7 @@
   {
     "id": "wk-c881cb2da744",
     "kind": "report",
-    "line": "aiwork",
+    "line": "intl",
     "tags": [
       "職業訓練與技能",
       "職務與技能需求",
@@ -32438,7 +32369,7 @@
   {
     "id": "wk-3bb65bea8b8d",
     "kind": "report",
-    "line": "aiwork",
+    "line": "intl",
     "tags": [
       "職業訓練與技能",
       "職務與技能需求"
@@ -32602,7 +32533,7 @@
   {
     "id": "wk-e03b2c62303d",
     "kind": "report",
-    "line": "aiwork",
+    "line": "gov",
     "tags": [
       "職業訓練與技能",
       "就業服務",
@@ -32613,7 +32544,8 @@
     "source": "European Commission / European PES Network",
     "title": "Trends in PES: Assessment report on PES capacity 2023",
     "summary": "本報告結合31個就業服務機構的一般量能調查與青年保證資料，分析服務改革、技能評估及雇主合作。專題涵蓋綠色與數位轉型、青年保證、人力資源及財務配置，並呈現各機構因應缺工的差異。",
-    "url": "https://ec.europa.eu/social/BlobServlet?docId=27588&langId=en"
+    "url": "https://ec.europa.eu/social/BlobServlet?docId=27588&langId=en",
+    "region": "歐盟成員國"
   },
   {
     "id": "wk-df9e26488d63",
@@ -32663,7 +32595,7 @@
   {
     "id": "wk-d7f4462c849c",
     "kind": "news",
-    "line": "aiwork",
+    "line": "intl",
     "tags": [
       "職業訓練與技能",
       "職務與技能需求"
@@ -32692,7 +32624,7 @@
   {
     "id": "wk-caf81ec35cba",
     "kind": "news",
-    "line": "aiwork",
+    "line": "intl",
     "tags": [
       "職業訓練與技能",
       "職務與技能需求"
@@ -32749,7 +32681,7 @@
   {
     "id": "wk-bb98b268b2db",
     "kind": "news",
-    "line": "aiwork",
+    "line": "intl",
     "tags": [
       "身心障礙就業",
       "就業服務",
@@ -32869,7 +32801,7 @@
   {
     "id": "wk-70e0c7f74b18",
     "kind": "news",
-    "line": "aiwork",
+    "line": "intl",
     "tags": [
       "職業訓練與技能",
       "職務與技能需求"
@@ -32956,7 +32888,7 @@
   {
     "id": "wk-61097c7e57b7",
     "kind": "report",
-    "line": "aiwork",
+    "line": "intl",
     "tags": [
       "職業訓練與技能",
       "職務與技能需求",
@@ -33104,7 +33036,7 @@
   {
     "id": "wk-34b023594a54",
     "kind": "news",
-    "line": "aiwork",
+    "line": "intl",
     "tags": [
       "職業訓練與技能",
       "職務與技能需求"
@@ -33119,7 +33051,7 @@
   {
     "id": "wk-34a9190c2897",
     "kind": "report",
-    "line": "aiwork",
+    "line": "intl",
     "tags": [
       "職業訓練與技能",
       "職務與技能需求"
@@ -33178,7 +33110,7 @@
   {
     "id": "wk-216bc2a2df38",
     "kind": "report",
-    "line": "aiwork",
+    "line": "intl",
     "tags": [
       "職業訓練與技能",
       "職務與技能需求"
@@ -33193,7 +33125,7 @@
   {
     "id": "wk-16865cad2939",
     "kind": "news",
-    "line": "aiwork",
+    "line": "intl",
     "tags": [
       "職業訓練與技能",
       "職務與技能需求"
@@ -33573,7 +33505,7 @@
   {
     "id": "wk-9d5a043114e5",
     "kind": "report",
-    "line": "aiwork",
+    "line": "intl",
     "tags": [
       "職務與技能需求",
       "再訓練與轉職",
@@ -33741,7 +33673,7 @@
   {
     "id": "wk-73efef6538ee",
     "kind": "report",
-    "line": "aiwork",
+    "line": "intl",
     "tags": [
       "職業訓練與技能",
       "職務與技能需求",
@@ -33864,7 +33796,7 @@
   {
     "id": "wk-d2c4b24a9279",
     "kind": "report",
-    "line": "aiwork",
+    "line": "gov",
     "tags": [
       "職務與技能需求"
     ],
@@ -33873,7 +33805,8 @@
     "source": "美國勞工統計局（BLS）",
     "title": "美國：Industry and occupational employment projections overview and highlights, 2022–32",
     "summary": "分析2022至2032年產業與職業就業推估，主要新增工作集中於醫療社會扶助及專業技術服務。製造與零售整體承受自動化及電子商務壓力，但電池與半導體等部分製造業仍預期擴增就業。",
-    "url": "https://www.bls.gov/opub/mlr/2023/article/industry-and-occupational-employment-projections-overview-and-highlights-2022-32.htm"
+    "url": "https://www.bls.gov/opub/mlr/2023/article/industry-and-occupational-employment-projections-overview-and-highlights-2022-32.htm",
+    "region": "美國"
   },
   {
     "id": "wk-5e656a55d045",
@@ -34047,7 +33980,7 @@
   {
     "id": "wk-398993ccfc35",
     "kind": "paper",
-    "line": "aiwork",
+    "line": "intl",
     "tags": [
       "職業訓練與技能",
       "職務與技能需求"
@@ -34124,7 +34057,7 @@
   {
     "id": "wk-346128dc2abf",
     "kind": "report",
-    "line": "aiwork",
+    "line": "gov",
     "tags": [
       "就業服務",
       "職業訓練與技能",
@@ -34135,7 +34068,8 @@
     "source": "韓國職業能力研究院（KRIVET）",
     "title": "Research on Needs Analysis for Adult Career Education and Policy Suggestion",
     "summary": "成人職涯教育需求調查顯示，受訪者重視了解自身能力、職涯方向及因應數位轉型。職涯重新設計與管理是主要需求，報告建議由就業服務及教育機構提供系統性支援與職業資訊。",
-    "url": "https://www.krivet.re.kr/eng/sub.do?menuSn=63&pstNo=G720230018"
+    "url": "https://www.krivet.re.kr/eng/sub.do?menuSn=63&pstNo=G720230018",
+    "region": "韓國"
   },
   {
     "id": "wk-7ced69610b14",
@@ -34505,7 +34439,7 @@
   {
     "id": "wk-c3fcac2cdcde",
     "kind": "report",
-    "line": "aiwork",
+    "line": "gov",
     "tags": [
       "職業訓練與技能",
       "跨國勞動力與移工",
@@ -34516,7 +34450,8 @@
     "source": "European Commission, Directorate-General for Employment, Social Affairs and Inclusion",
     "title": "Employment and Social Developments in Europe: Addressing labour shortages and skills gaps in the EU (2023)",
     "summary": "報告分析歐盟不同職業與技能層級的持續性人力短缺，並檢視綠色與數位轉型下的技能需求。研究區分技能供給不足與工作條件、招募留任及勞動參與障礙，提出成人學習及改善就業條件等政策選項。",
-    "url": "https://employment-social-affairs.ec.europa.eu/employment-and-social-developments-europe-addressing-labour-shortages-and-skills-gaps-eu-2023_en"
+    "url": "https://employment-social-affairs.ec.europa.eu/employment-and-social-developments-europe-addressing-labour-shortages-and-skills-gaps-eu-2023_en",
+    "region": "歐盟成員國"
   },
   {
     "id": "wk-dd5f85dc55e8",
@@ -34536,7 +34471,7 @@
   {
     "id": "wk-cb113c1bd327",
     "kind": "report",
-    "line": "aiwork",
+    "line": "intl",
     "tags": [
       "跨國勞動力與移工",
       "職務與技能需求"
@@ -34595,7 +34530,7 @@
   {
     "id": "wk-238e69c343b5",
     "kind": "report",
-    "line": "aiwork",
+    "line": "intl",
     "tags": [
       "就業服務",
       "青年就業",
@@ -34626,7 +34561,7 @@
   {
     "id": "wk-46d746d5feba",
     "kind": "news",
-    "line": "aiwork",
+    "line": "intl",
     "tags": [
       "職業訓練與技能",
       "勞動條件與工時",
@@ -34672,7 +34607,7 @@
   {
     "id": "wk-4e9e0bd415b7",
     "kind": "paper",
-    "line": "aiwork",
+    "line": "intl",
     "tags": [
       "職業訓練與技能",
       "就業服務",
@@ -35010,7 +34945,7 @@
   {
     "id": "wk-c13d91cd15a3",
     "kind": "report",
-    "line": "aiwork",
+    "line": "intl",
     "tags": [
       "職業訓練與技能",
       "職務與技能需求"
@@ -35025,7 +34960,7 @@
   {
     "id": "wk-9b3ed66453fd",
     "kind": "report",
-    "line": "aiwork",
+    "line": "intl",
     "tags": [
       "職業訓練與技能",
       "職務與技能需求",
@@ -35055,7 +34990,7 @@
   {
     "id": "wk-497718769134",
     "kind": "report",
-    "line": "aiwork",
+    "line": "intl",
     "tags": [
       "職業訓練與技能",
       "職務與技能需求"
@@ -35133,7 +35068,7 @@
   {
     "id": "wk-b04b4c62f3ed",
     "kind": "report",
-    "line": "aiwork",
+    "line": "gov",
     "tags": [
       "勞資關係",
       "職務與技能需求",
@@ -35144,7 +35079,8 @@
     "source": "Eurofound",
     "title": "Living and working in Europe 2022",
     "summary": "本年報整理2022年生活成本上升及俄烏戰爭對歐洲工作與生活的影響。內容彙整疫情期間工作條件調查、就業結構變化及社會對話在綠色與數位轉型中的角色。",
-    "url": "https://www.eurofound.europa.eu/en/publications/all/living-and-working-europe-2022"
+    "url": "https://www.eurofound.europa.eu/en/publications/all/living-and-working-europe-2022",
+    "region": "歐盟成員國"
   },
   {
     "id": "wk-557accbff935",
@@ -35311,7 +35247,7 @@
   {
     "id": "wk-47de7be24c1b",
     "kind": "paper",
-    "line": "aiwork",
+    "line": "gov",
     "tags": [
       "職業安全衛生",
       "職務與技能需求",
@@ -35322,7 +35258,8 @@
     "source": "European Agency for Safety and Health at Work (EU-OSHA)",
     "title": "Workforce diversity and digital labour platforms: implications for occupational safety and health",
     "summary": "本文分析數位勞動平台中移民、少數族群、身心障礙者與女性等群體的工作條件及職安衛風險。平台工作可能提供進入勞動市場的機會，但研究也檢視其限制及如何通往較穩定、安全和健康的就業。",
-    "url": "https://osha.europa.eu/en/publications/workforce-diversity-and-digital-labour-platforms-implications-occupational-safety-and-health"
+    "url": "https://osha.europa.eu/en/publications/workforce-diversity-and-digital-labour-platforms-implications-occupational-safety-and-health",
+    "region": "歐盟成員國"
   },
   {
     "id": "wk-daf78bcd92ec",
@@ -35358,7 +35295,7 @@
   {
     "id": "wk-7dfac133ee8a",
     "kind": "report",
-    "line": "aiwork",
+    "line": "intl",
     "tags": [
       "職務與技能需求",
       "青年就業"
@@ -35559,7 +35496,7 @@
   {
     "id": "wk-cb072ca9c846",
     "kind": "report",
-    "line": "aiwork",
+    "line": "intl",
     "tags": [
       "職業訓練與技能",
       "職務與技能需求"
@@ -35574,7 +35511,7 @@
   {
     "id": "wk-c890b46fe886",
     "kind": "report",
-    "line": "aiwork",
+    "line": "intl",
     "tags": [
       "職業訓練與技能",
       "職務與技能需求"
@@ -35760,7 +35697,7 @@
   {
     "id": "wk-55e069acf25a",
     "kind": "report",
-    "line": "aiwork",
+    "line": "gov",
     "tags": [
       "職業訓練與技能",
       "職務與技能需求"
@@ -35770,7 +35707,8 @@
     "source": "Department of Employment and Workplace Relations",
     "title": "Digital Capability for Workforce Skills - Final Report 2022",
     "summary": "澳洲就業暨職場關係部於2023年2月24日發布2022年最終報告，探討技職教育與培訓（VET）系統如何因應產業數位變革對勞動力的影響，並由澳洲產業標準局研擬「澳洲數位能力架構」（ADCF），作為提升全澳勞動力數位能力的具體架構。",
-    "url": "https://www.dewr.gov.au/skills-reform/resources/digital-capability-workforce-skills-final-report-2022"
+    "url": "https://www.dewr.gov.au/skills-reform/resources/digital-capability-workforce-skills-final-report-2022",
+    "region": "澳紐"
   },
   {
     "id": "wk-b48c67a71c93",
@@ -35884,7 +35822,7 @@
   {
     "id": "wk-6c50956f9f5c",
     "kind": "report",
-    "line": "aiwork",
+    "line": "gov",
     "tags": [
       "勞資關係",
       "中高齡就業",
@@ -35895,7 +35833,8 @@
     "source": "European Commission, Directorate-General for Employment, Social Affairs and Inclusion",
     "title": "Strengthening social dialogue in the European Union: harnessing its full potential for managing fair transitions",
     "summary": "執委會政策通訊提出強化歐盟層級社會對話及勞資夥伴參與的措施。內容包括部門別對話、勞資協議支持、政策諮詢及能力資源，回應數位、淨零及新工作型態的轉型需求。",
-    "url": "https://ec.europa.eu/social/BlobServlet?docId=26558&langId=en"
+    "url": "https://ec.europa.eu/social/BlobServlet?docId=26558&langId=en",
+    "region": "歐盟成員國"
   },
   {
     "id": "wk-a01f3ce62c61",
@@ -36050,7 +35989,7 @@
   {
     "id": "wk-f5d965fa9e18",
     "kind": "news",
-    "line": "aiwork",
+    "line": "intl",
     "tags": [
       "職業訓練與技能",
       "職務與技能需求"
@@ -36065,7 +36004,7 @@
   {
     "id": "wk-f0fbe357b4a8",
     "kind": "news",
-    "line": "aiwork",
+    "line": "intl",
     "tags": [
       "職業訓練與技能",
       "職務與技能需求"
@@ -36165,7 +36104,7 @@
   {
     "id": "wk-d89a856c0b75",
     "kind": "news",
-    "line": "aiwork",
+    "line": "intl",
     "tags": [
       "職業訓練與技能",
       "職務與技能需求"
@@ -36180,7 +36119,7 @@
   {
     "id": "wk-d62889903c6a",
     "kind": "report",
-    "line": "aiwork",
+    "line": "intl",
     "tags": [
       "職務與技能需求"
     ],
@@ -36310,7 +36249,7 @@
   {
     "id": "wk-ac9de6d84c67",
     "kind": "report",
-    "line": "aiwork",
+    "line": "intl",
     "tags": [
       "職務與技能需求",
       "職業訓練與技能"
@@ -36325,7 +36264,7 @@
   {
     "id": "wk-a77eaaa0326d",
     "kind": "news",
-    "line": "aiwork",
+    "line": "intl",
     "tags": [
       "職業訓練與技能",
       "職務與技能需求"
@@ -36445,7 +36384,7 @@
   {
     "id": "wk-5b35132ca1d7",
     "kind": "report",
-    "line": "aiwork",
+    "line": "intl",
     "tags": [
       "就業服務",
       "職務與技能需求",
@@ -36461,7 +36400,7 @@
   {
     "id": "wk-5827e5b5f519",
     "kind": "news",
-    "line": "aiwork",
+    "line": "intl",
     "tags": [
       "職業訓練與技能",
       "職務與技能需求"
@@ -36550,7 +36489,7 @@
   {
     "id": "wk-2b3c9a000dcd",
     "kind": "news",
-    "line": "aiwork",
+    "line": "intl",
     "tags": [
       "職務與技能需求"
     ],
@@ -36594,7 +36533,7 @@
   {
     "id": "wk-150dc34a06c9",
     "kind": "news",
-    "line": "aiwork",
+    "line": "intl",
     "tags": [
       "職業訓練與技能",
       "職務與技能需求"
@@ -36671,7 +36610,7 @@
     "tags": [
       "職業訓練與技能",
       "職務與技能需求",
-      "青年就業"
+      "婦女就業"
     ],
     "doc_type": "政策計畫",
     "date": "2023",
@@ -36792,7 +36731,7 @@
   {
     "id": "wk-bdae1097e54b",
     "kind": "report",
-    "line": "aiwork",
+    "line": "intl",
     "tags": [
       "職業訓練與技能",
       "就業服務",
@@ -36837,7 +36776,7 @@
   {
     "id": "wk-931d8a48e628",
     "kind": "report",
-    "line": "aiwork",
+    "line": "intl",
     "tags": [
       "職業訓練與技能",
       "就業服務",
@@ -37129,7 +37068,7 @@
   {
     "id": "wk-e661a5b0d7dd",
     "kind": "report",
-    "line": "aiwork",
+    "line": "intl",
     "tags": [
       "身心障礙就業",
       "職務與技能需求"
@@ -37220,7 +37159,7 @@
   {
     "id": "wk-bc906bfb7522",
     "kind": "report",
-    "line": "aiwork",
+    "line": "gov",
     "tags": [
       "職業訓練與技能",
       "職務與技能需求",
@@ -37231,7 +37170,8 @@
     "source": "新加坡精深技能發展局（SkillsFuture Singapore）",
     "title": "新加坡：Skills Demand for the Future Economy Report 2022",
     "summary": "第二版更新數位、綠色與照顧經濟的優先技能分析，並加入工業4.0導入所需的工作與技能。報告亦探討中年工作者的技能提升及轉職需求，以及不同工作型態所需的關鍵核心技能。",
-    "url": "https://jobsandskills.skillsfuture.gov.sg/resources/SDFE-2022.pdf"
+    "url": "https://jobsandskills.skillsfuture.gov.sg/resources/SDFE-2022.pdf",
+    "region": "新加坡"
   },
   {
     "id": "wk-bbf82ceb969f",
@@ -37437,7 +37377,7 @@
   {
     "id": "wk-5f6793ec853e",
     "kind": "news",
-    "line": "aiwork",
+    "line": "gov",
     "tags": [
       "就業服務",
       "社會保障",
@@ -37448,7 +37388,8 @@
     "source": "Bundesministerium für Arbeit und Soziales (BMAS)",
     "title": "Fachkräftestrategie der Bundesregierung",
     "summary": "德國聯邦政府策略將人力確保視為因應數位化、人口變遷及減碳轉型的核心工作。文件說明疫情、戰爭及氣候調適如何增加勞動市場挑戰，強調擴充合格人力是產業轉型及社會保障制度持續運作的條件。",
-    "url": "https://www.bmas.de/DE/Service/Publikationen/Broschueren/fachkraeftestrategie-der-bundesregierung.html"
+    "url": "https://www.bmas.de/DE/Service/Publikationen/Broschueren/fachkraeftestrategie-der-bundesregierung.html",
+    "region": "歐盟成員國"
   },
   {
     "id": "wk-3d39fb4bfeeb",
@@ -37483,7 +37424,7 @@
   {
     "id": "wk-d0792009992f",
     "kind": "report",
-    "line": "aiwork",
+    "line": "gov",
     "tags": [
       "職業安全衛生",
       "職務與技能需求"
@@ -37493,7 +37434,8 @@
     "source": "European Agency for Safety and Health at Work (EU-OSHA)",
     "title": "OSH Pulse - Occupational safety and health in post-pandemic workplaces",
     "summary": "本報告依2022年4至5月對歐盟各國、冰島及挪威逾2萬7千名就業者的訪談，分析疫情後工作場所的職安衛情形。調查涵蓋身心健康壓力、工作場所預防措施，以及數位技術使用對工作者福祉的影響。",
-    "url": "https://osha.europa.eu/en/publications/osh-pulse-occupational-safety-and-health-post-pandemic-workplaces"
+    "url": "https://osha.europa.eu/en/publications/osh-pulse-occupational-safety-and-health-post-pandemic-workplaces",
+    "region": "歐盟成員國"
   },
   {
     "id": "wk-5a0c2d778dd3",
@@ -37695,7 +37637,7 @@
   {
     "id": "wk-91cffa492edd",
     "kind": "report",
-    "line": "aiwork",
+    "line": "intl",
     "tags": [
       "職務與技能需求",
       "青年就業"
@@ -37740,7 +37682,7 @@
   {
     "id": "wk-3b1ccae8b139",
     "kind": "report",
-    "line": "aiwork",
+    "line": "intl",
     "tags": [
       "職業訓練與技能",
       "職務與技能需求",
@@ -37818,7 +37760,7 @@
   {
     "id": "wk-877284fb40ad",
     "kind": "report",
-    "line": "aiwork",
+    "line": "intl",
     "tags": [
       "青年就業",
       "就業服務",
@@ -37849,7 +37791,7 @@
   {
     "id": "wk-92c50d0c4957",
     "kind": "report",
-    "line": "aiwork",
+    "line": "gov",
     "tags": [
       "職務與技能需求"
     ],
@@ -37858,7 +37800,8 @@
     "source": "Bundesministerium für Arbeit und Soziales (BMAS)",
     "title": "Fachkräftemonitoring für das BMAS – Mittelfristprognose bis 2026",
     "summary": "研究提出2022至2026年中期人力預測，銜接即期職業缺工評估與長期人力推估。模型納入數位化、疫情後經濟變化，以及截至2022年6月俄烏戰爭、制裁、能源轉型與利率上升等條件。",
-    "url": "https://www.bmas.de/DE/Service/Publikationen/Forschungsberichte/fb602-fachkraeftemonitoring-fuer-das-bmas.html"
+    "url": "https://www.bmas.de/DE/Service/Publikationen/Forschungsberichte/fb602-fachkraeftemonitoring-fuer-das-bmas.html",
+    "region": "歐盟成員國"
   },
   {
     "id": "wk-fe94f75cdc04",
@@ -37878,7 +37821,7 @@
   {
     "id": "wk-836c9cec0f43",
     "kind": "news",
-    "line": "aiwork",
+    "line": "intl",
     "tags": [
       "社會保障",
       "職業訓練與技能",
@@ -38029,7 +37972,7 @@
   {
     "id": "wk-f69a693c07db",
     "kind": "report",
-    "line": "aiwork",
+    "line": "intl",
     "tags": [
       "職業訓練與技能",
       "職務與技能需求"
@@ -38122,7 +38065,7 @@
   {
     "id": "wk-011f9e442f10",
     "kind": "report",
-    "line": "aiwork",
+    "line": "intl",
     "tags": [
       "職業訓練與技能",
       "職務與技能需求",
@@ -38255,7 +38198,7 @@
   {
     "id": "wk-89848008ad55",
     "kind": "news",
-    "line": "aiwork",
+    "line": "gov",
     "tags": [
       "職業訓練與技能",
       "就業服務",
@@ -38266,7 +38209,8 @@
     "source": "European Commission / European PES Network",
     "title": "PES support to recovery",
     "summary": "本文件整理公立就業服務機構支持COVID-19疫情後勞動市場復甦的課題。內容討論如何從緊急措施汲取經驗、強化組織韌性與合作關係，並透過技能提升及職業移動支持數位與綠色就業。",
-    "url": "https://employment-social-affairs.ec.europa.eu/pes-support-recovery_en"
+    "url": "https://employment-social-affairs.ec.europa.eu/pes-support-recovery_en",
+    "region": "歐盟成員國"
   },
   {
     "id": "wk-276996c61694",
@@ -38541,7 +38485,7 @@
   {
     "id": "wk-1cf9a6a58af6",
     "kind": "report",
-    "line": "aiwork",
+    "line": "gov",
     "tags": [
       "勞動條件與工時",
       "職務與技能需求",
@@ -38552,7 +38496,8 @@
     "source": "Eurofound",
     "title": "Living and working in Europe 2021",
     "summary": "整理2021年疫情持續影響下的歐洲就業、工作與生活條件研究。年報同時涵蓋性別就業平等、勞動力短缺及數位轉型等議題，提供跨領域研究成果的年度概覽。",
-    "url": "https://www.eurofound.europa.eu/en/publications/all/living-and-working-europe-2021"
+    "url": "https://www.eurofound.europa.eu/en/publications/all/living-and-working-europe-2021",
+    "region": "歐盟成員國"
   },
   {
     "id": "wk-0708f13d219e",
@@ -38586,7 +38531,7 @@
   {
     "id": "wk-0e10910437fa",
     "kind": "paper",
-    "line": "aiwork",
+    "line": "intl",
     "tags": [
       "職務與技能需求"
     ],
@@ -38677,7 +38622,7 @@
   {
     "id": "wk-b316f1114a23",
     "kind": "report",
-    "line": "aiwork",
+    "line": "intl",
     "tags": [
       "職業安全衛生",
       "職務與技能需求"
@@ -38784,7 +38729,7 @@
   {
     "id": "wk-a670df90f1dc",
     "kind": "news",
-    "line": "aiwork",
+    "line": "intl",
     "tags": [
       "身心障礙就業",
       "職務與技能需求",
@@ -38800,7 +38745,7 @@
   {
     "id": "wk-1e478f581851",
     "kind": "report",
-    "line": "aiwork",
+    "line": "gov",
     "tags": [
       "職業安全衛生",
       "職務與技能需求",
@@ -38811,7 +38756,8 @@
     "source": "European Agency for Safety and Health at Work (EU-OSHA)",
     "title": "Digital platform work and occupational safety and health: overview of regulation, policies, practices and research",
     "summary": "報告整理數位平台工作的職安衛證據、挑戰與機會。內容比較相關規範、政策與實務如何處理這些問題，並依不同平台工作類型提出供相關各方參考的結論。",
-    "url": "https://osha.europa.eu/en/publications/digital-platform-work-and-occupational-safety-and-health-overview-regulation-policies-practices-and-research"
+    "url": "https://osha.europa.eu/en/publications/digital-platform-work-and-occupational-safety-and-health-overview-regulation-policies-practices-and-research",
+    "region": "歐盟成員國"
   },
   {
     "id": "wk-4b87108b6802",
@@ -39047,7 +38993,7 @@
   {
     "id": "wk-362d1b5afee1",
     "kind": "report",
-    "line": "aiwork",
+    "line": "intl",
     "tags": [
       "青年就業",
       "職業訓練與技能",
@@ -39307,7 +39253,7 @@
   {
     "id": "wk-e14547d9ff99",
     "kind": "paper",
-    "line": "aiwork",
+    "line": "gov",
     "tags": [
       "職業訓練與技能",
       "平台與零工經濟",
@@ -39318,7 +39264,8 @@
     "source": "Cedefop",
     "title": "Bridging lifelong guidance and validation of non-formal and informal learning through ICT operationalisation",
     "summary": "本工作論文分析資訊通訊技術如何協調終身職涯輔導與非正式學習成果認定。研究以12個國家實務案例辨識八類數位功能，討論提升服務完整性、一致性與品質的方式。",
-    "url": "https://www.cedefop.europa.eu/en/publications/6208"
+    "url": "https://www.cedefop.europa.eu/en/publications/6208",
+    "region": "歐盟成員國"
   },
   {
     "id": "wk-6fd7480762b0",
@@ -39355,7 +39302,7 @@
   {
     "id": "wk-fa8e17a0ef6e",
     "kind": "news",
-    "line": "aiwork",
+    "line": "intl",
     "tags": [
       "職務與技能需求",
       "中高齡就業"
@@ -39694,7 +39641,7 @@
   {
     "id": "wk-9d04b3f8baa9",
     "kind": "report",
-    "line": "aiwork",
+    "line": "intl",
     "tags": [
       "職業訓練與技能",
       "職務與技能需求"
@@ -39812,7 +39759,7 @@
   {
     "id": "wk-818b0ea25a30",
     "kind": "news",
-    "line": "aiwork",
+    "line": "intl",
     "tags": [
       "職業訓練與技能",
       "職務與技能需求"
@@ -39913,7 +39860,7 @@
   {
     "id": "wk-5a27372a9214",
     "kind": "news",
-    "line": "aiwork",
+    "line": "intl",
     "tags": [
       "職業訓練與技能",
       "職務與技能需求"
@@ -39928,7 +39875,7 @@
   {
     "id": "wk-50ab3584808b",
     "kind": "report",
-    "line": "aiwork",
+    "line": "intl",
     "tags": [
       "職務與技能需求",
       "職業訓練與技能",
@@ -39944,7 +39891,7 @@
   {
     "id": "wk-4f2c88594633",
     "kind": "news",
-    "line": "aiwork",
+    "line": "intl",
     "tags": [
       "職業訓練與技能",
       "職務與技能需求",
@@ -39977,7 +39924,7 @@
     "kind": "news",
     "line": "intl",
     "tags": [
-      "青年就業",
+      "婦女就業",
       "職業訓練與技能"
     ],
     "doc_type": "政策計畫",
@@ -40024,7 +39971,7 @@
     "tags": [
       "職業訓練與技能",
       "職務與技能需求",
-      "青年就業"
+      "婦女就業"
     ],
     "doc_type": "政策計畫",
     "date": "2022",
@@ -40050,7 +39997,7 @@
   {
     "id": "wk-2d5e1cb4e127",
     "kind": "news",
-    "line": "aiwork",
+    "line": "intl",
     "tags": [
       "職業訓練與技能",
       "職務與技能需求"
@@ -40140,7 +40087,7 @@
   {
     "id": "wk-0a071e2f3022",
     "kind": "news",
-    "line": "aiwork",
+    "line": "intl",
     "tags": [
       "職業訓練與技能",
       "職務與技能需求"
@@ -40218,7 +40165,7 @@
   {
     "id": "wk-1748ec97d9e1",
     "kind": "report",
-    "line": "aiwork",
+    "line": "gov",
     "tags": [
       "職務與技能需求",
       "勞資關係"
@@ -40228,7 +40175,8 @@
     "source": "Eurofound",
     "title": "The digital age: Implications of automation, digitisation and platforms for work and employment",
     "summary": "本旗艦報告彙整自動化、數位化及平台三類技術變化對歐洲工作與就業的影響。內容整合Eurofound研究，涵蓋就業結構、工作條件與社會對話，以及企業數位轉型所需的能力與支持。",
-    "url": "https://www.eurofound.europa.eu/en/publications/all/digital-age-implications-automation-digitisation-and-platforms-work-and"
+    "url": "https://www.eurofound.europa.eu/en/publications/all/digital-age-implications-automation-digitisation-and-platforms-work-and",
+    "region": "歐盟成員國"
   },
   {
     "id": "wk-818c6cf89b97",
@@ -40265,7 +40213,7 @@
   {
     "id": "wk-4be67ec969a6",
     "kind": "report",
-    "line": "aiwork",
+    "line": "intl",
     "tags": [
       "跨國勞動力與移工",
       "職務與技能需求"
@@ -40295,7 +40243,7 @@
   {
     "id": "wk-e67ac7669a0f",
     "kind": "report",
-    "line": "aiwork",
+    "line": "gov",
     "tags": [
       "職務與技能需求",
       "職業訓練與技能",
@@ -40306,7 +40254,8 @@
     "source": "Eurofound",
     "title": "Social partners going digital: Using digital tools and adapting social dialogue processes",
     "summary": "本報告分析工會及雇主組織如何運用數位工具改善會員服務、諮詢及團體協商。內容比較歐洲各國的應用差異，並整理涉及數位技能培訓、工作條件、資料保護及員工監控的協議。",
-    "url": "https://www.eurofound.europa.eu/en/publications/all/social-partners-going-digital-using-digital-tools-and-adapting-social-dialogue"
+    "url": "https://www.eurofound.europa.eu/en/publications/all/social-partners-going-digital-using-digital-tools-and-adapting-social-dialogue",
+    "region": "歐盟成員國"
   },
   {
     "id": "wk-87e958ba3697",
@@ -40355,7 +40304,7 @@
   {
     "id": "wk-eed29ebee323",
     "kind": "report",
-    "line": "aiwork",
+    "line": "intl",
     "tags": [
       "職業訓練與技能",
       "就業服務",
@@ -40385,7 +40334,7 @@
   {
     "id": "wk-4aa687b01dea",
     "kind": "report",
-    "line": "aiwork",
+    "line": "gov",
     "tags": [
       "職業訓練與技能",
       "就業服務",
@@ -40396,7 +40345,8 @@
     "source": "新加坡精深技能發展局（SkillsFuture Singapore）",
     "title": "新加坡：Skills Demand for the Future Economy: Spotlight on Singapore’s Key Growth Areas, 1st Edition (2021)",
     "summary": "首版報告聚焦數位、綠色及照顧經濟，整理各成長領域的優先技能與訓練需求。報告結合勞動市場資料及產業驗證，強調可跨職務轉用的技能，協助個人規劃未來一至三年的學習。",
-    "url": "https://jobsandskills.skillsfuture.gov.sg/resources/SDFE-2021.pdf"
+    "url": "https://jobsandskills.skillsfuture.gov.sg/resources/SDFE-2021.pdf",
+    "region": "新加坡"
   },
   {
     "id": "wk-d40be826d313",
@@ -40417,7 +40367,7 @@
   {
     "id": "wk-ae8f589cdd3b",
     "kind": "report",
-    "line": "aiwork",
+    "line": "intl",
     "tags": [
       "職業訓練與技能",
       "就業服務",
@@ -40663,7 +40613,7 @@
   {
     "id": "wk-5f2e15955b0e",
     "kind": "report",
-    "line": "aiwork",
+    "line": "intl",
     "tags": [
       "社會保障",
       "職務與技能需求",
@@ -40694,7 +40644,7 @@
   {
     "id": "wk-84baa04069e9",
     "kind": "report",
-    "line": "aiwork",
+    "line": "gov",
     "tags": [
       "職務與技能需求"
     ],
@@ -40703,7 +40653,8 @@
     "source": "日本勞動政策研究・研修機構（JILPT）",
     "title": "Four Plans Setting the Course for Future Policy: Supporting Human Resources Development and Work Styles for a New Era",
     "summary": "文章整理日本四項國家政策計畫中的人力發展及工作方式措施，涵蓋數位人才、地方發展與環境轉型。內容亦介紹支持多元勞工自主職涯發展，以及透過遠距工作縮小地區工作機會差距的方向。",
-    "url": "https://www.jil.go.jp/english/jli/documents/2021/035-01.pdf"
+    "url": "https://www.jil.go.jp/english/jli/documents/2021/035-01.pdf",
+    "region": "日本"
   },
   {
     "id": "wk-17362032d665",
@@ -40829,7 +40780,7 @@
   {
     "id": "wk-bfbcf7cf0bed",
     "kind": "paper",
-    "line": "aiwork",
+    "line": "gov",
     "tags": [
       "職業訓練與技能",
       "職務與技能需求"
@@ -40839,7 +40790,8 @@
     "source": "Cedefop",
     "title": "Digital transitions in lifelong guidance: rethinking careers practitioner professionalism",
     "summary": "本論文集彙整CareersNet專家的研究，檢視職涯輔導在數位與社會轉型下所需的專業能力。內容包含理論分析、國家或區域標準，以及訓練與服務的發展案例，也討論疫情前後的服務變化。",
-    "url": "https://www.cedefop.europa.eu/en/publications/6202"
+    "url": "https://www.cedefop.europa.eu/en/publications/6202",
+    "region": "歐盟成員國"
   },
   {
     "id": "wk-6aceb07210ce",
@@ -40875,7 +40827,7 @@
   {
     "id": "wk-13ee7defee0e",
     "kind": "report",
-    "line": "aiwork",
+    "line": "gov",
     "tags": [
       "就業服務",
       "職務與技能需求",
@@ -40886,7 +40838,8 @@
     "source": "Bundesministerium für Arbeit und Soziales (BMAS)",
     "title": "Mittelfristprognose: Arbeitsmarktdynamik bis 2025",
     "summary": "以QuBe職業與資格推估架構分析至2025年的勞動市場動態，補足即期缺工分析與長期預測之間的資訊。研究將數位化、人口變遷、減碳及疫情納入結構轉型背景，當時推估未來五年新增補人需求將超過相應合格人力供給約50萬人。",
-    "url": "https://www.bmas.de/DE/Service/Publikationen/Forschungsberichte/fb526-4-mittelfristprognose-arbeitsmarktdynamik-bis-2025.html"
+    "url": "https://www.bmas.de/DE/Service/Publikationen/Forschungsberichte/fb526-4-mittelfristprognose-arbeitsmarktdynamik-bis-2025.html",
+    "region": "歐盟成員國"
   },
   {
     "id": "wk-61b4d03ab31d",
@@ -40936,7 +40889,7 @@
   {
     "id": "wk-0ef7b2f78ce7",
     "kind": "report",
-    "line": "aiwork",
+    "line": "intl",
     "tags": [
       "勞動條件與工時",
       "職務與技能需求",
@@ -40952,7 +40905,7 @@
   {
     "id": "wk-9214b015aec5",
     "kind": "news",
-    "line": "aiwork",
+    "line": "gov",
     "tags": [
       "職業安全衛生",
       "職務與技能需求",
@@ -40963,7 +40916,8 @@
     "source": "European Agency for Safety and Health at Work (EU-OSHA)",
     "title": "Digital platform work and occupational safety and health: a policy brief",
     "summary": "本政策摘要界定數位平台工作及工作者，整理數位監控、績效壓力與就業不安全感等職安衛風險。文件指出多數平台工作者的自僱身分可能使其未受既有職安衛規範保障，並討論改善工作條件的新措施與法規。",
-    "url": "https://osha.europa.eu/en/publications/digital-platform-work-and-occupational-safety-and-health-policy-brief"
+    "url": "https://osha.europa.eu/en/publications/digital-platform-work-and-occupational-safety-and-health-policy-brief",
+    "region": "歐盟成員國"
   },
   {
     "id": "wk-f0f7639406f6",
@@ -41085,7 +41039,7 @@
   {
     "id": "wk-9b5c2d3b109c",
     "kind": "report",
-    "line": "aiwork",
+    "line": "intl",
     "tags": [
       "職務與技能需求",
       "職業訓練與技能",
@@ -41176,7 +41130,7 @@
   {
     "id": "wk-da1be17980fe",
     "kind": "news",
-    "line": "aiwork",
+    "line": "intl",
     "tags": [
       "職業訓練與技能",
       "職務與技能需求"
@@ -41191,7 +41145,7 @@
   {
     "id": "wk-d46591fc19c0",
     "kind": "news",
-    "line": "aiwork",
+    "line": "intl",
     "tags": [
       "職業訓練與技能",
       "職務與技能需求"
@@ -41220,7 +41174,7 @@
   {
     "id": "wk-cc8979c7b07e",
     "kind": "news",
-    "line": "aiwork",
+    "line": "intl",
     "tags": [
       "職業訓練與技能",
       "職務與技能需求"
@@ -41277,7 +41231,7 @@
   {
     "id": "wk-73f5b9e53024",
     "kind": "news",
-    "line": "aiwork",
+    "line": "intl",
     "tags": [
       "職業訓練與技能",
       "職務與技能需求"
@@ -41348,7 +41302,7 @@
   {
     "id": "wk-36dc9b3cc82e",
     "kind": "news",
-    "line": "aiwork",
+    "line": "intl",
     "tags": [
       "職業訓練與技能",
       "職務與技能需求"

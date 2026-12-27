@@ -38,6 +38,7 @@ from urllib.parse import quote, urlsplit
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from check_feed import norm_url, taipei_today  # noqa: E402
+from feed_text import TW_HOST  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 DATES = ROOT / "tools" / "feed_dates.json"
@@ -100,7 +101,7 @@ def plain(page):
 def candidates(page, url):
     """[(via, date), ...] in order of trust."""
     host = (urlsplit(url).hostname or "").lower()
-    zone = ZONE.get(host.rsplit(".", 1)[-1])
+    zone = ZONE.get(host.rsplit(".", 1)[-1], 8 if TW_HOST.search(host) else None)      # tw.news.yahoo.com states UTC
     out = [("url", from_url(url))]
     ld = " ".join(re.findall(r"(?is)<script[^>]*application/ld\+json[^>]*>(.*?)</script>", page))
     article = re.search(r'"@type"\s*:\s*\[?\s*"[A-Za-z]*(?:Article|Posting|Report)"', ld)

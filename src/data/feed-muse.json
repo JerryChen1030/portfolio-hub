@@ -1796,7 +1796,7 @@
  {
   "id": "m206",
   "kind": "news",
-  "line": "gov",
+  "line": "intl",
   "tags": [
    "職業訓練與技能",
    "青年就業"
@@ -1806,7 +1806,6 @@
   "source": "ILO",
   "title": "96名菲律賓青年以數位技能畢業，投入營建業",
   "summary": "12月10日，96名菲律賓青年在帕西格市完成ILO與韓國支持的BRIDGE Construction訓練並畢業，課程以建築資訊模型（BIM）為核心。ILO同場移交經測試的BIM教材與綠色技能職能標準，供菲律賓後續技職發展使用。",
-  "region": "東南亞",
   "url": "https://www.ilo.org/resource/news/young-filipinos-graduate-digital-skills-new-construction-careers"
  },
  {
@@ -5413,7 +5412,7 @@
    "勞動條件與工時"
   ],
   "doc_type": "政策計畫",
-  "date": "2026-10-17",
+  "date": "2026-10-18",
   "source": "tw.news.yahoo.com",
   "title": "臺灣勞動部擬以公平招募換移工膳宿費扣至5000元 移工團體批評",
   "summary": "臺灣勞動部的構想是，雇主採「公平招募」、移工零付費時，每月膳宿費最高可扣新臺幣5,000元，宿舍每人不低於3.6平方公尺。臺美貿易協定要求3年內製造業與漁撈業移工零付費；移工團體與學者反對以膳宿費交換。",
@@ -6221,7 +6220,7 @@
  {
   "id": "m179",
   "kind": "news",
-  "line": "intl",
+  "line": "gov",
   "tags": [
    "就業服務",
    "職業訓練與技能"
@@ -6231,7 +6230,8 @@
   "source": "employment-social-affairs.ec.europa.eu",
   "title": "歐盟執委會DG EMPL：新工作世界之終身職涯輔導（PES Network研究）",
   "summary": "歐盟公立就業服務網絡（PES Network）2026年9月29日發布研究，盤點各國公立就業服務機構（PES）終身職涯輔導現況並提出8項前瞻建議。主要發現包括：各國體系多元且分散，多數將職涯輔導納入積極勞動市場方案，僅少數國家有專法；PES轉向以個人能動性與職涯發展為先之模式；數位自助工具結合個別諮詢之混合模式已成常態，諮詢人員須具數位與資料判讀能力；PES漸成整合輔導、技能評估、勞動市場情報與訓練之策略中介，惟成效評估仍具挑戰。",
-  "url": "https://employment-social-affairs.ec.europa.eu/news/lifelong-career-guidance-new-world-work-2026-09-29_en"
+  "url": "https://employment-social-affairs.ec.europa.eu/news/lifelong-career-guidance-new-world-work-2026-09-29_en",
+  "region": "歐盟成員國"
  },
  {
   "id": "m180",

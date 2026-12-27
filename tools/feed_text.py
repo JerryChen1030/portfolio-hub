@@ -230,7 +230,7 @@ def wording(e, f):
             t = re.sub(rx, full, t, count=1)
     t = re.sub("新?台幣", "新臺幣", t)
     t = re.sub(rf"台灣(?![^，。、；：:「」（）()\s]{{0,12}}(?:{ORG}))", "臺灣", t)
-    t = re.sub(rf"(?<![發其文研版南「《])中國(?!{CN_NAME})", "中國大陸", t)
+    t = re.sub(rf"(?<![發其文研版南臺台「《])中國(?!{CN_NAME})", "中國大陸", t)      # 臺中國小、台中國際機場 are Taichung
     return t
 
 

@@ -74,16 +74,22 @@ SKIP_URLS = {
     "https://www.tdm.com.mo/pt/news-detail/1250100?SpecialId=APEC2026": "同一篇文章的另一個網址",
     "https://www.tdm.com.mo/pt/news-detail/1250100?SpecialId=hengqin_5th_anniversary": "同一篇文章的另一個網址",
     "https://go.seoul.co.kr/news/prnewsView.php?id=454499&section=b_sec_1&page=117": "舊新聞稿（預告 11 月 6 日的研討會），同一事件已收兩則預告",
-    "https://tw.news.yahoo.com/%E4%B8%8A%E8%A1%97%E8%A6%81%E6%B1%82%E5%AE%8C%E6%95%B4%E4%BC%91%E5%81%87%E5%8D%BB%E8%A2%AB%E5%96%8A%E4%B8%8D%E7%88%BD%E5%B0%B1%E9%9B%A2%E9%96%8B-%E7%A7%BB%E5%B7%A5%E4%BB%A3%E8%A1%A8-%E5%8F%B0%E7%81%A3%E5%8F%AA%E8%A6%81%E6%88%91%E5%80%91%E4%BB%98%E5%87%BA%E5%8B%9E%E5%8A%9B%E5%97%8E-130500873.html": "12/20 北車集會與勞動部回應，同一事件另有一則內容更完整的條目",
-    "https://www.fountmedia.io/article/456406": "12/20 北車集會與勞動部回應，同一事件另有一則內容更完整的條目",
-    "https://mknews.com.tw/2026/12/1038232/": "12/20 北車集會與勞動部回應，同一事件另有一則內容更完整的條目",
-    "https://www.thenewslens.com/article/271865": "12/20 北車集會與勞動部回應，同一事件另有一則內容更完整的條目",
-    "https://news.tvbs.com.tw/politics/4068298": "12/20 北車集會與勞動部回應，同一事件另有一則內容更完整的條目",
-    "https://tw.stock.yahoo.com/news/%E5%A4%96%E7%B1%8D%E7%9C%8B%E8%AD%B7%E6%9C%88%E8%96%AA2%E8%90%AC%E5%85%83%EF%BC%81%E7%A7%BB%E5%B7%A5%E5%96%8A%E5%8A%A0%E8%96%AA%E3%80%81%E9%9B%87%E4%B8%BB%E6%86%82%E8%B2%A0%E6%93%94%E5%8A%A0%E9%87%8D-%E5%8B%9E%E5%8B%95%E9%83%A8%E6%8F%AD4%E5%A4%A7%E6%94%B9%E9%9D%A9%E6%96%B9%E5%90%91-071639900.html": "12/20 北車集會與勞動部回應，同一事件另有一則內容更完整的條目",
-    "https://newtalk.tw/news/view/2026-12-20/1077928": "12/20 北車集會與勞動部回應，同一事件另有一則內容更完整的條目",
-    "https://finance.ettoday.net/news/3291961": "12/20 北車集會與勞動部回應，同一事件另有一則內容更完整的條目",
-    "https://www.storm.mg/article/11192680": "12/20 北車集會與勞動部回應，同一事件另有一則內容更完整的條目",
-    "https://news.tvbs.com.tw/life/4067974": "12/20 北車集會與勞動部回應，同一事件另有一則內容更完整的條目",
+    "https://tw.news.yahoo.com/%E4%B8%8A%E8%A1%97%E8%A6%81%E6%B1%82%E5%AE%8C%E6%95%B4%E4%BC%91%E5%81%87%E5%8D%BB%E8%A2%AB%E5%96%8A%E4%B8%8D%E7%88%BD%E5%B0%B1%E9%9B%A2%E9%96%8B-%E7%A7%BB%E5%B7%A5%E4%BB%A3%E8%A1%A8-%E5%8F%B0%E7%81%A3%E5%8F%AA%E8%A6%81%E6%88%91%E5%80%91%E4%BB%98%E5%87%BA%E5%8B%9E%E5%8A%9B%E5%97%8E-130500873.html": "12/20 北車集會與勞動部回應的重複報導；同一事件保留關鍵評論網 271865（雙方訴求、勞動部四項方向與失聯移工減少人數）",
+    "https://www.fountmedia.io/article/456406": "12/20 北車集會與勞動部回應的重複報導；同一事件保留關鍵評論網 271865（雙方訴求、勞動部四項方向與失聯移工減少人數）",
+    "https://mknews.com.tw/2026/12/1038232/": "12/20 北車集會與勞動部回應的重複報導；同一事件保留關鍵評論網 271865（雙方訴求、勞動部四項方向與失聯移工減少人數）",
+    "https://news.tvbs.com.tw/politics/4068298": "12/20 北車集會與勞動部回應的重複報導；同一事件保留關鍵評論網 271865（雙方訴求、勞動部四項方向與失聯移工減少人數）",
+    "https://tw.stock.yahoo.com/news/%E5%A4%96%E7%B1%8D%E7%9C%8B%E8%AD%B7%E6%9C%88%E8%96%AA2%E8%90%AC%E5%85%83%EF%BC%81%E7%A7%BB%E5%B7%A5%E5%96%8A%E5%8A%A0%E8%96%AA%E3%80%81%E9%9B%87%E4%B8%BB%E6%86%82%E8%B2%A0%E6%93%94%E5%8A%A0%E9%87%8D-%E5%8B%9E%E5%8B%95%E9%83%A8%E6%8F%AD4%E5%A4%A7%E6%94%B9%E9%9D%A9%E6%96%B9%E5%90%91-071639900.html": "12/20 北車集會與勞動部回應的重複報導；同一事件保留關鍵評論網 271865（雙方訴求、勞動部四項方向與失聯移工減少人數）",
+    "https://newtalk.tw/news/view/2026-12-20/1077928": "12/20 北車集會與勞動部回應的重複報導；同一事件保留關鍵評論網 271865（雙方訴求、勞動部四項方向與失聯移工減少人數）",
+    "https://finance.ettoday.net/news/3291961": "12/20 北車集會與勞動部回應的重複報導；同一事件保留關鍵評論網 271865（雙方訴求、勞動部四項方向與失聯移工減少人數）",
+    "https://www.storm.mg/article/11192680": "12/20 北車集會與勞動部回應的重複報導；同一事件保留關鍵評論網 271865（雙方訴求、勞動部四項方向與失聯移工減少人數）",
+    "https://news.tvbs.com.tw/life/4067974": "12/20 北車集會與勞動部回應的重複報導；同一事件保留關鍵評論網 271865（雙方訴求、勞動部四項方向與失聯移工減少人數）",
+    "https://www.socialfocus.co.kr/news/articleView.html?idxno=24562": "韓國身障僱用公團與電梯安全公團簽約，同一事件保留에이블뉴스 235337",
+    "https://www.imedialife.co.kr/news/articleView.html?idxno=71999": "韓國身障僱用公團與電梯安全公團簽約，同一事件保留에이블뉴스 235337",
+    "https://go.seoul.co.kr/news/prnewsView.php?id=462668": "韓國身障僱用公團與電梯安全公團簽約，同一事件保留에이블뉴스 235337",
+    "https://www.cna.com.tw/news/aloc/202612140173.aspx": "臺中市裁罰證券公司孕期考績，同一事件保留蕃新聞 20261215404216",
+    "https://news.cts.com.tw/cts/general/202612/202612143111928.html": "臺中市裁罰證券公司孕期考績，同一事件保留蕃新聞 20261215404216",
+    "https://udn.com/news/story/7269/9939902": "臺中市裁罰證券公司孕期考績，同一事件保留蕃新聞 20261215404216",
+    "https://m.joongdo.co.kr/view.php?key=20261216010005373": "身障僱用公團忠南支部合作備忘錄，同一事件保留에이블뉴스 235319",
     "https://ec.ltn.com.tw/article/paper/1783158": "營造業增額移工案，同一事件另有一則內容更完整的條目",
     "https://money.udn.com/money/story/7307/9953323": "營造業增額移工案，同一事件另有一則內容更完整的條目",
     "https://stock.ltn.com.tw/article/fdwrabknff9u": "勞保紓困貸款首日，同一事件另有一則內容更完整的條目",
@@ -98,17 +104,19 @@ SKIP_URLS = {
 REPLACE_URLS = {
     "https://news.google.com/rss/articles/CBMiU0FVX3lxTE41bE1FZDZyRlVYRFNNTGxFT3ZGLVlHRzd0YS1ld1cyaExjaE5HNUVVNzJ6dF9xWkdSeXBQSU9xejN2XzVCSm1tZHFjVHBvZmtlSC130gFYQVVfeXFMUHRmMzFlLWJ2Yzc1R1ZxSGRDeVRYZzE3NURyQzJNSzBPMkFwMW5kb1NJdnVSUlNISmlyeWlTUml3dzliTHBaVnVIQUtKdFJSQ0JRcnpETjRRRA?oc=5":
         "https://news.ltn.com.tw/news/life/paper/1782455",
+    # 原連結的頁面查不到摘要裡的 696 人次與逾1,300人次
+    "https://www.allnews.tw/news/98308": "https://www.ettoday.net/news/20261217/3290678.htm",
+    # 原連結的頁面夾著未改完的校稿註記，數字改以中央社為準
+    "https://mypeoplevol.com/2026/politics/124234/": "https://www.cna.com.tw/news/aipl/202612210116.aspx",
 }
 # 「數位與AI」主題裡也有和 AI 無關的數位議題（電子化發薪、自營者資料庫），標題或摘要有 AI 字樣才進 AI 與工作。
-AI_WORDS = re.compile(r"(?<![A-Za-z])AI(?![A-Za-z])|人工智慧|人工智能|生成式|機器學習|演算法|自動化")
-#這條 AI 字樣規則只用在這一天起的條目；更早的維持原分類。
-AI_RULE_SINCE = "2026-12-14"
+AI_WORDS = re.compile(r"(?<![A-Za-z])AI(?![A-Za-z])|人工智慧|人工智能|生成式|機器學習|演算法|ChatGPT|GenAI|AIGC|OpenAI|大型語言模型|機器人")
 
 
-def line_for(regions, topics, text, date):
+def line_for(regions, topics, text):
     if "台灣" in regions:
         return "tw"
-    if "數位與AI" in topics and (date < AI_RULE_SINCE or AI_WORDS.search(text)):
+    if "數位與AI" in topics and AI_WORDS.search(text):
         return "aiwork"
     if INTL & set(regions) or {"APEC運作與會議", "國際組織動態"} & set(topics):
         return "intl"
@@ -117,7 +125,7 @@ def line_for(regions, topics, text, date):
 
 def tags_for(title, topics):
     tags = [TAG[t] for t in topics if t in TAG]
-    if re.search(r"懷孕|孕期|安胎|產假|性別平等|性平法", title) and "青年" not in title:
+    if re.search(r"懷孕|孕期|安胎|產假|性平法|婦女|女性|(?<!跨)性別|育嬰|媽媽|母性", title) and "青年" not in title:
         tags = ["婦女就業" if t == "青年就業" else t for t in tags]      # 週報的主題是「青年與婦女」
     if re.search(r"身心障礙|身障", title):
         tags.append("身心障礙就業")
@@ -182,7 +190,7 @@ def to_entry(kind, r):
     if RESTATE.search(str(r["摘要"] or "")):
         return None, "摘要只是重述標題"
     topics, regions = split(r["主題領域"]), split(r["地區／組織"])
-    line = line_for(regions, topics, title + str(r["摘要"] or ""), date)
+    line = line_for(regions, topics, title + "\n" + str(r["摘要"] or ""))      # 直接相接會讓「…AI」＋「AI…」認不出來
     tags = tags_for(title, topics)
     doc_type = DOC.get(str(r["文件類型"] or "").strip(), "新聞" if kind == "news" else "研究報告")
     e = {

@@ -189,6 +189,11 @@ class PageDates(unittest.TestCase):
             got = [(v, d.isoformat()) for v, d in source_dates.candidates(page, url) if d]
             self.assertEqual(got[0], want)
 
+    def test_taiwanese_yahoo_states_utc(self):
+        page = '<script type="application/ld+json">{"datePublished": "2026-12-14T20:10:00.000Z"}</script>'
+        got = [d.isoformat() for _, d in source_dates.candidates(page, "https://tw.news.yahoo.com/x-201000819.html") if d]
+        self.assertEqual(got, ["2026-12-15"])
+
     def test_utc_stamp_is_moved_to_the_local_day(self):
         self.assertEqual(source_dates.parse("2026-11-04T23:30:00Z", 9).isoformat(), "2026-11-05")
 

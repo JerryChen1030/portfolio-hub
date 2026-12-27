@@ -1,5 +1,15 @@
 {
  "editions": {
+  "https://www.oecd.org/fr/publications/vers-un-rattrapage-la-mobilite-intergenerationnelle-et-les-enfants-d-immigres_9789264189744-fr.html": {
+   "date": "2017-12-21",
+   "title": "追上了嗎？代間流動與移民子女",
+   "orig": "Catching Up? Intergenerational Mobility and Children of Immigrants",
+   "type": "研究報告",
+   "url": "https://www.oecd.org/en/publications/catching-up-intergenerational-mobility-and-children-of-immigrants_9789264288041-en.html",
+   "tags": [
+    "跨國勞動力與移工"
+   ]
+  },
   "https://www.oecd.org/fr/publications/perspectives-de-l-emploi-de-l-ocde-2026_f8a23d95-fr.html": {
    "date": "2026-07-07",
    "title": "2026 OECD 就業展望：就業與所得的地理差距",
@@ -283,7 +293,6 @@
   "https://www.oecd.org/fr/publications/etudes-economiques-de-l-ocde-tunisie-2018_eco_surveys-tun-2018-fr.html": "https://www.oecd.org/en/publications/oecd-economic-surveys-tunisia-2018_eco_surveys-tun-2018-en.html",
   "https://www.oecd.org/fr/publications/statistiques-de-l-ocde-de-la-population-active-2017_oecd_lfs-2017-fr.html": "https://www.oecd.org/en/publications/oecd-labour-force-statistics-2017_oecd_lfs-2017-en.html",
   "https://www.oecd.org/fr/publications/favoriser-le-developpement-des-entreprises-sociales_9789264288157-fr.html": "https://www.oecd.org/en/publications/boosting-social-enterprise-development_9789264268500-en.html",
-  "https://www.oecd.org/fr/publications/vers-un-rattrapage-la-mobilite-intergenerationnelle-et-les-enfants-d-immigres_9789264189744-fr.html": "https://www.oecd.org/en/publications/catching-up-country-studies-on-intergenerational-mobility-and-children-of-immigrants_9789264301030-en.html",
   "https://www.oecd.org/fr/publications/perspectives-de-l-emploi-de-l-ocde-2017_empl_outlook-2017-fr.html": "https://www.oecd.org/en/publications/oecd-employment-outlook-2017_empl_outlook-2017-en.html",
   "https://www.oecd.org/fr/publications/dans-quelle-mesure-les-competences-en-litteratie-de-la-population-en-age-de-travailler-vont-elles-changer-d-ici-2022_5eca659c-fr.html": "https://www.oecd.org/en/publications/how-much-will-the-literacy-level-of-the-working-age-population-change-from-now-to-2022_3fbc48a8-en.html",
   "https://www.oecd.org/fr/publications/l-autonomisation-economique-des-femmes-dans-la-region-mena_9789264280434-fr.html": "https://www.oecd.org/en/publications/women-s-economic-empowerment-in-selected-mena-countries_9789264279322-en.html",

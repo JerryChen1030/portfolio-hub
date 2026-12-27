@@ -33,13 +33,33 @@ class TextRuleTest(unittest.TestCase):
             self.assertEqual(tidy(entry(name))["title"], name)
 
 
+    def test_a_city_before_a_word_that_starts_with_guo_is_not_renamed(self):
+        for word in ("臺中國小學生", "台中國中校長", "臺中國際機場", "臺中國稅局"):
+            self.assertNotIn("中國大陸", tidy(entry(word + "公告"))["title"], word)
+        self.assertIn("中國大陸", tidy(entry("臺灣廠商赴中國投資"))["title"])
+
+
 class ImportRuleTest(unittest.TestCase):
     def test_ai_line_needs_ai_wording(self):
         topics = ["數位與AI"]
-        self.assertEqual(weekly.line_for(["ILO"], topics, "衣索比亞園藝業推動數位薪資發放", "2026-12-14"), "intl")
-        self.assertEqual(weekly.line_for(["ILO"], topics, "雇主運用AI的指引", "2026-12-14"), "aiwork")
-        self.assertEqual(weekly.line_for(["ILO"], topics, "數位技能研究", "2026-12-01"), "aiwork")   # earlier entries stay
-        self.assertEqual(weekly.line_for(["台灣"], topics, "AI 指引", "2026-12-14"), "tw")
+        self.assertEqual(weekly.line_for(["ILO"], topics, "衣索比亞園藝業推動數位薪資發放"), "intl")
+        self.assertEqual(weekly.line_for(["ILO"], topics, "雇主運用AI的指引"), "aiwork")
+        self.assertEqual(weekly.line_for(["ILO"], topics, "數位技能研究"), "intl")       # the rule now covers every date
+        self.assertEqual(weekly.line_for(["ILO"], topics, "工廠自動化與技能"), "intl")   # automation alone is not AI
+        for word in ("ChatGPT", "GenAI", "AIGC", "OpenAI", "大型語言模型", "機器人"):
+            self.assertEqual(weekly.line_for(["ILO"], topics, f"勞工使用{word}的情形"), "aiwork", word)
+        self.assertEqual(weekly.line_for(["台灣"], topics, "AI 指引"), "tw")
+
+    def test_women_items_are_not_filed_as_youth(self):
+        for title in ("就業通計畫助失業婦女重返職場", "全球性別薪資差距", "女性勞動參與", "育嬰留職停薪津貼", "二度就業媽媽", "母性健康保護"):
+            self.assertEqual(weekly.tags_for(title, ["青年與婦女"]), ["婦女就業"], title)
+        self.assertEqual(weekly.tags_for("移工跨性別對立", ["青年與婦女"]), ["青年就業"])      # not a women item
+
+    def test_one_item_per_event(self):
+        for url in ("https://www.socialfocus.co.kr/news/articleView.html?idxno=24562", "https://udn.com/news/story/7269/9939902",
+                    "https://www.cna.com.tw/news/aloc/202612140173.aspx"):
+            self.assertIn(url, weekly.SKIP_URLS)
+        self.assertNotIn("https://www.thenewslens.com/article/271865", weekly.SKIP_URLS)
 
     def test_topic_tags_read_the_title(self):
         self.assertEqual(weekly.tags_for("臺中市勞工局因懷孕請假考績乙等裁罰證券公司", ["勞動條件與平等", "青年與婦女"]), ["勞動條件與工時", "婦女就業"])
@@ -65,17 +85,27 @@ class WeeklyDataTest(unittest.TestCase):
             self.assertEqual(self.one(part)["date"], date, part)
 
     def test_topic_tags_of_items_once_tagged_wrong(self):
-        for part in ("id=427330", "socialfocus.co.kr/news/articleView.html?idxno=24562", "imedialife.co.kr/news/articleView.html?idxno=71999"):
+        for part in ("id=427330", "ablenews.co.kr/news/articleView.html?idxno=235337"):
             tags = self.one(part)["tags"]
             self.assertIn("身心障礙就業", tags, part)
             self.assertNotIn("跨國勞動力與移工", tags, part)
         for part in ("Article/20261222595578", "uid=3&pid=1056895"):
             self.assertEqual(self.one(part)["tags"], ["職業安全衛生"], part)
-        for part in ("Article/20261215404216", "aloc/202612140173", "story/7269/9939902"):
+        for part in ("Article/20261215404216",):
             self.assertIn("婦女就業", self.one(part)["tags"], part)
             self.assertNotIn("青年就業", self.one(part)["tags"], part)
         for part in ("m00363/20261215", "money/4064948"):
             self.assertNotIn("就業服務", self.one(part)["tags"], part)
+
+    def test_the_rally_report_with_the_ministry_reply_is_kept(self):
+        summary = self.one("thenewslens.com/article/271865")["summary"]
+        for fact in ("30日法定空窗期", "培訓補助", "行政程序", "長照替代人力", "6,752人"):
+            self.assertIn(fact, summary)
+
+    def test_the_ai_line_has_ai_wording(self):
+        for e in self.rows:
+            if e["line"] == "aiwork":
+                self.assertRegex(e["title"] + "\n" + e.get("summary", ""), weekly.AI_WORDS, e["url"])
 
     def test_no_amount_is_split_by_its_currency(self):
         for e in self.rows:
