@@ -18,7 +18,7 @@ export function timeRange(onChange, root = document.querySelector('[data-tr]')) 
 
   const own = () => !!(state.from || state.to);
   // 兩格都空白就用這一頁的預設範圍。
-  const range = () => (own() ? effective(state) : { from: defFrom, to: '', swapped: false });
+  const range = () => (own() ? (yearly ? wholeYears : (r) => r)(effective(state)) : { from: defFrom, to: '', swapped: false });
   const target = (name) => (name === 'all' ? { from: allFrom, to: '' } : preset(name, anchor));
   const isAll = () => !!allFrom && state.from === allFrom && !state.to;
   const label = () => (isAll() ? '全部' : yearly ? yearText(range()) : rangeText(range()));

@@ -92,6 +92,10 @@ test('網址參數：讀寫與忽略不合法值', () => {
   assert.deepEqual(readState(new URLSearchParams('sort=stars'), ['new', 'old', 'stars']), { from: '', to: '', sort: 'stars' });
   const p = new URLSearchParams('e=3&from=2020-01-01&sort=old');
   assert.equal(writeState(p, { from: '', to: '2026-12-27', sort: 'new' }).toString(), 'e=3&to=2026-12-27');
+  // 起年比訖年晚：對調之後仍是整年，不會切到頭尾兩年
+  const years = wholeYears(effective({ from: '2012-01-01', to: '1990-12-31' }));
+  assert.deepEqual(years, { from: '1990-01-01', to: '2012-12-31', swapped: true });
+  assert.equal(cuts('1990', years, '2026-12-26'), false);
   // 預設不是「最新在前」的清單：選了最新在前要留在網址裡，重新整理才不會跑掉
   assert.equal(writeState(new URLSearchParams(), { from: '', to: '', sort: 'new' }, 'code').toString(), 'sort=new');
   assert.equal(writeState(new URLSearchParams('sort=new'), { from: '', to: '', sort: 'code' }, 'code').toString(), '');

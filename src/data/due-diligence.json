@@ -1770,11 +1770,15 @@
    "f": "law",
    "y": "2026",
    "w": "60 個經濟體的貨品，包括臺灣",
-   "r": "對沒有實施強迫勞動進口禁令的經濟體加徵關稅",
-   "s": "2026 年 7 月決定加徵 10% 或 12.5%；臺灣、日本、韓國、歐盟、瑞士的部分貨品扣除最惠國稅率後計算",
+   "r": "對沒有訂定並有效執行強迫勞動貨品進口禁令的經濟體加徵關稅",
+   "s": "2026-07-23 決定，07-24 起課徵，部分貨品豁免。已有或承諾訂定禁令的加拿大、印尼、馬來西亞、墨西哥等 10%；歐盟、臺灣部分貨品以 10% 扣除最惠國稅率計算，日本、韓國、瑞士以 12.5% 扣除最惠國稅率計算，最惠國稅率已達上限的不另課；其他經濟體 12.5%",
    "i": "各國近期訂定進口禁令的背景",
    "u": "https://ustr.gov/about/policy-offices/press-office/press-releases/2026/july/ustr-takes-action-forced-labor-section-301-investigations",
-   "q": 1
+   "q": 1,
+   "links": [
+    "https://www.federalregister.gov/documents/2026/07/28/2026-15181/notice-of-actions-in-section-301-investigations-of-acts-policies-and-practices-of-various-economies",
+    "https://www.thomsonreuters.com/en-us/help/onesource-global-trade/regulatory-insights/2026/july-24th/us-imposes-section-301-forced-labor-tariffs-60"
+   ]
   },
   {
    "p": "亞太與美洲",

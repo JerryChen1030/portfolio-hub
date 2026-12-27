@@ -48,11 +48,11 @@ const day = (d: string) => d.split('-').map((x, k) => +x + ['年', '月', '日']
       </div>
 
       <div class="dd-filter" role="group" aria-label="依拘束力篩選">
-        <button type="button" data-f="" aria-pressed="true">全部 {data.items.length}</button>
-        {Object.entries(FORCE).map(([k, v]) => <button type="button" data-f={k} aria-pressed="false"><i class={k} aria-hidden="true"></i>{v} {n(k)}</button>)}
+        <button type="button" data-f="" aria-pressed="true">全部 <span class="dd-n">{data.items.length}</span></button>
+        {Object.entries(FORCE).map(([k, v]) => <button type="button" data-f={k} aria-pressed="false"><i class={k} aria-hidden="true"></i>{v} <span class="dd-n">{n(k)}</span></button>)}
       </div>
       <TimeRange anchor={data.as_of} firstYear={Math.min(...years)} text="時間段：全部年份" sorts={[['place', '依主題'], ['new', '最新在前'], ['old', '最舊在前']]} note={`文書只標年份，修訂過的以最近一次為準。排序在各地區、各分組內進行。${undated ? `還在談判的 ${undated} 份沒有年份，選了時間段就不列出。` : ''}`} />
-      <p class="dd-hint" aria-live="polite" aria-atomic="true">目前顯示 <span class="dd-shown">{data.items.length}</span> 份</p>
+      <p class="dd-hint" aria-live="polite" aria-atomic="true">目前顯示 <span class="dd-shown">{data.items.length}</span> 份<span class="dd-none" hidden>。這個條件下沒有項目</span></p>
 
       {places.map((p) => (
         <section class="dd-place">
@@ -162,8 +162,12 @@ const day = (d: string) => d.split('-').map((x, k) => +x + ['年', '月', '日']
   // 拘束力與時間段一起篩。
   const apply = () => {
     buttons.forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.f === force)));
-    items.forEach((i) => { i.hidden = (!!force && i.dataset.f !== force) || !tr.match(i.dataset.date!); });
-    document.querySelector('.dd-shown')!.textContent = String(document.querySelectorAll('.dd-item:not([hidden])').length);
+    const inRange = items.filter((i) => tr.match(i.dataset.date!));
+    buttons.forEach((x) => { x.querySelector('.dd-n')!.textContent = String(inRange.filter((i) => !x.dataset.f || i.dataset.f === x.dataset.f).length); });
+    items.forEach((i) => { i.hidden = (!!force && i.dataset.f !== force) || !inRange.includes(i); });
+    const total = items.filter((i) => !i.hidden).length;
+    document.querySelector('.dd-shown')!.textContent = String(total);
+    document.querySelector<HTMLElement>('.dd-none')!.hidden = total > 0;
     document.querySelectorAll<HTMLElement>('.dd-group').forEach((g) => {
       const shown = g.querySelectorAll('.dd-item:not([hidden])').length;
       g.hidden = !shown;
@@ -183,11 +187,16 @@ const day = (d: string) => d.split('-').map((x, k) => +x + ['年', '月', '日']
   if (tr.sort() !== 'place') order();
   if (tr.own()) apply();
 
-  // 連到同頁某一列時：被篩掉就回到全部，臺灣那幾列順便展開。
+  // 連到同頁某一列時：只放開擋住它的那個條件，排序不動；臺灣那幾列順便展開。
   const reveal = (hash: string) => {
     const item = hash.startsWith('#dd-') ? document.getElementById(hash.slice(1)) : null;
     if (!item) return;
-    if (item.hidden) { force = ''; tr.reset(); order(); apply(); tr.save(); }
+    if (item.hidden) {
+      if (item.dataset.f !== force) force = '';
+      if (!tr.match(item.dataset.date!)) tr.set({ from: '', to: '' });
+      apply();
+      tr.save();
+    }
     if (item instanceof HTMLDetailsElement) item.open = true;
   };
   document.querySelectorAll<HTMLAnchorElement>('.dd-item a[href^="#dd-"]').forEach((a) => a.addEventListener('click', () => reveal(a.hash)));

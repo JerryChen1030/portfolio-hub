@@ -530,8 +530,8 @@
   {
    "d": "2026-07-23",
    "k": 2,
-   "t": "美國以未禁止強迫勞動貨品進口為由，對60個經濟體加徵關稅",
-   "s": "美國貿易代表署依貿易法第301條，對60個經濟體加徵關稅，理由是未訂定並有效執行強迫勞動貨品進口禁令。加拿大、印尼、馬來西亞、墨西哥等適用10%；臺灣、日本、韓國部分貨品以10%或12.5%扣除最惠國稅率計算；其餘12.5%。部分貨品豁免，7月24日起課徵。",
+   "t": "美國以未訂定並有效執行強迫勞動貨品進口禁令為由，對60個經濟體加徵關稅",
+   "s": "美國貿易代表署依貿易法第301條採取行動，7月24日起課徵。已有或承諾訂定禁令的加拿大、印尼、馬來西亞、墨西哥等加徵10%；歐盟、臺灣部分貨品以10%扣除最惠國稅率計算，日本、韓國、瑞士以12.5%扣除最惠國稅率計算，最惠國稅率已達上限的不另課；其他經濟體12.5%。部分貨品豁免。",
    "a": [
     "United States"
    ],
@@ -541,6 +541,7 @@
    "u": "https://ustr.gov/about/policy-offices/press-office/press-releases/2026/july/ustr-takes-action-forced-labor-section-301-investigations",
    "m": [
     "https://ustr.gov/about/policy-offices/press-office/fact-sheets/2026/july/fact-sheet-ustr-section-301-action-response-failure-60-economies-ban-imports-produced-forced-labor",
+    "https://www.federalregister.gov/documents/2026/07/28/2026-15181/notice-of-actions-in-section-301-investigations-of-acts-policies-and-practices-of-various-economies",
     "https://www.thomsonreuters.com/en-us/help/onesource-global-trade/regulatory-insights/2026/july-24th/us-imposes-section-301-forced-labor-tariffs-60"
    ]
   },
