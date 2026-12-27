@@ -9,11 +9,13 @@ in those files is lost the next time an importer runs, so corrections live here 
                           other than "gov" has no region
   tools/feed_dates.json   {"<normalized url>": {"date": "2026-11-04", "via": ..., "for": [titles]} or {"kind": "captured", ...}}   (source_dates.py; "note": how a date was worked out)
   tools/feed_text.py      rules for numerals, economies, currencies and short names; not run on a field that a fix has set
+  tools/source_names.json {"<host without www.>": "<name of the publisher>"}: a source that is only the host of the link is shown by its name;
+                          a host that is not in the list stays as it is
   summary_problem()       a summary that repeats the title or says nothing is not shown; the entry itself stays
 
 "for" holds the titles the correction was made for. When an importer brings another title for the same link (a standing page with new
 content), the old correction is not applied and the entry is reported as "stale": read the page again and renew the correction.
-Both files must exist: without them an importer would write every corrected error back, so a missing file stops the run.
+These files must exist: without them an importer would write every corrected error back, so a missing file stops the run.
 A Muse item whose link is not in feed_dates.json yet has only the day it was collected; it is marked "captured" until source_dates.py has run.
 A year or a month (2017, 2026-11) is when the document came out, never a day of collection, and is not marked.
 A summary that starts with "<source> 12月8日報導" where that is the day the item was collected follows the corrected date.
@@ -37,10 +39,10 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from check_feed import norm_url  # noqa: E402
-from feed_text import HOSTS, core, say_where, summary_problem, tidy, warnings  # noqa: E402
+from feed_text import HOSTS, core, host_of, say_where, summary_problem, tidy, warnings  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
-FIXES, DATES = ROOT / "tools" / "feed_fixes.json", ROOT / "tools" / "feed_dates.json"
+FIXES, DATES, NAMES = (ROOT / "tools" / f"{n}.json" for n in ("feed_fixes", "feed_dates", "source_names"))
 FEEDS = {"muse": 1, "vm": 1, "weekly": 2, "apec": 1, "research": 1}         # file -> JSON indent, as its importer writes it
 CATEGORY = ("line", "tags", "doc_type")
 FIELDS = {"title", "summary", "source", "region", *CATEGORY}                   # "region": "" takes a wrong region away
@@ -106,6 +108,13 @@ def late_day(e):
     return (m[1], late) if late > 1 else None
 
 
+def name_source(e, names):
+    """The publisher's name in place of a source that is only the host name of the link."""
+    host = host_of(e).removeprefix("www.")
+    if str(e.get("source") or "").lower().removeprefix("www.") == host and host in names:
+        e["source"] = names[host]
+
+
 def lead_differs(e):
     """The summary gives another day of publication than the date of the entry."""
     m = LEAD_DAY.match(e.get("summary") or "")
@@ -117,6 +126,7 @@ def apply(entries, fixes=None, dates=None):
     "stale": entries whose correction was made for another title and was not applied}."""
     fixes = load(FIXES) if fixes is None else fixes
     dates = load(DATES) if dates is None else dates
+    names = load(NAMES)
     fixes = fixes | {norm_url(r["link"]): r for r in fixes.values() if "link" in r}
     held, warn, stale = [], [], []
     for e in entries:
@@ -137,6 +147,7 @@ def apply(entries, fixes=None, dates=None):
                 e.update(before)
                 tidy(e)
         e.update({k: v for k, v in fix.items() if k not in CATEGORY})
+        name_source(e, names)
         if fix and fixes[key].get("link"):
             e["url"] = fixes[key]["link"]
         if fix.get("region") == "" or ("line" in fix and e["line"] != "gov"):
