@@ -30,6 +30,7 @@ from urllib.parse import urlsplit
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from check_feed import MAX_ADDED, item_findings, load_exceptions, norm_url, taipei_today  # noqa: E402
 from auto_muse_feed import clean_summary  # noqa: E402
+from feed_fix import write_feed  # noqa: E402
 import muse_classify  # noqa: E402
 import vm_classify  # noqa: E402
 
@@ -60,16 +61,23 @@ def classify(it):
     return first if first[0] else second
 
 
+PLANNED = re.compile("預定|將|原定|擬")
+
+
 def article_date(summary, brief_date):
-    """從【來源 12月9日】取月日，年份用日報日期；取不到就用日報日期。"""
-    m = re.match(r"^【[^】]*?(\d{1,2})月(\d{1,2})日】", summary.strip())
-    if not m:
-        return brief_date
+    """(日期, 是不是刊登日)。從【來源 12月9日】或「某新聞於2026-11-03報導」取；取不到就用日報日期，那只是收錄日。
+    日期前面有「預定、將、原定、擬」的是還沒發生的事，不是刊登日，不採用。"""
+    iso = re.match(r"^([^。，]{0,30}?)(20\d\d-\d\d-\d\d)(?:報導|發布|公布)", summary.strip())
+    if iso and not PLANNED.search(iso.group(1)):
+        return iso.group(2), True
+    m = re.match(r"^【([^】]*?)(\d{1,2})月(\d{1,2})日】", summary.strip())
+    if not m or PLANNED.search(m.group(1)):
+        return brief_date, False
     y = int(brief_date[:4])
-    mo, d = int(m.group(1)), int(m.group(2))
+    mo, d = int(m.group(2)), int(m.group(3))
     if mo > int(brief_date[5:7]):  # 跨年（12 月日報引用 1 月以後不可能，反之亦然）
         y -= 1
-    return f"{y:04d}-{mo:02d}-{d:02d}"
+    return f"{y:04d}-{mo:02d}-{d:02d}", True
 
 
 def checked_items(sel):
@@ -161,13 +169,17 @@ def build(out_dir, cls, current, today, skip=(), exceptions=frozenset(), auto=No
         if len(summ) < 40:
             skipped.append((day.name, it.get("id"), f"摘要清理後只剩 {len(summ)} 字"))
             continue
+        given = next((d for d in (it.get("source_date"), it.get("date")) if re.fullmatch(r"\d{4}-\d\d-\d\d", str(d))), None)
+        date, known = (given, True) if given else article_date(it.get("summary") or "", day.name)
         e = {
             "id": "vm-" + re.sub(r"[^0-9a-z]+", "-", str(it.get("id", "")).lower()).strip("-"),
             "kind": "news", "line": c["line"], "tags": c["tags"], "doc_type": c["doc_type"],
-            "date": next((d for d in (it.get("source_date"), it.get("date")) if re.fullmatch(r"\d{4}-\d\d-\d\d", str(d))), None) or article_date(it.get("summary") or "", day.name),
+            "date": date,
             "source": str(it.get("source_name") or "").strip() or "來源未標",
             "title": str(it.get("title") or "").strip(), "summary": summ, "url": url,
         }
+        if not known:
+            e["dateKind"] = "captured"
         if c.get("region"):
             e["region"] = c["region"]
         bad = sorted({name for name, _, key in item_findings(e, today)     # 站主核可的例外（feed_exceptions.json）不算
@@ -196,7 +208,7 @@ def main(argv=None):
     out, skipped, unclassified = build(Path(a.out_dir), cls, current, taipei_today(),
                                        json.loads(SKIP.read_text(encoding="utf-8")) if SKIP.exists() else {},
                                        load_exceptions(), classify if a.auto else None)
-    OUT.write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
+    write_feed(OUT, out)
     if a.report:
         Path(a.report).write_text(json.dumps({"added": len(out) - len(current), "unclassified": unclassified},
                                              ensure_ascii=False, indent=1), encoding="utf-8")

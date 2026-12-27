@@ -5,7 +5,7 @@ import FeedList from '../components/FeedList.astro';
 import RightRail from '../components/RightRail.astro';
 import Kicker from '../components/Kicker.astro';
 import Cover from '../components/Cover.astro';
-import { EDITION, byId, ofKind, FEED_KINDS, dayLabel, shortDate, dateLabel, entryHref } from '../lib/entries';
+import { EDITION, byId, ofKind, FEED_KINDS, dayLabel, shortDate, dateLabel, entryDate, isArxiv, entryHref } from '../lib/entries';
 import { LISTS, RECENT_DAYS, newest } from '../lib/lists';
 
 const feed = ofKind(...FEED_KINDS);
@@ -67,7 +67,7 @@ const topTools = [...ofKind('tool')].sort((a, b) => stars(b.note) - stars(a.note
         <section>
           <div class="sec"><h2>最新論文</h2><p>AI 技術論文，附一句話簡介。</p></div>
           <ul class="mini">
-            {latestPapers.map((e) => <li><a href={entryHref(e)} rel="noopener"><span class="title">{e.title}</span></a><small>{e.source}・{dateLabel(e.date, e.dateKind)}</small></li>)}
+            {latestPapers.map((e) => <li><a href={entryHref(e)} rel="noopener"><span class="title">{e.title}</span></a><small>{isArxiv(e) ? entryDate(e) : `${e.source}・${entryDate(e)}`}</small></li>)}
           </ul>
           <a class="more-link" href="/papers/">看全部 {ofKind('paper').length} 篇論文</a>
         </section>

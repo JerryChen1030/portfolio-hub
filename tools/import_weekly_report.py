@@ -9,12 +9,14 @@
 需要 openpyxl（只在匯入時用，網站建置不需要）。
 """
 import hashlib
-import json
 import re
 import sys
 from pathlib import Path
 
 import openpyxl
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from feed_fix import write_feed  # noqa: E402
 
 sys.stdout.reconfigure(encoding="utf-8")
 sys.stderr.reconfigure(encoding="utf-8")
@@ -169,7 +171,7 @@ def main(xlsx):
             seen.add(e["url"])
             out.append(e)
     out.sort(key=lambda e: (e["date"], e["id"]), reverse=True)
-    OUT.write_text(json.dumps(out, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
+    write_feed(OUT, out)
     print(f"寫入 {len(out)} 則到 {OUT.relative_to(ROOT)}；略過 {skipped} 則")
 
 

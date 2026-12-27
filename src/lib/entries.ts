@@ -114,6 +114,12 @@ export function dateLabel(date: string, kind?: DateKind): string {
   return kind === 'captured' ? `收錄日 ${shortDate(date)}` : shortDate(date);
 }
 
+// arXiv 的日期是公告日，不是研究完成或期刊刊登的日期，顯示時寫明。
+export const isArxiv = (e: Entry) => e.source.startsWith('arXiv');
+export function entryDate(e: Entry): string {
+  return isArxiv(e) ? `arXiv 公告日 ${shortDate(e.date)}` : dateLabel(e.date, e.dateKind);
+}
+
 export function entryHref(e: Entry): string {
   if (e.note_slug) return `/notes/${e.note_slug}/`;
   if (e.url) return e.url;

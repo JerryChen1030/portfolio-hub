@@ -51,7 +51,8 @@
   "Sri Lanka": "斯里蘭卡",
   "Pakistan": "巴基斯坦",
   "Mongolia": "蒙古",
-  "Colombia": "哥倫比亞"
+  "Colombia": "哥倫比亞",
+  "Fiji": "斐濟"
  },
  "themes": [
   "移工",
@@ -69,10 +70,28 @@
  ],
  "events": [
   {
+   "d": "2026-12-11",
+   "k": 2,
+   "t": "香港刊憲改組僱員再培訓局",
+   "s": "《2026年僱員再培訓（修訂）條例》將於2027年4月1日生效，再培訓局同日易名「技能提升局」，法定職能擴大到制訂技能為本的培訓框架及提供就業服務；基金與徵款改稱技能提升基金與技能提升徵款。同月推出18個月的AI技能提升計劃。",
+   "a": [
+    "Hong Kong, China"
+   ],
+   "lv": "國會",
+   "st": "已頒布",
+   "src": "官方",
+   "u": "https://www.info.gov.hk/gia/general/202612/11/P2026121000454.htm",
+   "tp": [
+    "技能與職訓",
+    "就業服務",
+    "AI與數位"
+   ]
+  },
+  {
    "d": "2026-11-21",
    "k": 2,
    "t": "越南國會通過修正職業安全衛生法",
-   "s": "第57/2026/QH16號法修正2015年職安法，增訂事故通報與資料共享條文，預定2027年3月1日生效。",
+   "s": "第57/2026/QH16號法修正2015年職業安全衛生法，增訂事故通報與資料共享條文，預定2027年3月1日生效。",
    "a": [
     "Viet Nam"
    ],
@@ -142,7 +161,7 @@
    "d": "2026-11-05",
    "k": 1,
    "t": "臺灣與菲律賓更新簽署直接聘僱備忘錄",
-   "s": "在勞動部簽署，納入機構看護、漁撈與農林畜牧及技術人力，合辦語言技能培訓。",
+   "s": "在臺灣勞動部簽署，納入機構看護、漁撈與農林畜牧及技術人力，合辦語言技能培訓。",
    "a": [
     "Chinese Taipei",
     "Philippines"
@@ -178,9 +197,26 @@
    ]
   },
   {
+   "d": "2026-11-03",
+   "k": 2,
+   "t": "泰國皇家法令擴大社會保險強制納保",
+   "s": "《社會保險法》第33條強制納保擴及原先排除的家事勞工、農業勞工與固定攤位受僱者，含符合資格的移工。2026年11月3日公布，2027年5月2日起施行，仍須符合資格要件。",
+   "a": [
+    "Thailand"
+   ],
+   "lv": "政府",
+   "st": "已頒布",
+   "src": "國際組織",
+   "u": "https://www.ilo.org/resource/news/thailand-takes-major-step-towards-social-protection-all",
+   "tp": [
+    "社會保險",
+    "移工"
+   ]
+  },
+  {
    "d": "2026-10-21",
    "k": 2,
-   "t": "國會審議社保法與就業法修正草案",
+   "t": "越南國會審議社會保險法與就業法修正草案",
    "s": "第16屆國會第2會期審議：就業服務業改為事前通報、取消許可；擬由常委會決定無勞動契約者與平台工作者納入強制社保。",
    "a": [
     "Viet Nam"
@@ -218,7 +254,7 @@
   {
    "d": "2026-10",
    "k": 0,
-   "t": "越南海外勞務管理局訪臺，商招募與查處機制",
+   "t": "越南海外勞務管理局赴臺灣訪問，商談招募與查處機制",
    "s": "雙方討論旅館與貨物裝卸業招募、選工標準與違規雇主調查協助；細節留待第六屆臺越勞工合作會議。",
    "a": [
     "Viet Nam",
@@ -431,6 +467,19 @@
    ]
   },
   {
+   "d": "2026-07-16",
+   "k": 2,
+   "t": "澳洲宣布擬增訂未防範現代奴役罪",
+   "s": "政府宣布擬新增「未防範現代奴役」的刑事罪責，2026年8月21日至9月25日就適用範圍與抗辯事由徵詢意見。目前仍是政策宣布，還沒有查到送進國會的法案。",
+   "a": [
+    "Australia"
+   ],
+   "lv": "政府",
+   "st": "已宣布",
+   "src": "官方",
+   "u": "https://consultations.ag.gov.au/crime/modern-slavery/"
+  },
+  {
    "d": "2026-07-08",
    "k": 0,
    "t": "澳洲與巴紐第六屆年度領袖對話談PALM勞動流動",
@@ -543,8 +592,8 @@
   {
    "d": "2026-04-07",
    "k": 2,
-   "t": "勞發署擴大越南直聘業別，新增7類",
-   "s": "自4月7日起，越南直聘由製造業擴及家庭看護、機構看護、農業、營造、屠宰、海洋漁撈及多元陪伴照顧；4月8日發布。",
+   "t": "臺灣擴大越南勞工直接聘僱業別，新增7類",
+   "s": "自4月7日起，越南勞工直接聘僱由製造業擴及家庭看護、機構看護、農業、營造、屠宰、海洋漁撈及多元陪伴照顧；4月8日發布。",
    "a": [
     "Chinese Taipei",
     "Viet Nam"
@@ -561,7 +610,7 @@
    "d": "2026-04-01",
    "k": 1,
    "t": "日本向ILO送存第155號職業安全衛生公約批准書",
-   "s": "日本成為第92個批准國；國會2025年5月23日參議院通過，批准於批准書登記滿12個月後生效。",
+   "s": "日本成為第92個批准國；國會2025年5月23日參議院通過，依公約規定，批准登記滿12個月生效，推算為2027年4月1日。",
    "a": [
     "Japan",
     "ILO"
@@ -728,8 +777,8 @@
   {
    "d": "2025-12-02",
    "k": 2,
-   "t": "臺灣立法院三讀通過職安法修正，納入職場霸凌防治",
-   "s": "修正25條，強化營造工程防災、承攬管理，新增職場霸凌專章並提高罰則。",
+   "t": "臺灣立法院三讀通過職業安全衛生法修正，納入職場霸凌防治",
+   "s": "修正25條，強化營造防災與承攬管理。新增職場霸凌專章：雇主須設申訴管道，並登錄申訴與處理結果；被申訴人是最高負責人時，可向地方主管機關申訴。違規者公布條文與罰鍰金額。",
    "a": [
     "Chinese Taipei"
    ],
@@ -764,7 +813,7 @@
    "d": "2025-11-06",
    "k": 0,
    "t": "臺灣勞動部長接見美國聯邦暨各州勞工官員訪團",
-   "s": "訪團來臺交流，議題含新科技對就業影響、職訓與促進就業。",
+   "s": "臺灣勞動部每兩年邀請美國聯邦與各州勞工官員赴臺灣訪問，本次有維吉尼亞、蒙大拿、北卡羅萊納與北達科他州。議題含新科技對就業的影響、職訓與促進就業。",
    "a": [
     "Chinese Taipei",
     "United States"
@@ -836,6 +885,27 @@
     "移工",
     "就業服務",
     "社會保險"
+   ]
+  },
+  {
+   "d": "2025-10-10",
+   "k": 1,
+   "t": "汶萊批准ILO第100號同酬公約",
+   "s": "汶萊於2025年10月10日向ILO交存《男女同酬公約》批准書，至此批准十項核心公約中的五項；公約於2026年10月10日對汶萊生效。",
+   "a": [
+    "Brunei Darussalam",
+    "ILO"
+   ],
+   "lv": "政府",
+   "st": "已生效",
+   "src": "國際組織",
+   "u": "https://www.ilo.org/resource/news/brunei-darussalam-ratifies-convention-no-100-equal-remuneration-1951",
+   "tp": [
+    "性別",
+    "工資與工時"
+   ],
+   "m": [
+    "https://treatydatabase.overheid.nl/en/Treaty/Details/007229_w"
    ]
   },
   {
@@ -957,7 +1027,7 @@
    "d": "2025-06-16",
    "k": 2,
    "t": "越南國會通過新版就業法",
-   "s": "國會以99.12%贊成通過就業法，含8章55條，涵蓋職訓、就業服務、勞動登記與失業保險。",
+   "s": "國會以99.12%贊成通過就業法，含8章55條，涵蓋職訓、就業服務、勞動登記與失業保險。適用年滿15歲、有工作能力與需求的越南公民；勞工有辦理勞動登記的義務。",
    "a": [
     "Viet Nam"
    ],
@@ -975,17 +1045,54 @@
    "d": "2025-06-10",
    "k": 1,
    "t": "泰國批准ILO職業安全衛生公約第155號等公約",
-   "s": "泰國於6月10日向ILO總幹事遞交批准書。",
+   "s": "泰國勞工部長於6月10日向ILO遞交第155號《職業安全衛生公約》及其2002年議定書的批准書。依公約規定，批准登記滿12個月生效，推算為2026年6月10日。",
    "a": [
     "Thailand",
     "ILO"
    ],
    "lv": "部長級",
-   "st": "已批准",
+   "st": "已生效",
    "src": "國際組織",
    "u": "https://www.ilo.org/resource/news/thailand-ratifies-occupational-safety-and-health-convention-no-155-and",
    "tp": [
     "職業安全"
+   ]
+  },
+  {
+   "d": "2025-06-10",
+   "k": 1,
+   "t": "智利批准ILO第155號職業安全衛生公約",
+   "s": "智利勞動部長於2025年6月10日向ILO遞交批准書，至此批准ILO全部核心公約與議定書；第155號公約於2026年6月10日對智利生效。",
+   "a": [
+    "Chile",
+    "ILO"
+   ],
+   "lv": "部長級",
+   "st": "已生效",
+   "src": "國際組織",
+   "u": "https://www.ilo.org/resource/news/chile-renews-its-commitment-promotion-occupational-safety-and-health",
+   "tp": [
+    "職業安全"
+   ]
+  },
+  {
+   "d": "2025-05-14",
+   "k": 2,
+   "t": "紐西蘭收緊同工同酬申訴門檻並終止舊案",
+   "s": "截至2025年5月14日未和解或未裁定的申訴一律終止；重新提出時，該工作須連續10年女性占比至少70%，且有合理理由認為長期遭低估並仍受性別歧視。高等法院2026年11月19日宣告修正後的法律與免受性別歧視的權利不符。",
+   "a": [
+    "New Zealand"
+   ],
+   "lv": "國會",
+   "st": "已生效",
+   "src": "官方",
+   "u": "https://www.employment.govt.nz/fair-work-practices/pay-and-gender-equity/raising-a-pay-equity-claim",
+   "tp": [
+    "性別",
+    "工資與工時"
+   ],
+   "m": [
+    "https://www.courtsofnz.govt.nz/cases/toputanga-tapuhi-kaitiaki-o-aotearoa-v-attorney-general"
    ]
   },
   {
@@ -1012,7 +1119,7 @@
   {
    "d": "2025-05-12",
    "k": 0,
-   "t": "香港勞福局長出席APEC人力資源發展部長會議",
+   "t": "香港勞工及福利局局長出席APEC人力資源發展部長會議",
    "s": "於濟州島兩場全體會議發言；抵達當日（5月11日）先與馬來西亞人力資源部長會談，另與韓國代理勞動部長雙邊會談。",
    "a": [
     "Hong Kong, China",
@@ -1134,7 +1241,7 @@
    "d": "2025-02-01",
    "k": 1,
    "t": "智歐過渡貿易協定生效，含勞動權利條款",
-   "s": "協定於2025年2月1日生效，含勞動權利等社會議題條款。",
+   "s": "協定於2025年2月1日生效，含勞動權利等社會議題條款。這是過渡協定，進階框架協定經歐盟全體會員國批准並生效後，將由後者取代。",
    "a": [
     "Chile",
     "EU"
@@ -1242,11 +1349,28 @@
    ],
    "lv": "法院",
    "st": "已宣布",
-   "src": "媒體",
+   "src": "專業機構",
    "u": "https://oneasia.legal/en/6205",
    "tp": [
     "勞資關係",
     "移工"
+   ]
+  },
+  {
+   "d": "2024-10-29",
+   "k": 1,
+   "t": "澳洲批准ILO第187號與第191號公約",
+   "s": "澳洲常駐日內瓦代表於2024年10月29日交存《職業安全衛生促進架構公約》（第187號）與第191號公約批准書，至此批准全部十項核心公約。第187號於2025年10月29日對澳洲生效。",
+   "a": [
+    "Australia",
+    "ILO"
+   ],
+   "lv": "政府",
+   "st": "已生效",
+   "src": "國際組織",
+   "u": "https://www.ilo.org/resource/news/australia-ratifies-all-fundamental-conventions-and-convention-no-191-enters",
+   "tp": [
+    "職業安全"
    ]
   },
   {
@@ -1284,6 +1408,23 @@
    "u": "https://www.canada.ca/en/employment-social-development/news/2024/10/minister-boissonnault-announces-further-temporary-foreign-worker-program-reforms-to-better-protect-the-canadian-labour-market-and-workers.html",
    "tp": [
     "移工"
+   ]
+  },
+  {
+   "d": "2024-09-24",
+   "k": 2,
+   "t": "秘魯公布年金制度現代化法第32123號",
+   "s": "整合公營與民營年金為多支柱制度，男女退休年齡均為65歲，國家年金制最低年金600索爾。原定獨立工作者須強制繳費，後由第32445號法取消，改為自願。",
+   "a": [
+    "Peru"
+   ],
+   "lv": "國會",
+   "st": "已頒布",
+   "src": "官方",
+   "u": "https://elperuano.pe/noticia/253727-ley-no-32123-se-publica-la-nueva-ley-de-modernizacion-del-sistema-previsional-peruano",
+   "tp": [
+    "社會保險",
+    "高齡"
    ]
   },
   {
@@ -1340,7 +1481,7 @@
   {
    "d": "2024-08-26",
    "k": 1,
-   "t": "香港勞福局長見證京港澳人才合作備忘錄簽署",
+   "t": "香港勞工及福利局局長見證京港澳人才合作備忘錄簽署",
    "s": "見證三地人才交流備忘錄；同日與商務部司局交換輸入內地勞工的管理意見。",
    "a": [
     "Hong Kong, China",
@@ -1376,7 +1517,7 @@
    "d": "2024-08-01",
    "k": 2,
    "t": "智利第21.643號法（職場騷擾與暴力防治）生效",
-   "s": "規範職場霸凌、性騷擾與暴力的預防、調查與處罰，公私部門適用；2024年8月1日起施行。",
+   "s": "規範職場霸凌、性騷擾與暴力，也涵蓋客戶、供應商等第三人的暴力。雇主須訂定預防規章並保護申訴人免於報復，內部調查最長30天。公私部門適用，2024年8月1日起施行。",
    "a": [
     "Chile"
    ],
@@ -1442,17 +1583,51 @@
    "d": "2024-06-12",
    "k": 1,
    "t": "泰國批准ILO三方協商（國際勞工標準）公約第144號",
-   "s": "泰國勞工部長出席並遞交批准書，推動社會對話與三方協商。",
+   "s": "泰國勞工部長出席並遞交批准書，推動社會對話與三方協商。公約於2025年6月12日對泰國生效。",
    "a": [
     "Thailand",
     "ILO"
    ],
    "lv": "部長級",
-   "st": "已批准",
+   "st": "已生效",
    "src": "國際組織",
    "u": "https://www.ilo.org/resource/news/thailand-ratifies-tripartite-consultation-international-labour-standards",
    "tp": [
     "勞資關係"
+   ]
+  },
+  {
+   "d": "2024-06-11",
+   "k": 1,
+   "t": "汶萊批准ILO第187號職業安全衛生促進架構公約",
+   "s": "汶萊內政部長於2024年6月11日在國際勞工大會期間向ILO遞交批准書，汶萊為第67個批准國。依公約規定，批准登記滿12個月生效，推算為2025年6月11日。",
+   "a": [
+    "Brunei Darussalam",
+    "ILO"
+   ],
+   "lv": "部長級",
+   "st": "已生效",
+   "src": "國際組織",
+   "u": "https://www.ilo.org/resource/news/ilc/112/brunei-darussalam-ratifies-promotional-framework-occupational-safety-and",
+   "tp": [
+    "職業安全"
+   ]
+  },
+  {
+   "d": "2024-06-11",
+   "k": 1,
+   "t": "馬來西亞批准ILO第155號職業安全衛生公約",
+   "s": "馬來西亞人力資源部長於2024年6月11日在國際勞工大會期間向ILO總幹事遞交批准書；第155號是ILO兩項職業安全衛生核心公約之一。依公約規定，批准登記滿12個月生效，推算為2025年6月11日。",
+   "a": [
+    "Malaysia",
+    "ILO"
+   ],
+   "lv": "部長級",
+   "st": "已生效",
+   "src": "國際組織",
+   "u": "https://www.ilo.org/resource/news/ilc/112/malaysia-ratifies-occupational-safety-and-health-convention-1981-no-155",
+   "tp": [
+    "職業安全"
    ]
   },
   {
@@ -1521,20 +1696,124 @@
    ]
   },
   {
+   "d": "2024-02-26",
+   "k": 2,
+   "t": "澳洲《堵塞漏洞第2號法》獲御准，增訂離線權",
+   "s": "受僱者得拒絕查看、閱讀或回應下班後的雇主聯繫，無理拒絕除外，2024年8月26日施行；小型企業雇主自2025年8月26日起適用。類受僱平台工作者與道路運輸承攬者納入最低標準機制，至遲2024年8月26日施行。",
+   "a": [
+    "Australia"
+   ],
+   "lv": "國會",
+   "st": "已生效",
+   "src": "法規資料庫",
+   "u": "https://www.legislation.gov.au/C2024A00002/asmade/2024-02-26/text/original/epub/OEBPS/document_1/document_1.html",
+   "tp": [
+    "工資與工時",
+    "勞資關係",
+    "AI與數位"
+   ],
+   "m": [
+    "https://www.fairwork.gov.au/employment-conditions/hours-of-work-breaks-and-rosters/right-to-disconnect"
+   ]
+  },
+  {
+   "d": "2024-02-24",
+   "k": 1,
+   "t": "IPEF 供應鏈協定生效，設勞權諮詢委員會",
+   "s": "14個夥伴2023年11月14日簽署，各方生效日不同：2024年2月24日先對日本、美國、新加坡、斐濟、印度生效，韓國、泰國、馬來西亞其後加入，紐西蘭自2024年10月12日起；參與方列的是簽署方，未必都已生效。協定設政府、勞工、雇主三方的勞工權利諮詢委員會。",
+   "a": [
+    "Australia",
+    "Brunei Darussalam",
+    "Fiji",
+    "India",
+    "Indonesia",
+    "Japan",
+    "Korea",
+    "Malaysia",
+    "New Zealand",
+    "Philippines",
+    "Singapore",
+    "Thailand",
+    "United States",
+    "Viet Nam"
+   ],
+   "lv": "",
+   "st": "已生效",
+   "src": "官方",
+   "u": "https://www.meti.gov.sg/trade-international-economic-relations/international-platforms-/indo-pacific-economic-framework/",
+   "tp": [
+    "勞資關係"
+   ]
+  },
+  {
+   "d": "2024-02-20",
+   "k": 1,
+   "t": "菲律賓批准ILO暴力與騷擾公約",
+   "s": "2024年2月20日向ILO交存第190號公約批准書，為亞洲第一個、全球第38個批准國。依公約規定，批准登記滿12個月生效，推算為2025年2月20日。公約保障範圍含實習生與學徒，公私部門、正式與非正式經濟都適用。",
+   "a": [
+    "Philippines",
+    "ILO"
+   ],
+   "lv": "政府",
+   "st": "已生效",
+   "src": "國際組織",
+   "u": "https://www.ilo.org/resource/news/philippines-ratifies-convention-no-190-violence-and-harassment-world-work",
+   "tp": [
+    "職業安全",
+    "性別",
+    "勞資關係"
+   ]
+  },
+  {
    "d": "2024-02-16",
    "k": 1,
    "t": "臺灣與印度視訊簽署勞工合作備忘錄",
-   "s": "雙方駐外代表視訊簽署，開放行業與人數由臺方決定，後續換文並開會。",
+   "s": "雙方駐外代表視訊簽署，開放行業與人數由臺灣決定。簽署不等於已開放引進：後續還要換文、送臺灣立法院查照，籌備完成後才公告印度為新增的移工來源國。",
    "a": [
     "Chinese Taipei",
     "India"
    ],
-   "lv": "司局級",
+   "lv": "",
    "st": "已簽署",
    "src": "官方",
    "u": "https://www.mol.gov.tw/1607/1632/1640/66411/",
    "tp": [
     "移工"
+   ]
+  },
+  {
+   "d": "2024-01-06",
+   "k": 2,
+   "t": "紐西蘭移工保護修正法生效",
+   "s": "雇主須在10個工作日內回應勞動檢查員調閱僱用文件的要求，逾期構成新增的違規行為；因剝削非法或臨時移工、人口販運被定罪者，高等法院可禁止其擔任公司董事。",
+   "a": [
+    "New Zealand"
+   ],
+   "lv": "國會",
+   "st": "已生效",
+   "src": "官方",
+   "u": "https://www.employment.govt.nz/news-and-updates/new-law-to-protect-migrant-workers",
+   "tp": [
+    "移工",
+    "勞資關係"
+   ]
+  },
+  {
+   "d": "2023-12-29",
+   "k": 2,
+   "t": "智利公布工作與家庭平衡法第21.645號",
+   "s": "無酬照顧14歲以下兒童、身心障礙者或重度、中度失能者的勞工，工作性質允許時可要求全部或部分遠距工作，雇主須在15日內答覆。照顧兒童者另可優先在學校假期休假，並申請暫時調整班表。2024年1月29日生效。",
+   "a": [
+    "Chile"
+   ],
+   "lv": "國會",
+   "st": "已生效",
+   "src": "官方",
+   "u": "https://dt.gob.cl/legislacion/1624/w3-article-125522.html",
+   "tp": [
+    "性別",
+    "工資與工時",
+    "身障"
    ]
   },
   {
@@ -1585,6 +1864,23 @@
    ]
   },
   {
+   "d": "2023-12-12",
+   "k": 2,
+   "t": "俄羅斯簽署新就業法第565-FZ號",
+   "s": "新《居民就業法》自2024年1月起分階段施行。員工逾35人的雇主須進用身心障礙者，比例由各地區在平均員工人數2%至4%之間訂定；配額所在的第7章自2024年9月1日生效，第38條配額規定2025年11月再經修正。",
+   "a": [
+    "Russia"
+   ],
+   "lv": "元首或總理",
+   "st": "已生效",
+   "src": "官方",
+   "u": "https://rg.ru/documents/2023/12/18/document-o-zanyatosti-naseleniya.html",
+   "tp": [
+    "就業服務",
+    "身障"
+   ]
+  },
+  {
    "d": "2023-12-11",
    "k": 2,
    "t": "澳洲公布移民策略與八項關鍵行動",
@@ -1594,7 +1890,7 @@
    ],
    "lv": "政府",
    "st": "已宣布",
-   "src": "媒體",
+   "src": "專業機構",
    "u": "https://kpmg.com/xx/en/our-insights/gms-flash-alert/flash-alert-2023-240.html",
    "tp": [
     "移工"
@@ -1653,6 +1949,45 @@
    ]
   },
   {
+   "d": "2023-09-27",
+   "k": 1,
+   "t": "巴布亞紐幾內亞批准ILO三項公約",
+   "s": "政府交存第81號勞動檢查、第144號三方協商及第190號暴力與騷擾公約批准書；國會先於2023年1月18日以絕對多數通過批准決議。依公約規定，批准登記滿12個月生效，推算為2024年9月27日。",
+   "a": [
+    "Papua New Guinea",
+    "ILO"
+   ],
+   "lv": "部長級",
+   "st": "已生效",
+   "src": "國際組織",
+   "u": "https://www.ilo.org/resource/news/papua-new-guinea-ratifies-ilo-conventions-labour-inspection-tripartite",
+   "tp": [
+    "勞資關係",
+    "職業安全",
+    "性別"
+   ]
+  },
+  {
+   "d": "2023-07-15",
+   "k": 2,
+   "t": "汶萊實施國家退休計畫SPK",
+   "s": "適用未滿60歲的公民與永久居民。員工按基本薪資提撥8.5%；雇主依薪資級距提撥8.5%至10.5%，月薪500汶萊元以下固定提撥57.5汶萊元。具外國籍的永久居民只領基本給付。施行規則自2023年7月15日生效。",
+   "a": [
+    "Brunei Darussalam"
+   ],
+   "lv": "政府",
+   "st": "已生效",
+   "src": "官方",
+   "u": "https://www.agc.gov.bn/documents/national-retirement-scheme-act/",
+   "tp": [
+    "社會保險",
+    "高齡"
+   ],
+   "m": [
+    "https://www.ssa.gov/policy/docs/progdesc/intl_update/2022-07/index.html"
+   ]
+  },
+  {
    "d": "2023-07",
    "k": 2,
    "t": "汶萊分階段實施最低工資第一階段",
@@ -1669,17 +2004,106 @@
    ]
   },
   {
+   "d": "2023-06-13",
+   "k": 2,
+   "t": "香港擴大輸入勞工，2023年起分三項計畫實施",
+   "s": "建造業與運輸業設專項計畫，配額分別為1.2萬與8,000人，2023年7月17日起推行；補充勞工計畫放寬後同年9月4日起實施。2026年6月檢討後續辦，原則上每2名本地全職員工可配1名輸入勞工，餐飲業部分職位收緊為3比1。",
+   "a": [
+    "Hong Kong, China"
+   ],
+   "lv": "政府",
+   "st": "已生效",
+   "src": "官方",
+   "u": "https://www.info.gov.hk/gia/general/202306/13/P2023061300550.htm",
+   "tp": [
+    "移工",
+    "就業服務"
+   ],
+   "m": [
+    "https://www.info.gov.hk/gia/general/202606/15/P2026061500312.htm"
+   ]
+  },
+  {
+   "d": "2023-06-12",
+   "k": 1,
+   "t": "智利向ILO交存第190號公約批准書",
+   "s": "智利在日內瓦交存批准書，公約12個月後生效，推算為2024年6月12日；政府須監督法律執行、確保申訴與救濟管道、保護當事人隱私，並賦予勞動檢查機關處理職場暴力與騷擾的權限。",
+   "a": [
+    "Chile",
+    "ILO"
+   ],
+   "lv": "政府",
+   "st": "已生效",
+   "src": "官方",
+   "u": "https://www.mintrab.gob.cl/gobierno-de-chile-ratifica-el-convenio-190-de-la-organizacion-internacional-del-trabajo/",
+   "tp": [
+    "勞資關係",
+    "性別",
+    "職業安全"
+   ]
+  },
+  {
+   "d": "2023-06-12",
+   "k": 1,
+   "t": "汶萊批准ILO第29號強迫勞動公約",
+   "s": "汶萊內政部長於2023年6月12日向ILO交存批准書，成為第181個批准國。公約要求把強迫勞動列為可處刑罰的犯罪，於2024年6月12日對汶萊生效。",
+   "a": [
+    "Brunei Darussalam",
+    "ILO"
+   ],
+   "lv": "部長級",
+   "st": "已生效",
+   "src": "國際組織",
+   "u": "https://www.ilo.org/global/standards/subjects-covered-by-international-labour-standards/forced-labour/WCMS_885273/lang--en/index.htm",
+   "m": [
+    "https://treatydatabase.overheid.nl/en/Treaty/Details/004964_w"
+   ]
+  },
+  {
+   "d": "2023-06-11",
+   "k": 1,
+   "t": "墨西哥批准ILO強迫勞動公約2014年議定書",
+   "s": "墨西哥勞動部長於2023年6月11日向ILO交存第29號公約2014年議定書批准書，成為第60個批准國。依議定書規定，批准登記滿12個月生效，推算為2024年6月11日。",
+   "a": [
+    "Mexico",
+    "ILO"
+   ],
+   "lv": "部長級",
+   "st": "已生效",
+   "src": "國際組織",
+   "u": "https://www.ilo.org/resource/news/mexico-renews-commitment-against-forced-labour"
+  },
+  {
+   "d": "2023-06-09",
+   "k": 1,
+   "t": "澳洲批准ILO第190號暴力與騷擾公約及第138號最低年齡公約",
+   "s": "澳洲於2023年6月9日交存第190號《暴力與騷擾公約》批准書，為第28個批准國；6月13日再交存第138號《最低年齡公約》批准書，為第176個批准國。依公約規定，批准登記滿12個月生效，推算為第190號2024年6月9日、第138號2024年6月13日。",
+   "a": [
+    "Australia",
+    "ILO"
+   ],
+   "lv": "政府",
+   "st": "已生效",
+   "src": "國際組織",
+   "u": "https://www.ilo.org/resource/news/australia-ratifies-convention-no-190-violence-and-harassment-work-and",
+   "tp": [
+    "職業安全",
+    "性別",
+    "勞資關係"
+   ]
+  },
+  {
    "d": "2023-05-24",
    "k": 1,
    "t": "澳洲與印度簽署移民與流動夥伴關係及MATES試辦",
-   "s": "據媒體報導，兩國總理於5月24日簽署移民與流動夥伴關係，含MATES試辦：每年3,000名額、為期四年、可居留工作最長兩年。",
+   "s": "兩國總理於5月24日簽署移民與流動夥伴關係，含MATES試辦：每年3,000名額、為期四年、可居留工作最長兩年。",
    "a": [
     "Australia",
     "India"
    ],
    "lv": "元首或總理",
    "st": "已簽署",
-   "src": "媒體",
+   "src": "專業機構",
    "u": "https://www.india-briefing.com/news/india-australia-migration-mobility-pact-latest-developments-close-ties-28363.html/",
    "tp": [
     "移工"
@@ -1713,10 +2137,26 @@
    ],
    "lv": "國會",
    "st": "已通過",
-   "src": "媒體",
+   "src": "專業機構",
    "u": "https://chambers.com/articles/overview-of-the-new-freelance-act-and-some-remaining-issues-for-freelancers",
    "tp": [
     "就業服務"
+   ]
+  },
+  {
+   "d": "2023-04-28",
+   "k": 2,
+   "t": "香港職安健雜項修訂條例刊憲生效",
+   "s": "提高職安罰則：極嚴重的僱主一般責任違例可循公訴程序檢控，最高罰款1000萬港元及監禁兩年；簡易程序僱主罰款上限升至300萬港元，檢控時限由6個月延至9個月。",
+   "a": [
+    "Hong Kong, China"
+   ],
+   "lv": "國會",
+   "st": "已生效",
+   "src": "官方",
+   "u": "https://www.labour.gov.hk/eng/news/Amendment_Ordinance.htm",
+   "tp": [
+    "職業安全"
    ]
   },
   {
@@ -1733,6 +2173,25 @@
    "u": "https://www.ekon.go.id/publikasi/detail/5065/the-bill-on-the-determination-of-the-job-creation-perpu-is-officially-approved-by-the-house-of-representatives-to-become-law",
    "tp": [
     "就業服務"
+   ]
+  },
+  {
+   "d": "2023-01-30",
+   "k": 1,
+   "t": "加拿大批准ILO第190號暴力與騷擾公約",
+   "s": "加拿大勞動部長在日內瓦向ILO交存批准書，加拿大為全球第25個、美洲第8個批准國。依公約規定，批准登記滿12個月生效，推算為2024年1月30日。",
+   "a": [
+    "Canada",
+    "ILO"
+   ],
+   "lv": "部長級",
+   "st": "已生效",
+   "src": "國際組織",
+   "u": "https://www.ilo.org/resource/news/canada-ratifies-ilo-convention-violence-and-harassment-world-work",
+   "tp": [
+    "職業安全",
+    "性別",
+    "勞資關係"
    ]
   },
   {
@@ -1905,7 +2364,7 @@
    "d": "2022-09",
    "k": 1,
    "t": "菲律賓與沙烏地阿拉伯簽署勞工輸出合作備忘錄",
-   "s": "沙國人力資源部長與菲國移工部長簽署，自2022年11月7日起沙國雇主可再招募菲勞，含家事工。",
+   "s": "沙烏地阿拉伯人力資源部長與菲律賓移工部長簽署，自2022年11月7日起沙烏地阿拉伯雇主可再招募菲律賓勞工，含家事工。",
    "a": [
     "Philippines",
     "Saudi Arabia"
@@ -1921,14 +2380,14 @@
   {
    "d": "2022-08-12",
    "k": 1,
-   "t": "中國向ILO送存第29號與第105號強迫勞動公約批准書",
-   "s": "ILO載明中國於2022年8月12日送存；人大常委會第34次會議已於同年4月決定批准。",
+   "t": "中國大陸向ILO送存第29號與第105號強迫勞動公約批准書",
+   "s": "ILO載明中國大陸於2022年8月12日送存；人大常委會第34次會議已於同年4月決定批准。ILO載明兩公約於送存一年後生效，即2023年8月12日。",
    "a": [
     "China",
     "ILO"
    ],
    "lv": "政府",
-   "st": "已批准",
+   "st": "已生效",
    "src": "國際組織",
    "u": "https://www.ilo.org/resource/news/china-ratifies-two-ilo-fundamental-conventions-forced-labour"
   },
@@ -1942,7 +2401,7 @@
     "ILO"
    ],
    "lv": "政府",
-   "st": "已批准",
+   "st": "已生效",
    "src": "國際組織",
    "u": "https://www.ilo.org/tokyo/information/pr/WCMS_851878/lang--ja/index.htm"
   },
@@ -1971,10 +2430,29 @@
    ]
   },
   {
+   "d": "2022-07-06",
+   "k": 1,
+   "t": "墨西哥批准ILO第190號暴力與騷擾公約",
+   "s": "墨西哥外交部次長於2022年7月6日在日內瓦交存批准書，墨西哥為全球第19個、拉丁美洲及加勒比地區第7個批准國；國會參議院一致通過批准。依公約規定，批准登記滿12個月生效，推算為2023年7月6日。",
+   "a": [
+    "Mexico",
+    "ILO"
+   ],
+   "lv": "副部長級",
+   "st": "已生效",
+   "src": "國際組織",
+   "u": "https://www.ilo.org/resource/news/mexico-ratifies-ilo-convention-violence-and-harassment",
+   "tp": [
+    "職業安全",
+    "性別",
+    "勞資關係"
+   ]
+  },
+  {
    "d": "2022-06-09",
    "k": 2,
-   "t": "香港立法會通過取消強積金對沖安排條例草案",
-   "s": "取消以強積金供款抵銷遣散費及長期服務金；政府預期2025年落實。",
+   "t": "香港立法會通過取消強制性公積金對沖安排條例草案",
+   "s": "取消以強制性公積金供款抵銷遣散費及長期服務金；政府預期2025年落實。",
    "a": [
     "Hong Kong, China"
    ],
@@ -1984,6 +2462,25 @@
    "u": "https://www.info.gov.hk/gia/general/202206/09/P2022060900383.htm",
    "tp": [
     "社會保險"
+   ]
+  },
+  {
+   "d": "2022-06-08",
+   "k": 1,
+   "t": "秘魯向ILO交存第190號公約批准書",
+   "s": "秘魯勞動部長在日內瓦向ILO總幹事交存《暴力與騷擾公約》批准書，成為全球第17個、拉丁美洲及加勒比地區第6個批准該公約的會員國；依公約規定，批准登記滿12個月生效，推算為2023年6月8日。",
+   "a": [
+    "Peru",
+    "ILO"
+   ],
+   "lv": "部長級",
+   "st": "已生效",
+   "src": "國際組織",
+   "u": "https://www.ilo.org/es/resource/news/peru-ratifica-el-convenio-sobre-la-violencia-y-el-acoso",
+   "tp": [
+    "勞資關係",
+    "性別",
+    "職業安全"
    ]
   },
   {
@@ -2029,7 +2526,7 @@
    ],
    "lv": "部長級",
    "st": "已簽署",
-   "src": "媒體",
+   "src": "專業機構",
    "u": "https://www.nortonrosefulbright.com/en-au/knowledge/publications/d718dfca/the-australia-india-free-trade-agreement-a-multi-billion-dollar-opportunity",
    "tp": [
     "移工"
@@ -2050,6 +2547,52 @@
    "u": "https://setkab.go.id/en/indonesia-malaysia-enhance-cooperation-to-protect-indonesian-migrant-workers/",
    "tp": [
     "移工"
+   ]
+  },
+  {
+   "d": "2022-03-31",
+   "k": 1,
+   "t": "澳洲批准ILO強迫勞動公約2014年議定書",
+   "s": "澳洲於2022年3月31日向ILO交存第29號公約2014年議定書批准書，成為第59個批准國；議定書於2023年3月31日對澳洲生效。",
+   "a": [
+    "Australia",
+    "ILO"
+   ],
+   "lv": "政府",
+   "st": "已生效",
+   "src": "國際組織",
+   "u": "https://www.ilo.org/resource/news/australia-ratifies-protocol-forced-labour-convention"
+  },
+  {
+   "d": "2022-03-21",
+   "k": 1,
+   "t": "馬來西亞批准ILO強迫勞動公約2014年議定書",
+   "s": "馬來西亞於2022年3月21日向ILO交存第29號公約2014年議定書批准書，為全球第58個、東協第2個批准國。依議定書規定，批准登記滿12個月生效，推算為2023年3月21日。",
+   "a": [
+    "Malaysia",
+    "ILO"
+   ],
+   "lv": "部長級",
+   "st": "已生效",
+   "src": "國際組織",
+   "u": "https://www.ilo.org/resource/news/malaysia-ratifies-protocol-2014-forced-labour-convention"
+  },
+  {
+   "d": "2022-03-11",
+   "k": 2,
+   "t": "智利公布數位平臺勞動法第21.431號",
+   "s": "修正《勞動法典》，把平臺勞動分為受僱與獨立兩類，依實際工作情形個案認定。獨立工作者可拒絕派單，每24小時須有連續12小時離線，每小時最低報酬為月最低工資除以174再加20%。2022年9月1日起施行。",
+   "a": [
+    "Chile"
+   ],
+   "lv": "國會",
+   "st": "已生效",
+   "src": "官方",
+   "u": "https://www.dt.gob.cl/legislacion/1624/w3-article-129983.html",
+   "tp": [
+    "勞資關係",
+    "工資與工時",
+    "AI與數位"
    ]
   },
   {
@@ -2103,8 +2646,8 @@
   {
    "d": "2021-12-19",
    "k": 1,
-   "t": "馬來西亞與孟加拉簽署五年期外勞招募備忘錄",
-   "s": "人力資源部長與孟國部長簽署，效期至2026年12月，設聯合工作小組，雇主須提供合格住宿。",
+   "t": "馬來西亞與孟加拉簽署五年期外籍勞工招募備忘錄",
+   "s": "人力資源部長與孟加拉部長簽署，效期至2026年12月，設聯合工作小組，雇主須提供合格住宿。",
    "a": [
     "Malaysia",
     "Bangladesh"
@@ -2155,7 +2698,7 @@
    "d": "2021-10-27",
    "k": 1,
    "t": "烏茲別克就業部與兩國工商會在莫斯科簽署有組織招募勞工合作協議",
-   "s": "兩國工商會與烏國就業部在莫斯科簽署，承接2017年政府間協議，涵蓋出國前訓練與雇主資訊。",
+   "s": "兩國工商會與烏茲別克就業部在莫斯科簽署，承接2017年政府間協議，涵蓋出國前訓練與雇主資訊。",
    "a": [
     "Russia",
     "Uzbekistan"
@@ -2186,6 +2729,23 @@
    ]
   },
   {
+   "d": "2021-06-18",
+   "k": 1,
+   "t": "秘魯批准ILO強迫勞動公約2014年議定書",
+   "s": "秘魯於2021年6月18日批准第29號公約2014年議定書；議定書於2022年6月18日對秘魯生效。",
+   "a": [
+    "Peru",
+    "ILO"
+   ],
+   "lv": "政府",
+   "st": "已生效",
+   "src": "國際組織",
+   "u": "https://normlex.ilo.org/dyn/nrmlx_en/f?p=NORMLEXPUB:11200:0::NO::P11200_COUNTRY_ID:102805",
+   "m": [
+    "https://treatydatabase.overheid.nl/en/Treaty/Details/013145_p"
+   ]
+  },
+  {
    "d": "2021-05",
    "k": 1,
    "t": "印尼與韓國簽署漁船船員勞務合作備忘錄",
@@ -2212,7 +2772,7 @@
    ],
    "lv": "國會",
    "st": "已頒布",
-   "src": "媒體",
+   "src": "專業機構",
    "u": "https://www.littler.com/publication-press/publication/mexico-subcontracting-reform-has-been-published",
    "tp": [
     "就業服務"
@@ -2222,7 +2782,7 @@
    "d": "2021-04-23",
    "k": 2,
    "t": "臺灣立法院三讀通過勞工職業災害保險及保護法",
-   "s": "整合職災保險與保護規定，不論僱用人數一律強制納保，提高給付。",
+   "s": "整合職業災害保險與保護規定，不論僱用人數一律強制納保，提高給付。",
    "a": [
     "Chinese Taipei"
    ],
@@ -2244,8 +2804,8 @@
     "Korea",
     "ILO"
    ],
-   "lv": "政府",
-   "st": "已批准",
+   "lv": "部長級",
+   "st": "已生效",
    "src": "國際組織",
    "u": "https://www.ilo.org/resource/news/korea-recognizing-respect-fundamental-labour-standards-foundation-tackling",
    "tp": [
@@ -2269,6 +2829,23 @@
    ]
   },
   {
+   "d": "2021-04-01",
+   "k": 2,
+   "t": "日本施行70歲就業機會確保努力義務",
+   "s": "修正後《高年齡者雇用安定法》要求雇主努力採取措施確保就業至70歲，方式包括延後退休年齡到70歲、廢除退休制度、繼續僱用、業務委託契約或參與社會貢獻事業；不強制把退休年齡提高到70歲。",
+   "a": [
+    "Japan"
+   ],
+   "lv": "國會",
+   "st": "已生效",
+   "src": "官方",
+   "u": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/koyou/koureisha/topics/tp120903-1_00001.html",
+   "tp": [
+    "高齡",
+    "就業服務"
+   ]
+  },
+  {
    "d": "2021-01-25",
    "k": 1,
    "t": "歐盟－韓國FTA專家小組報告認定韓國未履行勞動承諾",
@@ -2283,6 +2860,23 @@
    "u": "https://www.eeas.europa.eu/delegations/south-korea/panel-experts-confirms-korea-breach-labour-commitments-under-our-trade-agreement_en",
    "tp": [
     "勞資關係"
+   ]
+  },
+  {
+   "d": "2021-01-19",
+   "k": 1,
+   "t": "智利批准ILO強迫勞動公約2014年議定書",
+   "s": "智利於2021年1月19日向ILO交存第29號公約2014年議定書批准書，是南美洲第3個批准國；議定書於2022年1月19日對智利生效。",
+   "a": [
+    "Chile",
+    "ILO"
+   ],
+   "lv": "政府",
+   "st": "已生效",
+   "src": "國際組織",
+   "u": "https://www.ilo.org/resource/news/chile-ratifies-protocol-convention-no-29-reaffirming-its-commitment-fight",
+   "m": [
+    "https://treatydatabase.overheid.nl/en/Treaty/Details/013145_p"
    ]
   },
   {
@@ -2334,6 +2928,37 @@
    ]
   },
   {
+   "d": "2020-10-01",
+   "k": 2,
+   "t": "秘魯公布家事勞工法第31047號",
+   "s": "家事勞動契約須以書面訂立，雇主應於3個工作日內向勞動部網路系統登記；全職薪資不得低於法定最低工資，從事家事勞動的最低年齡為18歲。",
+   "a": [
+    "Peru"
+   ],
+   "lv": "國會",
+   "st": "已生效",
+   "src": "官方",
+   "u": "https://busquedas.elperuano.pe/dispositivo/NL/1889434-1",
+   "tp": [
+    "工資與工時",
+    "勞資關係"
+   ]
+  },
+  {
+   "d": "2020-07-03",
+   "k": 1,
+   "t": "墨西哥批准ILO第189號家事勞工公約",
+   "s": "墨西哥勞動部長於2020年7月3日以視訊向ILO交存批准書，成為第30個批准國。依公約規定，批准登記滿12個月生效，推算為2021年7月3日。",
+   "a": [
+    "Mexico",
+    "ILO"
+   ],
+   "lv": "部長級",
+   "st": "已生效",
+   "src": "國際組織",
+   "u": "https://www.ilo.org/resource/news/ratification-mexico-convention-no-189-domestic-workers"
+  },
+  {
    "d": "2020-07-01",
    "k": 1,
    "t": "美墨加協定生效，取代北美自由貿易協定",
@@ -2365,7 +2990,7 @@
   {
    "d": "2020-05-01",
    "k": 2,
-   "t": "中國保障農民工工資支付條例施行",
+   "t": "中國大陸保障農民工工資支付條例施行",
    "s": "國務院條例要求工資以銀行轉帳或現金支付、工資台帳至少保存3年，並規範工程建設領域。",
    "a": [
     "China"
@@ -2422,6 +3047,23 @@
    "u": "https://www.congress.gov/116/plaws/publ113/PLAW-116publ113.htm"
   },
   {
+   "d": "2019-12-13",
+   "k": 1,
+   "t": "紐西蘭批准ILO強迫勞動公約2014年議定書",
+   "s": "紐西蘭於2019年12月13日向ILO交存第29號公約2014年議定書批准書，成為第43個批准國；議定書於2020年12月13日對紐西蘭生效。",
+   "a": [
+    "New Zealand",
+    "ILO"
+   ],
+   "lv": "政府",
+   "st": "已生效",
+   "src": "國際組織",
+   "u": "https://www.ilo.org/resource/news/new-zealand-renews-commitment-toward-elimination-forced-labour",
+   "m": [
+    "https://treatydatabase.overheid.nl/en/Treaty/Details/013145_p"
+   ]
+  },
+  {
    "d": "2019-11-20",
    "k": 2,
    "t": "越南國會通過2019年勞動法典",
@@ -2431,7 +3073,7 @@
    ],
    "lv": "國會",
    "st": "已通過",
-   "src": "媒體",
+   "src": "專業機構",
    "u": "https://www.allens.com.au/insights-news/insights/2020/02/how-is-vietnams-labour-law-changing/",
    "tp": [
     "勞資關係"
@@ -2478,23 +3120,6 @@
    ]
   },
   {
-   "d": "2019-07-01",
-   "k": 1,
-   "t": "越南與日本交換特定技能合作備忘錄",
-   "s": "兩國 2019 年 5 月 16 日、20 日分別簽署，7 月 1 日正式交換，規範越南勞工以特定技能赴日。",
-   "a": [
-    "Viet Nam",
-    "Japan"
-   ],
-   "lv": "部長級",
-   "st": "已簽署",
-   "src": "官媒",
-   "u": "https://en.vietnamplus.vn/vietnam-japan-agree-on-employing-specific-skilled-workers-post155335.vnp",
-   "tp": [
-    "移工"
-   ]
-  },
-  {
    "d": "2019-06-25",
    "k": 1,
    "t": "日本與印尼簽署特定技能合作備忘錄",
@@ -2509,6 +3134,41 @@
    "u": "https://www.mofa.go.jp/press/release/press4e_002489.html",
    "tp": [
     "移工"
+   ]
+  },
+  {
+   "d": "2019-06-17",
+   "k": 1,
+   "t": "加拿大批准ILO強迫勞動公約2014年議定書與第81號勞動檢查公約",
+   "s": "加拿大於2019年6月17日批准第29號公約2014年議定書與第81號公約；兩項均於2020年6月17日對加拿大生效。",
+   "a": [
+    "Canada",
+    "ILO"
+   ],
+   "lv": "政府",
+   "st": "已生效",
+   "src": "官方",
+   "u": "https://www.canada.ca/en/employment-social-development/news/2019/06/canada-commits-to-combating-labour-exploitation-and-promoting-safer-workplaces-on-100th-ilo-anniversary.html",
+   "m": [
+    "https://treatydatabase.overheid.nl/en/Treaty/Details/013145_p",
+    "https://treatydatabase.overheid.nl/en/Treaty/Details/006862_p"
+   ]
+  },
+  {
+   "d": "2019-06-17",
+   "k": 1,
+   "t": "菲律賓批准ILO第187號職業安全衛生促進架構公約",
+   "s": "菲律賓於2019年6月17日向ILO交存批准書，成為第48個批准國；公約於2020年6月17日對菲律賓生效。",
+   "a": [
+    "Philippines",
+    "ILO"
+   ],
+   "lv": "政府",
+   "st": "已生效",
+   "src": "國際組織",
+   "u": "https://www.ilo.org/resource/news/philippines-ratifies-promotional-framework-occupational-safety-and-health",
+   "tp": [
+    "職業安全"
    ]
   },
   {
@@ -2529,6 +3189,43 @@
    ]
   },
   {
+   "d": "2019-06-11",
+   "k": 1,
+   "t": "新加坡批准ILO第155號職業安全衛生公約",
+   "s": "新加坡於2019年6月11日批准；人力部長在日內瓦國際勞工大會宣布，並以2028年前每10萬名勞工職災死亡低於1人為目標。公約於2020年6月11日對新加坡生效。",
+   "a": [
+    "Singapore",
+    "ILO"
+   ],
+   "lv": "部長級",
+   "st": "已生效",
+   "src": "官方",
+   "u": "https://www.mom.gov.sg/newsroom/press-releases/2019/0612-singapore-ratifies-ilo-convention-and-strengthens-commitment-to-wsh-2028-targets",
+   "m": [
+    "https://treatydatabase.overheid.nl/en/Treaty/Details/000549_p"
+   ],
+   "tp": [
+    "職業安全"
+   ]
+  },
+  {
+   "d": "2019-05-20",
+   "k": 1,
+   "t": "越南與日本簽署特定技能合作備忘錄",
+   "s": "2019年5月16日在東京、20日在河內簽署，規範越南勞工以特定技能赴日的送出與接收，並查處收取保證金等不當仲介行為。效期5年，期滿60日前沒有通知終止，就自動延長5年。",
+   "a": [
+    "Viet Nam",
+    "Japan"
+   ],
+   "lv": "",
+   "st": "已簽署",
+   "src": "官方",
+   "u": "https://www.mofa.go.jp/files/000526380.pdf",
+   "tp": [
+    "移工"
+   ]
+  },
+  {
    "d": "2019-05-01",
    "k": 2,
    "t": "墨西哥公布勞動司法、工會自由與集體協商改革",
@@ -2542,6 +3239,24 @@
    "u": "https://sidof.segob.gob.mx/notas/5559130",
    "tp": [
     "勞資關係"
+   ]
+  },
+  {
+   "d": "2019-03-25",
+   "k": 1,
+   "t": "越南批准ILO第159號身心障礙者職業重建與就業公約",
+   "s": "越南於2019年3月25日向ILO交存批准書，成為第84個批准國；公約於2020年3月25日對越南生效。",
+   "a": [
+    "Viet Nam",
+    "ILO"
+   ],
+   "lv": "政府",
+   "st": "已生效",
+   "src": "國際組織",
+   "u": "https://www.ilo.org/global/standards/subjects-covered-by-international-labour-standards/employment-promotion/WCMS_706537/lang--en/index.htm",
+   "tp": [
+    "身障",
+    "就業服務"
    ]
   },
   {
@@ -2559,6 +3274,26 @@
    "u": "https://www.mofa.go.jp/press/release/press4e_002381.html",
    "tp": [
     "移工"
+   ]
+  },
+  {
+   "d": "2019-02-26",
+   "k": 1,
+   "t": "俄羅斯批准ILO第102號社會安全最低標準公約",
+   "s": "俄羅斯於2019年2月26日向ILO交存批准書。公約就醫療、傷病、老年、職業災害、遺屬等9類給付訂定最低標準，俄羅斯接受其中7類。依公約規定，批准登記滿12個月生效，推算為2020年2月26日。",
+   "a": [
+    "Russia",
+    "ILO"
+   ],
+   "lv": "政府",
+   "st": "已生效",
+   "src": "國際組織",
+   "u": "https://www.ilo.org/resource/news/russia-ratifies-ilo-social-security-minimum-standards-convention",
+   "m": [
+    "https://normlex.ilo.org/dyn/nrmlx_en/f?p=NORMLEXPUB:11200:0::NO::P11200_COUNTRY_ID:102884"
+   ],
+   "tp": [
+    "社會保險"
    ]
   },
   {
@@ -2621,9 +3356,75 @@
     "ILO"
    ],
    "lv": "部長級",
-   "st": "已批准",
+   "st": "已生效",
    "src": "國際組織",
    "u": "https://www.ilo.org/resource/news/thailand-ratifies-work-fishing-convention"
+  },
+  {
+   "d": "2019-01-23",
+   "k": 1,
+   "t": "越南批准ILO第88號就業服務公約",
+   "s": "越南於2019年1月23日批准1948年就業服務公約，是越南批准的第22項ILO公約；公約於2020年1月23日對越南生效。",
+   "a": [
+    "Viet Nam",
+    "ILO"
+   ],
+   "lv": "政府",
+   "st": "已生效",
+   "src": "國際組織",
+   "u": "https://www.ilo.org/resource/news/viet-nam-ratifies-ilo-employment-service-convention-ready-make-labour",
+   "m": [
+    "https://treatydatabase.overheid.nl/en/Treaty/Details/007149_p"
+   ],
+   "tp": [
+    "就業服務"
+   ]
+  },
+  {
+   "d": "2019-01-17",
+   "k": 1,
+   "t": "俄羅斯批准ILO強迫勞動公約2014年議定書",
+   "s": "俄羅斯於2019年1月17日向ILO交存第29號公約2014年議定書批准書，成為第28個批准國；議定書於2020年1月17日對俄羅斯生效。",
+   "a": [
+    "Russia",
+    "ILO"
+   ],
+   "lv": "政府",
+   "st": "已生效",
+   "src": "國際組織",
+   "u": "https://www.ilo.org/resource/news/russian-federation%E2%80%99s-renewed-commitment-combat-forced-labour",
+   "m": [
+    "https://treatydatabase.overheid.nl/en/Treaty/Details/013145_p"
+   ]
+  },
+  {
+   "d": "2018-12-30",
+   "k": 1,
+   "t": "CPTPP 首批六方生效，含勞動專章",
+   "s": "CPTPP於2018年12月30日先對澳洲、加拿大、日本、墨西哥、紐西蘭、新加坡生效，其餘原簽署方陸續生效，2023年7月12日起11方全數適用；英國後來加入，2026年9月1日起與各原成員均適用。第19章要求維護結社自由、消除強迫勞動，並規範最低工資、工時與職安。",
+   "a": [
+    "Australia",
+    "Brunei Darussalam",
+    "Canada",
+    "Chile",
+    "Japan",
+    "Malaysia",
+    "Mexico",
+    "New Zealand",
+    "Peru",
+    "Singapore",
+    "Viet Nam",
+    "United Kingdom"
+   ],
+   "lv": "",
+   "st": "已生效",
+   "src": "官方",
+   "u": "https://www.mfat.govt.nz/en/about-us/who-we-are/treaties/comprehensive-and-progressive-agreement-for-tpp",
+   "tp": [
+    "勞資關係",
+    "工資與工時",
+    "職業安全"
+   ]
   },
   {
    "d": "2018-12-14",
@@ -2644,20 +3445,68 @@
    ]
   },
   {
+   "d": "2018-11-26",
+   "k": 1,
+   "t": "秘魯批准ILO第189號家事勞工公約",
+   "s": "秘魯於2018年11月26日向ILO交存批准書，成為第27個批准國；公約於2019年11月26日對秘魯生效。",
+   "a": [
+    "Peru",
+    "ILO"
+   ],
+   "lv": "政府",
+   "st": "已生效",
+   "src": "國際組織",
+   "u": "https://www.ilo.org/resource/news/peru-ratifies-domestic-workers-convention-2011-no-189"
+  },
+  {
    "d": "2018-11-23",
    "k": 1,
    "t": "墨西哥向國際勞工組織存放第98號公約批准書",
-   "s": "墨西哥於2018年11月23日存放《組織權與集體協商權公約》批准書，成為第166個批准國。",
+   "s": "墨西哥於2018年11月23日存放《組織權與集體協商權公約》批准書，成為第166個批准國。依公約規定，批准登記滿12個月生效，推算為2019年11月23日。",
    "a": [
     "Mexico",
     "ILO"
    ],
    "lv": "政府",
-   "st": "已批准",
+   "st": "已生效",
    "src": "國際組織",
    "u": "https://www.ilo.org/resource/news/mexico-ratifies-right-organise-and-collective-bargaining-convention-1949-no",
    "tp": [
     "勞資關係"
+   ]
+  },
+  {
+   "d": "2018-10-29",
+   "k": 1,
+   "t": "俄羅斯批准ILO第167號營造業安全衛生公約",
+   "s": "俄羅斯批准1988年營造業安全衛生公約，批准日期依ILO的NORMLEX資料庫。",
+   "a": [
+    "Russia",
+    "ILO"
+   ],
+   "lv": "政府",
+   "st": "已生效",
+   "src": "國際組織",
+   "u": "https://normlex.ilo.org/dyn/nrmlx_en/f?p=NORMLEXPUB:11200:0::NO::P11200_COUNTRY_ID:102884",
+   "tp": [
+    "職業安全"
+   ]
+  },
+  {
+   "d": "2018-10-03",
+   "k": 2,
+   "t": "俄羅斯簽署法律提高退休年齡",
+   "s": "第350-FZ號聯邦法自2019年1月1日起分階段將老年保險年金請領年齡提高5歲，男性至65歲、女性至60歲；部分條款另自2025年起施行。",
+   "a": [
+    "Russia"
+   ],
+   "lv": "元首或總理",
+   "st": "已生效",
+   "src": "官方",
+   "u": "https://rg.ru/documents/2018/10/04/fz350-site-dok.html",
+   "tp": [
+    "社會保險",
+    "高齡"
    ]
   },
   {
@@ -2686,7 +3535,7 @@
    ],
    "lv": "國會",
    "st": "已通過",
-   "src": "媒體",
+   "src": "專業機構",
    "u": "https://www.orrick.com/ja-JP/Insights/2018/08/Japan-Enacts-Work-Style-Reform-Law",
    "tp": [
     "工資與工時"
@@ -2696,13 +3545,13 @@
    "d": "2018-06-04",
    "k": 1,
    "t": "泰國批准國際勞工組織強迫勞動公約2014年議定書",
-   "s": "泰國向ILO總幹事遞交強迫勞動公約議定書批准書。",
+   "s": "泰國向ILO總幹事遞交強迫勞動公約議定書批准書。依議定書規定，批准登記滿12個月生效，推算為2019年6月4日。",
    "a": [
     "Thailand",
     "ILO"
    ],
    "lv": "部長級",
-   "st": "已批准",
+   "st": "已生效",
    "src": "國際組織",
    "u": "https://www.ilo.org/resource/news/ilc/107/thailand-joins-global-movement-combat-forced-labour"
   },
@@ -2727,22 +3576,39 @@
    "d": "2018-02-28",
    "k": 2,
    "t": "韓國國會通過勤勞基準法修正，每週工時上限52小時",
-   "s": "修正案把「一週」定義為含休息日的7日，每週法定40小時加延長12小時；依事業規模分階段施行。",
+   "s": "修正案把「一週」定義為含休息日的7日，每週法定40小時加延長12小時。300人以上事業2018年7月、50至299人2020年1月、5至49人2021年7月起施行；4人以下原則上不適用。",
    "a": [
     "Korea"
    ],
    "lv": "國會",
    "st": "已通過",
-   "src": "媒體",
+   "src": "研究機構",
    "u": "https://www.jil.go.jp/foreign/labor_system/2018/07/korea.html",
    "tp": [
     "工資與工時"
    ]
   },
   {
+   "d": "2018-02-22",
+   "k": 1,
+   "t": "智利批准ILO海事勞工公約",
+   "s": "智利於2018年2月22日向ILO交存2006年海事勞工公約批准書；公約於2019年2月22日對智利生效。",
+   "a": [
+    "Chile",
+    "ILO"
+   ],
+   "lv": "政府",
+   "st": "已生效",
+   "src": "官方",
+   "u": "https://www.bcn.cl/leychile/navegar?idNorma=1129200",
+   "m": [
+    "https://normlex.ilo.org/dyn/nrmlx_en/f?p=NORMLEXPUB:11200:0::NO::P11200_COUNTRY_ID:102588"
+   ]
+  },
+  {
    "d": "2018-01-10",
    "k": 2,
-   "t": "臺灣立法院三讀通過勞基法再修正，增加彈性規定",
+   "t": "臺灣立法院三讀通過勞動基準法再修正，增加彈性規定",
    "s": "維持四項不變並增加加班、排班、輪班間隔與特休四項彈性；3月1日施行。",
    "a": [
     "Chinese Taipei"
@@ -2753,6 +3619,69 @@
    "u": "https://www.mol.gov.tw/1607/1632/1640/20151/",
    "tp": [
     "工資與工時"
+   ]
+  },
+  {
+   "d": "2017-12-27",
+   "k": 2,
+   "t": "秘魯公布第30709號法禁止男女薪酬歧視",
+   "s": "雇主須依客觀標準將職務分類分級建立職類職能表，薪酬差異須有可查證的理由，並向勞工說明薪資政策。",
+   "a": [
+    "Peru"
+   ],
+   "lv": "國會",
+   "st": "已生效",
+   "src": "官方",
+   "u": "https://elperuano.pe/noticia/308262-suplemento-juridica-empresas-deben-sustentar-diferencias-salariales-con-criterios-objetivos-y-verificables",
+   "tp": [
+    "性別",
+    "工資與工時"
+   ]
+  },
+  {
+   "d": "2017-11-14",
+   "k": 1,
+   "t": "東協領袖簽署移工權利保護共識",
+   "s": "東協十國領袖在馬尼拉第31屆峰會簽署，延續2007年宿霧宣言，處理移工及家屬的權利與各國義務。文件不具法律拘束力，各國可自行決定執行方式；2018年11月另通過2018至2025年行動計畫。",
+   "a": [
+    "Brunei Darussalam",
+    "Cambodia",
+    "Indonesia",
+    "Lao PDR",
+    "Malaysia",
+    "Myanmar",
+    "Philippines",
+    "Singapore",
+    "Thailand",
+    "Viet Nam",
+    "ASEAN"
+   ],
+   "lv": "元首或總理",
+   "st": "已簽署",
+   "src": "國際組織",
+   "u": "https://www.ilo.org/resource/news/asean-leaders-sign-consensus-protection-and-promotion-rights-migrant",
+   "tp": [
+    "移工"
+   ]
+  },
+  {
+   "d": "2017-10-10",
+   "k": 1,
+   "t": "菲律賓批准ILO第151號公部門勞動關係公約",
+   "s": "菲律賓於2017年10月10日批准1978年公部門勞動關係公約；公約於2018年10月10日對菲律賓生效。",
+   "a": [
+    "Philippines",
+    "ILO"
+   ],
+   "lv": "政府",
+   "st": "已生效",
+   "src": "國際組織",
+   "u": "https://normlex.ilo.org/dyn/nrmlx_en/f?p=NORMLEXPUB:11200:0::NO::P11200_COUNTRY_ID:102970",
+   "m": [
+    "https://treatydatabase.overheid.nl/en/Treaty/Details/000907_p"
+   ],
+   "tp": [
+    "勞資關係"
    ]
   },
   {
@@ -2781,17 +3710,82 @@
    ],
    "lv": "國會",
    "st": "已頒布",
-   "src": "媒體",
+   "src": "專業機構",
    "u": "https://www.garrigues.com/es_ES/noticia/chile-ley-ndeg-21015-que-incentiva-la-inclusion-de-personas-con-discapacidad-al-mundo",
    "tp": [
     "身障"
    ]
   },
   {
+   "d": "2017-06-14",
+   "k": 1,
+   "t": "加拿大批准ILO第98號組織權與集體協商權公約",
+   "s": "加拿大部長於2017年6月14日向ILO交存批准書，成為第165個批准國，至此批准當時全部8項核心公約。依公約規定，批准登記滿12個月生效，推算為2018年6月14日。",
+   "a": [
+    "Canada",
+    "ILO"
+   ],
+   "lv": "部長級",
+   "st": "已生效",
+   "src": "國際組織",
+   "u": "https://www.ilo.org/resource/news/canada-ratifies-collective-bargaining-convention",
+   "tp": [
+    "勞資關係"
+   ]
+  },
+  {
+   "d": "2017-06-13",
+   "k": 1,
+   "t": "泰國批准ILO第111號就業與職業歧視公約",
+   "s": "泰國勞動部長於2017年6月13日向ILO交存批准書，該公約批准國增至175個。依公約規定，批准登記滿12個月生效，推算為2018年6月13日。",
+   "a": [
+    "Thailand",
+    "ILO"
+   ],
+   "lv": "部長級",
+   "st": "已生效",
+   "src": "國際組織",
+   "u": "https://www.ilo.org/resource/news/thailand-ratifies-discrimination-employment-and-occupation-convention-1958"
+  },
+  {
+   "d": "2017-06-12",
+   "k": 1,
+   "t": "印尼批准ILO海事勞工公約",
+   "s": "印尼人力部長於2017年6月12日向ILO交存2006年海事勞工公約批准書，成為第83個批准國；公約於2018年6月12日對印尼生效。",
+   "a": [
+    "Indonesia",
+    "ILO"
+   ],
+   "lv": "部長級",
+   "st": "已生效",
+   "src": "國際組織",
+   "u": "https://www.ilo.org/resource/news/indonesia-ratifies-maritime-labour-convention-2006-amended-mlc-2006"
+  },
+  {
+   "d": "2017-05-30",
+   "k": 1,
+   "t": "俄羅斯批准ILO第139號職業性癌症公約",
+   "s": "俄羅斯於2017年5月30日批准1974年職業性癌症公約，規範致癌物質暴露的預防與管制；公約於2018年5月30日對俄羅斯生效。",
+   "a": [
+    "Russia",
+    "ILO"
+   ],
+   "lv": "政府",
+   "st": "已生效",
+   "src": "官方",
+   "u": "https://treatydatabase.overheid.nl/en/Treaty/Details/002286_p",
+   "m": [
+    "https://normlex.ilo.org/dyn/nrmlx_en/f?p=NORMLEXPUB:11200:0::NO::P11200_COUNTRY_ID:102884"
+   ],
+   "tp": [
+    "職業安全"
+   ]
+  },
+  {
    "d": "2017-04-24",
    "k": 0,
-   "t": "香港勞福局長會見柬埔寨勞工及職訓部長",
-   "s": "交換勞工政策意見，並同意續推柬埔寨籍人士來港任家務助理。",
+   "t": "香港勞工及福利局局長會見柬埔寨勞工及職訓部長",
+   "s": "交換勞工政策意見，並同意續推柬埔寨籍人士赴香港擔任家務助理。",
    "a": [
     "Hong Kong, China",
     "Cambodia"
@@ -2829,7 +3823,7 @@
   {
    "d": "2016-12-06",
    "k": 2,
-   "t": "臺灣立法院三讀通過勞基法修正，週休二日入法",
+   "t": "臺灣立法院三讀通過勞動基準法修正，週休二日入法",
    "s": "第36條修為每7日2日休息，另調整休息日工資、特休與罰則上限。",
    "a": [
     "Chinese Taipei"
@@ -2843,10 +3837,27 @@
    ]
   },
   {
+   "d": "2016-09-08",
+   "k": 2,
+   "t": "智利公布第20.940號法改革集體勞動關係",
+   "s": "法律共14條及過渡條款，全面改寫《勞動法典》集體協商編，設立工會培訓與合作勞動關係基金及三方組成的高等勞動理事會；一般規定自2017年4月1日起生效。",
+   "a": [
+    "Chile"
+   ],
+   "lv": "國會",
+   "st": "已生效",
+   "src": "官方",
+   "u": "https://www.dt.gob.cl/legislacion/1624/w3-article-110448.html",
+   "tp": [
+    "勞資關係",
+    "技能與職訓"
+   ]
+  },
+  {
    "d": "2016-09-06",
    "k": 1,
    "t": "中國人社部與ILO續簽策略夥伴備忘錄",
-   "s": "新備忘錄承接2001年首份，聚焦社會正義與體面勞動，並以南南合作分享中國就業創造與減貧經驗。",
+   "s": "新備忘錄承接2001年首份，聚焦社會正義與體面勞動，並以南南合作分享中國大陸就業創造與減貧經驗。",
    "a": [
     "China",
     "ILO"
@@ -2857,6 +3868,55 @@
    "u": "https://www.ilo.org/resource/news/ilo-china-strategic-partnership-consolidated-mou-renewal",
    "tp": [
     "就業服務"
+   ]
+  },
+  {
+   "d": "2016-06-08",
+   "k": 1,
+   "t": "加拿大批准ILO第138號最低年齡公約",
+   "s": "加拿大就業、勞動力發展及勞動部長於2016年6月8日在日內瓦宣布批准。公約要求最低就業年齡至少15歲，未滿18歲原則上不得從事危險工作。依公約規定，批准登記滿12個月生效，推算為2017年6月8日。",
+   "a": [
+    "Canada",
+    "ILO"
+   ],
+   "lv": "部長級",
+   "st": "已生效",
+   "src": "官方",
+   "u": "https://www.canada.ca/en/employment-social-development/news/2016/06/canada-ratifies-international-convention-takes-stand-against-child-labour-and-exploitation.html"
+  },
+  {
+   "d": "2016-06-07",
+   "k": 1,
+   "t": "泰國批准ILO海事勞工公約",
+   "s": "泰國勞動部長於2016年6月7日向ILO交存2006年海事勞工公約批准書，成為第77個批准國。依公約規定，批准登記滿12個月生效，推算為2017年6月7日。",
+   "a": [
+    "Thailand",
+    "ILO"
+   ],
+   "lv": "部長級",
+   "st": "已生效",
+   "src": "國際組織",
+   "u": "https://www.ilo.org/resource/news/thailand-ratifies-ilo-maritime-labour-convention-2006-mlc-2006"
+  },
+  {
+   "d": "2016-06-07",
+   "k": 1,
+   "t": "馬來西亞批准ILO第131號最低工資訂定公約",
+   "s": "馬來西亞於2016年6月7日批准1970年最低工資訂定公約；公約於2017年6月7日對馬來西亞生效。",
+   "a": [
+    "Malaysia",
+    "ILO"
+   ],
+   "lv": "政府",
+   "st": "已生效",
+   "src": "國際組織",
+   "u": "https://normlex.ilo.org/dyn/nrmlx_en/f?p=NORMLEXPUB:11200:0::NO::P11200_COUNTRY_ID:102960",
+   "m": [
+    "https://treatydatabase.overheid.nl/en/Treaty/Details/002942_p",
+    "https://en.vietnamplus.vn/malaysia-ratifies-intl-convention-on-minimum-wage-post94460.vnp"
+   ],
+   "tp": [
+    "工資與工時"
    ]
   },
   {
@@ -2891,29 +3951,100 @@
    "tp": [
     "移工"
    ]
+  },
+  {
+   "d": "2016-05-09",
+   "k": 1,
+   "t": "秘魯批准ILO第183號母性保護公約",
+   "s": "秘魯於2016年5月9日批准2000年母性保護公約；公約於2017年5月9日對秘魯生效。",
+   "a": [
+    "Peru",
+    "ILO"
+   ],
+   "lv": "政府",
+   "st": "已生效",
+   "src": "官方",
+   "u": "https://treatydatabase.overheid.nl/en/Treaty/Details/010507_p",
+   "m": [
+    "https://normlex.ilo.org/dyn/nrmlx_en/f?p=NORMLEXPUB:11200:0::NO::P11200_COUNTRY_ID:102805"
+   ],
+   "tp": [
+    "性別"
+   ]
+  },
+  {
+   "d": "2016-04-29",
+   "k": 1,
+   "t": "俄羅斯批准ILO第175號部分時間工作公約",
+   "s": "俄羅斯於2016年4月29日批准1994年部分時間工作公約；公約於2017年4月29日對俄羅斯生效。",
+   "a": [
+    "Russia",
+    "ILO"
+   ],
+   "lv": "政府",
+   "st": "已生效",
+   "src": "官方",
+   "u": "https://treatydatabase.overheid.nl/en/Treaty/Details/005692_p",
+   "m": [
+    "https://normlex.ilo.org/dyn/nrmlx_en/f?p=NORMLEXPUB:11200:0::NO::P11200_COUNTRY_ID:102884"
+   ],
+   "tp": [
+    "工資與工時"
+   ]
+  },
+  {
+   "d": "2016-03-23",
+   "k": 1,
+   "t": "泰國批准ILO第187號職業安全衛生促進架構公約",
+   "s": "泰國勞動部常務次長向ILO交存批准書，泰國成為第39個批准國。依公約規定，批准登記滿12個月生效，推算為2017年3月23日。",
+   "a": [
+    "Thailand",
+    "ILO"
+   ],
+   "lv": "政府",
+   "st": "已生效",
+   "src": "國際組織",
+   "u": "https://www.ilo.org/global/standards/subjects-covered-by-international-labour-standards/occupational-safety-and-health/WCMS_463081/lang--en/index.htm",
+   "tp": [
+    "職業安全"
+   ]
+  },
+  {
+   "d": "2016-03-09",
+   "k": 1,
+   "t": "紐西蘭批准ILO海事勞工公約",
+   "s": "紐西蘭政府於2016年3月9日宣布批准2006年海事勞工公約，訂定船員的勞動與生活條件標準。依公約規定，批准登記滿12個月生效，推算為2017年3月9日。",
+   "a": [
+    "New Zealand",
+    "ILO"
+   ],
+   "lv": "部長級",
+   "st": "已生效",
+   "src": "官方",
+   "u": "https://m.scoop.co.nz/stories/PA1603/S00140/nz-ratifies-maritime-labour-convention.htm"
   }
  ],
  "gaps": {
-  "Korea": "部長級雙邊會談沒有找到可開啟的官方頁。僱用許可制備忘錄另見下方。",
-  "Japan": "部長級會談收得不全。勞務備忘錄另見下方「政府間勞務備忘錄」。",
-  "China": "人社部與全國人大網站沒有開到；雙邊勞務協議與部長會談很少。",
-  "Indonesia": "多數法規官網打不開；2020 年就業創造法原法、2017 年移工保護法未收。",
-  "Philippines": "移工部與參議院網站打不開；2016～2017、2024～2026 年偏少。",
-  "Malaysia": "人力資源部相關網站連不上；2016～2020 年偏少。",
-  "Thailand": "國內修法偏少。與柬埔寨、寮國、緬甸的備忘錄另見下方。",
-  "Singapore": "2016～2020 年沒有找到可開啟的來源；雙邊部長協議未查到。",
-  "Brunei Darussalam": "官方公開的資料少；2016～2021 年沒有查到。",
-  "Australia": "外交貿易部、公平工作署等網站打不開；2022～2025 年修法收得不全。",
-  "New Zealand": "法規網打不開，修法收得不全。",
-  "Papua New Guinea": "沒有找到可開啟的政府或勞工部網站，國內勞動立法未查到。",
-  "United States": "沒有查到可開啟的部長級雙邊會談紀錄；自由貿易協定勞動專章未逐一收。",
-  "Canada": "沒有查到部長級會談與對外雙邊勞務協議的官方頁。",
-  "Mexico": "2016～2017 年與部長級會談未查到。",
+  "Korea": "部長級雙邊會談只查到 2025 年 5 月與香港的一筆；僱用許可制備忘錄另見下方。",
+  "Japan": "部長級會談收得不全；勞務備忘錄另見下方「政府間勞務備忘錄」。",
+  "China": "本站未能取得人社部與全國人大網站資料；雙邊勞務協議與部長級會談收得很少。",
+  "Indonesia": "本站未能取得多數法規官網資料；2020 年就業創造法原法、2017 年移工保護法未收。",
+  "Philippines": "本站未能取得參議院網站資料，移工部網站只取得一部分；2016、2020、2025 年沒有查到資料。",
+  "Malaysia": "本站未能取得人力資源部網站資料；2016～2020 年只查到批准第131號公約，以及東協移工共識與 CPTPP 兩筆多邊文件。",
+  "Thailand": "國內修法只收到 2 筆；與柬埔寨、寮國、緬甸的備忘錄另見下方。",
+  "Singapore": "2016～2020 年只查到批准第155號公約，以及東協移工共識與 CPTPP 兩筆多邊文件；雙邊部長協議只查到與菲律賓的醫療人力備忘錄。",
+  "Brunei Darussalam": "官方公開的資料少；2016～2021 年只查到東協移工共識與 CPTPP 兩筆多邊文件。",
+  "Australia": "外交貿易部、公平工作署網站的資料，本站只取得一部分；2022～2025 年修法收得不全。",
+  "New Zealand": "本站未能取得法規網站資料，修法收得不全。",
+  "Papua New Guinea": "本站未能取得政府與勞工部網站資料；國際公約批准取自國際勞工組織，國內勞動立法未查到。",
+  "United States": "沒有查到勞工部長雙邊會談的紀錄；自由貿易協定勞動專章未逐一收。",
+  "Canada": "沒有查到部長級會談的官方頁；雙邊勞務協議另見下方。",
+  "Mexico": "2016～2017 年的資料與部長級會談未查到。",
   "Chile": "部長級會談未查到；修法收得不全。",
-  "Peru": "國會網站打不開，2019 年以前與部長會談沒有資料，筆數很少。",
-  "Russia": "勞動部與勞動監察局網站打不開，勞動法修正未查到，多為媒體來源。",
-  "Hong Kong, China": "2018～2019、2023 年的部長級會談與協議未查到。",
-  "Chinese Taipei": "2019、2020、2022、2023 年的部長級會談未查到；勞務協議另見下方。",
-  "Viet Nam": "2025 年 6 月以前的部長級會談紀錄未查到；自由貿易協定勞動專章未收。"
+  "Peru": "本站未能取得國會網站資料，部長級會談未查到；法規以官方公報找得到的為主，筆數不多。",
+  "Russia": "本站未能取得勞動部與勞動監察局網站資料，勞動法修正收得不全。",
+  "Hong Kong, China": "2018～2023 年的部長級會談與協議未查到。",
+  "Chinese Taipei": "2024 年以前的部長級會談未查到；勞務協議另見下方。",
+  "Viet Nam": "2025 年 10 月以前的部長級與副部長級會談紀錄未查到；自由貿易協定勞動專章除 CPTPP 外未收。"
  }
 }

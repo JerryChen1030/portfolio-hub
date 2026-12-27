@@ -13,7 +13,7 @@ checkEvents(events, economies);
 checkPacts(mou, [...economies, ...Object.keys(events.names)]);
 const two = mou.pacts.filter((p) => 'mu' in p && p.mu).length;
 ---
-<BaseLayout title="APEC 經濟體之間的勞動會談、協議與勞務備忘錄" description="APEC 21 個經濟體在勞動與技能領域的會談、協議與重大法規，以及 131 份政府間勞務備忘錄，每筆都附原始連結。" hasSample={false}>
+<BaseLayout title="APEC 經濟體之間的勞動會談、協議與勞務備忘錄" description={`APEC 21 個經濟體在勞動與技能領域的會談、協議與重大法規，以及 ${mou.pacts.length} 份政府間勞務備忘錄，每筆都附原始連結。`} hasSample={false}>
   <div class="page wide">
     <div class="col apec" id="main">
       <header class="page-head">
@@ -43,11 +43,11 @@ const two = mou.pacts.filter((p) => 'mu' in p && p.mu).length;
    <div class="scroll" tabindex="0" role="region" aria-label="派遣方與接收方對照表"><table class="mx" id="mou-mx"></table></div><div id="mou-more"></div></div>
   <div><div class="seg" id="mou-seg" role="group" aria-label="篩選備忘錄"></div><h3 id="mou-c" aria-live="polite"></h3><div id="mou-list"></div></div>
  </div>
- <details><summary>已知資料缺口與覆蓋範圍</summary><ul id="mou-gap"></ul><p class="sub">「現行」指頁面寫明仍在效期內，或主管機關的清單現在還列著。頁面沒寫的一律標「現況未載明」。</p></details>
+ <details><summary>已知資料缺口與覆蓋範圍</summary><ul id="mou-gap"></ul><p class="sub">每一份都用同一套規則判斷。標「現行」要先確定已生效，再符合下面任一項：在條文或官方頁載明的期限內；條文寫明由一方通知才終止，或會自動延長，而且沒有查到終止。標「運作中（依官方頁）」的，是官方單位的網頁仍把這份協議或這項合作列為運作中，只代表合作還在進行，不代表已證實文件仍在效期內。其餘標「現況未載明」，包括已簽署但查不到生效日的。「依條文推算」指官方沒有公布到期日，由生效日加期限算出；查不到生效日、改從簽署日算的，卡片會寫明。會自動延長的，寫的是這一期的到期日，不列入「一年半內到期」。</p></details>
 </section>
 <section class="method">
  <h2>方法論與資料說明</h2>
- <p>會談、協議與法規取自各經濟體政府、國際組織的公告，找不到時才用官媒、法規資料庫或媒體，來源類型寫在每一筆後面。每筆記下誰、對誰、何時、什麼層級、走到哪一步，類別為本頁自訂；法規把通過日和生效日分開記。</p>
+ <p>會談、協議與法規取自各經濟體政府、國際組織的公告，找不到時才用官媒、法規資料庫、研究機構、專業機構（律師事務所與顧問公司）或媒體，來源類型寫在每一筆後面。每筆記下誰、對誰、何時、什麼層級、走到哪一步，類別為本頁自訂；法規把通過日和生效日分開記。</p>
  <p>主題與會談形式由兩個模型各自分類，不一致的再由第三個裁定。標「自動整理」的由程式收錄並通過兩道檢查，其餘逐筆開原始網頁核對。各經濟體的收錄密度不一，部分來源也收副部長級與司局級。為了口徑一致，會談與協議預設不列這兩級，要看可切到「全部層級」。各地官網公開程度不同，沒有列出不代表沒有發生，筆數多寡也不代表關係好壞。</p>
 </section>
     </div>

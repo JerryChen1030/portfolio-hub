@@ -7,12 +7,14 @@
 不收「與你 AI agent／公務的關聯分析」「建議」「用法／切入點」與官方標語；所有文字再濾掉信箱樣式。
 全部分類都收（擁有者 2026-12-25；原本不收金融類是匯入時自加的，已拿掉）。
 """
-import json
 import re
 import sys
 from pathlib import Path
 
 import openpyxl
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from feed_fix import write_feed  # noqa: E402
 
 sys.stdout.reconfigure(encoding="utf-8")
 ROOT = Path(__file__).resolve().parents[1]
@@ -102,7 +104,7 @@ def main():
         ids.add(e["id"])
         uniq.append(e)
     uniq.sort(key=lambda e: e["date"], reverse=True)
-    OUT.write_text(json.dumps(uniq, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
+    write_feed(OUT, uniq)
     kinds = {k: sum(1 for e in uniq if e["kind"] == k) for k in ("tool", "paper")}
     print(f"wrote {len(uniq)} entries {kinds}; skipped {skipped}; duplicates {len(out) - len(uniq)}")
 

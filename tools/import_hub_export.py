@@ -16,6 +16,9 @@ import re
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from feed_fix import write_feed  # noqa: E402
+
 sys.stdout.reconfigure(encoding="utf-8")
 sys.stderr.reconfigure(encoding="utf-8")
 
@@ -102,7 +105,7 @@ def main():
         out.append(e)
 
     out.sort(key=lambda e: e["date"], reverse=True)
-    OUT.write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
+    write_feed(OUT, out)
     print(f"wrote {len(out)} entries to {OUT.relative_to(ROOT)}; skipped {len(skipped)}")
     for mid, why in skipped:
         print(f"  skip {mid}: {why}", file=sys.stderr)
