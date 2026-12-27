@@ -23,7 +23,7 @@ export function checkEvents(feed: Feed, economies: string[]): void {
 }
 
 // 建置時檢查 apec-mou.json（勞務備忘錄，人工核對後更新）：名稱、日期、連結、重複。
-interface Pacts { checked: string; names: Record<string, string>; gaps: string[][]; pacts: { r: string; s: string; p: string; st: string; t: string; e: string[][]; x?: string }[] }
+interface Pacts { checked: string; names: Record<string, string>; gaps: string[][]; pacts: { r: string; s: string; p: string; st: string; t: string; e: string[][]; ef?: string; tm?: string; rn?: string; ar?: number; x?: string; xc?: number; q?: string[][] }[] }
 const PACT_STATES = ['現行', '現況未載明', '已簽、尚未生效', '洽商中', '已屆滿、洽簽新約', '已失效'];
 
 export function checkPacts(data: Pacts, names: string[]): void {
@@ -37,7 +37,11 @@ export function checkPacts(data: Pacts, names: string[]): void {
     seen.add(key);
     if (!known.has(p.r) || !known.has(p.s) || p.r === p.s) bad('名稱不在清單');
     if (!p.t || !PACT_STATES.includes(p.st)) bad('缺少說明或現況不在清單');
-    if (p.x && !day.test(p.x)) bad('到期日格式錯誤');
+    if ((p.x && !day.test(p.x)) || (p.ef && !day.test(p.ef))) bad('生效日或到期日格式錯誤');
+    if (p.ef && p.x && p.ef >= p.x) bad('到期日早於生效日');
+    if (p.xc && (!p.x || !p.tm)) bad('推算的到期日要有期限');
+    if (p.ar && !p.rn) bad('自動延長要寫明延長規定');
+    for (const [t, u, k] of p.q ?? []) if (!t || !k || !/^https:\/\//.test(u)) bad('佐證連結格式錯誤');
     if (!p.e.length) bad('沒有任何時間點');
     for (const [d, t, u, k] of p.e) {
       if (!day.test(d) || !t || !k) bad(`時間點格式錯誤：${d}`);

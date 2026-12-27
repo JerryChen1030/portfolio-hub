@@ -4,7 +4,8 @@ export const mouNames = data.names;
 const P = data.pacts, LIM = 8;
 const last = (p) => p.e.filter((e) => e[0] <= today).map((e) => e[0]).pop() || p.e[0][0];
 const today = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Taipei' });
-const soon = (p) => { if (!p.x) return false; const [y, m, d] = p.x.split('-').map(Number), [a, b, c] = today.split('-').map(Number), n = (y - a) * 12 + m - b; return (n > 0 || (n === 0 && (d || 31) >= c)) && n <= 18; };
+// ar＝沒有通知就自動延長，不算快到期
+const soon = (p) => { if (!p.x || p.ar) return false; const [y, m, d] = p.x.split('-').map(Number), [a, b, c] = today.split('-').map(Number), n = (y - a) * 12 + m - b; return (n > 0 || (n === 0 && (d || 31) >= c)) && n <= 18; };
 
 /** h：apec.js 的小工具；h.zn 英文名轉中文，h.sel() 目前選的經濟體（英文名）。回傳重畫函式。 */
 export function mou({ $, el, add, go, zn, sel }) {
@@ -13,12 +14,18 @@ export function mou({ $, el, add, go, zn, sel }) {
   const has = (p, n) => p.r === n || p.s === n;
   const pick = () => cell ? P.filter((p) => p.r === cell[0] && p.s === cell[1]) : mode === 'all' ? P : mode === 'soon' ? P.filter(soon) : mode === 'mu' ? P.filter((p) => p.mu) : P.filter((p) => has(p, sel()));
 
+  const sl = (d) => d.replaceAll('-', '/');
+  // 效期一行：ef 生效日、tm 期限、rn 延長規定、x 到期日、xc 到期日是推算的
+  const term = (p) => {
+    const a = [p.ef && `${sl(p.ef)} 生效`, p.tm && (/^[0-9]/.test(p.tm) ? `期限 ${p.tm}` : p.tm), p.rn, p.x && (p.x < today && p.x.length === 10 ? `已於 ${sl(p.x)} 期滿` : `${p.xc ? '依條文推算，' : ''}${p.ar ? '這一期' : ''}到 ${sl(p.x)}${soon(p) ? '，一年半內到期' : ''}`)].filter(Boolean);
+    return `效期：${a.length ? a.join('；') : '未查到'}${a.length && !p.tm && !p.x ? '；期限未查到' : ''}`;
+  };
   function card(p) {
     const li = el('li', 'mou'), hd = el('div', 'mou-h'), ev = el('ol', 'mou-e');
     add(hd, el('b', '', p.mu ? `${zn(p.r)}、${zn(p.s)}` : `${zn(p.s)} → ${zn(p.r)}`), el('span', 'tag', p.p), el('span', 'st' + (p.st === '現行' ? ' on' : ''), p.st));
     p.e.forEach(([d, t, u, k]) => { const a = el('a', '', t); go(a, u); a.setAttribute('aria-label', `${d} ${t}，來源：${k}`); add(ev, add(el('li'), el('span', 'n', d.replaceAll('-', '/')), a, el('span', 'sub', k))); });
-    add(li, hd, el('p', '', p.t), ev);
-    if (p.x) li.append(el('p', 'sub', `${p.st.startsWith('已屆滿') ? '已於' : '效期到'} ${p.x.replaceAll('-', '/')}${soon(p) ? '，一年半內到期' : ''}`));
+    add(li, hd, el('p', '', p.t), el('p', 'mou-t', term(p)), ev);
+    if (p.q) { const q = el('p', 'sub mou-q', '條文與佐證：'); p.q.forEach(([t, u, k], i) => { const a = el('a', '', t); go(a, u); add(q, i ? '、' : '', a, `（${k}）`); }); li.append(q); }
     return li;
   }
   function list() {
@@ -48,7 +55,7 @@ export function mou({ $, el, add, go, zn, sel }) {
     const rest = S.length - 16;
     if (rest > 0) { const m = el('button', 'more-btn', `再看 ${rest} 列`); m.type = 'button'; m.onclick = () => { bd.querySelectorAll('tr').forEach((t) => { t.hidden = false; }); m.remove(); }; $('mou-more').replaceChildren(m); }
   }
-  $('mou-n').textContent = `${P.length} 份協議、${P.reduce((n, p) => n + p.e.length, 0)} 個時間點，${data.checked.replaceAll('-', '/')} 查證`;
+  $('mou-n').textContent = `${P.length} 份協議、${P.reduce((n, p) => n + p.e.length, 0)} 個時間點，${P.filter((p) => p.tm || p.x).length} 份查到期限規定，${data.checked.replaceAll('-', '/')} 查證`;
   modes.forEach(([k, t]) => { const b = el('button', '', t); b.type = 'button'; b.dataset.m = k; b.onclick = () => { mode = k; cell = null; list(); }; $('mou-seg').append(b); });
   data.gaps.forEach(([w, t]) => $('mou-gap').append(add(el('li'), el('b', '', w), `：${t}`)));
   table();
