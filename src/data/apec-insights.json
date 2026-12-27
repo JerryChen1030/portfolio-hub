@@ -381,8 +381,8 @@
  },
  "policy": {
   "q": [
-   0.29,
-   0.96
+   0.26,
+   0.75
   ],
   "total": 4924,
   "items": [
@@ -462,11 +462,11 @@
     "y": 2015,
     "u": "https://www.apec.org/docs/default-source/groups/hrd/2019/hrdwg-strategic-plan-2017-2020.pdf",
     "before": [
-     15,
+     6,
      1642
     ],
     "after": [
-     24,
+     19,
      3282
     ]
    },
