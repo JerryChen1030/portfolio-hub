@@ -94,6 +94,13 @@ class Apply(unittest.TestCase):
         self.assertEqual((rows[0]["line"], rows[0]["tags"], rows[0]["doc_type"]), ("tw", ["社會保障"], "統計數據"))
         self.assertNotIn("region", rows[0])
 
+    def test_category_of_another_title_changes_nothing(self):
+        plain = feed_fix.apply([entry(region="日本")], {}, {})[0][0]
+        fixes = {norm_url(plain["url"]): {"for": ["另一個標題"], "set": {"line": "tw", "tags": ["社會保障"], "region": ""}}}
+        rows, rep = feed_fix.apply([entry(region="日本")], fixes, {})
+        self.assertEqual(rows[0], plain)
+        self.assertEqual(rep["stale"][0]["what"], ["text"])
+
     def test_unknown_field_is_an_error(self):
         with self.assertRaises(ValueError):
             feed_fix.apply([entry()], {norm_url("https://example.org/a"): {"set": {"url": "x"}}}, {})

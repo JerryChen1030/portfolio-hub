@@ -53,10 +53,11 @@ def build(listed, memory, fixes):
     known = {e["url"]: e for e in memory}
     editions, sets = fixes.get("editions", {}), fixes.get("set", {})
     dups, pairs = fixes.get("duplicates", {}), fixes.get("english_in_catalogue", {})
+    here = {x["url"] for x in listed if not reason(x)}
     rows, removed, missing = {}, dict.fromkeys(ORDER, 0), []
     for x in listed:
         url = x["url"]
-        why = reason(x) or (DUPLICATE if url in dups or url in rows else "")
+        why = reason(x) or (DUPLICATE if dups.get(url) in here or url in rows else "")
         if why:
             removed[why] += 1
             continue

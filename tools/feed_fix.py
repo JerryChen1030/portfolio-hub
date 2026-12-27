@@ -93,7 +93,7 @@ def apply(entries, fixes=None, dates=None):
         fix = fixes.get(key, {}).get("set", {})
         if set(fix) - FIELDS:
             raise ValueError(f"feed_fixes.json {key}: only {', '.join(sorted(FIELDS))} can be set")
-        category = {k: e[k] for k in CATEGORY if k in fix and k in e}
+        before = dict(e)
         e.update({k: fix[k] for k in CATEGORY if k in fix})                    # the text rules read the line
         tidy(e)
         was, day = e["date"], dates.get(key)
@@ -102,7 +102,8 @@ def apply(entries, fixes=None, dates=None):
             stale.append({"id": e["id"], "url": e.get("url"), "title": e["title"], "what": old})
             fix, day = {} if "text" in old else fix, None if "date" in old else day
             if "text" in old:
-                e.update(category)
+                e.clear()
+                e.update(before)
                 tidy(e)
         e.update({k: v for k, v in fix.items() if k not in CATEGORY})
         if fix and fixes[key].get("link"):
