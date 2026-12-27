@@ -60,7 +60,9 @@ class AutoImportTest(unittest.TestCase):
             return import_vm_brief.build(Path(t), {}, [], dt.date(2026, 12, 16), auto=vm_classify.classify if auto else None)
 
     def test_the_day_of_publication_or_the_day_of_the_brief(self):
-        for text, want in (("【中央社 12月9日】某事", ("2026-12-09", True)), ("公視新聞於2026-11-03報導，某事", ("2026-11-03", True)), ("12月10日，兩個機構簽約", ("2026-12-11", False))):
+        for text, want in (("【中央社 12月9日】某事", ("2026-12-09", True)), ("公視新聞於2026-11-03報導，某事", ("2026-11-03", True)), ("12月10日，兩個機構簽約", ("2026-12-11", False)),
+                           ("勞動部預定2026-12-20公布名單，某事", ("2026-12-11", False)), ("某部將於2026-12-20發布報告", ("2026-12-11", False)),
+                           ("原定2026-12-01公布的報告延後", ("2026-12-11", False)), ("某局擬2026-12-20公布", ("2026-12-11", False)), ("【勞動部預定12月10日】某事", ("2026-12-11", False))):
             self.assertEqual(import_vm_brief.article_date(text, "2026-12-11"), want)
 
     def test_auto_takes_only_checked_and_clear_items(self):

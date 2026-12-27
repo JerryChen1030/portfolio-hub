@@ -61,16 +61,20 @@ def classify(it):
     return first if first[0] else second
 
 
+PLANNED = re.compile("預定|將|原定|擬")
+
+
 def article_date(summary, brief_date):
-    """(日期, 是不是刊登日)。從【來源 12月9日】或「某新聞於2026-11-03報導」取；取不到就用日報日期，那只是收錄日。"""
-    iso = re.match(r"^[^。，]{0,30}?(20\d\d-\d\d-\d\d)(?:報導|發布|公布)", summary.strip())
-    if iso:
-        return iso.group(1), True
-    m = re.match(r"^【[^】]*?(\d{1,2})月(\d{1,2})日】", summary.strip())
-    if not m:
+    """(日期, 是不是刊登日)。從【來源 12月9日】或「某新聞於2026-11-03報導」取；取不到就用日報日期，那只是收錄日。
+    日期前面有「預定、將、原定、擬」的是還沒發生的事，不是刊登日，不採用。"""
+    iso = re.match(r"^([^。，]{0,30}?)(20\d\d-\d\d-\d\d)(?:報導|發布|公布)", summary.strip())
+    if iso and not PLANNED.search(iso.group(1)):
+        return iso.group(2), True
+    m = re.match(r"^【([^】]*?)(\d{1,2})月(\d{1,2})日】", summary.strip())
+    if not m or PLANNED.search(m.group(1)):
         return brief_date, False
     y = int(brief_date[:4])
-    mo, d = int(m.group(1)), int(m.group(2))
+    mo, d = int(m.group(2)), int(m.group(3))
     if mo > int(brief_date[5:7]):  # 跨年（12 月日報引用 1 月以後不可能，反之亦然）
         y -= 1
     return f"{y:04d}-{mo:02d}-{d:02d}", True

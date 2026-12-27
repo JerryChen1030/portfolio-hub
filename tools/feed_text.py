@@ -221,6 +221,11 @@ CN_NAME = ("大陸|醫藥|醫大|信託|時報|日報|勞工通訊|人民|家|�
 NOT_CN = "(?<![國高集初途心空發其文研版南])中國(?!際|小|中生|中學|內(?![地蒙陸])|語)"            # 國中國小, 高中國中生, 集中國內, 年中國際
 
 
+# Republic of China years. Not a year when one of these stands before it: 第110年會, 投保滿112年, 創立115年
+ROC, NOT_YEAR = "1[01][0-9]", "第共逾達約近滿續立保過了"
+AND = "(?:[、及和至到－～〜~-](?:民國)?)"
+YEARS = re.compile(rf"(?<![0-9,.{NOT_YEAR}]){ROC}(?:年度?)?(?:{AND}{ROC}(?:年度?)?)*{AND}{ROC}(?=年(?!來|以上|以下|的?歷史|會|慶|校慶))")      # 113年、114年及115年
+NOT_YEARS = re.compile(rf"[{NOT_YEAR}]{ROC}(?:年度?)?(?:{AND}{ROC}(?:年度?)?)*{AND}$")                                             # 滿110年至(115年)
 FOREIGN_SPEAKER = re.compile(rf"(?:{ABROAD})[^，。；]{{0,14}}(?:表示|指出|說|稱|強調|宣布|認為|呼籲)[^。；]*我[國方]")      # 越南總理表示我國: not Taiwan
 
 
@@ -237,7 +242,7 @@ def wording(e, f, t):
         t = re.sub("(?<![自敵])我方", "臺灣", t)
     t = re.sub(r"^MOU ?夥伴[：:｜|]? ?", "", t)                    # how the weekly report files it, not part of the news
     if re.search("ILO|國際勞工組織", e["title"] + (e.get("summary") or "")):                    # the ILO's own Chinese documents say 總幹事
-        t = re.sub(r"(?:(?<=ILO)|(?<=ILO )|(?<=國際勞工組織)|(?<=選舉新任)|(?<=選任下一任)|(?<=：下任)|(?<=舉行下任))秘書長|秘書長(?= ?(?:Gilbert|Houngbo|洪博))", "總幹事", t)
+        t = re.sub(r"(?:(?<=ILO)|(?<=ILO )|(?<=ILO的)|(?<=國際勞工組織)|(?<=國際勞工組織的)|(?<=選舉新任)|(?<=選任下一任)|(?<=：下任)|(?<=舉行下任))(?:副(?=秘書長))?秘書長|秘書長(?= ?(?:Gilbert|Houngbo|洪博))", lambda m: m[0].replace("秘書長", "總幹事"), t)
     t = re.sub(r"(?:中華)?民國 ?([0-9]{2,3})(?=年)((?:年[0-9]{1,2}月[0-9日底初中]{0,4}[至到－～〜~-])(1[01][0-9])(?=年))?", lambda m: f"{int(m[1]) + 1911}" + (m[2][:-3] + str(int(m[3]) + 1911) if m[2] else ""), t)
     if tw:
         t = re.sub(r"(?<![0-9,.第共逾達約近滿])(1[01][0-9])(年[^，。；、0-9]{0,4}[至到－～〜~-](?:民國)?)(1[01][0-9])(?=年)",
@@ -247,9 +252,16 @@ def wording(e, f, t):
         # a bare 115年 may be a duration (創立115年, 投保112年以上): changed when a month, a season or a word like 自 says that it is a date,
         # or when it is last year, this year or next year for this item
         y = int(str(e.get("date") or "0")[:4] or 0) - 1911
-        t = re.sub(r"(?<![0-9,.第共逾達約近滿續立保過了])(1[01][0-9])(?=年(?!來|以上|以下|間|的?歷史|會|慶|校慶))",
-                   lambda m: str(int(m[1]) + 1911) if abs(int(m[1]) - y) <= 1 or re.match(r"年(?:度|[0-9]{1,2}月|前[0-9一二三]季|第[0-9一二三四]季|[上下]半年|全年|底)", m.string[m.end():])
-                   or re.search("[自由較]$", m.string[:m.start()]) else m[0], t)
+        def is_year(n, before, after):
+            return (abs(int(n) - y) <= 1 or re.match(r"年(?:度|[0-9]{1,2}月|前[0-9一二三]季|第[0-9一二三四]季|[上下]半年|全年|底)", after) or re.search("[自由較]$", before)) and not NOT_YEARS.search(before)
+
+        def years(m):                                                     # years in one list are changed together or not at all
+            if not any(is_year(n[0], m.string[:m.start() + n.start()], m.string[m.start() + n.end():]) for n in re.finditer(ROC, m[0])):
+                return m[0]
+            return re.sub(ROC, lambda n: str(int(n[0]) + 1911), m[0].replace("民國", ""))
+        t = YEARS.sub(years, t)
+        t = re.sub(rf"(?<![0-9,.{NOT_YEAR}])({ROC})(?=年(?!來|以上|以下|間|的?歷史|會|慶|校慶))",
+                   lambda m: str(int(m[1]) + 1911) if is_year(m[1], m.string[:m.start()], m.string[m.end():]) else m[0], t)
     if not re.search("[぀-ヿ]", t) or f == "summary":
         t = re.sub(r"(?<![「『《])令和(元|[0-9]{1,2})年", lambda m: f"{2018 + (1 if m[1] == '元' else int(m[1]))}年", t)
         t = re.sub(r"(20[0-9]{2})年(度?)[（(]\1(?:年度?)?[）)]", r"\1年\2", t)

@@ -156,7 +156,7 @@
  "https://freedom2live.com.au/adelaide-businesses-invite-employees-with-disability-in-new-program": {"kind": "captured", "via": "none", "for": ["阿德萊德企業邀身障者加入新就業計畫"]},
  "https://gao.gov/products/gao-26-107937": {"date": "2026-10-06", "via": "released", "for": ["美國審計總署報告建議勞動部恢復聯邦承包商身障雇用（復健法第503條）稽核"]},
  "https://globaleconomictimes.kr/amp/1065561282952210": {"date": "2026-11-30", "via": "jsonld", "for": ["韓國擬2037年前把法定退休年齡延至65歲"]},
- "https://go.seoul.co.kr/news/prnewsView.php?id=269896&page=4214&section=b_sec_1": {"date": "2022-05-24", "via": "read", "for": ["韓國身障就業公團與領導力學會簽MOU"]},
+ "https://go.seoul.co.kr/news/prnewsView.php?id=269896&page=4214&section=b_sec_1": {"date": "2022-05-24", "via": "read", "note": "原頁沒有刊登日，只寫「5월 24일(화)」；年份由星期推算，日期是簽約日", "for": ["韓國身障就業公團與領導力學會簽MOU"]},
  "https://gov.uk/government/news/90000-young-people-furthest-from-work-to-be-given-guaranteed-job-no-matter-where-they-live": {"date": "2026-11-14", "via": "label", "for": ["英國就業與年金部全國擴大青年保證工作"]},
  "https://gov.uk/government/news/lpc-recommendations-take-the-national-living-wage-to-1321": {"date": "2026-10-28", "via": "label", "for": ["英國2027年4月起國家生活工資調升3.9%至13.21英鎊"]},
  "https://gov.uk/government/news/overseas-recruitment-tightened-as-government-restores-fairness-to-migration-system": {"date": "2026-12-10", "via": "label", "for": ["英國海外招募再收緊，缺工清單只剩28個職業"]},

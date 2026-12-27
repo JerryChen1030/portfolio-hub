@@ -5,7 +5,7 @@ in those files is lost the next time an importer runs, so corrections live here 
 
   tools/feed_fixes.json   {"<normalized url>": {"set": {"title": ..., "summary": ..., "source": ...}, "why": "...", "for": [titles]}}
                           text read against the original article by a person or by Claude; "summary": "" takes a bad summary away
-  tools/feed_dates.json   {"<normalized url>": {"date": "2026-11-04", "via": ..., "for": [titles]} or {"kind": "captured", ...}}   (source_dates.py)
+  tools/feed_dates.json   {"<normalized url>": {"date": "2026-11-04", "via": ..., "for": [titles]} or {"kind": "captured", ...}}   (source_dates.py; "note": how a date was worked out)
   tools/feed_text.py      rules for numerals, economies, currencies and short names; not run on a field that a fix has set
   summary_problem()       a summary that repeats the title or says nothing is not shown; the entry itself stays
 

@@ -211,6 +211,15 @@ class ReviewCases(unittest.TestCase):
             with self.subTest(text):
                 self.assertEqual(tw(text), want)
 
+    def test_years_in_a_list_change_together(self):
+        for text, want in (("113年、114年及115年共補助3案", "2024年、2025年及2026年共補助3案"), ("110年和115年各辦1次", "2021年和2026年各辦1次"), ("112、113及114年度辦理", "2023、2024及2025年度辦理")):
+            with self.subTest(text):
+                self.assertEqual(tw(text), want)
+                self.assertEqual(tw(want), want)
+        for text in ("投保滿110年至115年", "第110年至115年", "投保滿110年、114年及115年", "105年、108年各辦1次"):
+            with self.subTest(text):
+                self.assertEqual(tw(text), text)
+
     def test_an_event_name_keeps_its_year(self):
         self.assertEqual(tw("北分署辦理「115年產業趨勢高峰論壇」，主題為AI。"), "臺灣北分署辦理「115年產業趨勢高峰論壇」（2026年），主題為AI。")
 
@@ -219,6 +228,8 @@ class ReviewCases(unittest.TestCase):
 
     def test_head_of_the_ilo(self):
         self.assertEqual(rule("ILO秘書長Houngbo表示支持", title="ILO聲明"), "ILO總幹事Houngbo表示支持")
+        self.assertEqual(rule("ILO副秘書長表示支持", title="ILO聲明"), "ILO副總幹事表示支持")
+        self.assertEqual(rule("國際勞工組織的秘書長與國際勞工組織副秘書長出席", title="ILO聲明"), "國際勞工組織的總幹事與國際勞工組織副總幹事出席")
         self.assertEqual(rule("越南工商會秘書長表示支持ILO計畫", title="越南會議"), "越南工商會秘書長表示支持ILO計畫")
 
     def test_whose_country(self):
