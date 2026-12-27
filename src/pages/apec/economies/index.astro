@@ -26,11 +26,6 @@ const pool = signed(raw.c, 2006).length;
  <div class="panel" id="panel" aria-live="polite"></div>
  <noscript><p>21 個經濟體專頁：{raw.en.map((n, i) => <Fragment>{i > 0 && '、'}<a href={pageOf(n)}>{raw.e[i]}</a></Fragment>)}</p></noscript>
 </section>
-<section class="ac" id="net" hidden>
- <div class="ac-row"><div><h2>圓環圖：<span id="net-h"></span>和誰互動</h2><p class="sub" id="net-s"></p></div><div class="ac-seg" id="net-m" role="group" aria-label="互動類型"></div></div>
- <p class="sub">「提案聯署」只算 HRDWG 有列聯署方的案，不是上面的提案數。</p>
- <div class="ac-two"><div class="ac-box" id="net-box"></div><div class="ac-side" id="net-side" aria-live="polite"></div></div>
-</section>
 <section class="ac" id="bars">
  <div><h2>直條圖：<span id="bars-h"></span>的聯署變化</h2><p class="sub">選了經濟體，前兩張會換成它的數字；第三張固定是全部經濟體。三張都只算 HRDWG 有列聯署方的案，下方註記的分母也一樣，不是提案數。圖跟上面的年份按鈕（長期比較與經費案件固定），不跟案件清單的時間段。</p></div>
  <div class="ac-bars"><div><h3 id="b-year-h"></h3><div class="ac-cols" id="b-year"></div></div>
@@ -43,6 +38,17 @@ const pool = signed(raw.c, 2006).length;
  <div class="scroll" tabindex="0" role="region" aria-label="提案方與聯署方對照表"><table class="mx" id="mx"></table></div>
  <p class="sub" style="margin-top:8px">只反映 HRDWG 提案上的公開聯署，看不出雙邊會談、私下協調，也不代表雙方關係好壞。提案多的經濟體，格子數字自然較大。</p>
 </section>
+<section class="ac" id="net">
+ <details class="ac-fold">
+ <summary><h2>圓環圖：<span id="net-h">一個經濟體</span>和誰互動</h2><span class="sub">點開看圖與清單</span></summary>
+ <p class="sub" id="net-none">先在<a href="#grid">上面的方格</a>點一個經濟體，這裡才有圖。</p>
+ <div class="ac-in" id="net-body" hidden>
+ <div class="ac-row"><div><p class="sub" id="net-s"></p></div><div class="ac-seg" id="net-m" role="group" aria-label="互動類型"></div></div>
+ <p class="sub">「提案聯署」只算 HRDWG 有列聯署方的案，不是上面的提案數。</p>
+ <div class="ac-two"><div class="ac-box" id="net-box"></div><div class="ac-side" id="net-side" aria-live="polite"></div></div>
+ </div>
+ </details>
+</section>
 <section class="method">
  <h2>方法論與資料說明</h2>
  <p>資料取自 <a href="https://pdb.apec.org/">APEC 專案資料庫</a>，{raw.at.replace(/^(\d+)-(\d+)-(\d+)$/, '$1 年 $2 月 $3 日')} 逐件對過官方頁。聯署名單合併同一案在同一年送出的各版文件，所以可能比單看一頁官方資料多。</p>
@@ -52,6 +58,7 @@ const pool = signed(raw.c, 2006).length;
     </div>
   </div>
   <script>
+    import '../../../scripts/apec-fold.js';
     import '../../../scripts/apec-economies.js';
   </script>
 </BaseLayout>

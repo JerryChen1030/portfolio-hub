@@ -1,0 +1,98 @@
+---
+// 經濟體往來圖：對照矩陣加清單。這裡在建置時印出完整的靜態畫面（關掉 JavaScript 也讀得到），互動在 src/scripts/apec-matrix.js。
+// 數字一律由 src/lib/apec-matrix.js 與 apec-ties.js 從三個資料檔算出來，不寫死，也不替任何經濟體寫例外。
+import '../styles/apec-matrix.css';
+import cases from '../data/apec-cases.json';
+import feed from '../data/feed-events.json';
+import mou from '../data/apec-mou.json';
+import { FLOOR, SHORT, cosign, glyphName, matrix, pct } from '../lib/apec-matrix.js';
+import { tieDocs } from '../lib/apec-ties.js';
+
+const date = [feed.checked, mou.checked].sort()[0], K = cosign(cases), zh = cases.e;
+const M = matrix({ zh, en: cases.en, docs: tieDocs({ events: feed.events, pacts: mou.pacts }), cosign: K, date });
+const at = [...zh.keys()];
+const tiers = M.tieTiers(), shares = M.shareTiers(), nothing = M.pairs.filter((p) => !M.share(...p).n).length;
+const small = M.pairs.filter((p) => M.share(...p).t === 9).length;
+// 舉例：筆數最多、固定順序最前的一組
+const [i, j] = M.pairs.reduce((a, b) => (M.has(...b) > M.has(...a) ? b : a)), n = M.has(i, j), s = M.share(i, j);
+const example = `例：${M.name(i, j)}，左下的 ${n} 是 ${n} 筆雙邊往來；右上${s.t === 9 ? `的 ${s.n}案 是兩方合計提 ${s.m} 案、對方聯署 ${s.n} 案。` : s.n ? `的 ${pct(s.n, s.m)} 是兩方提案由對方聯署的比例。` : '沒有聯署可看。'}`;
+const cell = (r: number, c: number) => {
+  const [a, b] = r < c ? [r, c] : [c, r], x = r > c ? M.cellLow(a, b) : M.cellUp(a, b);
+  return { class: x.cls, text: x.text, label: `${zh[a]}與${zh[b]}：${x.say}` };
+};
+const data = JSON.stringify({ date, cosign: K }).replaceAll('<', '\\u003c');
+---
+<section class="ac tie" id="web">
+  <div>
+    <h2>經濟體往來圖</h2>
+    <p class="sub wide">左下看雙邊往來幾筆，右上看 APEC 提案時對方聯署幾成。顏色越明顯，數字越大。點一格看文件，點名稱看那個經濟體。</p>
+    <p class="sub wide">{example}</p>
+    <p class="sub narrow">選一個經濟體，看它和其他 {zh.length - 1} 個的往來。</p>
+  </div>
+  <div class="ctl" id="web-ctl" hidden>
+    <label>經濟體 <select id="web-eco"></select></label>
+    <div class="ac-seg" id="web-year" role="group" aria-label="年份"></div>
+    <div class="ac-seg" id="web-kind" role="group" aria-label="文件類型"></div>
+  </div>
+  <p class="sub" id="web-fnote" hidden></p>
+  <p class="sub" id="web-n">{M.totalText()}</p>
+  <div class="two">
+    <div class="ac-box wide">
+      <p class="cap r"><b>右上：APEC 提案聯署</b>兩方提的案，由對方聯署的比例<i></i></p>
+      <table class="tie-mx" id="web-mx" aria-label={`${zh.length} 個經濟體對照表：左下是雙邊往來筆數，右上是 APEC 提案聯署比例`}>
+        <thead><tr><td class="nil"></td>{at.map((c) => <th scope="col" data-h={c} data-r="-1" data-c={c} tabindex="-1"><span>{zh[c]}</span></th>)}</tr></thead>
+        <tbody>{at.map((r) => (
+          <tr><th scope="row" data-h={r} data-r={r} data-c="-1" tabindex="-1">{zh[r]}</th>{at.map((c) => {
+            if (r === c) return <td class="nil"></td>;
+            const x = cell(r, c);
+            return <td class={x.class} data-r={r} data-c={c} tabindex="-1" aria-label={x.label}>{x.text}</td>;
+          })}</tr>))}</tbody>
+      </table>
+      <p class="cap l"><i></i><b>左下：雙邊往來</b>收錄的會談、協議、備忘錄筆數</p>
+    </div>
+    <div class="side" id="web-side">
+      <h3>雙邊往來，依筆數分段</h3>
+      {tiers.map(([t, q], k) => (
+        <details open={k === 0}>
+          <summary>{t}：{q.length} 組</summary>
+          {q.map(([a, b]) => (
+            <div class="still"><b>{M.name(a, b)}</b><ul>{M.docsOf(a, b).map((d) => (
+              <li><span class={`g ${d.g}`} role="img" aria-label={glyphName(d)}>{SHORT[d.kind]}{d.tri && <small>三方</small>}</span> <a href={d.ev.at(-1)![2]}>{d.t}</a><span class="sub">（{d.d.replaceAll('-', '/')}，{d.st}）</span></li>))}</ul></div>))}
+        </details>))}
+      <h3>提案聯署，依比例分段</h3>
+      {shares.map(([t, q]) => (
+        <details>
+          <summary>{t}：{q.length} 組</summary>
+          <ul class="still">{q.map(([a, b]) => <li>{M.name(a, b)}：{M.shareText(M.share(a, b))}</li>)}</ul>
+        </details>))}
+      <p class="sub">其餘 {nothing} 組，HRDWG 提案沒有對方聯署，或兩方都沒有提案。</p>
+    </div>
+  </div>
+  <p class="vh" id="web-live" aria-live="polite"></p>
+  <div class="key">
+    <div class="wide"><b>雙邊往來</b><span><i class="q a1"></i>1 筆</span><span><i class="q a2"></i>2 筆</span><span><i class="q a3"></i>3 筆</span><span><i class="q a4"></i>4 筆以上</span><span><i class="q a2 new"></i>右上角有點：近五年有新往來</span><span><i class="q at"></i>只有洽商中（洽）、公告（告）或已失效（失），不計數</span><span><i class="q"></i>空格：本站未收錄</span></div>
+    <div class="wide"><b>提案聯署</b><span><i class="q b1"></i>不到四分之一</span><span><i class="q b2"></i>四分之一以上，不到一半</span><span><i class="q b3"></i>一半以上，含剛好一半</span><span><i class="q bh"></i>兩方合計不到 {FLOOR} 案，只寫案數</span><span><strong>0</strong>有提案，但對方沒有聯署</span><span><strong>–</strong>兩方都沒有提案可算</span></div>
+    <div><b>方塊</b><span><span class="g s">會</span>會談</span><span><span class="g s">協</span>協議</span><span><span class="g s">備</span>備忘錄，現行、運作中或已簽署</span><span><span class="g o">備</span>備忘錄，現況未載明</span></div>
+    <div><b>不計數</b><span><span class="g t">備</span>洽商中</span><span><span class="g x">備</span>已失效</span><span><span class="g n">協</span>只有公告，例如個案處理結果</span></div>
+  </div>
+  <details class="how">
+    <summary>怎麼看</summary>
+    <p>這張圖呈現本站收錄了多少，不代表兩個經濟體關係好壞。</p>
+    <p>空格或「未收錄」，只表示本站沒有收到，不代表沒有往來。各地官網公開程度不同。</p>
+    <p>同一對經濟體若每種制度各簽一份，筆數會比較多；同一份續簽多次，只算一筆。所以清單另寫「涵蓋幾個主題」。</p>
+    <p>有些經濟體本來就常聯署。聯署比例高，不等於兩方特別親近，要和「平常約幾成」一起看。</p>
+    <p>聯署常是單向的：甲聯署乙的案，乙不一定聯署甲的案。清單會標「單向」。</p>
+    <p>一份三方協定會同時出現在三組，點開會標「三方」。</p>
+  </details>
+  <details class="how">
+    <summary>怎麼算</summary>
+    <p>雙邊往來：會談、協議收 2016 年起，備忘錄不限年份，不分層級。四方以上的會議和多邊場合不拆成兩兩。</p>
+    <p>協議只算已簽署、已批准、已生效、已展延的；只有「已宣布」的另外列出，不計數。已失效與洽商中也不計數。同一件事有兩則紀錄的合併成一筆，連結都保留。</p>
+    <p>APEC 提案聯署：{K.from} 年起，人力資源發展工作小組（HRDWG）有列聯署方的提案共 {K.c.length} 案。取兩方提出的案，看有幾成由對方聯署。</p>
+    <p>平常約幾成：先算每個經濟體平常聯署他方提案的比例，再依兩方的提案數加權。這是本站的算法，只供對照。</p>
+    <p>兩方合計不到 {FLOOR} 案、但有聯署的有 {small} 組；差一案比例就會大幅變動，所以只寫案數。</p>
+    <p>級距是本站自訂，方便閱讀，不是官方評等。<a href="/apec/insights/#pairs">案件與承諾分析</a>只看有沒有文件、不算會談，組數和這裡不同。</p>
+    <p>呈現方式參考 <a href="https://ecfr.eu/special/eucoalitionexplorer/">歐洲外交關係協會 EU Coalition Explorer</a> 與 <a href="https://influence.lowyinstitute.org/data/">Lowy Institute 東南亞影響力指數</a>；資料與算法由本站自行整理。</p>
+  </details>
+  <script type="application/json" id="web-data" is:inline set:html={data}></script>
+</section>

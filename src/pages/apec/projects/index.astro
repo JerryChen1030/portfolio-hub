@@ -19,12 +19,6 @@ const STATES = ['未獲原則核定', '已獲原則核定', '執行中', '已完
       </header>
       <ApecTabs at="projects" />
 
-      <section class="ac" id="flow">
-        <div><h2>議題與論壇圖</h2><p class="sub">左邊是議題，右邊是在做的分組或論壇，線越粗案件越多。圖固定是 2022～2026 年，不跟下面「查案件」的時間段改變。點議題、論壇或線，看是哪些案件。</p></div>
-        <div class="ac-key"><span><i style="background:var(--mark)"></i>HRDWG 的分組</span><span><i style="background:var(--alt)"></i>其他論壇</span></div>
-        <div class="ac-two"><div class="ac-box" id="flow-box"></div><div class="ac-side" id="flow-side" aria-live="polite"></div></div>
-      </section>
-
       <section>
         <h2>議題與論壇對照表</h2>
         <p class="sub">數字固定是 2022～2026 年的案件數，不跟下面的時間段改變，顏色越深越多。點數字，下面只列那些案件。一件案子最多歸兩個議題。</p>
@@ -69,6 +63,17 @@ const STATES = ['未獲原則核定', '已獲原則核定', '執行中', '已完
         <noscript><p>查詢需要 JavaScript。也可以直接到 <a href="https://pdb.apec.org/">APEC 專案資料庫</a>。</p></noscript>
       </section>
 
+      <section class="ac" id="flow">
+        <details class="ac-fold">
+        <summary><h2>議題與論壇圖</h2><span class="sub">點開看圖與清單</span></summary>
+        <div class="ac-in">
+        <div><p class="sub">左邊是議題，右邊是在做的分組或論壇，線越粗案件越多。圖固定是 2022～2026 年，不跟上面「查案件」的時間段改變。點議題、論壇或線，看是哪些案件。</p></div>
+        <div class="ac-key"><span><i style="background:var(--mark)"></i>HRDWG 的分組</span><span><i style="background:var(--alt)"></i>其他論壇</span></div>
+        <div class="ac-two"><div class="ac-box" id="flow-box"></div><div class="ac-side" id="flow-side" aria-live="polite"></div></div>
+        </div>
+        </details>
+      </section>
+
       <section class="how">
         <h2>方法論與資料說明</h2>
         <p>案件全部取自 <a href="https://pdb.apec.org/">APEC 專案資料庫</a>的公開清單與案件頁，讀取日 {at.replaceAll('-', '/')}，共 {total} 件：HRDWG 自 2006 年起的 {hrdwg} 件，以及其他論壇 2022 年以來與人力有關的 {crossCount} 件。每件都連到官方頁，日期與金額是官方頁寫的預計值，可能已經展延或調整。</p>
@@ -78,7 +83,10 @@ const STATES = ['未獲原則核定', '已獲原則核定', '執行中', '已完
       </section>
     </div>
   </div>
-  <script>import '../../../scripts/apec-cases.js';</script>
+  <script>
+    import '../../../scripts/apec-fold.js';
+    import '../../../scripts/apec-cases.js';
+  </script>
 </BaseLayout>
 
 <style>

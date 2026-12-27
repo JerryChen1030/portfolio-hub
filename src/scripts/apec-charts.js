@@ -1,5 +1,8 @@
-// APEC 四頁共用的圖：議題與論壇圖、圓環圖、直條圖、經濟體往來圖、國與國關係圖（W-0460-14）。
+// APEC 各頁共用的圖：議題與論壇圖、圓環圖、直條圖、國與國關係圖（W-0460-14）。經濟體往來圖在 apec-matrix.js。
+// 議題與論壇圖、圓環圖、國與國關係圖放在頁面下方、預設收合：清單與按鈕一開始就備好，圖等展開、量得到寬度才畫。
 // 不用套件、不連外；資料由各頁傳入，文字一律用 textContent，連結只接受 https。樣式在 src/styles/apec-charts.css。
+import { byPair, why } from '../lib/apec-ties.js';
+
 const $ = (i) => document.getElementById(i);
 const el = (t, c, x) => { const n = document.createElement(t); if (c) n.className = c; if (x != null) n.textContent = x; return n; };
 const add = (p, ...k) => (p.append(...k), p);
@@ -7,7 +10,8 @@ const s = (t, a, ...k) => { const n = document.createElementNS('http://www.w3.or
 const link = (t, u) => { const a = el('a', '', t); if (u.startsWith('https://')) a.href = u; return a; };
 const press = (box, items, now, fn) => box.replaceChildren(...items.map(([t, v]) => { const b = el('button', '', t); b.type = 'button'; b.setAttribute('aria-pressed', v === now); b.onclick = () => fn(v); return b; }));
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const watch = (box, fn) => { let w = 0, t = 0; const go = () => { const n = Math.round(box.clientWidth) - (innerWidth > 820 ? 16 : 8); if (n > 0 && n !== w) { w = n; fn(n); } }; go(); const sizes = new ResizeObserver(() => { clearTimeout(t); t = setTimeout(go, 150); }); sizes.observe(box); };
+// 圖在收合區裡時，收著不畫（量到的寬度是 0 或不可靠），展開那一刻才畫；之後寬度變了才重畫
+const watch = (box, fn) => { let w = 0, t = 0; const fold = box.closest?.('details'); const go = () => { if (fold && !fold.open) return; const n = Math.round(box.clientWidth) - (innerWidth > 820 ? 16 : 8); if (n > 0 && n !== w) { w = n; fn(n); } }; go(); const sizes = new ResizeObserver(() => { clearTimeout(t); t = setTimeout(go, 150); }); sizes.observe(box); fold?.addEventListener('toggle', go); };
 
 // 滑過或點到有 data-tip 的圖形就顯示說明
 const tip = el('div', 'ac-tip'); tip.hidden = true; document.body.append(tip);
@@ -24,7 +28,6 @@ const back = (t, fn) => { const b = el('button', 'ac-btn', t); b.type = 'button'
 export const shape = {
   cosponsor: (c) => c.map((x) => [x.y, x.p, x.c, x.s, x.self]),
   events: (e) => e.filter((v) => v.k < 2).map((v) => [v.d, v.k, v.t, v.a, v.st, v.u, v.tp || []]),
-  pacts: (p) => p.map((x) => [x.s, x.r, x.p, x.t, x.st, x.mu || 0, x.e]),
   cases: (c) => c.filter((r) => r[0] >= 2022).map((r) => [r[0], r[1], r[4], r[5], r[6], r[7], r[8], r[9], r[14]]),
 };
 
@@ -57,7 +60,7 @@ export function flow({ eco, forums, issues, cases: K }) {
   }
   let nodes = [];
   function show() {
-    svg.classList.toggle('dim', !!pick); F.forEach((f) => f.e.classList.toggle('on', !!pick && same(f)));
+    svg?.classList.toggle('dim', !!pick); F.forEach((f) => f.e?.classList.toggle('on', !!pick && same(f)));
     nodes.forEach((n) => { n.g.classList.toggle('on', F.some((f) => f[n.key] === n.v && same(f) && pick)); n.g.classList.toggle('me', !!pick && pick[n.key] === n.v); });
     const B = $('flow-side'), sel = F.filter(same);
     if (!pick) { const q = issues.map((t, i) => [t, sum((f) => f.i === i), () => choose({ i })]).sort((a, b) => b[1] - a[1]); B.replaceChildren(el('h3', '', '各議題的案件數'), el('p', 'sub', '一件案子最多歸兩個議題。點一列看有哪些論壇。'), rows(q)); return; }
@@ -66,6 +69,7 @@ export function flow({ eco, forums, issues, cases: K }) {
     const outs = byI ? new Set(K.filter((r) => r[6].includes(pick.i + 1) && r[1]).map((r) => r[1])).size : 0;
     B.replaceChildren(el('h3', '', byI ? issues[pick.i] : name(pick.j) + (pick.j === 3 ? '（同時屬於兩個以上分組）' : ' ' + (pick.j === 13 ? '' : col[pick.j][1]))), el('p', 'sub', byI ? `HRDWG 之外，還有 ${outs} 個論壇在做。點一列看案件。` : '在做這些議題，點一列看案件。'), rows(q), back('看全部', () => choose(null)));
   }
+  show();
   watch($('flow-box'), draw);
 }
 
@@ -75,12 +79,15 @@ export function economy({ eco, names, cosponsor: C, meet, pick }) {
   let sel = -1, vs = -1, from = 2022, mode = 'co', W = 0, E = null; const PL = { 2022: '近五年', 2017: '近十年', 2006: '2006 年起' };
   const Q = () => C.filter((c) => c[0] >= from), count = (a, b) => Q().filter((c) => c[1].includes(a) && c[2].includes(b)).length, prop = (i) => Q().filter((c) => c[1].includes(i)).length;
   const met = (i) => E.filter((v) => +v[0].slice(0, 4) >= from && v[3].includes(eco[i][1]));
+  // 清單與切換鈕：收合、還沒畫圖時也要齊全
   function ring() {
-    $('net').hidden = sel < 0; if (sel < 0) return;
-    if (!W) W = Math.round($('net-box').clientWidth) - (innerWidth > 820 ? 16 : 8);
-    if (W < 1) { W = 0; return; }
-    const o = eco.map((_, i) => i).filter((i) => i !== sel), slim = W < 560, H = Math.round(slim ? W * 1.3 : Math.min(W * .84, 600)), R = Math.min(W / 2 - (slim ? 88 : 125), H / 2 - 36), V = slim ? H / 2 - 36 : R, cx = W / 2, cy = H / 2, ev = mode === 'ev' ? met(sel) : [];
-    const val = o.map((i) => (mode === 'ev' ? [ev.filter((v) => v[3].includes(eco[i][1])).length, 0] : [count(i, sel), count(sel, i)])), top = Math.max(5, ...val.flat()), gl = s('g', { fill: 'none', 'stroke-linecap': 'round', 'stroke-opacity': .75 }), gn = s('g', {});
+    $('net-body').hidden = sel < 0; $('net-none').hidden = sel >= 0; $('net-h').textContent = sel < 0 ? '一個經濟體' : nm(sel); if (sel < 0) return;
+    const o = eco.map((_, i) => i).filter((i) => i !== sel), ev = mode === 'ev' ? met(sel) : [];
+    const val = o.map((i) => (mode === 'ev' ? [ev.filter((v) => v[3].includes(eco[i][1])).length, 0] : [count(i, sel), count(sel, i)]));
+    if (W > 0) circle(o, val); aside(o, val, ev);
+  }
+  function circle(o, val) {
+    const slim = W < 560, H = Math.round(slim ? W * 1.3 : Math.min(W * .84, 600)), R = Math.min(W / 2 - (slim ? 88 : 125), H / 2 - 36), V = slim ? H / 2 - 36 : R, cx = W / 2, cy = H / 2, top = Math.max(5, ...val.flat()), gl = s('g', { fill: 'none', 'stroke-linecap': 'round', 'stroke-opacity': .75 }), gn = s('g', {});
     o.forEach((i, k) => {
       const a = -Math.PI / 2 + k * 2 * Math.PI / o.length, c = Math.cos(a), n = Math.sin(a), x = cx + R * c, y = cy + V * n, [out, inn] = val[k];
       [[out, '--mark', 1, mode === 'ev' ? `${nm(sel)}與${nm(i)}：${out} 筆會談或協議` : `${nm(sel)}聯署${nm(i)}的案：${out} 案`], [inn, '--alt', -1, `${nm(i)}聯署${nm(sel)}的案：${inn} 案`]].forEach(([v, color, d, t]) => { if (v) gl.append(s('path', { d: `M${cx} ${cy}Q${(cx + x) / 2 - n * 20 * d} ${(cy + y) / 2 + c * 20 * d} ${x} ${y}`, stroke: `var(${color})`, 'stroke-width': 1.5 + v / top * (slim ? 8 : 11), 'data-tip': t })); });
@@ -89,7 +96,8 @@ export function economy({ eco, names, cosponsor: C, meet, pick }) {
     });
     const w = nm(sel).length * 16 + 26, t = s('text', { x: cx, y: cy + 5.5, 'text-anchor': 'middle' }); t.textContent = nm(sel); t.style.cssText = 'font-weight:700;font-size:16px';
     $('net-box').replaceChildren(s('svg', { viewBox: `0 0 ${W} ${H}`, height: H, role: 'img', 'aria-label': `${nm(sel)}與其他經濟體的往來，旁邊清單有同樣的內容` }, gl, gn, s('rect', { x: cx - w / 2, y: cy - 17, width: w, height: 34, rx: 4, fill: 'var(--card)', stroke: 'var(--mark)', 'stroke-width': 1.5 }), t));
-    $('net-h').textContent = nm(sel);
+  }
+  function aside(o, val, ev) {
     $('net-s').textContent = mode === 'ev' ? '線越粗，共同參加的會談與協議越多，含多邊場合，不分層級。點外圈的名字換一個經濟體。' : '線越粗案件越多。點外圈的名字換一個經濟體。';
     press($('net-m'), [['提案聯署', 'co'], ['會談與協議', 'ev']], mode, async (v) => { if (v === 'ev' && !E) E = await meet(); mode = v; ring(); });
     const B = $('net-side'), swap = (n) => () => pick(n);
@@ -115,22 +123,16 @@ export function economy({ eco, names, cosponsor: C, meet, pick }) {
   return (i, y, v) => { sel = i; vs = v; from = y; ring(); bars(); };
 }
 
-/** fixed：21 個經濟體固定位置、線一樣粗；否則是國與國關係圖，力導向、線有粗細 */
-export function relation(id, fixed, { eco, names, themes, events: E, pacts: P }) {
+/** 國與國關係圖：力導向，線越粗筆數越多。docs 是 apec-ties.js 的 tieDocs()，配對規則不寫在這裡 */
+export function relation(id, { eco, names, themes, docs: ties }) {
   const isEco = new Map(eco.map((e, i) => [e[1], i])), zn = (n) => (isEco.has(n) ? eco[isEco.get(n)][0] : names[n] || n), year = +new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Taipei' }).slice(0, 4);
-  const TOPIC = { 特定技能: ['移工'], 技能實習: ['移工', '技能與職訓'], 育成就勞: ['移工', '技能與職訓'], 職業訓練: ['技能與職訓'], 船員培訓: ['技能與職訓'], 社會保險互免: ['社會保險'], 勞動合作: [] };
-  const D = P.map((p) => { const e = p[6].at(-1); return { p, a: [p[0], p[1]], d: e[0], y: p[6].map((x) => +x[0].slice(0, 4)), t: `${p[2]}：${p[3]}`, u: e[2], tp: [...(TOPIC[p[2]] || ['移工'])], ty: '備忘錄', k: `備忘錄・${p[4]}・最近一次 ${e[1]}`, mu: p[5] }; });
-  // 四方以上的會議不拆成兩兩；和備忘錄同一天簽或同一個網頁的協議是同一件事，不多算一筆。
-  E.filter((v) => v[3].length > 1 && v[3].length < 4).forEach(([d, k, t, a, st, u, tp]) => { const same = k === 1 && D.find((x) => x.p && x.a.every((n) => a.includes(n)) && x.p[6].some((e) => e[2] === u || (e[0] === d && d.length === 10))); if (same) same.tp = [...new Set([...same.tp, ...tp])]; else D.push({ a, d, y: [+d.slice(0, 4)], t, u, tp, ty: ['會談', '協議'][k], k: ['會談', '協議'][k] + '・' + st, mu: 1 }); });
+  const D = ties.map((x) => ({ a: x.a, d: x.d, y: x.y, t: x.t, u: x.ev.at(-1)[2], tp: x.th, mu: x.mu, k: [x.kind, x.st, x.kind === '備忘錄' && `最近一次 ${x.dl}`, why(x) && '往來圖不計數'].filter(Boolean).join('・') }));
   let chip = '', from = 0, pick = null, line = null, prev = null, N = [], L = [], S, W = 0, H = 0, raf = 0, heat = 0, drag = null;
   const box = $(id + '-box'), side = $(id + '-side');
-  const has = (d, c) => !c || (fixed ? d.ty === c : d.tp.includes(c));
   function build() {
-    const m = new Map(), deg = new Map(), old = new Map(N.map((x) => [x.id, x]));
-    D.filter((d) => has(d, chip) && d.y.some((y) => y >= from)).forEach((d) => { const a = fixed ? d.a.filter((x) => isEco.has(x)) : d.a; for (let i = 0; i < a.length; i++) for (let j = i + 1; j < a.length; j++) { const k = [a[i], a[j]].sort().join('|'); if (!m.has(k)) m.set(k, []); m.get(k).push(d); } });
+    const m = byPair(D.filter((d) => (!chip || d.tp.includes(chip)) && d.y.some((y) => y >= from))), deg = new Map(), old = new Map(N.map((x) => [x.id, x]));
     for (const k of m.keys()) k.split('|').forEach((x) => deg.set(x, (deg.get(x) || 0) + 1));
-    if (fixed) { const R = Math.min(W / 2 - (W < 560 ? 90 : 125), H / 2 - 36), V = W < 560 ? H / 2 - 36 : R; N = eco.map(([, n], k) => { const a = -Math.PI / 2 + k * 2 * Math.PI / 21; return { id: n, a, deg: deg.get(n) || 0, r: 6, x: W / 2 + R * Math.cos(a), y: H / 2 + V * Math.sin(a), nb: new Set() }; }); }
-    else N = [...deg].sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1)).map(([n, g], i) => { const o = old.get(n), t = i * 2.4, r = 26 * Math.sqrt(i); return { id: n, deg: g, r: 5 + Math.sqrt(g) * 2.6, x: o ? o.x : W / 2 + r * Math.cos(t), y: o ? o.y : H / 2 + r * Math.sin(t) * .8, vx: 0, vy: 0, nb: new Set() }; });
+    N = [...deg].sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1)).map(([n, g], i) => { const o = old.get(n), t = i * 2.4, r = 26 * Math.sqrt(i); return { id: n, deg: g, r: 5 + Math.sqrt(g) * 2.6, x: o ? o.x : W / 2 + r * Math.cos(t), y: o ? o.y : H / 2 + r * Math.sin(t) * .8, vx: 0, vy: 0, nb: new Set() }; });
     const at = new Map(N.map((x) => [x.id, x])); L = [...m].map(([k, q]) => { const [a, b] = k.split('|').map((x) => at.get(x)); a.nb.add(b.id); b.nb.add(a.id); return { a, b, q }; });
     if (pick && !at.has(pick)) pick = null; line = prev = null;
   }
@@ -141,35 +143,36 @@ export function relation(id, fixed, { eco, names, themes, events: E, pacts: P })
     N.forEach((n) => { n.vx += (W / 2 - n.x) * .035 * h; n.vy += (H / 2 - n.y) * .05 * h; if (n !== drag) { n.x += n.vx; n.y += n.vy; } n.vx *= .55; n.vy *= .55; n.x = Math.max(n.r + 26, Math.min(W - n.r - 26, n.x)); n.y = Math.max(n.r + 6, Math.min(H - n.r - 20, n.y)); });
   }
   function place() {
-    L.forEach((l) => { const d = fixed ? `M${l.a.x} ${l.a.y}Q${W / 2 + (l.a.x + l.b.x - W) * .2} ${H / 2 + (l.a.y + l.b.y - H) * .2} ${l.b.x} ${l.b.y}` : `M${l.a.x} ${l.a.y}L${l.b.x} ${l.b.y}`; l.e.setAttribute('d', d); l.hit.setAttribute('d', d); });
+    L.forEach((l) => { const d = `M${l.a.x} ${l.a.y}L${l.b.x} ${l.b.y}`; l.e.setAttribute('d', d); l.hit.setAttribute('d', d); });
     N.forEach((n) => n.g.setAttribute('transform', `translate(${n.x.toFixed(1)} ${n.y.toFixed(1)})`));
   }
   function run(h) { heat = Math.max(heat, h); if (raf) return; const f = () => { raf = 0; step(heat); place(); heat *= .965; if (heat > .02 || drag) raf = requestAnimationFrame(f); }; raf = requestAnimationFrame(f); }
   function draw() {
     cancelAnimationFrame(raf); raf = 0; const gl = s('g', {}), gn = s('g', {}), top = W < 560 ? 9 : 26;
-    L.forEach((l) => { l.e = s('path', { class: 'gl', 'stroke-width': fixed ? 1.8 : Math.min(1 + l.q.length * 1.1, 8) }); l.hit = s('path', { class: 'gh', 'data-tip': `${zn(l.a.id)}與${zn(l.b.id)}：${l.q.length} 筆` }); if (fixed) l.hit.setAttribute('stroke-width', 10); l.hit.onclick = () => { line = l; prev = pick; pick = null; show(); }; gl.append(l.e, l.hit); });
+    L.forEach((l) => { l.e = s('path', { class: 'gl', 'stroke-width': Math.min(1 + l.q.length * 1.1, 8) }); l.hit = s('path', { class: 'gh', 'data-tip': `${zn(l.a.id)}與${zn(l.b.id)}：${l.q.length} 筆` }); l.hit.onclick = () => { line = l; prev = pick; pick = null; show(); }; gl.append(l.e, l.hit); });
     N.forEach((n, i) => {
-      n.g = s('g', { class: 'gn' + (isEco.has(n.id) ? ' eco' : '') + (fixed || i < top ? ' top' : '') + (n.deg ? '' : ' none'), 'data-tip': `${zn(n.id)}：和 ${n.deg} 個對象有往來` });
-      const c = fixed ? Math.cos(n.a) : 0, v = fixed ? Math.sin(n.a) : 0, mid = !fixed || Math.abs(c) < .1, t = s('text', fixed ? { x: 13 * c, y: 13 * v + 4.5 + (mid ? v * 5 : 0), 'text-anchor': mid ? 'middle' : c > 0 ? 'start' : 'end' } : { y: n.r + 13, 'text-anchor': 'middle', class: 'halo' }); t.textContent = zn(n.id);
+      n.g = s('g', { class: 'gn' + (isEco.has(n.id) ? ' eco' : '') + (i < top ? ' top' : ''), 'data-tip': `${zn(n.id)}：和 ${n.deg} 個對象有往來` });
+      const t = s('text', { y: n.r + 13, 'text-anchor': 'middle', class: 'halo' }); t.textContent = zn(n.id);
       n.g.append(s('circle', { r: Math.max(n.r, 14), class: 'pad' }), s('circle', { r: n.r }), t); gn.prepend(n.g);
-      if (!fixed) n.g.onpointerdown = (e) => { let moved = false; const x0 = e.clientX, y0 = e.clientY; if (e.pointerType !== 'mouse') return; e.preventDefault(); n.g.setPointerCapture(e.pointerId); n.g.onpointermove = (p) => { if (!moved && Math.hypot(p.clientX - x0, p.clientY - y0) < 4) return; moved = true; drag = n; const b = S.getBoundingClientRect(); n.x = (p.clientX - b.left) * W / b.width; n.y = (p.clientY - b.top) * H / b.height; run(.35); }; n.g.onpointerup = n.g.onpointercancel = () => { n.g.onpointermove = n.g.onpointerup = n.g.onpointercancel = null; drag = null; n.moved = moved; }; };
+      n.g.onpointerdown = (e) => { let moved = false; const x0 = e.clientX, y0 = e.clientY; if (e.pointerType !== 'mouse') return; e.preventDefault(); n.g.setPointerCapture(e.pointerId); n.g.onpointermove = (p) => { if (!moved && Math.hypot(p.clientX - x0, p.clientY - y0) < 4) return; moved = true; drag = n; const b = S.getBoundingClientRect(); n.x = (p.clientX - b.left) * W / b.width; n.y = (p.clientY - b.top) * H / b.height; run(.35); }; n.g.onpointerup = n.g.onpointercancel = () => { n.g.onpointermove = n.g.onpointerup = n.g.onpointercancel = null; drag = null; n.moved = moved; }; };
       n.g.onclick = () => { if (n.moved) { n.moved = false; return; } line = null; pick = pick === n.id ? null : n.id; show(); };
     });
     S = s('svg', { viewBox: `0 0 ${W} ${H}`, height: H, role: 'img', 'aria-label': `${N.length} 個國家或組織、${L.length} 組關係，旁邊清單有同樣的內容` }, gl, gn); box.replaceChildren(S);
-    if (!fixed) { heat = 0; for (let i = 0; i < (calm ? 320 : 220); i++) step(Math.max(.03, 1 - i / 320)); } place(); if (!fixed && !calm) run(.3);
+    heat = 0; for (let i = 0; i < (calm ? 320 : 220); i++) step(Math.max(.03, 1 - i / 320)); place(); if (!calm) run(.3);
   }
   function show() {
-    const f = pick && N.find((n) => n.id === pick); S.classList.toggle('focus', !!(f || line)); box.classList.toggle('focus', !!(f || line));
-    N.forEach((n) => { n.g.classList.toggle('on', f ? n === f || f.nb.has(n.id) : !!line && (line.a === n || line.b === n)); n.g.classList.toggle('me', n === f); }); L.forEach((l) => l.e.classList.toggle('on', f ? l.a === f || l.b === f : l === line));
+    const f = pick && N.find((n) => n.id === pick); S?.classList.toggle('focus', !!(f || line)); box.classList.toggle('focus', !!(f || line));
+    if (S) { N.forEach((n) => { n.g.classList.toggle('on', f ? n === f || f.nb.has(n.id) : !!line && (line.a === n || line.b === n)); n.g.classList.toggle('me', n === f); }); L.forEach((l) => l.e.classList.toggle('on', f ? l.a === f || l.b === f : l === line)); }
     if (line) { const q = [...line.q].sort((x, y) => (x.d < y.d ? 1 : -1)); side.replaceChildren(el('h3', '', `${zn(line.a.id)}與${zn(line.b.id)}：${q.length} 筆`), docs(q, (d) => add(el('li'), el('p', 'sub n', d.d.replaceAll('-', '/')), add(el('p'), link(d.t, d.u)), el('p', 'sub', (d.mu ? '' : `${zn(d.a[0])} → ${zn(d.a[1])}・`) + d.k))), back('返回', () => { pick = prev; line = prev = null; show(); })); return; }
     if (f) { const q = L.filter((l) => l.a === f || l.b === f).sort((x, y) => y.q.length - x.q.length); side.replaceChildren(el('h3', '', `${zn(f.id)}：${q.length} 個對象`), el('p', 'sub', q.length ? '數字是筆數，點一列看文件。' : '這個條件下沒有收錄。'), rows(q.map((l) => [zn((l.a === f ? l.b : l.a).id), l.q.length, () => { prev = f.id; line = l; pick = null; show(); }])), back('看全部', () => { pick = null; show(); })); return; }
     side.replaceChildren(el('h3', '', '對象最多的'), el('p', 'sub', '數字是有往來的對象數。點一列，或點圖上的圓點。'), rows([...N].sort((a, b) => b.deg - a.deg).filter((n) => n.deg).slice(0, 10).map((n) => [zn(n.id), n.deg, () => { pick = n.id; show(); }])));
   }
   function all() {
-    build(); const kinds = fixed ? ['會談', '協議', '備忘錄'] : themes.filter((t) => D.some((d) => d.tp.includes(t)));
-    press($(id + '-chips'), [[fixed ? '全部類型' : '全部主題', ''], ...kinds.map((t) => [t, t])], chip, (v) => { chip = v === chip ? '' : v; all(); });
+    build(); const kinds = themes.filter((t) => D.some((d) => d.tp.includes(t)));
+    press($(id + '-chips'), [['全部主題', ''], ...kinds.map((t) => [t, t])], chip, (v) => { chip = v === chip ? '' : v; all(); });
     press($(id + '-year'), [['全部年份', 0], ['近十年', year - 9], ['近五年', year - 4]], from, (v) => { from = v; all(); });
-    $(id + '-n').textContent = fixed ? `目前 ${L.length} 組。` : `目前 ${N.length} 個國家或組織、${L.length} 組關係。`; draw(); show();
+    $(id + '-n').textContent = `目前 ${N.length} 個國家或組織、${L.length} 組關係。`; if (W) draw(); show();
   }
-  watch(box, (w) => { W = w; H = fixed ? Math.round(w < 560 ? w * 1.3 : Math.min(w * .88, 640)) : w < 560 ? Math.round(w * 1.25) : Math.round(Math.min(w * .82, 620)); N = []; all(); });
+  all();
+  watch(box, (w) => { W = w; H = w < 560 ? Math.round(w * 1.25) : Math.round(Math.min(w * .82, 620)); N = []; all(); });
 }

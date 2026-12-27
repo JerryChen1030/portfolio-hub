@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import ApecTabs from '../../../components/ApecTabs.astro';
+import ApecMatrix from '../../../components/ApecMatrix.astro';
 import TimeRange from '../../../components/TimeRange.astro';
 import '../../../styles/apec.css';
 import '../../../styles/apec-charts.css';
@@ -22,21 +23,11 @@ const two = mou.pacts.filter((p) => 'mu' in p && p.mu).length;
         <p>2016 年以來的部長級會談、雙邊協議與重大法規，加上歷年政府間的勞務備忘錄。可依經濟體檢索雙邊勞動合作、協定與法規動態。</p>
       </header>
       <ApecTabs at="bilateral" />
-<section class="ac" id="web">
- <div class="ac-row"><div><h2>經濟體往來圖</h2><p class="sub">只看 21 個經濟體，位置固定，線一樣粗：有線就是有會談、協議或備忘錄，不分層級。年份用這張圖自己的按鈕選，不跟清單的時間段。<span id="web-n"></span></p></div><div class="ac-seg" id="web-year" role="group" aria-label="年份"></div></div>
- <div class="ac-chips" id="web-chips" role="group" aria-label="文件類型"></div>
- <div class="ac-two"><div class="ac-box ring" id="web-box"></div><div class="ac-side" id="web-side" aria-live="polite"></div></div>
-</section>
+<ApecMatrix />
 <section>
  <div class="eco"><label>選一個經濟體<select id="eco" data-names={JSON.stringify([cases.e, cases.en])}></select></label><a id="eco-page" href="/apec/economies/" hidden>看完整專頁</a></div>
- <TimeRange anchor={events.checked} text="時間段：全部（會談與協議從 2016 年起）" note="套用到下面的會談、協議、法規清單和下方的勞務備忘錄清單；時間軸、對照表與關係圖是全部期間。備忘錄只要有一個時間點（簽署、續約、到期等）落在時間段內就列入，依最近一個時間點排序；只有「一年半內到期」固定依到期日由近到遠排。" />
+ <TimeRange anchor={events.checked} text="時間段：全部（會談與協議從 2016 年起）" note="套用到下面的會談、協議、法規清單和下方的勞務備忘錄清單；上方的經濟體往來圖、時間軸、對照表與頁面下方的國與國關係圖不跟這裡的時間段。備忘錄只要有一個時間點（簽署、續約、到期等）落在時間段內就列入，依最近一個時間點排序；只有「一年半內到期」固定依到期日由近到遠排。" />
  <div id="evsec"></div>
-</section>
-<section class="ac" id="nations">
- <div class="ac-row"><div><h2>國與國關係圖</h2><p class="sub">連非 APEC 國家與國際組織都在內。藍點是 APEC 經濟體，線越粗文件越多，用滑鼠可以拖動，不分層級。年份用這張圖自己的按鈕選，不跟清單的時間段。<span id="nations-n"></span></p></div><div class="ac-seg" id="nations-year" role="group" aria-label="年份"></div></div>
- <div class="ac-chips" id="nations-chips" role="group" aria-label="主題"></div>
- <div class="ac-two"><div class="ac-box" id="nations-box"></div><div class="ac-side" id="nations-side" aria-live="polite"></div></div>
- <p class="sub">沒有連線不代表沒有往來，可能是還沒查到。四方以上的多邊會議不畫進這兩張關係圖。</p>
 </section>
 <section id="mou">
  <div class="head"><div><h2>政府間勞務備忘錄</h2><p class="sub">政府之間的勞工派遣、技能訓練、移工保護與社會保險協議，含歷次續約與已失效的。<span id="mou-n"></span>。</p></div></div>
@@ -47,6 +38,17 @@ const two = mou.pacts.filter((p) => 'mu' in p && p.mu).length;
  </div>
  <details><summary>已知資料缺口與覆蓋範圍</summary><ul id="mou-gap"></ul><p class="sub">每一份都用同一套規則判斷。標「現行」要先確定已生效，再符合下面任一項：在條文或官方頁載明的期限內；條文寫明由一方通知才終止，或會自動延長，而且沒有查到終止。標「運作中（依官方頁）」的，是官方單位的網頁仍把這份協議或這項合作列為運作中，只代表合作還在進行，不代表已證實文件仍在效期內。其餘標「現況未載明」，包括已簽署但查不到生效日的。「依條文推算」指官方沒有公布到期日，由生效日加期限算出；查不到生效日、改從簽署日算的，卡片會寫明。會自動延長的，寫的是這一期的到期日，不列入「一年半內到期」。</p></details>
 </section>
+<section class="ac" id="nations">
+ <details class="ac-fold">
+ <summary><h2>國與國關係圖</h2><span class="sub">含非 APEC 國家與國際組織，點開看圖與清單</span></summary>
+ <div class="ac-in">
+ <div class="ac-row"><div><p class="sub">連非 APEC 國家與國際組織都在內。藍點是 APEC 經濟體，線越粗文件越多，用滑鼠可以拖動，不分層級。年份用這張圖自己的按鈕選，不跟清單的時間段。<span id="nations-n"></span></p></div><div class="ac-seg" id="nations-year" role="group" aria-label="年份"></div></div>
+ <div class="ac-chips" id="nations-chips" role="group" aria-label="主題"></div>
+ <div class="ac-two"><div class="ac-box" id="nations-box"></div><div class="ac-side" id="nations-side" aria-live="polite"></div></div>
+ <p class="sub">沒有連線不代表沒有往來，可能是還沒查到。多邊場合與四方以上的會議不畫成兩兩關係。這張圖連已失效、洽商中與個案公告都列，所以同一對的筆數可能比上方的經濟體往來圖多。</p>
+ </div>
+ </details>
+</section>
 <section class="method">
  <h2>方法論與資料說明</h2>
  <p>會談、協議與法規取自各經濟體政府、國際組織的公告，找不到時才用官媒、法規資料庫、研究機構、專業機構（律師事務所與顧問公司）或媒體，來源類型寫在每一筆後面。每筆記下誰、對誰、何時、什麼層級、走到哪一步，類別為本頁自訂；法規把通過日和生效日分開記。</p>
@@ -55,6 +57,7 @@ const two = mou.pacts.filter((p) => 'mu' in p && p.mu).length;
     </div>
   </div>
   <script>
+    import '../../../scripts/apec-fold.js';
     import '../../../scripts/apec-bilateral.js';
   </script>
 </BaseLayout>
