@@ -54,7 +54,7 @@ src/
     ├── topics/index.astro  # 28 個議題總覽
     ├── topics/[slug].astro # 單一議題頁
     ├── standards/[code].astro # ILO 文書全文頁（408 頁；C001 為缺文頁）
-    ├── apec/economies/[slug].astro # 21 個經濟體專頁（建置時寫死內容）；網址代碼在 src/lib/apec-slugs.js，內容在 src/lib/apec-economy.js，備忘錄卡片直接執行 apec-mou.js 的 mou()
+    ├── apec/economies/[slug].astro # 21 個經濟體專頁（建置時寫死內容）；網址代碼在 src/lib/apec-slugs.js，內容在 src/lib/apec-economy.js，雙邊往來的配對規則在 src/lib/apec-ties.js（和經濟體往來圖、國與國關係圖共用），備忘錄卡片直接執行 apec-mou.js 的 mou()
     ├── apec/insights/index.astro # 案件與承諾分析：純 HTML 與 CSS，沒有用 JavaScript；雙邊文件（兩方的協議與備忘錄，不含會談）與互相聯署的組數每次建置由 src/lib/apec-pairs.js 重算
     ├── apec/index.astro    # APEC HRDWG 互動：聯署、會談、協議、法規；互動在 src/scripts/apec.js，樣式在 src/styles/apec.css
     ├── about.astro         # 網站說明、內容來源、配圖原則、作品
