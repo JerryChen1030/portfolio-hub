@@ -93,7 +93,7 @@
    "f": "soft",
    "y": "2016，2018 增訂費用定義",
    "w": "各國政府、雇主與招募業者，涵蓋所有產業",
-   "r": "不得直接或間接向勞工收取招募費用或相關費用；勞動條件要寫得清楚易懂，最好有書面契約。主管機關可在一定條件下訂例外，但要符合國際勞工標準，並先徵詢勞雇團體",
+   "r": "不得直接或間接向勞工收取招募費用或相關費用；勞動條件要寫得清楚易懂，最好有書面契約。招募費以外的「相關費用」，主管機關可以訂例外，但要符合國際勞工標準、先徵詢勞雇團體、對勞工有利、只限特定勞工與服務，並在受僱前告知勞工",
    "s": "沒有拘束力。2016 年 9 月的專家會議訂出原則與準則，2018 年 11 月的專家會議通過費用定義，2019-05-22 合併出版",
    "i": "以國際勞工標準為主要依據",
    "u": "https://www.ilo.org/publications/general-principles-and-operational-guidelines-fair-recruitment-and",
@@ -1608,12 +1608,13 @@
    "f": "law",
    "y": "2021",
    "w": "協定雙方的政府",
-   "r": "協定要求雙方尊重 ILO 核心勞動權利，並持續努力批准 ILO 基本公約。專家小組認定，韓國要調整勞動法規與實務，才符合結社自由；這兩項承諾都有拘束力，不必先證明影響貿易",
-   "s": "歐盟 2018-12-17 要求諮商，2019 年 7 月要求成立專家小組，2021-01-25 公布報告。韓國 2021-04-20 批准三項 ILO 基本公約",
+   "r": "協定要求雙方尊重並落實 ILO 基本勞動權利原則，並持續努力批准 ILO 基本公約。專家小組認定兩項承諾都有拘束力，也不限於和貿易有關的勞動事項",
+   "s": "歐盟 2018-12-17 要求諮商，2019 年 7 月要求成立專家小組，2021-01-25 公布報告：韓國《工會及勞動關係調整法》有三項規定不符結社自由原則，應修正；歐盟對工會設立登記的另一項主張不成立。批准公約方面，韓國的努力不夠理想，但沒有違反協定。韓國 2021-04-20 批准三項 ILO 基本公約",
    "i": "處理結社自由；韓國批准的是第 29 號、第 87 號與第 98 號公約",
    "u": "https://policy.trade.ec.europa.eu/enforcement-and-protection/dispute-settlement/bilateral-disputes/korea-labour-commitments_en",
    "q": 1,
    "links": [
+    "https://circabc.europa.eu/rest/download/d4276b0f-4ba5-4aac-b86a-d8f65157c38e",
     "https://ec.europa.eu/commission/presscorner/detail/en/ip_21_203",
     "https://www.ilo.org/global/standards/WCMS_785448/lang--en/index.htm"
    ]
@@ -1793,12 +1794,13 @@
    "f": "soft",
    "y": "2026",
    "w": "東協會員國",
-   "r": "招募要透明，費用逐項列明；防止過高或不合理的招募費用；加強仲介的管理與監督；改善移工申訴與救濟，包括保護申訴者不受報復",
-   "s": "2026-11-15 第 49 屆東協高峰會通過。菲律賓官員說明，宣言沒有訂罰則，預計 2027 年初開始執行。宣言全文沒有查到，內容取自 ILO 與菲律賓通訊社的說明",
+   "r": "招募要透明，費用逐項列明；防止過高或不合理的招募費用；用移工看得懂的語言提供契約或文件；加強仲介的管理與監督，消除扣留護照與身分證件等弊端；改善移工申訴與救濟，包括保護申訴者不受報復",
+   "s": "2026-11-15 第 49 屆東協高峰會通過。各國依本國法律與政策自願落實。菲律賓官員說明，宣言沒有訂罰則，第一批活動預計 2027 年初展開",
    "i": "ILO 表示歡迎，但指出還要做到勞工不必付招募費用，才符合 ILO 公平招募一般原則與操作準則",
-   "u": "https://asean.org/wp-content/uploads/2026/11/Final-Chairs-Statement-of-the-49th-ASEAN-Summit-15-November-2026.pdf",
+   "u": "https://asean.org/wp-content/uploads/2026/11/39-ASEAN-Declaration-Fair-Ethical-Sustainable-Recruitment-Empowered-Migrant-Workers_.pdf",
    "q": 1,
    "links": [
+    "https://asean.org/wp-content/uploads/2026/11/Final-Chairs-Statement-of-the-49th-ASEAN-Summit-15-November-2026.pdf",
     "https://www.ilo.org/resource/news/ilo-welcomes-asean-declaration-fair-ethical-and-sustainable-recruitment",
     "https://www.pna.gov.ph/article/asean-adopts-declaration-to-beef-up-migrant-worker-protection"
    ]
@@ -1829,12 +1831,13 @@
    "f": "draft",
    "y": "2026",
    "w": "前兩個會計期的合併營收都超過 1 億紐元的企業",
-   "r": "公開報告怎麼找出、處理與補救營運和供應鏈裡的現代奴役；已依澳洲現代奴役法提出聲明的，可以沿用。未依規定申報最高罰 60 萬紐元，明知不實的聲明最高罰 20 萬紐元",
-   "s": "草案，沒有拘束力。2026 年 2 月提出，4 月一讀通過，8 月底委員會建議修正後通過；國會頁面停在二讀，之後的進度沒有查到。適用對象與罰則取自律師事務所對委員會修正版的整理",
+   "r": "公開報告怎麼找出、處理與補救營運和供應鏈裡的現代奴役；已依澳洲現代奴役法提出聲明的，可以沿用。未依規定申報最高罰 60 萬紐元，明知不實的聲明最高罰 20 萬紐元；董事與高階主管也有個人責任",
+   "s": "草案，沒有拘束力，目前已失效。2026 年 2 月提出，4 月一讀通過，8 月底委員會建議修正後通過；還沒二讀，國會就在 2026-10-01 解散，法案隨之失效，要新國會決議恢復才會繼續審。沒有查到已恢復的消息。適用對象、罰則與失效說明取自律師事務所的整理",
    "i": "處理供應鏈裡的現代奴役",
    "u": "https://bills.parliament.nz/v/6/c9147cc0-7b48-41f2-f03d-08de6840a08e",
    "q": 1,
    "links": [
+    "https://jacksonrussell.co.nz/insights/modern-slavery-bill-faces-an-uncertain-future/",
     "https://www.bellgully.com/insights/modern-slavery-bill-select-committee-recommends-significant-changes/"
    ]
   },
@@ -1966,11 +1969,12 @@
    "y": "2021",
    "w": "20 個政府機關負責執行，企業、工會與原住民族等參與",
    "r": "5 個方向、13 項目標、97 項行動，包括建立企業人權盡職調查的追蹤與回報機制，並編寫盡職調查手冊",
-   "s": "2021-06-11 公布，原訂期間 2021–2025 年。期滿後的說法不一：司法與人權部 2026-04-22 的新聞稿寫成「2021–2026」；丹麥人權機構的追蹤頁一處寫執行到 2025 年底，一處寫延長到 2026 年，並說政府還沒正式承諾訂第二期。延長的法令沒有查到",
+   "s": "2021-06-11 公布，原訂期間 2021–2025 年；第 028-2025-JUS 號最高法令把執行期延長到 2026 年。丹麥人權機構的追蹤頁說，政府還沒正式承諾訂第二期",
    "i": "已編出尊重集體勞動權的盡職調查手冊，以及強迫勞動與最惡劣形式童工的說明資料",
    "u": "https://www.gob.pe/50408-ministerio-de-justicia-y-derechos-humanos-plan-nacional-de-accion-sobre-empresas-y-derechos-humanos-pna-2021-2025",
    "q": 1,
    "links": [
+    "https://busquedas.elperuano.pe/api/visor_html/2473475-4",
     "https://www.gob.pe/institucion/minjus/noticias/1382379-minjusdh-fortalece-articulacion-con-cooperacion-internacional-para-impulsar-igualdad-y-derechos-humanos",
     "https://globalnaps.org/country/peru/"
    ]
@@ -1984,11 +1988,12 @@
    "y": "2022",
    "w": "24 個政府機關",
    "r": "58 項行動，分三大支柱、六個主軸，包括推動企業採行人權盡職調查",
-   "s": "2022 年 3 月發布，2025 年底到期。第三版（2026–2029）說法不一：ILO 文件寫 2025 年 12 月已通過；民間團體 2026-08-24 的投書則說還沒完成，人權次長 5 月宣布重辦參與程序。政府公告沒有查到。計畫全文由丹麥人權機構（第三方）收錄",
+   "s": "2022 年 3 月發布，原訂期間到 2025 年底。第三版（2026–2029，68 項行動）經跨部會委員會通過，ILO 文件寫是 2025 年 12 月；2026 年 5 月政府宣布重新檢視，學者 10 月的投書指出，第二版沿用到第三版發布為止。定案版本沒有查到。計畫全文由丹麥人權機構（第三方）收錄",
    "i": "依聯合國指導原則的三大支柱編排",
    "u": "https://globalnaps.org/wp-content/uploads/2024/01/NAP-Chile-2022-2025-Spanish.pdf",
    "q": 1,
    "links": [
+    "https://derechoshumanos.udp.cl/ajustar-sin-consultar-el-tercer-plan-de-accion-de-derechos-humanos-y-empresas-columna-de-opinion-de-judith-schonsteiner-y-pedro-cisterna/",
     "https://globalnaps.org/country/chile/",
     "https://www.ilo.org/sites/default/files/2026-01/Impulsar%20la%20Conducta%20Empresarial%20Responsable%20en%20Am%C3%A9rica%20Latina%20y%20el%20Caribe.pdf",
     "https://radio.uchile.cl/2026/08/24/plan-de-accion-de-derechos-humanos-y-empresas-no-retrocedamos/"

@@ -23,7 +23,7 @@ const inGroup = (g?: string) => data.items.filter((i) => i.p === '臺灣' && i.g
 const linked = (row: (typeof data.items)[number]) =>
   linkify(row.i, { instruments: ilo.instruments, refs: cited.refs, items: data.items, self: data.items.indexOf(row) }).segments;
 const label = linkLabels as Record<string, string>;
-const lang = (s: string) => (/[\u4e00-\u9fff]/.test(s) ? 'zh-Hant' : 'en');
+const lang = (s: string) => (/[\u4e00-\u9fff]/.test(s) ? 'zh-Hant' : /[\u0e00-\u0e7f]/.test(s) ? 'th' : /^Plan .*(Acción|Nacional)/.test(s) ? 'es' : 'en');
 const day = (d: string) => d.split('-').map((x, k) => +x + ['年', '月', '日'][k]).join('').replace('年', ' 年 ').replace('月', ' 月 ').replace('日', ' 日').trim();
 ---
 <BaseLayout title="企業人權與盡職調查：國際準則、各國法律與臺灣現況" description={`${data.items.length} 份企業人權與盡職調查文書的現況：有沒有拘束力、適用哪些企業、要求什麼、走到哪一步，逐筆附官方原文連結。`} hasSample={false}>
@@ -86,7 +86,7 @@ const day = (d: string) => d.split('-').map((x, k) => +x + ['年', '月', '日']
           ) : data.items.filter((i) => i.p === p).map((i) => (
             <article class="dd-item" id={`dd-${data.items.indexOf(i)}`} data-f={i.f} data-date={yearOf(i)}>
               <header><h3><a href={i.u} rel="noopener">{i.n}</a></h3><p class="dd-force"><i class={i.f} aria-hidden="true"></i>{FORCE[i.f]}</p></header>
-              <p class="dd-orig">{i.b}・{i.y}・<span lang="en">{i.o}</span></p>
+              <p class="dd-orig">{i.b}・{i.y}・<span lang={lang(i.o)}>{i.o}</span></p>
               <dl>
                 <div><dt>現況</dt><dd>{i.s}</dd></div>
                 <div><dt>適用對象</dt><dd>{i.w}</dd></div>
@@ -100,7 +100,7 @@ const day = (d: string) => d.split('-').map((x, k) => +x + ['年', '月', '日']
         </section>
       ))}
 
-      <p class="ilo-foot">只收官方公開文件，不是法律意見。韓國與泰國的人權盡職調查法案、紐西蘭現代奴役法案，因為查不到官方頁面確認現況，暫時沒有列入。</p>
+      <p class="ilo-foot">以官方公開文件為主；官方沒有公布全文或現況時，另附國際組織、通訊社或律師事務所的說明，並在該列寫明。本頁不是法律意見。韓國與泰國的人權盡職調查法案，因為查不到官方頁面確認現況，暫時沒有列入。</p>
     </div>
   </div>
 </BaseLayout>

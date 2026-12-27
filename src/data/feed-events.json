@@ -70,6 +70,27 @@
  ],
  "events": [
   {
+   "d": "2026-12-21",
+   "k": 2,
+   "t": "美國強迫勞動貨品清單新增臺灣自行車、電子產品與紡織品",
+   "s": "美國勞工部更新《童工或強迫勞動製造貨品清單》，把臺灣的自行車、電子產品與紡織品列為強迫勞動貨品，理由包括移工付高額招募費與仲介費而背債。臺灣漁獲先前已在清單上。臺灣經濟部說明，清單是風險警示，不是貿易禁令，本身不會扣貨或加徵關稅。",
+   "a": [
+    "United States",
+    "Chinese Taipei"
+   ],
+   "lv": "政府",
+   "st": "已宣布",
+   "src": "官方",
+   "u": "https://www.govinfo.gov/content/pkg/CMR-L29-00203754/pdf/CMR-L29-00203754.pdf",
+   "m": [
+    "https://www.dol.gov/agencies/ilab/reports/child-labor/list-of-goods",
+    "https://www.cna.com.tw/news/afe/202612240054.aspx"
+   ],
+   "tp": [
+    "移工"
+   ]
+  },
+  {
    "d": "2026-12-16",
    "k": 2,
    "t": "美國海關修改對臺灣巨大機械的暫扣令，准許進口",
