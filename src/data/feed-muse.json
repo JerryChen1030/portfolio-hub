@@ -2787,6 +2787,21 @@
   "url": "https://www2.abaconline.org/content/download/22643112"
  },
  {
+  "id": "m318",
+  "kind": "report",
+  "line": "intl",
+  "tags": [
+   "社會保障",
+   "勞動條件與工時"
+  ],
+  "doc_type": "研究報告",
+  "date": "2026-12-02",
+  "source": "OECD",
+  "title": "OECD《讓病假制度發揮成效：來自五個 OECD 國家的可行方案》",
+  "summary": "OECD12月2日發布11頁病假政策簡報，彙整奧地利、比利時、德國、荷蘭與瑞典經驗。多數OECD國家過去十年病假上升，全職員工因病未工作週數平均由2015年2.2週增至2025年2.7週，增幅23.5%；缺勤愈久愈難重返勞動市場，約4至6個月後返工機率明顯下滑。雇主負擔差異大：荷蘭最長2年至少付薪資70%，再整合努力不足可延長最多1年；奧地利6至12週、德國6週全薪、比利時最多30天、瑞典14天。有效做法包括及早介入與結構化復工計畫、明確責任、部分病假與漸進復工，以及從補償轉向職業復健；比利時職業醫師須在4週後聯絡勞工、8週後雇主須申請再整合評估，德國員工12個月內病假滿6週雇主即須提供復工支援。簡報提醒部分病假設計不良可能無法完全復工；共同經驗是在長期缺勤固化之前，將收入保障與積極復工支持配套。",
+  "url": "https://www.oecd.org/en/publications/making-sick-leave-work_8284ad10-en.html"
+ },
+ {
   "id": "m002",
   "kind": "news",
   "line": "aiwork",
@@ -2966,21 +2981,6 @@
   "title": "讓青年為AI驅動的未來做好準備：加州經驗",
   "summary": "Brookings全球普及教育中心於2026年11月30日發布報告《Redesigning California’s education systems for an AI world: 4 moves to prepare young people for an uncertain future》，並於2026年12月1日舉辦線上座談討論報告內容。報告指出，過去協助年輕勞工累積技能、向上發展的入門職缺正在減少，且許多學生以AI繞過學習而非深化學習。報告主張，重新設計國高中教育是協助青年因應AI驅動未來的核心，並探討K-12、高等教育與勞動力發展體系如何協作，重塑升學與就業準備。",
   "url": "https://www.brookings.edu/events/preparing-young-people-for-an-ai-driven-future-lessons-from-california/"
- },
- {
-  "id": "m318",
-  "kind": "report",
-  "line": "intl",
-  "tags": [
-   "社會保障",
-   "勞動條件與工時"
-  ],
-  "doc_type": "研究報告",
-  "date": "2026-12-01",
-  "source": "OECD",
-  "title": "OECD《讓病假制度發揮成效：來自五個 OECD 國家的可行方案》",
-  "summary": "OECD12月2日發布11頁病假政策簡報，彙整奧地利、比利時、德國、荷蘭與瑞典經驗。多數OECD國家過去十年病假上升，全職員工因病未工作週數平均由2015年2.2週增至2025年2.7週，增幅23.5%；缺勤愈久愈難重返勞動市場，約4至6個月後返工機率明顯下滑。雇主負擔差異大：荷蘭最長2年至少付薪資70%，再整合努力不足可延長最多1年；奧地利6至12週、德國6週全薪、比利時最多30天、瑞典14天。有效做法包括及早介入與結構化復工計畫、明確責任、部分病假與漸進復工，以及從補償轉向職業復健；比利時職業醫師須在4週後聯絡勞工、8週後雇主須申請再整合評估，德國員工12個月內病假滿6週雇主即須提供復工支援。簡報提醒部分病假設計不良可能無法完全復工；共同經驗是在長期缺勤固化之前，將收入保障與積極復工支持配套。",
-  "url": "https://www.oecd.org/en/publications/making-sick-leave-work_8284ad10-en.html"
  },
  {
   "id": "m296",
@@ -4989,22 +4989,6 @@
   "url": "https://www.ablenews.co.kr/news/articleView.html?idxno=234226"
  },
  {
-  "id": "m171",
-  "kind": "news",
-  "line": "gov",
-  "tags": [
-   "身心障礙就業"
-  ],
-  "doc_type": "政策計畫",
-  "date": "2026-10-28",
-  "source": "news.yahoo.co.jp",
-  "title": "大阪府擬自明年度起限制就勞繼續支援B型事業所新設",
-  "summary": "MBS於10月14日引述關係人士指出，大阪府已定調對所轄8市1町之B型事業所實施總量管制，目標明年度起停止受理新申請，以確保接受補助之事業所品質；部分事業所曾出現澆花、電競等不當作業內容。B型為一般就業困難之身障者不簽雇用契約、領取工錢之福利性就勞服務；大阪市等已先實施總量管制。 news.yahoo.co.jp/articles。",
-  "region": "日本",
-  "url": "https://news.yahoo.co.jp/articles/6376a917400e21142305e88d9052b474fc4ba278",
-  "dateKind": "captured"
- },
- {
   "id": "m327",
   "kind": "report",
   "line": "intl",
@@ -5615,6 +5599,21 @@
   "url": "https://www.ablenews.co.kr/news/articleView.html?idxno=233900"
  },
  {
+  "id": "m171",
+  "kind": "news",
+  "line": "gov",
+  "tags": [
+   "身心障礙就業"
+  ],
+  "doc_type": "政策計畫",
+  "date": "2026-10-14",
+  "source": "MBS NEWS",
+  "title": "大阪府擬自明年度起限制就勞繼續支援B型事業所新設",
+  "summary": "MBS於10月14日引述關係人士指出，大阪府已定調對所轄8市1町之B型事業所實施總量管制，目標明年度起停止受理新申請，以確保接受補助之事業所品質；部分事業所曾出現澆花、電競等不當作業內容。B型為一般就業困難之身障者不簽雇用契約、領取工錢之福利性就勞服務；大阪市等已先實施總量管制。",
+  "region": "日本",
+  "url": "https://www.youtube.com/watch?v=ttqHX_Q_3QQ"
+ },
+ {
   "id": "m116",
   "kind": "news",
   "line": "intl",
@@ -5719,22 +5718,6 @@
   "url": "https://www.ilo.org/resource/news/ilo-australia-and-switzerland-launch-partnership-fair-and-effective-labour-0"
  },
  {
-  "id": "m333",
-  "kind": "report",
-  "line": "gov",
-  "tags": [
-   "勞動市場統計",
-   "職業訓練與技能"
-  ],
-  "doc_type": "研究報告",
-  "date": "2026-10-14",
-  "source": "Jobs and Skills Australia",
-  "title": "Jobs and Skills Report 2026（澳洲）",
-  "summary": "澳洲就業與技能報告2026指出，澳洲參與率接近歷史高點，失業率自2021年12月起維持4.5%或以下，為1970年代以來最長期間。短缺職業占比由2023年36%降至2025年29%，但長期短缺仍存。短缺成因不一，部分源於供給管線，部分源於工作吸引力與設計、技能低估與參與障礙；33%女性與27%男性從事低於技能潛力的職業。報告主張同時處理技能供給與需求表達、職場學習、媒合與障礙排除，並以生產力、包容性、國家韌性三個視角檢視勞動市場表現。報告把短缺理解為供給、需求與媒合三面問題，單靠擴大培訓名額不足以解決工作設計與吸引力造成的缺工。女性與男性技能低估的差距，也指向職涯中斷與照護責任對技能運用的長期影響。",
-  "region": "澳紐",
-  "url": "https://www.jobsandskills.gov.au/publications/jobs-and-skills-report-2026"
- },
- {
   "id": "m099",
   "kind": "news",
   "line": "gov",
@@ -5793,6 +5776,22 @@
   "title": "歐盟執委會發布2026年歐洲就業與社會展望，聚焦工作品質",
   "summary": "歐盟執委會就業社會總署10/13發布年度報告，指過去十年歐盟工作品質在薪資、工作保障與工時三面向改善，但缺工職業多伴隨非典型工時、低保障與低薪。2025年就業率76.1%、失業率6%；受中東衝突能源衝擊，2026年新增就業預估減少約44萬個。報告並指《最低工資指令》通過後低薪國家最低工資明顯上升，執委會將於年內提出《優質工作法》（Quality Jobs Act）。",
   "url": "https://employment-social-affairs.ec.europa.eu/news/job-quality-priority-eu-according-annual-commission-report-2026-10-13_en"
+ },
+ {
+  "id": "m333",
+  "kind": "report",
+  "line": "gov",
+  "tags": [
+   "勞動市場統計",
+   "職業訓練與技能"
+  ],
+  "doc_type": "研究報告",
+  "date": "2026-10-12",
+  "source": "Jobs and Skills Australia",
+  "title": "Jobs and Skills Report 2026（澳洲）",
+  "summary": "澳洲就業與技能報告2026指出，澳洲參與率接近歷史高點，失業率自2021年12月起維持4.5%或以下，為1970年代以來最長期間。短缺職業占比由2023年36%降至2025年29%，但長期短缺仍存。短缺成因不一，部分源於供給管線，部分源於工作吸引力與設計、技能低估與參與障礙；33%女性與27%男性從事低於技能潛力的職業。報告主張同時處理技能供給與需求表達、職場學習、媒合與障礙排除，並以生產力、包容性、國家韌性三個視角檢視勞動市場表現。報告把短缺理解為供給、需求與媒合三面問題，單靠擴大培訓名額不足以解決工作設計與吸引力造成的缺工。女性與男性技能低估的差距，也指向職涯中斷與照護責任對技能運用的長期影響。",
+  "region": "澳紐",
+  "url": "https://www.jobsandskills.gov.au/publications/jobs-and-skills-report-2026"
  },
  {
   "id": "m153",
@@ -6156,22 +6155,6 @@
   "url": "https://www.gao.gov/products/gao-26-107937"
  },
  {
-  "id": "m332",
-  "kind": "report",
-  "line": "gov",
-  "tags": [
-   "勞動市場統計",
-   "社會保障"
-  ],
-  "doc_type": "研究報告",
-  "date": "2026-10-06",
-  "source": "Jobs and Skills Australia",
-  "title": "澳洲流離失所勞工報告（Displaced Workers）",
-  "summary": "Jobs and Skills Australia報告檢視2015至2025年澳洲流離失所勞工趨勢。十年間非自願失業下降：離職者中流離失所占比由39%降至30%，全國流離失所率約由6%降至4%，高流離失所職業由244個中的41個降至14個。重心由礦業、製造與營建轉向服務業、專業與管理職，包括ICT、媒體、金融與人資，並集中雪梨與墨爾本都會區。2022至23年裁員者一年後74%就業，返工者中位數實質收入損失由2015至16年的26%降至6%。破產相關流離失所增加且集中小型企業勞工，保護仍有缺口。報告定位為AI與外包等未來衝擊的基準。報告提醒，流離失所下降不代表風險消失，專業與都會勞工占比上升意味衝擊型態改變，支持措施須跟著調整對象與地區。",
-  "region": "澳紐",
-  "url": "https://www.jobsandskills.gov.au/publications/recent-trends-displaced-workers-australia"
- },
- {
   "id": "m169",
   "kind": "news",
   "line": "gov",
@@ -6277,6 +6260,22 @@
   "title": "APEC SCSC 高等教育標準化研討會報告",
   "summary": "APEC高等教育標準化工作坊報告結合會前調查與2025年8月1日仁川工作坊成果。調查顯示，受訪經濟體皆有標準相關教育，但範疇、深度與制度支持差異顯著。共同挑戰包括課程發展不易、財務與人力有限，以及大學與國家標準機構、產業界協調不足。報告列出優先領域：共享教育資源、能力建構與持續合作機制，建議透過APEC平台交換課程模組與師資經驗，縮小各經濟體在標準教育上的落差，並強化學界參與標準制定的管道。標準教育影響未來工程師與管理者理解國際標準的能力，進而影響產業參與國際標準制定的深度。報告建議把標準素養納入相關科系課程，並建立大學、標準機構與企業之間的實習與共同研究管道，使教育供給對齊產業需求。",
   "url": "https://apec.org/publications/2026/10/apec-workshop-on-higher-education-in-standardization"
+ },
+ {
+  "id": "m332",
+  "kind": "report",
+  "line": "gov",
+  "tags": [
+   "勞動市場統計",
+   "社會保障"
+  ],
+  "doc_type": "研究報告",
+  "date": "2026-09-29",
+  "source": "Jobs and Skills Australia",
+  "title": "澳洲流離失所勞工報告（Displaced Workers）",
+  "summary": "Jobs and Skills Australia報告檢視2015至2025年澳洲流離失所勞工趨勢。十年間非自願失業下降：離職者中流離失所占比由39%降至30%，全國流離失所率約由6%降至4%，高流離失所職業由244個中的41個降至14個。重心由礦業、製造與營建轉向服務業、專業與管理職，包括ICT、媒體、金融與人資，並集中雪梨與墨爾本都會區。2022至23年裁員者一年後74%就業，返工者中位數實質收入損失由2015至16年的26%降至6%。破產相關流離失所增加且集中小型企業勞工，保護仍有缺口。報告定位為AI與外包等未來衝擊的基準。報告提醒，流離失所下降不代表風險消失，專業與都會勞工占比上升意味衝擊型態改變，支持措施須跟著調整對象與地區。",
+  "region": "澳紐",
+  "url": "https://www.jobsandskills.gov.au/publications/recent-trends-displaced-workers-australia"
  },
  {
   "id": "m179",

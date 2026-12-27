@@ -6612,6 +6612,20 @@
     "region": "其他"
   },
   {
+    "id": "wk-c7d7944016ed",
+    "kind": "report",
+    "line": "intl",
+    "tags": [
+      "就業服務"
+    ],
+    "doc_type": "研究報告",
+    "date": "2026-12-02",
+    "source": "www.oecd.org",
+    "title": "OECD：讓病假發揮作用——五個 OECD 國家的可行作法",
+    "summary": "OECD 發布「Making sick leave work: Promising approaches from five OECD countries」，內容為五個 OECD 國家的病假相關作法。",
+    "url": "https://www.oecd.org/en/publications/making-sick-leave-work_8284ad10-en.html"
+  },
+  {
     "id": "wk-bc5fc0aa37f6",
     "kind": "news",
     "line": "gov",
@@ -7014,20 +7028,6 @@
     "title": "新莊工地磚牆倒塌3死，隆豪營造10年遭罰38次",
     "summary": "11月30日，臺灣新北市新莊區，隆豪營造承造的「欣庄綻」建案工地發生磚牆倒塌，造成3名工人遭活埋傷重不治。據民間網站彙整勞動部裁罰紀錄，隆豪營造2015至2025年間有38筆違反勞動法令裁罰，含墜落危險處所未設防護、開挖未設擋土支撐等。2022年10月11日，該公司工地曾發生死亡職災，未於8小時內通報勞動檢查機構，自由時報報導稱疑有隱匿。該建案由永泰鴻建設投資興建，今年7月動工、預計2031年完工，開工不到半年即發生重大災害。",
     "url": "https://news.ltn.com.tw/news/life/breakingnews/5659814"
-  },
-  {
-    "id": "wk-c7d7944016ed",
-    "kind": "report",
-    "line": "intl",
-    "tags": [
-      "就業服務"
-    ],
-    "doc_type": "研究報告",
-    "date": "2026-12-01",
-    "source": "www.oecd.org",
-    "title": "OECD：讓病假發揮作用——五個 OECD 國家的可行作法",
-    "summary": "OECD 發布「Making sick leave work: Promising approaches from five OECD countries」，內容為五個 OECD 國家的病假相關作法。",
-    "url": "https://www.oecd.org/en/publications/making-sick-leave-work_8284ad10-en.html"
   },
   {
     "id": "wk-c70f2f70bf9b",
@@ -13075,21 +13075,6 @@
     "url": "https://www.ilo.org/resource/news/businesses-report-growing-benefits-gender-equality"
   },
   {
-    "id": "wk-f771b7955efe",
-    "kind": "news",
-    "line": "gov",
-    "tags": [
-      "職業安全衛生"
-    ],
-    "doc_type": "新聞",
-    "date": "2026-11-02",
-    "source": "tw.news.yahoo.com",
-    "title": "台積電臺灣高雄工安事故4死事件整理",
-    "summary": "",
-    "url": "https://tw.news.yahoo.com/news-story/c5e78660-e178-40c4-a867-534a7e2138ca",
-    "region": "其他"
-  },
-  {
     "id": "wk-b71b333345bf",
     "kind": "report",
     "line": "gov",
@@ -14604,6 +14589,20 @@
     "region": "歐盟成員國"
   },
   {
+    "id": "wk-f771b7955efe",
+    "kind": "news",
+    "line": "tw",
+    "tags": [
+      "職業安全衛生"
+    ],
+    "doc_type": "新聞",
+    "date": "2026-10-21",
+    "source": "公視新聞網",
+    "title": "台積電高雄楠梓廠區鋼梁墜落釀4死，南科管理局初判螺栓問題",
+    "summary": "2026年10月20日，台積電高雄楠梓廠區4名工人吊掛安裝鋼梁時，因螺栓斷裂從高處墜落，4人都不治。南科管理局初步研判，可能是螺栓彈性疲乏或數量不足，將鑑定釐清原因。",
+    "url": "https://news.pts.org.tw/article/832291"
+  },
+  {
     "id": "wk-efcd1e424464",
     "kind": "report",
     "line": "intl",
@@ -15797,21 +15796,6 @@
     "url": "https://www.oecd.org/en/publications/mapping-skill-shortages-in-oecd-countries_735f9485-en.html"
   },
   {
-    "id": "wk-7e7c4850c75a",
-    "kind": "report",
-    "line": "gov",
-    "tags": [
-      "職業訓練與技能"
-    ],
-    "doc_type": "研究報告",
-    "date": "2026-10-14",
-    "source": "JSA",
-    "title": "Jobs and Skills Report 2026: Pathways to Success",
-    "summary": "澳洲就業與技能署《2026就業與技能報告》。",
-    "url": "https://www.jobsandskills.gov.au/publications/jobs-and-skills-report-2026",
-    "region": "澳紐"
-  },
-  {
     "id": "wk-66a7b6dad2e0",
     "kind": "news",
     "line": "gov",
@@ -16351,6 +16335,21 @@
     "summary": "新加坡國家身障機構SG Enable於2026年10月12日宣布成立「身障者持續教育與訓練諮詢委員會」，成員15名，任期至2028年3月31日；委員會將統一各訓練機構課程標準，並對接「Enabling Skills and Competencies Framework」，以因應身障者18歲畢業後支持銜接不足（post-18 cliff）問題。同日宣布「Sector Train-and-Place」計畫由旅宿業擴及餐飲、物流、資通訊、醫療、人資行政五產業，預計2026至2030年培訓並支持800名身障者；95%課程費補助擴及合格主流課程，另推出成人教育者能力發展框架及訓練機構能力發展補助。這是10月4日身障家庭保障工作小組建議的後續措施。委員會成員任期自2026年9月1日起至2028年3月31日；「訓練與安置」計畫參與者銜接就業後，可獲得最長一年的職場轉銜支持。",
     "url": "https://www.channelnewsasia.com/singapore/disabilities-jobs-lifelong-learning-advisory-committee-sg-enable-6451941",
     "region": "東南亞"
+  },
+  {
+    "id": "wk-7e7c4850c75a",
+    "kind": "report",
+    "line": "gov",
+    "tags": [
+      "職業訓練與技能"
+    ],
+    "doc_type": "研究報告",
+    "date": "2026-10-12",
+    "source": "JSA",
+    "title": "Jobs and Skills Report 2026: Pathways to Success",
+    "summary": "澳洲就業與技能署《2026就業與技能報告》。",
+    "url": "https://www.jobsandskills.gov.au/publications/jobs-and-skills-report-2026",
+    "region": "澳紐"
   },
   {
     "id": "wk-494f510161c3",
@@ -17208,22 +17207,6 @@
     "summary": "韓國雇用勞動部表示，10月6日國務會議通過《工資債權保障法施行令》修正案，欠薪墊付款不當請領的檢舉獎金上限將於2027年1月1日由1億提高至2億韓元。墊付制度由國家先支付部分欠薪再向雇主追償，官方說明累計回收率約三成，修法著眼於提高防詐誘因與制度財務穩定。",
     "url": "https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=20047",
     "region": "韓國"
-  },
-  {
-    "id": "wk-75129f9dd582",
-    "kind": "report",
-    "line": "gov",
-    "tags": [
-      "職業訓練與技能",
-      "就業服務"
-    ],
-    "doc_type": "研究報告",
-    "date": "2026-10-06",
-    "source": "JSA",
-    "title": "Recent trends for displaced workers in Australia",
-    "summary": "Jobs and Skills Australia報告檢視2015至2025年澳洲流離失所勞工趨勢。十年間非自願失業下降：離職者中流離失所占比由39%降至30%，全國流離失所率約由6%降至4%，高流離失所職業由244個中的41個降至14個。重心由礦業、製造與營建轉向服務業、專業與管理職，包括ICT、媒體、金融與人資，並集中雪梨與墨爾本都會區。2022至23年裁員者一年後74%就業，返工者中位數實質收入損失由2015至16年的26%降至6%。破產相關流離失所增加且集中小型企業勞工，保護仍有缺口。報告定位為AI與外包等未來衝擊的基準。報告提醒，流離失所下降不代表風險消失，專業與都會勞工占比上升意味衝擊型態改變，支持措施須跟著調整對象與地區。",
-    "url": "https://www.jobsandskills.gov.au/publications/recent-trends-displaced-workers-australia",
-    "region": "澳紐"
   },
   {
     "id": "wk-6c7510e61558",
@@ -18533,6 +18516,22 @@
     "summary": "第十巡迴法院判決Phillips v. Boilermaker-Blacksmith National Pension Trust，認定「完全退出」僅排除列明之集體協商職類工作，不得僅因退休者轉任其他繳費雇主即停發提早退休金。未依法告知兩年起訴期限者不得主張時效；66名原告受託義務時效部分發回，三年時效自實際知悉起算。",
     "url": "https://www.ca10.uscourts.gov/sites/ca10/files/opinions/010111516857.pdf",
     "region": "其他"
+  },
+  {
+    "id": "wk-75129f9dd582",
+    "kind": "report",
+    "line": "gov",
+    "tags": [
+      "職業訓練與技能",
+      "就業服務"
+    ],
+    "doc_type": "研究報告",
+    "date": "2026-09-29",
+    "source": "JSA",
+    "title": "Recent trends for displaced workers in Australia",
+    "summary": "Jobs and Skills Australia報告檢視2015至2025年澳洲流離失所勞工趨勢。十年間非自願失業下降：離職者中流離失所占比由39%降至30%，全國流離失所率約由6%降至4%，高流離失所職業由244個中的41個降至14個。重心由礦業、製造與營建轉向服務業、專業與管理職，包括ICT、媒體、金融與人資，並集中雪梨與墨爾本都會區。2022至23年裁員者一年後74%就業，返工者中位數實質收入損失由2015至16年的26%降至6%。破產相關流離失所增加且集中小型企業勞工，保護仍有缺口。報告定位為AI與外包等未來衝擊的基準。報告提醒，流離失所下降不代表風險消失，專業與都會勞工占比上升意味衝擊型態改變，支持措施須跟著調整對象與地區。",
+    "url": "https://www.jobsandskills.gov.au/publications/recent-trends-displaced-workers-australia",
+    "region": "澳紐"
   },
   {
     "id": "wk-5674fe7d1af9",
