@@ -7,6 +7,7 @@ import d from '../../data/apec-hrdwg.json';
 import { ISSUES, NETS, cols, matrix, hrdwg, crossCount, otherForums, forums } from '../../lib/apec-cases';
 import cases from '../../data/apec-cases.json';
 import { pageOf } from '../../lib/apec-slugs.js';
+import { topicPage } from '../../lib/apec-topics.js';
 
 // 每一列都要有公開網址，缺了就讓建置失敗。
 const need = [...d.next, ...d.chain, ...d.rules, ...d.nets, ...d.nets.flatMap((n) => n.out), ...d.tasks, ...d.meets, ...d.docs, d.fotc];
@@ -72,13 +73,13 @@ const held = (m: { y: string; w: string }) => {
 
       <section>
         <h2>跨論壇議題分布</h2>
-        <p class="sub">依 2022～2026 年的案件數排列：每個議題列出 HRDWG 各分組與其他論壇的案件數，其他論壇最多列 4 個。點名稱看案件。</p>
+        <p class="sub">依 2022～2026 年的案件數排列：每個議題列出 HRDWG 各分組與其他論壇的案件數，其他論壇最多列 4 個。點分組或論壇看案件，點議題看專頁。</p>
         <div class="scroll" tabindex="0" role="region" aria-label="議題與合作論壇">
           <table class="tb link cards">
             <thead><tr><th scope="col">議題</th><th scope="col">HRDWG 分組</th><th scope="col">其他論壇</th></tr></thead>
             <tbody>{links.map((l) => (
               <tr>
-                <th scope="row">{l.n}</th>
+                <th scope="row"><a href={topicPage(l.i - 1)}>{l.n}</a></th>
                 <td data-l="HRDWG 分組">{l.nets.length ? l.nets.map((x) => <a href={href(l.i, x.k)}>{x.n}<i>{x.v}</i></a>) : '－'}</td>
                 <td data-l="其他論壇">{l.out.length ? l.out.map((x) => <a href={href(l.i, x.k)} title={x.full}>{x.n} {zh[x.n]}<i>{x.v}</i></a>) : '－'}</td>
               </tr>))}</tbody>

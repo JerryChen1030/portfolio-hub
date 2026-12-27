@@ -1,0 +1,130 @@
+---
+// 十個議題專頁，同一套區塊、同一順序。內容全部在建置時寫進 HTML，這一頁沒有 JavaScript。
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ApecTabs from '../../../components/ApecTabs.astro';
+import '../../../styles/apec.css';
+import cases from '../../../data/apec-cases.json';
+import hrdwg from '../../../data/apec-hrdwg.json';
+import map from '../../../data/apec-topic-tasks.json';
+import { ISSUES } from '../../../lib/apec-cases';
+import { TOPIC_SLUGS, topic, topicPage } from '../../../lib/apec-topics.js';
+import { pageOf } from '../../../lib/apec-slugs.js';
+
+export function getStaticPaths() {
+  return TOPIC_SLUGS.map((slug, i) => ({ params: { slug }, props: { i } }));
+}
+
+const { i } = Astro.props;
+const T = topic(i, { cases, tasks: hrdwg.tasks, map });
+const [name, define] = ISSUES[i];
+const years = `2022～${cases.at.slice(0, 4)} 年`;
+const list = `/apec/projects/?i=${i + 1}`;
+const title = `${name}：APEC 的政策指引、分組論壇與案件`;
+const description = `APEC「${name}」議題（${define}）：領袖與部長政策指引、在做的分組與論壇、提案與聯署的經濟體，以及 ${years} 的 ${T.total} 件案件，每筆附官方連結。`;
+const groups = [{ head: 'HRDWG 的分組', rows: T.nets }, { head: '其他論壇', rows: T.others }]
+  .map((g) => ({ ...g, rows: g.rows.map((x) => ({ ...x, label: `${x.name} ${x.full}` })) }));
+const parties = [
+  { key: 'p', head: '提案方', list: T.proposers },
+  { key: 'c', head: '聯署方', list: T.cosigners },
+];
+---
+<BaseLayout title={title} description={description} hasSample={false}>
+  <div class="page wide">
+    <div class="col apec tp" id="main">
+      <header class="page-head">
+        <h1>{name}</h1>
+        <p data-define>{define}。</p>
+        <p>收錄口徑：APEC 專案資料庫裡本站判定屬於這個議題的案件，所有論壇，{years}。共 <b data-total>{T.total}</b> 件，其中人力資源發展工作小組（HRDWG）<b data-hrdwg>{T.hrdwg}</b> 件。</p>
+        <p class="sub">議題是本站依案名判斷，官方資料庫沒有這一欄；一件案子最多歸兩個議題。案件讀取日 {cases.at.replaceAll('-', '/')}。</p>
+      </header>
+      <ApecTabs at="projects" />
+
+      <nav class="others" aria-label="其他議題">
+        <ul>{ISSUES.map(([n], k) => <li><a href={topicPage(k)} aria-current={k === i ? 'page' : undefined}>{n}</a></li>)}</ul>
+      </nav>
+
+      <section id="guidance">
+        <h2>領袖與部長政策指引</h2>
+        {T.tasks.length ? (
+          <Fragment>
+            <p class="sub">取自<a href="/apec/">小組首頁</a>的政策指引。哪一筆屬於這個議題，是本站看指引內容的文字判斷的。</p>
+            <ul class="cases">{T.tasks.map((t) => (
+              <li data-item="task">
+                <p class="sub"><span class="n">{t.d}</span>・{t.by}・{t.p}</p>
+                <p><a href={t.u}>{t.t}</a></p>
+                <p>{t.s}</p>
+                <p class="sub">來源：官方</p>
+              </li>))}</ul>
+          </Fragment>
+        ) : <p data-empty>沒有收錄，不代表沒有發生。</p>}
+      </section>
+
+      <section id="forums">
+        <h2>哪些分組與論壇在做</h2>
+        <p class="sub">{years}的件數。有底線的件數可以點到案件總表；沒有底線的論壇，在總表併在「其他」。</p>
+        <div class="pair">
+          {groups.map((g) => (
+            <table>
+              <thead><tr><th scope="col">{g.head}</th><th scope="col">件數</th></tr></thead>
+              <tbody>{g.rows.map((x) => (
+                <tr>
+                  <th scope="row">{x.label}</th>
+                  <td>{x.n && x.key ? <a href={`${list}&fo=${x.key}#cases`} aria-label={`${x.label}的 ${x.n} 件`}>{x.n}</a> : x.n}</td>
+                </tr>))}
+                {g.rows.length === 0 && <tr><th scope="row">沒有收錄</th><td>0</td></tr>}
+              </tbody>
+            </table>))}
+        </div>
+      </section>
+
+      <section id="who">
+        <h2>常提案與常聯署的經濟體</h2>
+        <p class="sub">這個議題 {years}的案件，所有論壇。提案是列為提案方的件數，聯署是列為聯署方的件數；不論審查結果。依件數由多到少，件數相同照 APEC 順序。沒有列名的不列出，不代表沒有參與。</p>
+        <p><b>件數多寡不代表重視程度。</b></p>
+        <div class="pair">
+          {parties.map((p) => (
+            <div data-list={p.key}>
+              <h3>{p.head}</h3>
+              {p.list.length ? <ul class="rank">{p.list.map((x) => <li><a href={pageOf(cases.en[x.k])}>{x.name}</a><span class="n">{x.n} 件</span></li>)}</ul> : <p data-none>本站收錄的案件中沒有。</p>}
+            </div>))}
+        </div>
+      </section>
+
+      <section id="cases">
+        <h2>案件清單</h2>
+        <p class="sub">{T.total > T.latest.length ? `最新 ${T.latest.length} 件，共 ${T.total} 件。` : `全部 ${T.total} 件。`}依年份新到舊，同年先列 HRDWG。中文案名是本站翻譯。沒有列名不等於拒絕。</p>
+        {T.latest.length ? (
+          <ul class="cases">{T.latest.map((c) => (
+            <li data-item="case">
+              <p><a href={c.url}>{c.title}</a></p>
+              <p class="sub" lang="en">{c.en}</p>
+              <p class="sub">{[c.year, c.forum, c.state].join('・')}</p>
+              <p class="sub">{[`提案方：${c.proposers.join('、') || '未載明'}`, c.cosigners.length ? `聯署方：${c.cosigners.join('、')}` : '未列聯署方', '來源：官方'].join('・')}</p>
+            </li>))}</ul>
+        ) : <p data-empty>沒有收錄，不代表沒有發生。</p>}
+        <p><a class="hit" href={`${list}#cases`}>在案件總表看這個議題的 {T.total} 件，可再用經濟體、狀態與年份篩選</a></p>
+      </section>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .tp { overflow-wrap: anywhere; }
+  .page-head p { margin-top: .4rem; }
+  .others ul { display: flex; flex-wrap: wrap; gap: .4rem; }
+  .others a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 .9rem; border: 1px solid var(--rule); border-radius: 22px; font-size: 15px; text-decoration: none; }
+  .others a[aria-current='page'] { background: var(--pick); border-color: var(--mark); color: var(--fg-strong); font-weight: 700; }
+  .others { margin-top: -20px; }
+  .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; margin-top: 10px; align-items: start; }
+  .pair > * { min-width: 0; }
+  table { border-collapse: collapse; width: 100%; font-size: 15px; }
+  th, td { border-top: 1px solid var(--line); padding: .3rem 0; text-align: left; vertical-align: middle; height: 44px; }
+  thead th { border-top: 0; color: var(--soft); font-size: 14px; height: auto; }
+  tbody th { font-weight: 400; padding-right: 1rem; }
+  th + th, td { text-align: right; width: 4.5rem; font-variant-numeric: tabular-nums; }
+  td a { display: inline-flex; align-items: center; justify-content: flex-end; min-height: 44px; min-width: 44px; }
+  .rank li { position: relative; display: flex; justify-content: space-between; align-items: center; gap: 1rem; min-height: 44px; border-top: 1px solid var(--line); }
+  .rank a::after { content: ''; position: absolute; inset: 0; }
+  .hit { display: inline-flex; align-items: center; min-height: 44px; }
+  @media (max-width: 760px) { .pair { grid-template-columns: minmax(0, 1fr); } }
+</style>
