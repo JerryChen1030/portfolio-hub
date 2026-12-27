@@ -86,6 +86,21 @@ class Apply(unittest.TestCase):
         self.assertEqual([h["id"] for h in rep["held"]], ["wk-b"])
         self.assertEqual([r["url"] for r in rows], [a["url"], b["url"]])         # links are never touched
 
+    def test_category_fix(self):
+        a = entry(region="日本")
+        fixes = {norm_url(a["url"]): {"set": {"line": "tw", "tags": ["社會保障"], "doc_type": "統計數據"}}}
+        for _ in range(2):          # the second run is what the next import does to the file
+            rows, _rep = feed_fix.apply([a], fixes, {})
+        self.assertEqual((rows[0]["line"], rows[0]["tags"], rows[0]["doc_type"]), ("tw", ["社會保障"], "統計數據"))
+        self.assertNotIn("region", rows[0])
+
+    def test_category_of_another_title_changes_nothing(self):
+        plain = feed_fix.apply([entry(region="日本")], {}, {})[0][0]
+        fixes = {norm_url(plain["url"]): {"for": ["另一個標題"], "set": {"line": "tw", "tags": ["社會保障"], "region": ""}}}
+        rows, rep = feed_fix.apply([entry(region="日本")], fixes, {})
+        self.assertEqual(rows[0], plain)
+        self.assertEqual(rep["stale"][0]["what"], ["text"])
+
     def test_unknown_field_is_an_error(self):
         with self.assertRaises(ValueError):
             feed_fix.apply([entry()], {norm_url("https://example.org/a"): {"set": {"url": "x"}}}, {})
@@ -353,6 +368,11 @@ class PageDates(unittest.TestCase):
         ):
             got = [(v, d.isoformat()) for v, d in source_dates.candidates(page, url) if d]
             self.assertEqual(got[0], want)
+
+    def test_taiwanese_yahoo_states_utc(self):
+        page = '<script type="application/ld+json">{"datePublished": "2026-12-14T20:10:00.000Z"}</script>'
+        got = [d.isoformat() for _, d in source_dates.candidates(page, "https://tw.news.yahoo.com/x-201000819.html") if d]
+        self.assertEqual(got, ["2026-12-15"])
 
     def test_utc_stamp_is_moved_to_the_local_day(self):
         self.assertEqual(source_dates.parse("2026-11-04T23:30:00Z", 9).isoformat(), "2026-11-05")

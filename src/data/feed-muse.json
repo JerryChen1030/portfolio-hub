@@ -1796,7 +1796,7 @@
  {
   "id": "m206",
   "kind": "news",
-  "line": "gov",
+  "line": "intl",
   "tags": [
    "職業訓練與技能",
    "青年就業"
@@ -1806,7 +1806,6 @@
   "source": "ILO",
   "title": "96名菲律賓青年以數位技能畢業，投入營建業",
   "summary": "12月10日，96名菲律賓青年在帕西格市完成ILO與韓國支持的BRIDGE Construction訓練並畢業，課程以建築資訊模型（BIM）為核心。ILO同場移交經測試的BIM教材與綠色技能職能標準，供菲律賓後續技職發展使用。",
-  "region": "東南亞",
   "url": "https://www.ilo.org/resource/news/young-filipinos-graduate-digital-skills-new-construction-careers"
  },
  {
@@ -2132,6 +2131,21 @@
   "dateKind": "captured"
  },
  {
+  "id": "m279",
+  "kind": "news",
+  "line": "gov",
+  "tags": [
+   "跨國勞動力與移工"
+  ],
+  "doc_type": "新聞",
+  "date": "2026-12-05",
+  "source": "Logistics News PH",
+  "title": "菲日強化勞動合作擴大菲律賓勞工就業機會",
+  "summary": "Logistics News PH12月5日報導，菲律賓曼達盧永市，移工部部長Cacdac12月4日會見日本駐菲大使Kitagawa，討論強化雙邊勞動合作，擴大護理與照護部門安全、合乎倫理且永續的就業機會。重點是提議改善移工部與日本國際厚生事業團在日菲經濟夥伴協定下的政府對政府招募部署計畫，為合格護理師與照護人員提供受規範的赴日管道。移工部會同技術教育與技能發展署及海外勞工福利署持續提供日語訓練與技能發展，協助申請人達到日本語言與資格要求。補充報導指出協定2006年簽署、首批2009年赴日，日本大使館稱迄今逾4,000人參加，2026年6月出發的第18批211人中護理師17人、照護人員194人；候選人在菲學日語6個月、抵日再學6個月才分派醫院或照護機構。公告未說明改善內容、名額、費用、語言門檻或時程。",
+  "region": "東南亞",
+  "url": "https://logisticsnews.ph/2026/12/05/dmw-japan-strengthen-labor-cooperation-to-expand-safe-and-sustainable-employment-opportunities-for-filipino-workers/"
+ },
+ {
   "id": "m275",
   "kind": "news",
   "line": "intl",
@@ -2146,21 +2160,6 @@
   "summary": "歐洲職業訓練發展中心（Cedefop）12月9日10時至11時30分（CET）舉行技能可攜性研討會，主題為數位證書、認可與驗證，同場也作為ReferNet成員的知識分享研討會。與會對象包括政策制定者、資格與認可機構、教育訓練提供者及勞動市場利害關係人，討論可靠資訊、相連的數位基礎設施與認可安排，如何讓資格與技能更可攜，並支援學習與就業路徑，焦點在資格資料庫與數位證書。議程由Jürgen Siebel致歡迎與開場，歐盟執委會的Koen Nomden介紹技能可攜性倡議，第一場由Zelda Azzarà等談透明的數位資格，第二場連結證據、政策與實務，講者來自歐盟執委會、克羅埃西亞與愛爾蘭，最後由Irene Mandl作結。內容談數位工具的透明度、信任與可比較性，及外國職教資格認可。",
   "url": "https://www.cedefop.europa.eu/en/events/making-qualifications-skills-portable",
   "dateKind": "captured"
- },
- {
-  "id": "m279",
-  "kind": "news",
-  "line": "gov",
-  "tags": [
-   "跨國勞動力與移工"
-  ],
-  "doc_type": "新聞",
-  "date": "2026-12-05",
-  "source": "Logistics News PH",
-  "title": "菲日強化勞動合作擴大菲律賓勞工就業機會",
-  "summary": "Logistics News PH12月5日報導，菲律賓曼達盧永市，移工部部長Cacdac12月4日會見日本駐菲大使Kitagawa，討論強化雙邊勞動合作，擴大護理與照護部門安全、合乎倫理且永續的就業機會。重點是提議改善移工部與日本國際厚生事業團在日菲經濟夥伴協定下的政府對政府招募部署計畫，為合格護理師與照護人員提供受規範的赴日管道。移工部會同技術教育與技能發展署及海外勞工福利署持續提供日語訓練與技能發展，協助申請人達到日本語言與資格要求。補充報導指出協定2006年簽署、首批2009年赴日，日本大使館稱迄今逾4,000人參加，2026年6月出發的第18批211人中護理師17人、照護人員194人；候選人在菲學日語6個月、抵日再學6個月才分派醫院或照護機構。公告未說明改善內容、名額、費用、語言門檻或時程。",
-  "region": "東南亞",
-  "url": "https://logisticsnews.ph/2026/12/05/dmw-japan-strengthen-labor-cooperation-to-expand-safe-and-sustainable-employment-opportunities-for-filipino-workers/"
  },
  {
   "id": "m250",
@@ -2443,21 +2442,6 @@
   "url": "https://www.canada.ca/en/employment-social-development/services/funding/opportunity-fund-disability-national-regional.html"
  },
  {
-  "id": "m339",
-  "kind": "report",
-  "line": "intl",
-  "tags": [
-   "勞動市場統計",
-   "職業訓練與技能"
-  ],
-  "doc_type": "研究報告",
-  "date": "2026-12-03",
-  "source": "世界經濟論壇",
-  "title": "WEF《未來就業報告 2027》",
-  "summary": "世界經濟論壇12月3日發布《Future of Jobs Report 2027》第6版，依據2026年5月至9月調查，1,500多家雇主涵蓋28個產業、55個經濟體與2,400多萬名勞工，推估14.8億個工作。雇主預期2027至2032年創造2.17億個工作、取代1.28億個，淨增8,900萬個、約涵蓋就業6%，合計流動23%。63%雇主指出五組趨勢至少三組壓力，AI同時是創造與取代工作最大因素。每100人64人需要培訓、14人可能拿不到，高於2025年版59人與11人；衰退最快職務轉往成長職務路徑最少，44%最相近職務同時衰退。59%雇主計畫重新設計工作，50%打算內部轉調。Sriram Gutta表示衰退職務者選擇最少、培訓缺口擴大；數字為雇主預期。",
-  "url": "https://www.weforum.org/media/future-of-jobs-report-2027-89-million-net-new-jobs-2032"
- },
- {
   "id": "m260",
   "kind": "news",
   "line": "gov",
@@ -2612,6 +2596,21 @@
   "region": "澳紐",
   "url": "https://www.freedom2live.com.au/adelaide-businesses-invite-employees-with-disability-in-new-program/",
   "dateKind": "captured"
+ },
+ {
+  "id": "m339",
+  "kind": "report",
+  "line": "intl",
+  "tags": [
+   "勞動市場統計",
+   "職業訓練與技能"
+  ],
+  "doc_type": "研究報告",
+  "date": "2026-12-03",
+  "source": "世界經濟論壇",
+  "title": "WEF《未來就業報告 2027》",
+  "summary": "世界經濟論壇12月3日發布《Future of Jobs Report 2027》第6版，依據2026年5月至9月調查，1,500多家雇主涵蓋28個產業、55個經濟體與2,400多萬名勞工，推估14.8億個工作。雇主預期2027至2032年創造2.17億個工作、取代1.28億個，淨增8,900萬個、約涵蓋就業6%，合計流動23%。63%雇主指出五組趨勢至少三組壓力，AI同時是創造與取代工作最大因素。每100人64人需要培訓、14人可能拿不到，高於2025年版59人與11人；衰退最快職務轉往成長職務路徑最少，44%最相近職務同時衰退。59%雇主計畫重新設計工作，50%打算內部轉調。Sriram Gutta表示衰退職務者選擇最少、培訓缺口擴大；數字為雇主預期。",
+  "url": "https://www.weforum.org/media/future-of-jobs-report-2027-89-million-net-new-jobs-2032"
  },
  {
   "id": "m262",
@@ -2803,21 +2802,6 @@
   "url": "https://www.ilo.org/resource/news/sharing-benefits-ai-requires-integrated-skills-policies-and-social-dialogue"
  },
  {
-  "id": "m003",
-  "kind": "news",
-  "line": "aiwork",
-  "tags": [
-   "職務與技能需求",
-   "再訓練與轉職"
-  ],
-  "doc_type": "研究報告",
-  "date": "2026-12-01",
-  "source": "brookings.edu",
-  "title": "讓青年為AI驅動的未來做好準備：加州經驗",
-  "summary": "Brookings全球普及教育中心於2026年11月30日發布報告《Redesigning California’s education systems for an AI world: 4 moves to prepare young people for an uncertain future》，並於2026年12月1日舉辦線上座談討論報告內容。報告指出，過去協助年輕勞工累積技能、向上發展的入門職缺正在減少，且許多學生以AI繞過學習而非深化學習。報告主張，重新設計國高中教育是協助青年因應AI驅動未來的核心，並探討K-12、高等教育與勞動力發展體系如何協作，重塑升學與就業準備。",
-  "url": "https://www.brookings.edu/events/preparing-young-people-for-an-ai-driven-future-lessons-from-california/"
- },
- {
   "id": "m004",
   "kind": "news",
   "line": "gov",
@@ -2967,6 +2951,21 @@
   "summary": "Barrier Free Japan12月1日轉載TV Asahi經Yahoo! Japan發布的11月30日報導，日本，厚生勞動省11月30日在小組委員會提出方針，要訂定身心障礙就業品質指引，並把未持有手冊的難治性疾病患者計入法定雇用率；民間企業現行法定雇用率為2.7%。背景是身障雇用業者替企業承接其雇用的身障勞工，到業者農場與設施工作，協助企業達成雇用率，被指違背宗旨。品質指引不只看人數，也看能力運用與評價是否適當。業者須向國家或相關機關登記或申報，支援環境不適當時，將受包括撤銷登記在內的行政處分。對象面，現行涵蓋身體、智能、精神手冊持有者，預計納入申請手冊遭駁回的慢性病患者，例如潰瘍性結腸炎與貝塞特氏症患者。厚勞省將討論依工作困難程度認證資格與業者規範框架，目標下一個會計年度修法。",
   "region": "日本",
   "url": "https://barrierfreejapan.com/2026/12/01/registration-and-notification-to-become-mandatory-for-disability-employment-businesses-chronic-illnesses-to-be-included-in-quotas/"
+ },
+ {
+  "id": "m003",
+  "kind": "news",
+  "line": "aiwork",
+  "tags": [
+   "職務與技能需求",
+   "再訓練與轉職"
+  ],
+  "doc_type": "研究報告",
+  "date": "2026-12-01",
+  "source": "brookings.edu",
+  "title": "讓青年為AI驅動的未來做好準備：加州經驗",
+  "summary": "Brookings全球普及教育中心於2026年11月30日發布報告《Redesigning California’s education systems for an AI world: 4 moves to prepare young people for an uncertain future》，並於2026年12月1日舉辦線上座談討論報告內容。報告指出，過去協助年輕勞工累積技能、向上發展的入門職缺正在減少，且許多學生以AI繞過學習而非深化學習。報告主張，重新設計國高中教育是協助青年因應AI驅動未來的核心，並探討K-12、高等教育與勞動力發展體系如何協作，重塑升學與就業準備。",
+  "url": "https://www.brookings.edu/events/preparing-young-people-for-an-ai-driven-future-lessons-from-california/"
  },
  {
   "id": "m318",
@@ -3183,21 +3182,6 @@
   "url": "https://en.baochinhphu.vn/print/viet-nam-unveils-apec-2027-theme-and-priorities-111261127143621957.htm"
  },
  {
-  "id": "m349",
-  "kind": "news",
-  "line": "gov",
-  "tags": [
-   "身心障礙就業"
-  ],
-  "doc_type": "政策計畫",
-  "date": "2026-11-26",
-  "source": "diversityarts.org.au",
-  "title": "澳洲招募身障藝術工作者有薪安置主辦單位，1月29日截止",
-  "summary": "澳洲Diversity Arts Australia 的Arts and Screen Employment Pathways Pilot Program邀請澳洲藝術、文化、影視與數位遊戲組織，提供聾人或身心障礙藝術家及藝術工作者最長12個月的有薪安置，對象為職涯早期至中期者，申請至2027年1月29日雪梨時間晚間11時59分截止。計畫由澳洲政府出資，負擔參與者薪資、退休金與附加成本，主辦單位另獲無障礙與文化安全稽核、訓練、全程支持及同儕社群，安置須於2027年4月30日或6月30日前開始。",
-  "region": "澳紐",
-  "url": "https://diversityarts.org.au/host-organisations-register-your-interest/"
- },
- {
   "id": "m013",
   "kind": "news",
   "line": "tw",
@@ -3405,6 +3389,21 @@
   "title": "菲律賓貧困改善的可持續性",
   "summary": "菲律賓統計局的資料顯示，貧窮人口比例由2023年的15.5%降到2025年的9.7%。國際勞工組織的研究簡報分析這項進展的基礎，指出要維持成果，關鍵是合宜工作、足夠的收入與社會保障。",
   "url": "https://www.ilo.org/resource/article/can-philippines-make-its-poverty-gains-last"
+ },
+ {
+  "id": "m349",
+  "kind": "news",
+  "line": "gov",
+  "tags": [
+   "身心障礙就業"
+  ],
+  "doc_type": "政策計畫",
+  "date": "2026-11-26",
+  "source": "diversityarts.org.au",
+  "title": "澳洲招募身障藝術工作者有薪安置主辦單位，1月29日截止",
+  "summary": "澳洲Diversity Arts Australia 的Arts and Screen Employment Pathways Pilot Program邀請澳洲藝術、文化、影視與數位遊戲組織，提供聾人或身心障礙藝術家及藝術工作者最長12個月的有薪安置，對象為職涯早期至中期者，申請至2027年1月29日雪梨時間晚間11時59分截止。計畫由澳洲政府出資，負擔參與者薪資、退休金與附加成本，主辦單位另獲無障礙與文化安全稽核、訓練、全程支持及同儕社群，安置須於2027年4月30日或6月30日前開始。",
+  "region": "澳紐",
+  "url": "https://diversityarts.org.au/host-organisations-register-your-interest/"
  },
  {
   "id": "m015",
@@ -4697,20 +4696,6 @@
   "url": "https://ec.ltn.com.tw/article/breakingnews/5626715"
  },
  {
-  "id": "m092",
-  "kind": "news",
-  "line": "tw",
-  "tags": [
-   "勞資關係"
-  ],
-  "doc_type": "新聞",
-  "date": "2026-11-02",
-  "source": "today.line.me",
-  "title": "APEC深圳峰會臺灣領袖代表人選 企業界三人呼聲高",
-  "summary": "據經濟日報報導，APEC領袖峰會將於11月18日至19日在中國大陸深圳舉行，總統府、外交部、陸委會等國安團隊傾向由企業界人士擔任臺灣領袖代表。外界點名宏碁創辦人施振榮、台積電董事長魏哲家、東洋藥品董事長林全為可能人選；前兩年擔任領袖代表的林信義已以健康因素婉拒再任。報導並提及，9月在南京舉行的APEC人資部長會議由勞動部長洪申翰出席。",
-  "url": "https://today.line.me/tw/v3/article/zNMQv0P"
- },
- {
   "id": "m095",
   "kind": "news",
   "line": "gov",
@@ -4817,6 +4802,20 @@
   "title": "ILO理事會第358屆會議11/9–19舉行，11/16選舉新任總幹事",
   "summary": "會議在日內瓦舉行，11/16選任下一任總幹事，任期2027/10/1至2032/9/30。議程包括2027–32年非正式轉正式全球路線圖草案、平台經濟尊嚴勞動標準制定後續、ILO改革進度及2028–29年計畫預算初步提案。",
   "url": "https://www.ilo.org/resource/news/ilo-governing-body-hold-its-358th-session"
+ },
+ {
+  "id": "m092",
+  "kind": "news",
+  "line": "tw",
+  "tags": [
+   "勞資關係"
+  ],
+  "doc_type": "新聞",
+  "date": "2026-11-02",
+  "source": "today.line.me",
+  "title": "APEC深圳峰會臺灣領袖代表人選 企業界三人呼聲高",
+  "summary": "據經濟日報報導，APEC領袖峰會將於11月18日至19日在中國大陸深圳舉行，總統府、外交部、陸委會等國安團隊傾向由企業界人士擔任臺灣領袖代表。外界點名宏碁創辦人施振榮、台積電董事長魏哲家、東洋藥品董事長林全為可能人選；前兩年擔任領袖代表的林信義已以健康因素婉拒再任。報導並提及，9月在南京舉行的APEC人資部長會議由勞動部長洪申翰出席。",
+  "url": "https://today.line.me/tw/v3/article/zNMQv0P"
  },
  {
   "id": "m317",
@@ -5404,21 +5403,6 @@
   "url": "https://udn.com/news/story/7269/9821802"
  },
  {
-  "id": "m136",
-  "kind": "news",
-  "line": "tw",
-  "tags": [
-   "跨國勞動力與移工",
-   "勞動條件與工時"
-  ],
-  "doc_type": "政策計畫",
-  "date": "2026-10-18",
-  "source": "tw.news.yahoo.com",
-  "title": "臺灣勞動部擬以公平招募換移工膳宿費扣至新臺幣5000元 移工團體批評",
-  "summary": "臺灣勞動部的構想是，雇主採「公平招募」、移工零付費時，每月膳宿費最高可扣新臺幣5,000元，宿舍每人不低於3.6平方公尺。臺美貿易協定要求3年內製造業與漁撈業移工零付費；移工團體與學者反對以膳宿費交換。",
-  "url": "https://tw.news.yahoo.com/%E6%8B%BF%E9%A3%9F%E5%AE%BF%E4%BA%A4%E6%8F%9B%E5%85%AC%E5%B9%B3-%E6%B0%91%E5%9C%98%E8%BD%9F%E5%A4%A7%E9%8C%AF%E7%89%B9%E9%8C%AF-201000436.html"
- },
- {
   "id": "m150",
   "kind": "news",
   "line": "gov",
@@ -5447,6 +5431,21 @@
   "summary": "海峽時報2026-10-18專題指出，依人力部7月首度公布之資料，2025年受僱身障居民僅約四分之一於同一雇主任職滿一年，新加坡全國雇主聯合會數據顯示一般員工約為85%至89%。身障者就業率由2018/2019年28.2%升至2024/2025年34.7%，惟目前尚無留任目標與追蹤指標，SG Enable表示將隨10月4日工作小組新措施實施持續監測。",
   "region": "新加坡",
   "url": "https://www.straitstimes.com/singapore/community/hiring-is-just-the-first-step-can-singapore-keep-workers-with-disabilities-in-their-jobs"
+ },
+ {
+  "id": "m136",
+  "kind": "news",
+  "line": "tw",
+  "tags": [
+   "跨國勞動力與移工",
+   "勞動條件與工時"
+  ],
+  "doc_type": "政策計畫",
+  "date": "2026-10-18",
+  "source": "tw.news.yahoo.com",
+  "title": "臺灣勞動部擬以公平招募換移工膳宿費扣至新臺幣5000元 移工團體批評",
+  "summary": "臺灣勞動部的構想是，雇主採「公平招募」、移工零付費時，每月膳宿費最高可扣新臺幣5,000元，宿舍每人不低於3.6平方公尺。臺美貿易協定要求3年內製造業與漁撈業移工零付費；移工團體與學者反對以膳宿費交換。",
+  "url": "https://tw.news.yahoo.com/%E6%8B%BF%E9%A3%9F%E5%AE%BF%E4%BA%A4%E6%8F%9B%E5%85%AC%E5%B9%B3-%E6%B0%91%E5%9C%98%E8%BD%9F%E5%A4%A7%E9%8C%AF%E7%89%B9%E9%8C%AF-201000436.html"
  },
  {
   "id": "m152",
@@ -5541,6 +5540,22 @@
   "dateKind": "captured"
  },
  {
+  "id": "m158",
+  "kind": "news",
+  "line": "gov",
+  "tags": [
+   "青年就業",
+   "勞動市場統計"
+  ],
+  "doc_type": "研究報告",
+  "date": "2026-10-15",
+  "source": "krivet.re.kr",
+  "title": "韓國職業能力研究院：「休息」青年比例上升持續至2026年，範圍延伸至20歲後段",
+  "summary": "韓國職業能力研究院於10月15日發布第329號議題簡報，分析未就學、未就業且未求職的「休息」青年趨勢。2023年至2026年21至25歲「休息」比例為7.1%，較2015至2019年高2.2個百分點；25至28歲亦升至6.1%。高中以下學歷者升幅最大，剛進入勞動市場者由7.8%升至14.3%。",
+  "region": "韓國",
+  "url": "https://www.krivet.re.kr/kor/sub.do?menuSn=23&pstNo=NH0000000855"
+ },
+ {
   "id": "m137",
   "kind": "news",
   "line": "tw",
@@ -5582,22 +5597,6 @@
   "title": "離岸風電履約移工剝削案 臺灣勞動部回應並增修履約應備文件",
   "summary": "針對移工聯盟、台權會10/15記者會指業者以履約名義引進印尼技術工並換約降薪，勞動部當日回應已請地方政府依勞動基準法、就業服務法及人口販運防制法查處，將檢討履約範疇並加強高風險案件查察。勞動部並修正發布「雇主申請聘僱第一類外國人其他應備文件」，履約申請須增附外國人知悉來臺從事專技工作聲明書及國內訂約單位合約執行計畫書，沒有寫生效日期。",
   "url": "https://www.1111.com.tw/news/jobns/167818"
- },
- {
-  "id": "m158",
-  "kind": "news",
-  "line": "gov",
-  "tags": [
-   "青年就業",
-   "勞動市場統計"
-  ],
-  "doc_type": "研究報告",
-  "date": "2026-10-15",
-  "source": "krivet.re.kr",
-  "title": "韓國職業能力研究院：「休息」青年比例上升持續至2026年，範圍延伸至20歲後段",
-  "summary": "韓國職業能力研究院於10月15日發布第329號議題簡報，分析未就學、未就業且未求職的「休息」青年趨勢。2023年至2026年21至25歲「休息」比例為7.1%，較2015至2019年高2.2個百分點；25至28歲亦升至6.1%。高中以下學歷者升幅最大，剛進入勞動市場者由7.8%升至14.3%。",
-  "region": "韓國",
-  "url": "https://www.krivet.re.kr/kor/sub.do?menuSn=23&pstNo=NH0000000855"
  },
  {
   "id": "m162",
@@ -5873,21 +5872,6 @@
   "url": "https://www.malaymail.com/news/malaysia/2026/10/11/employers-urged-to-use-job-coaches-to-support-workers-with-disabilities-says-deputy-minister/238667"
  },
  {
-  "id": "m170",
-  "kind": "news",
-  "line": "gov",
-  "tags": [
-   "身心障礙就業"
-  ],
-  "doc_type": "新聞",
-  "date": "2026-10-11",
-  "source": "yomiuri.co.jp",
-  "title": "日本障礙者雇用代行業務：約50名障礙者到職約9個月即遭集體終止雇用",
-  "summary": "讀賣新聞 10/11 報導，Ain HD 子公司 Kraft 經雇用代行業者 Thanks Lab 仲介雇用約50名障礙者，約9個月即因公司因素實質終止雇用，與事前說明之「1年半方案」不符。此案與厚勞省正檢討之「障害者雇用ビジネス」規範（2027年通常國會修法方向）相關。",
-  "region": "日本",
-  "url": "https://www.yomiuri.co.jp/national/20261010-GYT1T00407/"
- },
- {
   "id": "m195",
   "kind": "news",
   "line": "intl",
@@ -5901,6 +5885,21 @@
   "title": "ILO政策簡報：孟加拉身障者納入技職訓練與就業",
   "summary": "ILO與孟加拉政府合作之技職計畫政策簡報10/11發布，指15至64歲身障者僅約三分之一有工作且多在非正式經濟，身障業務過度集中於社福部門，需跨部會主責與監測。建議修法保障在職中途致障者轉任，並強化技職機構、業界與身障團體之訓練至就業銜接，目標身障者參與率至少5%。",
   "url": "https://www.ilo.org/publications/disability-inclusion-skills-and-employment-progress-challenges-and-policy"
+ },
+ {
+  "id": "m170",
+  "kind": "news",
+  "line": "gov",
+  "tags": [
+   "身心障礙就業"
+  ],
+  "doc_type": "新聞",
+  "date": "2026-10-11",
+  "source": "yomiuri.co.jp",
+  "title": "日本障礙者雇用代行業務：約50名障礙者到職約9個月即遭集體終止雇用",
+  "summary": "讀賣新聞 10/11 報導，Ain HD 子公司 Kraft 經雇用代行業者 Thanks Lab 仲介雇用約50名障礙者，約9個月即因公司因素實質終止雇用，與事前說明之「1年半方案」不符。此案與厚勞省正檢討之「障害者雇用ビジネス」規範（2027年通常國會修法方向）相關。",
+  "region": "日本",
+  "url": "https://www.yomiuri.co.jp/national/20261010-GYT1T00407/"
  },
  {
   "id": "m134",
@@ -6112,21 +6111,6 @@
   "url": "https://www.bbc.com/indonesia/articles/ck8dzm91rllzo"
  },
  {
-  "id": "m174",
-  "kind": "news",
-  "line": "gov",
-  "tags": [
-   "身心障礙就業"
-  ],
-  "doc_type": "研究報告",
-  "date": "2026-10-06",
-  "source": "gao.gov",
-  "title": "美國審計總署報告建議勞動部恢復聯邦承包商身障雇用（復健法第503條）稽核",
-  "summary": "美國審計總署（GAO）於2026年10月6日公開報告GAO-26-107937，指出勞動部自2025年1月起暫停聯邦承包商第503條合規稽核及積極平權計畫（AAP）認證；2017至2025會計年度共532件稽核曾發現違規，且負責稽核之聯邦承包商合規計畫辦公室（OFCCP）人力縮減未經策略性人力規劃。GAO提出8項建議，含恢復稽核與認證、進行策略性人力規劃、公布合理調整資源與合規最佳實務。勞動部同意其中6項，對恢復稽核與認證2項未表示同意或反對，並表示目前無恢復計畫。另勞動部第503條修正規則已於2026年9月21日生效，取消身障者自我認定邀請與7%運用目標。",
-  "region": "美國",
-  "url": "https://www.gao.gov/products/gao-26-107937"
- },
- {
   "id": "m181",
   "kind": "news",
   "line": "intl",
@@ -6155,6 +6139,21 @@
   "summary": "Jobs and Skills Australia成人學習系統報告提出三支柱變革理論：學習培養技能、工作認可運用並獎勵技能、回報判斷影響未來投資。證據顯示，學習發生處多帶來技能提升與正向勞動市場成果，完成率與及格率普遍提升。但除法規遵循類單科職業教育註冊外，參與率中期未增，未滿足需求占比持續增長，雇主對認證與非認證訓練的滿意度下降。想學者與實際參與者之間落差顯著，顯示系統問題不在學習成效本身，而在參與誘因、認可機制與投資回報的連結。三支柱框架指出，學習投資的回報取決於工作場所是否認可與運用新技能；若職務設計不變，培訓容易流於形式。雇主滿意度下降與未滿足需求上升並存，提示供給端與需求端訊號並未對齊。",
   "region": "澳紐",
   "url": "https://www.jobsandskills.gov.au/publications/systems-work-trends-adult-learning-and-outcomes"
+ },
+ {
+  "id": "m174",
+  "kind": "news",
+  "line": "gov",
+  "tags": [
+   "身心障礙就業"
+  ],
+  "doc_type": "研究報告",
+  "date": "2026-10-06",
+  "source": "gao.gov",
+  "title": "美國審計總署報告建議勞動部恢復聯邦承包商身障雇用（復健法第503條）稽核",
+  "summary": "美國審計總署（GAO）於2026年10月6日公開報告GAO-26-107937，指出勞動部自2025年1月起暫停聯邦承包商第503條合規稽核及積極平權計畫（AAP）認證；2017至2025會計年度共532件稽核曾發現違規，且負責稽核之聯邦承包商合規計畫辦公室（OFCCP）人力縮減未經策略性人力規劃。GAO提出8項建議，含恢復稽核與認證、進行策略性人力規劃、公布合理調整資源與合規最佳實務。勞動部同意其中6項，對恢復稽核與認證2項未表示同意或反對，並表示目前無恢復計畫。另勞動部第503條修正規則已於2026年9月21日生效，取消身障者自我認定邀請與7%運用目標。",
+  "region": "美國",
+  "url": "https://www.gao.gov/products/gao-26-107937"
  },
  {
   "id": "m332",
@@ -6282,7 +6281,7 @@
  {
   "id": "m179",
   "kind": "news",
-  "line": "intl",
+  "line": "gov",
   "tags": [
    "就業服務",
    "職業訓練與技能"
@@ -6292,7 +6291,8 @@
   "source": "employment-social-affairs.ec.europa.eu",
   "title": "歐盟執委會DG EMPL：新工作世界之終身職涯輔導（PES Network研究）",
   "summary": "歐盟公立就業服務網絡（PES Network）2026年9月29日發布研究，盤點各國公立就業服務機構（PES）終身職涯輔導現況並提出8項前瞻建議。主要發現包括：各國體系多元且分散，多數將職涯輔導納入積極勞動市場方案，僅少數國家有專法；PES轉向以個人能動性與職涯發展為先之模式；數位自助工具結合個別諮詢之混合模式已成常態，諮詢人員須具數位與資料判讀能力；PES漸成整合輔導、技能評估、勞動市場情報與訓練之策略中介，惟成效評估仍具挑戰。",
-  "url": "https://employment-social-affairs.ec.europa.eu/news/lifelong-career-guidance-new-world-work-2026-09-29_en"
+  "url": "https://employment-social-affairs.ec.europa.eu/news/lifelong-career-guidance-new-world-work-2026-09-29_en",
+  "region": "歐盟成員國"
  },
  {
   "id": "m180",

@@ -1,0 +1,89 @@
+---
+// OECD 勞動相關出版品目錄。版面與篩選沿用清單頁（feed.js），條目另用 OecdItem。
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import RightRail from '../../../components/RightRail.astro';
+import TimeRange from '../../../components/TimeRange.astro';
+import OecdItem from '../../../components/OecdItem.astro';
+import { ALL_TAGS } from '../../../data/taxonomy';
+import { FIRST } from '../../../lib/lists';
+import { OECD, OECD_INPUT, OECD_REMOVED, OECD_UPDATED, oecdDay, oecdRest } from '../../../lib/oecd';
+
+// 一千以上的數字都加逗號，和篩選後的「共 N 則」寫法一致。
+const nf = (n: number) => n.toLocaleString('en-US');
+const n = (f: (e: (typeof OECD)[number]) => boolean) => OECD.filter(f).length;
+const types = [...new Set(OECD.map((e) => e.type))].sort((a, b) => n((e) => e.type === b) - n((e) => e.type === a));
+const tags = ALL_TAGS.filter((t) => n((e) => e.tags.includes(t.name)) > 0);
+const more = OECD.length > FIRST ? `/data/${(await oecdRest()).name}.json` : undefined;
+const days: { date: string; items: typeof OECD }[] = [];
+for (const e of OECD.slice(0, FIRST)) {
+  const last = days[days.length - 1];
+  if (last && last.date === e.date) last.items.push(e); else days.push({ date: e.date, items: [e] });
+}
+const [y, m, d] = OECD_UPDATED.split('-').map(Number);
+const intro = `OECD 網站上標為勞動相關的出版品與統計資料集，共 ${nf(OECD.length)} 則。這是目錄，只有日期、標題、類型和原文連結。`;
+---
+<BaseLayout title="OECD 勞動相關出版品目錄" description={intro} hasSample={false}>
+  <div class="page">
+    <aside class="lrail" id="lrail" aria-label="篩選">
+      <input type="search" class="find" id="find" placeholder="搜尋中文或原文標題" aria-label="搜尋這份目錄" autocomplete="off" />
+      <button type="button" class="filter-toggle" id="filterToggle" aria-expanded="false" aria-controls="lrailInner">篩選、時間與排序</button>
+      <div class="lrail-inner" id="lrailInner">
+        <TimeRange anchor={OECD[0].date} firstYear={Number(OECD.at(-1)!.date.slice(0, 4))} text={`時間段：全部（${OECD.at(-1)!.date.slice(0, 4)} 到 ${OECD[0].date.slice(0, 4)} 年）`} />
+        <div class="rail-sec">
+          <h2 class="rail-h">類型</h2>
+          <div class="chips">
+            {types.map((v) => <button type="button" class="chip" data-k="dt" data-v={v} aria-pressed="false">{v}<span class="n">{n((e) => e.type === v)}</span></button>)}
+          </div>
+        </div>
+        <div class="rail-sec">
+          <h2 class="rail-h">議題標籤</h2>
+          <div class="chips">
+            {tags.map((t) => <button type="button" class="chip" data-k="tag" data-v={t.name} aria-pressed="false">{t.name}<span class="n">{n((e) => e.tags.includes(t.name))}</span></button>)}
+          </div>
+        </div>
+      </div>
+    </aside>
+    <div class="col" id="main">
+      <header class="page-head">
+        <h1>OECD 勞動相關出版品目錄</h1>
+        <p>{intro}</p>
+      </header>
+      <div class="prose">
+        <ul>
+          <li>這裡沒有摘要。中文標題由 AI 翻譯，標題、日期、類型都沒有逐筆核對，引用前請看原文。</li>
+          <li>有英文版的出版品列英文版。標「法文版」等語言的，是這份目錄裡沒有英文版。</li>
+          <li>最新一筆的日期是 {y} 年 {m} 月 {d} 日，之後發布的不在裡面。</li>
+          <li>「勞動相關」由程式標記，可能有漏，也可能混入關係不大的項目。</li>
+          <li>議題標籤只看標題給。標題看不出來的不給，共 {nf(n((e) => e.tags.length === 0))} 則沒有標籤。</li>
+          <li>類型寫「OECD 出版品」的，是從網址和標題判斷不出種類。</li>
+        </ul>
+        <details>
+          <summary>整理時拿掉了什麼</summary>
+          <p>原始清單 {nf(OECD_INPUT)} 則，拿掉下面這些後剩 {nf(OECD.length)} 則。</p>
+          <ul>
+            {OECD_REMOVED.map(([why, count]) => <li>{why}：{nf(count)} 則</li>)}
+          </ul>
+          <p>常用指標（例如失業率、性別薪資差距）不列在這裡，請到 <a href="https://www.oecd.org/en/data/indicators.html" rel="noopener">OECD Data 指標總覽</a>查。</p>
+        </details>
+        <p><a href="/reports/">有摘要的報告，看勞動報告精讀</a></p>
+      </div>
+      <div class="active" id="active" aria-live="polite"><span>共 {nf(OECD.length)} 則</span></div>
+      <div class="feed" id="feed" data-more={more}>
+        {days.map((day) => (
+          <section class="day-group" data-day={day.date}>
+            <h2 class="day">{oecdDay(day.date)}<small>{n((e) => e.date === day.date)} 則</small></h2>
+            <ol>{day.items.map((e) => <OecdItem entry={e} />)}</ol>
+          </section>
+        ))}
+      </div>
+      <p class="empty" id="emptyMsg" hidden>這個組合目前沒有條目，試著清除一個篩選或換個關鍵字。</p>
+      {more && <button class="more-btn" id="more" type="button">載入更多（還有 {nf(OECD.length - FIRST)} 則）</button>}
+      {more && <noscript><p class="empty">這裡顯示最新 {FIRST} 則；看全部需要開啟 JavaScript。</p></noscript>}
+    </div>
+    <RightRail />
+  </div>
+</BaseLayout>
+
+<script>
+  import '../../../scripts/feed.js';
+</script>

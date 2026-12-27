@@ -4,7 +4,9 @@ feed-muse.json, feed-vm.json, feed-weekly.json, feed-apec.json and feed-research
 in those files is lost the next time an importer runs, so corrections live here and every importer calls apply() last:
 
   tools/feed_fixes.json   {"<normalized url>": {"set": {"title": ..., "summary": ..., "source": ...}, "why": "...", "for": [titles]}}
-                          text read against the original article by a person or by Claude; "summary": "" takes a bad summary away
+                          text read against the original article by a person or by Claude; "summary": "" takes a bad summary away.
+                          "line", "tags" and "doc_type" correct the category; they are set before the text rules run, and a line
+                          other than "gov" has no region
   tools/feed_dates.json   {"<normalized url>": {"date": "2026-11-04", "via": ..., "for": [titles]} or {"kind": "captured", ...}}   (source_dates.py; "note": how a date was worked out)
   tools/feed_text.py      rules for numerals, economies, currencies and short names; not run on a field that a fix has set
   summary_problem()       a summary that repeats the title or says nothing is not shown; the entry itself stays
@@ -35,7 +37,8 @@ from feed_text import HOSTS, core, say_where, summary_problem, tidy, warnings  #
 ROOT = Path(__file__).resolve().parents[1]
 FIXES, DATES = ROOT / "tools" / "feed_fixes.json", ROOT / "tools" / "feed_dates.json"
 FEEDS = {"muse": 1, "vm": 1, "weekly": 2, "apec": 1, "research": 1}         # file -> JSON indent, as its importer writes it
-FIELDS = {"title", "summary", "source", "region"}                              # "region": "" takes a wrong region away
+CATEGORY = ("line", "tags", "doc_type")
+FIELDS = {"title", "summary", "source", "region", *CATEGORY}                   # "region": "" takes a wrong region away
 
 
 LEAD_DAY = re.compile(r"^([^。]{0,45}?)(?:於 ?)?(?:20[0-9]{2}年)?(1[0-2]|[1-9])月([0-9]{1,2})日(?:更新)?(報導|發布|公布|更新|發表|刊出|刊登)")
@@ -90,17 +93,23 @@ def apply(entries, fixes=None, dates=None):
         fix = fixes.get(key, {}).get("set", {})
         if set(fix) - FIELDS:
             raise ValueError(f"feed_fixes.json {key}: only {', '.join(sorted(FIELDS))} can be set")
+        before = dict(e)
+        e.update({k: fix[k] for k in CATEGORY if k in fix})                    # the text rules read the line
         tidy(e)
         was, day = e["date"], dates.get(key)
         old = [n for n, r in (("text", fixes.get(key)), ("date", day)) if r and not is_for(r, e, fix)]
         if old:
             stale.append({"id": e["id"], "url": e.get("url"), "title": e["title"], "what": old})
             fix, day = {} if "text" in old else fix, None if "date" in old else day
-        e.update(fix)
+            if "text" in old:
+                e.clear()
+                e.update(before)
+                tidy(e)
+        e.update({k: v for k, v in fix.items() if k not in CATEGORY})
         if fix and fixes[key].get("link"):
             e["url"] = fixes[key]["link"]
-        if fix.get("region") == "":
-            del e["region"]
+        if fix.get("region") == "" or ("line" in fix and e["line"] != "gov"):
+            e.pop("region", None)
         if day and day.get("date"):
             e["date"] = day["date"]
             e.pop("dateKind", None)
