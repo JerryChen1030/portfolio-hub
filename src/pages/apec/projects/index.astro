@@ -4,6 +4,7 @@ import ApecTabs from '../../../components/ApecTabs.astro';
 import TimeRange from '../../../components/TimeRange.astro';
 import { ISSUES, cols, matrix, forums, at, total, hrdwg, crossCount, otherForums, recentHrdwg } from '../../../lib/apec-cases';
 import raw from '../../../data/apec-cases.json';
+import { METHOD } from '../../../lib/apec-counts.js';
 import '../../../styles/apec-charts.css';
 
 const top = Math.max(...matrix.flatMap((m) => m.cells));
@@ -61,6 +62,7 @@ const STATES = ['未獲原則核定', '已獲原則核定', '執行中', '已完
           <button type="reset">清除</button>
         </form>
         <TimeRange anchor={at.slice(0, 10)} def="2022-01-01" all="2006-01-01" firstYear={2006} text="時間段：2022 年以後（預設）" title="時間段與排序" note="案件只標提出年份。" />
+        <p id="eco-n" aria-live="polite" hidden></p>
         <p id="n" aria-live="polite"></p>
         <ul id="list"></ul>
         <button type="button" id="more" hidden>再看 30 件</button>
@@ -71,6 +73,7 @@ const STATES = ['未獲原則核定', '已獲原則核定', '執行中', '已完
         <h2>方法論與資料說明</h2>
         <p>案件全部取自 <a href="https://pdb.apec.org/">APEC 專案資料庫</a>的公開清單與案件頁，讀取日 {at.replaceAll('-', '/')}，共 {total} 件：HRDWG 自 2006 年起的 {hrdwg} 件，以及其他論壇 2022 年以來與人力有關的 {crossCount} 件。每件都連到官方頁，日期與金額是官方頁寫的預計值，可能已經展延或調整。</p>
         <p>議題與分組是本頁依案名判斷的，官方資料庫沒有這兩欄；案頁或會議紀錄寫明分組的，以官方文件為準。491 件候選由兩個模型各自分類，主要議題一致 88%（kappa 0.86），HRDWG {recentHrdwg} 件的分組一致 90%（kappa 0.85），不一致的再逐件裁定。2021 年以前的案件沒有分類。</p>
+        <p>{METHOD}</p>
         <p>中文案名是本頁翻譯，不是官方譯名。聯署名單合併同一案同一年送出的各版文件；沒有列名不代表拒絕。</p>
       </section>
     </div>
@@ -105,6 +108,7 @@ const STATES = ['未獲原則核定', '已獲原則核定', '執行中', '已完
   form button, #more { cursor: pointer; }
   #more { width: auto; padding-inline: 1.2rem; margin-top: 1rem; }
   #n { color: var(--fg-strong); margin: 0 0 .4rem; }
+  #eco-n { color: var(--fg-strong); font-weight: 700; margin: 0 0 .4rem; }
   #list { list-style: none; margin: 0; padding: 0; }
   #list :global(li) { border-top: 1px solid var(--line); padding: .8rem 0; display: grid; grid-template-columns: 3.4rem minmax(0, 1fr) auto; gap: .1rem 1rem; align-items: baseline; }
   #list :global(li > b) { font-variant-numeric: tabular-nums; color: var(--soft); font-weight: 600; }

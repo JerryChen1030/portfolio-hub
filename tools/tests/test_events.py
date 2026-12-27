@@ -90,8 +90,8 @@ class Import(unittest.TestCase):
 
     def test_economies_match_the_page(self):
         import json
-        page = json.loads((I.ROOT / "src/data/apec-cosponsor.json").read_text(encoding="utf-8"))
-        self.assertEqual([e[1] for e in page["e"]], list(C.ECONOMIES))
+        page = json.loads((I.ROOT / "src/data/apec-cases.json").read_text(encoding="utf-8"))
+        self.assertEqual(page["en"], list(C.ECONOMIES))
 
 
 def git(cwd, *args):

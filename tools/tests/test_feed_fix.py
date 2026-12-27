@@ -338,7 +338,8 @@ class SiteData(unittest.TestCase):
         self.assertEqual([rows[k][15] for k in ("p7115", "p6344", "p6500", "c6039")], [60000, 227000, 50000, 125000])
         self.assertEqual(rows["c6039"][12], 90000)
         for r in rows.values():
-            self.assertTrue(len(r) == 15 or (len(r) == 16 and isinstance(r[15], int) and r[15] > r[12]), r[2])
+            self.assertTrue(len(r) == 15 or (len(r) == 16 and isinstance(r[15], int) and r[15] > r[12])
+                            or (len(r) == 17 and (r[15] == 0 or r[15] > r[12]) and r[16]), r[2])       # the 17th column: subjects shown on the official page
 
 
 class PageDates(unittest.TestCase):

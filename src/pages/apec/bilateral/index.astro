@@ -4,12 +4,12 @@ import ApecTabs from '../../../components/ApecTabs.astro';
 import TimeRange from '../../../components/TimeRange.astro';
 import '../../../styles/apec.css';
 import '../../../styles/apec-charts.css';
-import cosponsor from '../../../data/apec-cosponsor.json';
+import cases from '../../../data/apec-cases.json';
 import events from '../../../data/feed-events.json';
 import mou from '../../../data/apec-mou.json';
 import { checkEvents, checkPacts } from '../../../lib/apec';
 
-const economies = cosponsor.e.map((x) => String(x[1]));
+const economies = cases.en;
 checkEvents(events, economies);
 checkPacts(mou, [...economies, ...Object.keys(events.names)]);
 const two = mou.pacts.filter((p) => 'mu' in p && p.mu).length;
@@ -28,7 +28,7 @@ const two = mou.pacts.filter((p) => 'mu' in p && p.mu).length;
  <div class="ac-two"><div class="ac-box ring" id="web-box"></div><div class="ac-side" id="web-side" aria-live="polite"></div></div>
 </section>
 <section>
- <label class="eco">選一個經濟體<select id="eco"></select></label>
+ <div class="eco"><label>選一個經濟體<select id="eco" data-names={JSON.stringify([cases.e, cases.en])}></select></label><a id="eco-page" href="/apec/economies/" hidden>看完整專頁</a></div>
  <TimeRange anchor={events.checked} text="時間段：全部（會談與協議從 2016 年起）" note="套用到下面的會談、協議、法規清單和下方的勞務備忘錄清單；時間軸、對照表與關係圖是全部期間。備忘錄只要有一個時間點（簽署、續約、到期等）落在時間段內就列入，依最近一個時間點排序；只有「一年半內到期」固定依到期日由近到遠排。" />
  <div id="evsec"></div>
 </section>
@@ -60,6 +60,9 @@ const two = mou.pacts.filter((p) => 'mu' in p && p.mu).length;
 </BaseLayout>
 
 <style>
-  .eco { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; margin-bottom: 1.4rem; font-weight: 700; color: var(--fg-strong); }
+  .eco { display: flex; flex-wrap: wrap; gap: .6rem 1.2rem; align-items: center; margin-bottom: 1.4rem; font-weight: 700; color: var(--fg-strong); }
+  .eco label { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; }
+  .eco a { display: inline-flex; align-items: center; min-height: 42px; }
+  .eco a[hidden] { display: none; }
   .eco select { font: inherit; font-weight: 400; min-height: 42px; border: 1px solid var(--rule); border-radius: 6px; background: var(--raise); color: var(--fg-strong); padding: .3rem .6rem; }
 </style>
