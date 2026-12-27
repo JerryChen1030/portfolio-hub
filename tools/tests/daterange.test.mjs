@@ -92,6 +92,9 @@ test('網址參數：讀寫與忽略不合法值', () => {
   assert.deepEqual(readState(new URLSearchParams('sort=stars'), ['new', 'old', 'stars']), { from: '', to: '', sort: 'stars' });
   const p = new URLSearchParams('e=3&from=2020-01-01&sort=old');
   assert.equal(writeState(p, { from: '', to: '2026-12-27', sort: 'new' }).toString(), 'e=3&to=2026-12-27');
+  // 預設不是「最新在前」的清單：選了最新在前要留在網址裡，重新整理才不會跑掉
+  assert.equal(writeState(new URLSearchParams(), { from: '', to: '', sort: 'new' }, 'code').toString(), 'sort=new');
+  assert.equal(writeState(new URLSearchParams('sort=new'), { from: '', to: '', sort: 'code' }, 'code').toString(), '');
 });
 
 test('畫面上的起訖日文字', () => {

@@ -81,9 +81,9 @@ export function readState(params, sorts = ['new', 'old']) {
   return { from: cleanDay(params.get('from')), to: cleanDay(params.get('to')), sort: sorts.includes(sort) ? sort : sorts[0] };
 }
 
-/** 寫回網址參數；空值與預設排序（最新在前）不寫。 */
-export function writeState(params, { from, to, sort }) {
-  for (const [k, v] of [['from', from], ['to', to], ['sort', sort === 'new' ? '' : sort]]) {
+/** 寫回網址參數；空值與預設排序不寫。 */
+export function writeState(params, { from, to, sort }, usual = 'new') {
+  for (const [k, v] of [['from', from], ['to', to], ['sort', sort === usual ? '' : sort]]) {
     if (v) params.set(k, v); else params.delete(k);
   }
   return params;

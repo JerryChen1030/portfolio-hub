@@ -74,5 +74,20 @@ class TaiwanRows(unittest.TestCase):
         self.assertEqual(len(names), len(set(names)))
 
 
+
+class TimeRange(unittest.TestCase):
+    """The years the page gives its time range control (W-0468-01)."""
+    PAGE = DATA.parents[2] / "dist" / "standards" / "due-diligence" / "index.html"
+
+    @unittest.skipUnless(PAGE.exists(), "the site has not been built")
+    def test_rows_carry_their_last_year_in_the_original_order(self):
+        page = self.PAGE.read_text(encoding="utf-8")
+        rows = re.findall(r'<(?:article|details) class="dd-item" id="dd-(\d+)" data-f="\w+"(?: data-date(?:="(\d*)")?)?', page)
+        items = json.loads(DATA.read_text(encoding="utf-8"))["items"]
+        self.assertEqual([int(k) for k, _ in rows], list(range(len(items))))
+        self.assertEqual([year for _, year in rows], [(re.findall(r"\d{4}", x["y"]) or [""])[-1] for x in items])
+        self.assertRegex(page, r"<fieldset[^>]*data-yearly[^>]* hidden")          # shown by the script only
+
+
 if __name__ == "__main__":
     unittest.main()

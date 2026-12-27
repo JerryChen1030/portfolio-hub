@@ -81,9 +81,9 @@ export function timeRange(onChange, root = document.querySelector('[data-tr]')) 
     reset: () => { clearTimeout(wait); wait = 0; set({ from: '', to: '', sort: sorts[0] }); note(); },
     match: (date) => overlaps(date, range()),
     unsure: (date) => cuts(date, range(), anchor),
-    params: (p) => writeState(p, state),
+    params: (p) => writeState(p, state, sorts[0]),
     /** 只改網址裡的 from、to、sort，其他參數保留。 */
-    save: () => { const p = writeState(new URLSearchParams(location.search), state).toString(); history.replaceState(null, '', location.pathname + (p ? `?${p}` : '') + location.hash); },
+    save: () => { const p = writeState(new URLSearchParams(location.search), state, sorts[0]).toString(); history.replaceState(null, '', location.pathname + (p ? `?${p}` : '') + location.hash); },
   };
 }
 

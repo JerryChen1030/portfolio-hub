@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import StandardsTabs from '../../components/StandardsTabs.astro';
+import TimeRange from '../../components/TimeRange.astro';
 import data from '../../data/due-diligence.json';
 import ilo from '../../data/ilo_instruments.json';
 import cited from '../../data/due-diligence-refs.json';
@@ -10,6 +11,10 @@ import { linkify } from '../../lib/ddRefs.mjs';
 // 拘束力分四種，顏色與篩選都從這裡來。
 const FORCE = { law: '有拘束力', soon: '已通過，義務還沒開始', soft: '沒有拘束力', draft: '草案、談判中或尚未生效' } as Record<string, string>;
 const places = [...new Set(data.items.map((i) => i.p))];
+// 篩選與排序用的年份：y 欄寫了幾個年份時取最近的一次；「談判中」沒有年份。
+const yearOf = (i: { y: string }) => i.y.match(/\d{4}/g)?.at(-1) ?? '';
+const years = data.items.map(yearOf).filter(Boolean).map(Number);
+const undated = data.items.length - years.length;
 const n = (k: string) => data.items.filter((i) => i.f === k).length;
 // 臺灣份數多，依分組顯示、細節收合；分組順序就是資料裡出現的順序。
 const groups = [...new Set(data.items.filter((i) => i.p === '臺灣').map((i) => i.g))];
@@ -46,6 +51,7 @@ const day = (d: string) => d.split('-').map((x, k) => +x + ['年', '月', '日']
         <button type="button" data-f="" aria-pressed="true">全部 {data.items.length}</button>
         {Object.entries(FORCE).map(([k, v]) => <button type="button" data-f={k} aria-pressed="false"><i class={k} aria-hidden="true"></i>{v} {n(k)}</button>)}
       </div>
+      <TimeRange anchor={data.as_of} firstYear={Math.min(...years)} text="時間段：全部年份" sorts={[['place', '依主題'], ['new', '最新在前'], ['old', '最舊在前']]} note={`文書只標年份，修訂過的以最近一次為準。排序在各地區、各分組內進行。${undated ? `還在談判的 ${undated} 份沒有年份，選了時間段就不列出。` : ''}`} />
       <p class="dd-hint" aria-live="polite" aria-atomic="true">目前顯示 <span class="dd-shown">{data.items.length}</span> 份</p>
 
       {places.map((p) => (
@@ -58,7 +64,7 @@ const day = (d: string) => d.split('-').map((x, k) => +x + ['年', '月', '日']
                 <div class="dd-group">
                   <h3>{g}（<span class="dd-count">{inGroup(g).length}</span> 份）</h3>
                   {inGroup(g).map((i) => (
-                    <details class="dd-item" id={`dd-${data.items.indexOf(i)}`} data-f={i.f}>
+                    <details class="dd-item" id={`dd-${data.items.indexOf(i)}`} data-f={i.f} data-date={yearOf(i)}>
                       <summary>
                         <span class="dd-name">{i.n}</span>
                         <span class="dd-force"><i class={i.f} aria-hidden="true"></i>{FORCE[i.f]}</span>
@@ -78,7 +84,7 @@ const day = (d: string) => d.split('-').map((x, k) => +x + ['年', '月', '日']
               ))}
             </>
           ) : data.items.filter((i) => i.p === p).map((i) => (
-            <article class="dd-item" id={`dd-${data.items.indexOf(i)}`} data-f={i.f}>
+            <article class="dd-item" id={`dd-${data.items.indexOf(i)}`} data-f={i.f} data-date={yearOf(i)}>
               <header><h3><a href={i.u} rel="noopener">{i.n}</a></h3><p class="dd-force"><i class={i.f} aria-hidden="true"></i>{FORCE[i.f]}</p></header>
               <p class="dd-orig">{i.b}・{i.y}・<span lang="en">{i.o}</span></p>
               <dl>
@@ -109,7 +115,7 @@ const day = (d: string) => d.split('-').map((x, k) => +x + ['年', '月', '日']
   .dd-next li { display: grid; grid-template-columns: 8.6rem 1fr; gap: .6rem; padding: .3rem 0; border-top: 1px solid var(--line); }
   .dd-next li:first-child { border-top: 0; }
   .dd-next time { color: var(--fg-strong); font-weight: 700; font-variant-numeric: tabular-nums; }
-  .dd-filter { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1.4rem 0 .4rem; }
+  .dd-filter { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1.4rem 0 1rem; }
   .dd-filter button { min-height: 44px; padding: .4rem 1rem; border-radius: 999px; border: 1px solid var(--rule); background: transparent; color: var(--soft); cursor: pointer; font-size: .92rem; }
   .dd-filter button[aria-pressed='true'] { background: var(--raise2); color: var(--fg-strong); border-color: var(--fg-strong); font-weight: 700; }
   .dd i { display: inline-block; width: .62rem; height: .62rem; border-radius: 2px; margin-right: .4rem; background: var(--muted); }
@@ -148,10 +154,15 @@ const day = (d: string) => d.split('-').map((x, k) => +x + ['年', '月', '日']
 </style>
 
 <script>
+  import { sortItems } from '../../lib/daterange.js';
+  import { timeRange } from '../../scripts/time-range.js';
   const buttons = [...document.querySelectorAll<HTMLButtonElement>('.dd-filter button')];
-  buttons.forEach((b) => b.addEventListener('click', () => {
-    buttons.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-    document.querySelectorAll<HTMLElement>('.dd-item').forEach((i) => { i.hidden = !!b.dataset.f && i.dataset.f !== b.dataset.f; });
+  const items = [...document.querySelectorAll<HTMLElement>('.dd-item')];      // 頁面原本的次序
+  let force = '';
+  // 拘束力與時間段一起篩。
+  const apply = () => {
+    buttons.forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.f === force)));
+    items.forEach((i) => { i.hidden = (!!force && i.dataset.f !== force) || !tr.match(i.dataset.date!); });
     document.querySelector('.dd-shown')!.textContent = String(document.querySelectorAll('.dd-item:not([hidden])').length);
     document.querySelectorAll<HTMLElement>('.dd-group').forEach((g) => {
       const shown = g.querySelectorAll('.dd-item:not([hidden])').length;
@@ -159,13 +170,24 @@ const day = (d: string) => d.split('-').map((x, k) => +x + ['年', '月', '日']
       g.querySelector('.dd-count')!.textContent = String(shown);
     });
     document.querySelectorAll<HTMLElement>('.dd-place').forEach((s) => { s.hidden = !s.querySelector('.dd-item:not([hidden])'); });
-  }));
+    tr.note(items.filter((i) => !i.hidden).map((i) => i.dataset.date!));
+  };
+  // 每一列留在自己的地區或分組裡，只換先後；沒有年份的一律在最後。
+  const order = () => {
+    const dated = items.filter((i) => i.dataset.date), rest = items.filter((i) => !i.dataset.date);
+    const sorted: HTMLElement[] = tr.sort() === 'place' ? items : [...sortItems(dated, tr.sort(), (i: HTMLElement) => i.dataset.date!), ...rest];
+    sorted.forEach((i) => i.parentElement!.append(i));
+  };
+  const tr = timeRange(() => { order(); apply(); tr.save(); })!;
+  buttons.forEach((b) => b.addEventListener('click', () => { force = b.dataset.f!; apply(); }));
+  if (tr.sort() !== 'place') order();
+  if (tr.own()) apply();
 
   // 連到同頁某一列時：被篩掉就回到全部，臺灣那幾列順便展開。
   const reveal = (hash: string) => {
     const item = hash.startsWith('#dd-') ? document.getElementById(hash.slice(1)) : null;
     if (!item) return;
-    if (item.hidden) buttons[0].click();
+    if (item.hidden) { force = ''; tr.reset(); order(); apply(); tr.save(); }
     if (item instanceof HTMLDetailsElement) item.open = true;
   };
   document.querySelectorAll<HTMLAnchorElement>('.dd-item a[href^="#dd-"]').forEach((a) => a.addEventListener('click', () => reveal(a.hash)));
