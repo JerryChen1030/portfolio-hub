@@ -6,6 +6,7 @@
   { "match": ["歐盟指令"], "row": "歐盟企業永續盡職調查指令（CSDDD）" },
   { "match": ["臺美對等貿易協定", "臺美協定"], "row": "臺美對等貿易協定（勞動承諾）" },
   { "match": ["企業與人權國家行動計畫"], "row": "臺灣企業與人權國家行動計畫 2.0" },
+  { "match": ["ILO 海事勞工公約"], "code": "MLC, 2006" },
   { "match": ["基本公約"], "url": "https://www.ilo.org/global/standards/introduction-to-international-labour-standards/conventions-and-recommendations/lang--en/index.htm" },
   { "match": ["工時、工資及僱傭關係相關標準"], "url": "https://www.ilo.org/global/standards/introduction-to-international-labour-standards/conventions-and-recommendations/lang--en/index.htm" },
   { "match": ["強迫勞動 11 項指標", "強迫勞動指標"], "url": "https://www.ilo.org/publications/ilo-indicators-forced-labour-1" },
