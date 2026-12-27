@@ -138,8 +138,8 @@ async function build(site: URL): Promise<Dataset[]> {
 
   add({
     key: 'apec-commitments', name: 'APEC 人力資源承諾與後續查核', page: '/apec/insights/#follow', unit: '項', update: `一次查核，連結查核日 ${slash(insights.checked)}`, period: years(insights.commitments.map((c) => c.y)),
-    cols: ['編號', '年', '層級', '主題', '承諾（本站改寫）', '英文原句', '出處文件', '第一輪判定', '第二輪判定', '後續證據', '查過的文件', '來源類型', '原始連結'], link: '原始連結', kind: '來源類型',
-    values: (insights.commitments as any[]).map((c) => [c.id, c.y, c.lv, insights.topics[c.tp], c.p, c.q, c.doc, insights.grades[c.g[0]], insights.grades[c.g[1]], c.ev.map((x: string[]) => x.join(' ')), (c.seen ?? []).map((x: string[]) => x.join(' ')), '官方', c.u]),
+    cols: ['編號', '年', '層級', '主題', '承諾（本站改寫）', '英文原句', '出處文件', '第一份判定', '第二份判定', '重判前的判定', '後續證據', '查過的文件', '來源類型', '原始連結'], link: '原始連結', kind: '來源類型',
+    values: (insights.commitments as any[]).map((c) => [c.id, c.y, c.lv, insights.topics[c.tp], c.p, c.q, c.doc, insights.grades[c.g[0]], insights.grades[c.g[1]], (c.was ?? []).map((g: number) => insights.grades[g]), c.ev.map((x: string[]) => x.join(' ')), (c.seen ?? []).map((x: string[]) => x.join(' ')), '官方', c.u]),
   });
 
   add({
