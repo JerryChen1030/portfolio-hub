@@ -1,0 +1,482 @@
+{
+ "captured": "2026-12-24",
+ "checked": "2026-12-27",
+ "source": "https://pdb.apec.org/",
+ "csv": "/apec/insights/apec-concept-notes.csv",
+ "notes": {
+  "n": 3400,
+  "approved": 1932,
+  "rate": 56.8,
+  "years": [
+   2010,
+   2026
+  ],
+  "forums": 44,
+  "compared": 2303,
+  "groups": 358
+ },
+ "tiers": [
+  {
+   "t": "1～3",
+   "n": 1209,
+   "ok": 534,
+   "rate": 44.2
+  },
+  {
+   "t": "4～6",
+   "n": 1373,
+   "ok": 806,
+   "rate": 58.7,
+   "gap": 12.9,
+   "ci": [
+    8.5,
+    17.7
+   ]
+  },
+  {
+   "t": "7～9",
+   "n": 602,
+   "ok": 414,
+   "rate": 68.8,
+   "gap": 32.1,
+   "ci": [
+    27.0,
+    37.7
+   ]
+  },
+  {
+   "t": "10～12",
+   "n": 154,
+   "ok": 123,
+   "rate": 79.9,
+   "gap": 48.3,
+   "ci": [
+    41.0,
+    55.9
+   ]
+  },
+  {
+   "t": "13 以上",
+   "n": 62,
+   "ok": 55,
+   "rate": 88.7,
+   "gap": 48.3,
+   "ci": [
+    38.2,
+    59.0
+   ]
+  }
+ ],
+ "years": [
+  {
+   "y": 2010,
+   "n": 134,
+   "ok": 79,
+   "rate": 59.0
+  },
+  {
+   "y": 2011,
+   "n": 190,
+   "ok": 151,
+   "rate": 79.5
+  },
+  {
+   "y": 2012,
+   "n": 220,
+   "ok": 116,
+   "rate": 52.7
+  },
+  {
+   "y": 2013,
+   "n": 222,
+   "ok": 118,
+   "rate": 53.2
+  },
+  {
+   "y": 2014,
+   "n": 224,
+   "ok": 71,
+   "rate": 31.7
+  },
+  {
+   "y": 2015,
+   "n": 214,
+   "ok": 79,
+   "rate": 36.9
+  },
+  {
+   "y": 2016,
+   "n": 226,
+   "ok": 103,
+   "rate": 45.6
+  },
+  {
+   "y": 2017,
+   "n": 260,
+   "ok": 106,
+   "rate": 40.8,
+   "model": 44.1
+  },
+  {
+   "y": 2018,
+   "n": 204,
+   "ok": 99,
+   "rate": 48.5,
+   "model": 46.6
+  },
+  {
+   "y": 2019,
+   "n": 219,
+   "ok": 116,
+   "rate": 53.0,
+   "model": 44.7
+  },
+  {
+   "y": 2020,
+   "n": 192,
+   "ok": 118,
+   "rate": 61.5,
+   "model": 46.1
+  },
+  {
+   "y": 2021,
+   "n": 136,
+   "ok": 110,
+   "rate": 80.9,
+   "model": 46.5
+  },
+  {
+   "y": 2022,
+   "n": 119,
+   "ok": 110,
+   "rate": 92.4,
+   "model": 54.3
+  },
+  {
+   "y": 2023,
+   "n": 175,
+   "ok": 130,
+   "rate": 74.3,
+   "model": 55.7
+  },
+  {
+   "y": 2024,
+   "n": 209,
+   "ok": 160,
+   "rate": 76.6,
+   "model": 59.7
+  },
+  {
+   "y": 2025,
+   "n": 204,
+   "ok": 128,
+   "rate": 62.7,
+   "model": 59.5
+  },
+  {
+   "y": 2026,
+   "n": 252,
+   "ok": 138,
+   "rate": 54.8,
+   "model": 61.9
+  }
+ ],
+ "model": {
+  "cosponsor": {
+   "or": 1.39,
+   "ci": [
+    1.32,
+    1.49
+   ],
+   "p": 0.0,
+   "q": 0.0,
+   "ciEconomy": [
+    1.36,
+    1.59
+   ]
+  },
+  "knot": {
+   "at": 10,
+   "before": 1.45,
+   "beforeCi": [
+    1.37,
+    1.54
+   ],
+   "after": 1.03,
+   "afterCi": [
+    0.88,
+    1.37
+   ],
+   "p": 0.003,
+   "n": 216
+  },
+  "eight": {
+   "or": 1.28,
+   "p": 0.27
+  },
+  "past": {
+   "or": 1.35,
+   "ci": [
+    1.2,
+    1.54
+   ],
+   "p": 0.0,
+   "q": 0.0,
+   "ciEconomy": [
+    1.1,
+    1.8
+   ],
+   "withMoney": 1.33,
+   "within": 1.02,
+   "withinP": 0.88
+  },
+  "none": [
+   {
+    "k": "申請金額（每加倍）",
+    "or": 0.9,
+    "ci": [
+     0.76,
+     1.1
+    ],
+    "p": 0.294,
+    "q": 0.382
+   },
+   {
+    "k": "共同出資占比（每 10 個百分點）",
+    "or": 1.04,
+    "ci": [
+     0.96,
+     1.13
+    ],
+    "p": 0.279,
+    "q": 0.382
+   },
+   {
+    "k": "有沒有共同出資",
+    "or": 0.95,
+    "ci": [
+     0.68,
+     1.31
+    ],
+    "p": 0.723,
+    "q": 0.723
+   },
+   {
+    "k": "提案方是當年主辦",
+    "or": 1.43,
+    "ci": [
+     1.04,
+     2.12
+    ],
+    "p": 0.04,
+    "q": 0.103
+   },
+   {
+    "k": "提案方是次年主辦",
+    "or": 1.13,
+    "ci": [
+     0.79,
+     1.62
+    ],
+    "p": 0.481,
+    "q": 0.481
+   },
+   {
+    "k": "同題名重新送件",
+    "or": 0.8,
+    "ci": [
+     0.49,
+     1.21
+    ],
+    "p": 0.295,
+    "q": 0.337
+   },
+   {
+    "k": "主題數",
+    "or": 1.14,
+    "ci": [
+     0.94,
+     1.42
+    ],
+    "p": 0.232,
+    "q": 0.337
+   },
+   {
+    "k": "案名長短（每 10 個英文字）",
+    "or": 1.12,
+    "ci": [
+     0.93,
+     1.35
+    ],
+    "p": 0.255,
+    "q": 0.337
+   }
+  ],
+  "proposers": {
+   "or": 1.61,
+   "ci": [
+    1.06,
+    2.92
+   ],
+   "p": 0.052,
+   "q": 0.103
+  },
+  "hr": [
+   {
+    "since": 2017,
+    "n": 114,
+    "groups": 15,
+    "or": 1.5,
+    "p": 0.009,
+    "q": 0.069
+   },
+   {
+    "until": 2016,
+    "n": 75,
+    "groups": 12,
+    "or": 1.03,
+    "p": 0.831,
+    "q": 0.95
+   }
+  ]
+ },
+ "ml": {
+  "n": 1970,
+  "years": [
+   2017,
+   2026
+  ],
+  "auc": [
+   0.739,
+   0.73
+  ],
+  "aucDiff": [
+   -0.002,
+   0.022
+  ],
+  "acc": [
+   67.5,
+   66.4
+  ],
+  "accDiff": [
+   -0.4,
+   2.5
+  ],
+  "allYes": 61.7,
+  "gap": 14.7
+ },
+ "policy": {
+  "topics": 7,
+  "q": [
+   0.29,
+   0.96
+  ],
+  "names": [
+   "身心障礙",
+   "數位技能與未來工作",
+   "婦女",
+   "綠色技能與公正轉型",
+   "非正式經濟",
+   "資歷與技能認可",
+   "學生與學者流動"
+  ],
+  "digital": {
+   "before": [
+    5,
+    2271
+   ],
+   "after": [
+    52,
+    2653
+   ]
+  }
+ },
+ "pairs": {
+  "at": "2026-12-27",
+  "groups": 34,
+  "p": 0.011,
+  "perProposal": 0.007,
+  "both": 0.051,
+  "older": {
+   "groups": 33,
+   "p": 0.02,
+   "both": 0.063
+  },
+  "strict": [
+   31,
+   0.009,
+   0.067
+  ],
+  "hrdwg": 0.107,
+  "mou": 0.032,
+  "all": [
+   959,
+   0.007,
+   0.0004
+  ]
+ },
+ "grades": [
+  "達成",
+  "有成果，未達成或無法判定",
+  "期限未到，有進度",
+  "期限未到，找不到公開進度",
+  "找不到公開後續",
+  "只有活動，沒有成果"
+ ],
+ "topics": [
+  "婦女",
+  "身心障礙",
+  "教育與跨境流動",
+  "技能、職訓與服務業",
+  "數位技能",
+  "包容成長與非正式經濟",
+  "就業與部長會議"
+ ],
+ "delivered": [
+  1,
+  5,
+  7,
+  14,
+  22,
+  31,
+  32
+ ],
+ "commitments": [
+  {"id": 1, "y": 2010, "lv": "領袖", "tp": 6, "doc": "2010 年領袖成長策略", "u": "https://www.apec.org/meeting-papers/leaders-declarations/2010/2010_aelm/growth-strategy", "q": "Report to Leaders in 2015, for their review, on APEC's progress in promoting the APEC Growth Strategy.", "p": "資深官員督導人力資源與就業等工作，2015 年向領袖報告成長策略的進展。", "g": [0, 0], "report": true, "why": ["2015 年完成成長策略評估，同年領袖宣言表示歡迎。"], "note": "達成的是「向領袖報告」，不代表成長策略的各項目標都做到。", "ev": [["2015 年領袖宣言", "https://www.apec.org/meeting-papers/leaders-declarations/2015/2015_aelm"]]},
+  {"id": 2, "y": 2011, "lv": "領袖", "tp": 0, "doc": "2011 年領袖宣言", "u": "https://www.apec.org/meeting-papers/leaders-declarations/2011/2011_aelm", "q": "We welcome the San Francisco Declaration on Women and the Economy and pledge to monitor its implementation.", "p": "監督《舊金山婦女與經濟宣言》的落實。", "g": [1, 1], "report": true, "why": ["2015 年起有婦女與經濟儀表板，定期量婦女參與經濟的情形。"], "note": "沒有找到專門對照這份宣言的監督報告。", "ev": [["2015 年婦女與經濟論壇聲明", "https://www.apec.org/meeting-papers/sectoral-ministerial-meetings/women/2015_women"]]},
+  {"id": 3, "y": 2012, "lv": "領袖", "tp": 2, "doc": "2012 年領袖宣言附件 D", "u": "https://www.apec.org/meeting-papers/leaders-declarations/2012/2012_aelm/2012_aelm_annexd", "q": "We instruct Ministers and officials to take forward these priorities on cross-border student, researcher and education provider mobility", "p": "推動學生、研究人員和教育機構跨境流動。", "g": [1, 0], "report": false, "why": ["2015 年領袖宣言說百萬學生目標提前達成，但研究人員和教育機構的部分沒有成果指標。", "指示只寫「推動」；2013 年訂出工作計畫並設協調委員會，算是做到。"], "note": "百萬學生的目標是 2013 年才訂的，不是這項指示的一部分。", "ev": [["2015 年領袖宣言", "https://www.apec.org/meeting-papers/leaders-declarations/2015/2015_aelm"], ["2013 年部長會議附件 A", "https://www.apec.org/meeting-papers/annual-ministerial-meetings/2013/2013_amm/annexa"]]},
+  {"id": 4, "y": 2013, "lv": "領袖", "tp": 2, "doc": "2013 年領袖宣言", "u": "https://www.apec.org/meeting-papers/leaders-declarations/2013/2013_aelm", "q": "endorse the target of 1 million intra-APEC university-level students per year by 2020,", "p": "2020 年前，APEC 區內跨境大學生達到每年 100 萬人。", "g": [0, 0], "report": false, "why": ["2015 年已有 102 萬人，比目標年早 5 年。"], "note": "人數達到目標，不等於是 APEC 的措施帶來的。", "ev": [["2015 年領袖宣言", "https://www.apec.org/meeting-papers/leaders-declarations/2015/2015_aelm"], ["連結性藍圖期中檢討全文（2020 年）", "https://www.apec.org/docs/default-source/publications/2020/11/apec-connectivity-blueprint---the-2020-mid-term-review/220_psu_apec-connectivity-blueprint_rev-210721.pdf?sfvrsn=71972e0a_1"]]},
+  {"id": 5, "y": 2014, "lv": "領袖", "tp": 2, "doc": "2014 年領袖宣言附件 D", "u": "https://www.apec.org/meeting-papers/leaders-declarations/2014/2014_aelm/2014_aelm_annexd", "q": "to conduct a mid-term review of the Blueprint in 2020.", "p": "為連結性藍圖（含學生交流目標）建立監測機制，2020 年做期中檢討。", "g": [0, 0], "report": true, "why": ["2020 年 11 月出版期中檢討報告。"], "note": "達成的是「有做檢討」，不代表藍圖的各項目標都做到。", "ev": [["連結性藍圖期中檢討（2020 年）", "https://www.apec.org/publications/2020/11/apec-connectivity-blueprint---the-2020-mid-term-review"]]},
+  {"id": 6, "y": 2014, "lv": "領袖", "tp": 6, "doc": "2014 年領袖宣言", "u": "https://www.apec.org/meeting-papers/leaders-declarations/2014/2014_aelm", "q": "Action Plan (2015-2018) on Promoting Quality Employment", "p": "推行 2015～2018 年促進優質就業行動計畫。", "g": [4, 1], "report": false, "why": ["只找到後來文件引用這份計畫，找不到執行或期末報告。", "2018 年的評估報告列出，2016 年以來有 11 件 APEC 經費計畫、33 件自費計畫；沒有行動計畫的結案檢討。"], "note": "計畫件數是活動量，不能當成行動計畫的成效。", "ev": [["工作小組評估報告（2018 年）", "https://www.apec.org/-/media/APEC/Publications/2018/8/SCE-Fora-Assessment---Human-Resources-Development-Working-Group-2018/218_SCE_SCE-Fora-Assessment_HRDWG_2018.pdf"]]},
+  {"id": 7, "y": 2015, "lv": "領袖", "tp": 3, "doc": "2015 年領袖宣言", "u": "https://www.apec.org/meeting-papers/leaders-declarations/2015/2015_aelm", "q": "We instruct our officials to develop a strategic and long-term Services Competitiveness Roadmap in 2016", "p": "2016 年訂出長期的服務業競爭力路徑圖。", "g": [0, 0], "report": false, "why": ["2016 年領袖宣言通過路徑圖，並列為附件。"], "note": "達成的是「訂出路徑圖」，不是路徑圖裡的目標。", "ev": [["2016 年領袖宣言", "https://www.apec.org/meeting-papers/leaders-declarations/2016/2016_aelm"]]},
+  {"id": 8, "y": 2016, "lv": "領袖", "tp": 2, "doc": "2016 年領袖宣言附件 B", "u": "https://www.apec.org/meeting-papers/leaders-declarations/2016/2016_aelm/2016_annex-b", "q": "Supporting cooperation in the education sector including promoting internship schemes, overseas student exchange programs", "p": "推動實習、海外交換學生等教育合作，2021 年做期中檢討。", "g": [1, 1], "report": true, "why": ["2021 年期中檢討、2025 年期末檢討都完成。區內跨境學生從 2017 年約 262 萬人增加到 2022 年約 286 萬人。"], "note": "這項教育合作沒有訂數字目標，實習和交換的成效無法判定。", "ev": [["服務業路徑圖期中檢討摘要（2021 年）", "https://www.apec.org/meeting-papers/annual-ministerial-meetings/2021/2021-apec-ministerial-meeting/annex-1---summary-report-of-the-apec-services-competitiveness-roadmap-mid-term-review"], ["服務業路徑圖期末檢討（2025 年）", "https://www.apec.org/apecapi/publication/getfile?publicationId=3b45326e-aef9-4933-af72-bd81cf7294c4"]]},
+  {"id": 9, "y": 2017, "lv": "領袖", "tp": 4, "doc": "2017 年領袖宣言附件 B", "u": "https://www.apec.org/meeting-papers/leaders-declarations/2017/2017_aelm/annex-b", "q": "progress to be reviewed in 2022 by the Ministers responsible for human resources development", "p": "2017～2025 年落實數位時代人力資源發展框架，2022 年由人力資源部長檢視進展。", "g": [1, 1], "report": true, "why": ["2014 到 2025 年之間沒有開過人力資源部長會議，找不到 2022 年的檢視。2023 年工作小組還在徵求期中檢討的主持者。"], "note": "框架期間有零星相關產出，但看不出是不是為了落實框架。", "ev": [["2025 年人力資源部長會議新聞稿", "https://www.apec.org/press/news-releases/2025/future-of-work-in-focus-as-hrd-ministers-meet-in-jeju"], ["2023 年人力資源發展工作小組會議摘要", "https://ws.ndc.gov.tw/001/administrator/10/relfile/0/15327/661a5ba6-f6dc-4903-82f2-72d34724ab5a.pdf"]]},
+  {"id": 10, "y": 2017, "lv": "領袖", "tp": 5, "doc": "2017 年領袖宣言附件 A", "u": "https://www.apec.org/meeting-papers/leaders-declarations/2017/2017_aelm/annex-a", "q": "Call on APEC fora to collectively propose in 2018 a total of at least six new initiatives", "p": "各論壇在 2018 年合計提出至少 6 項新倡議，經濟、金融、社會包容各 2 項。", "g": [4, 1], "report": false, "why": ["找不到 6 項新倡議的清單，也找不到確認完成的文件。", "2018 年部長會議聲明歡迎協助女性經營中小微企業等新倡議，但看不出有沒有滿 6 項。"], "ev": [["2018 年部長會議聲明", "https://www.apec.org/meeting-papers/annual-ministerial-meetings/2018/2018_amm"]]},
+  {"id": 11, "y": 2017, "lv": "領袖", "tp": 5, "doc": "2017 年領袖宣言附件 A", "u": "https://www.apec.org/meeting-papers/leaders-declarations/2017/2017_aelm/annex-a", "q": "with a mid-term report of progress in 2024, and a final review in 2030", "p": "包容行動議程在 2024 年提期中進展報告，2030 年做總檢討。", "g": [2, 2], "report": true, "why": ["期中檢討放進 2025 年的評估文件，總檢討訂在 2030 年。"], "note": "原訂 2024 年，實際列在 2025 年的評估。", "ev": [["2025 年資深官員會議評估文件（網際網路檔案館存檔）", "https://web.archive.org/web/20261120010543/https://mddb.apec.org/Documents/2025/SOM/CSOM/25_csom_018anx4.pdf"]]},
+  {"id": 12, "y": 2019, "lv": "其他部長", "tp": 0, "doc": "2019 年拉塞雷納路徑圖", "u": "https://www.apec.org/Meeting-Papers/Annual-Ministerial-Meetings/2019/2019_AMM/Annex-A", "q": "Have in place laws, policies, and regulations that prohibit discrimination on the basis of sex", "p": "2030 年前，有法律和政策禁止就業上的性別歧視。", "g": [3, 3], "report": true, "why": ["2025 年的儀表板列出，21 個經濟體有 18 個訂了這類法律，近幾年沒有增加。"], "ev": [["婦女與經濟儀表板 2025", "https://www.apec.org/apecapi/publication/getfile?publicationId=67268a23-dd75-48f3-8347-effc148fbce3"], ["APEC 婦女節文章（2021 年）", "https://www.apec.org/press/blogs/2021/0308_women"]]},
+  {"id": 13, "y": 2019, "lv": "其他部長", "tp": 0, "doc": "2019 年拉塞雷納路徑圖", "u": "https://www.apec.org/Meeting-Papers/Annual-Ministerial-Meetings/2019/2019_AMM/Annex-A", "q": "Increase the region’s gender balance among STEM graduates in tertiary education, and in positions in research and R&D.", "p": "2030 年前，提高科學、技術、工程、數學畢業生和研發職位的性別平衡。", "g": [3, 3], "report": true, "why": ["找不到畢業生和研發職位性別比例有改善的數字。2025 年儀表板也說這方面的資料長期不齊。"], "note": "路徑圖另有執行報告，但沒有找到這一項的趨勢。", "ev": [["婦女與經濟儀表板 2025", "https://www.apec.org/apecapi/publication/getfile?publicationId=67268a23-dd75-48f3-8347-effc148fbce3"], ["2026 年婦女與經濟會議新聞稿", "https://www.apec.org/press/news-releases/2026/0514_PPWEPlen"]]},
+  {"id": 14, "y": 2020, "lv": "領袖", "tp": 5, "doc": "2020 年領袖宣言", "u": "https://www.apec.org/meeting-papers/leaders-declarations/2020/2020_aelm", "q": "We task our Senior Officials to complete a comprehensive implementation plan for our consideration in 2021.", "p": "資深官員完成 2040 願景的執行計畫，2021 年送領袖審議。", "g": [0, 0], "report": false, "why": ["2021 年領袖宣言通過《奧特亞羅瓦行動計畫》。"], "note": "達成的是「訂出計畫」，不代表願景已經落實。", "ev": [["2021 年領袖宣言", "https://www.apec.org/meeting-papers/leaders-declarations/2021/2021-leaders-declaration"], ["行動計畫介紹", "https://www.apec.org/press/features/2021/introducing-the-aotearoa-plan-of-action-apec-s-playbook-for-the-next-two-decades"]]},
+  {"id": 15, "y": 2021, "lv": "領袖", "tp": 5, "doc": "2021 年奧特亞羅瓦行動計畫", "u": "https://www.apec.org/meeting-papers/leaders-declarations/2021/2021-leaders-declaration/annex-aotearoa-plan-of-action", "q": "By the end of 2023, each economy will have voluntarily showcased a number of their individual actions", "p": "各經濟體在 2023 年底前展示個別行動，委員會每兩年報告，2026 年起每五年檢討。", "g": [1, 1], "report": true, "why": ["2023 年多數（不是全部）經濟體展示了個別行動。2023、2025 年有評估，2026 年部長會議通過五年檢討。"], "note": "沒有找到每個經濟體都展示的證明。", "ev": [["2023 年貿易投資委員會年報", "https://www.apec.org/docs/default-source/publications/2023/11/223_cti_annual-report-to-ministers.pdf?sfvrsn=b28ac591_4"], ["2026 年部長會議新聞稿", "https://www.apec.org/press/news-releases/2026/1120_AMM"]]},
+  {"id": 16, "y": 2023, "lv": "領袖", "tp": 0, "doc": "2023 年領袖宣言", "u": "https://www.apec.org/meeting-papers/leaders-declarations/2023/2023-leaders-declaration", "q": "We also commit to bridging the digital divide, including halving the gender digital divide by 2030.", "p": "2030 年前，把男女的數位落差減半。", "g": [3, 3], "report": false, "why": ["找不到「減半」的起算數字，也找不到追蹤報告。"], "note": "儀表板有女性上網率（2022 年 78.2%），但那是承諾之前的資料，也不是男女落差。", "ev": [["婦女與經濟儀表板 2025", "https://www.apec.org/apecapi/publication/getfile?publicationId=67268a23-dd75-48f3-8347-effc148fbce3"]]},
+  {"id": 17, "y": 2024, "lv": "領袖", "tp": 5, "doc": "2024 年利馬路徑圖", "u": "https://www.apec.org/meeting-papers/leaders-declarations/2024/2024-apec-leaders'-machu-picchu-declaration/lima-roadmap-to-promote-the-transition-to-the-formal-and-global-economies-(2025-2040)", "q": "Senior Officials are tasked with monitoring and evaluating progress under the Roadmap across the region by 2040,", "p": "資深官員監測非正式經濟轉型的進展到 2040 年，併入奧特亞羅瓦行動計畫檢討。", "g": [2, 2], "report": true, "why": ["2025 年起併入兩年一次的評估，第一次評估先建立起算數字；2026 年會議續談執行。"], "note": "目前還看不出轉型本身有沒有進展。", "ev": [["2025 年資深官員會議評估文件（網際網路檔案館存檔）", "https://web.archive.org/web/20261120010543/https://mddb.apec.org/Documents/2025/SOM/CSOM/25_csom_018anx4.pdf"], ["2026 年 5 月資深官員會議新聞稿", "https://www.apec.org/press/news-releases/2026/0520_SCE"]]},
+  {"id": 18, "y": 2024, "lv": "領袖", "tp": 5, "doc": "2024 年利馬路徑圖", "u": "https://www.apec.org/meeting-papers/leaders-declarations/2024/2024-apec-leaders'-machu-picchu-declaration/lima-roadmap-to-promote-the-transition-to-the-formal-and-global-economies-(2025-2040)", "q": "Strengthen labor market information systems and services by enhancing public employment services,", "p": "強化勞動市場資訊系統和公共就業服務。", "g": [3, 3], "report": true, "why": ["路徑圖整體有在推動，但找不到這兩項的公開進度。"], "ev": [["2025 年資深官員會議評估文件（網際網路檔案館存檔）", "https://web.archive.org/web/20261120010543/https://mddb.apec.org/Documents/2025/SOM/CSOM/25_csom_018anx4.pdf"], ["2026 年 5 月資深官員會議新聞稿", "https://www.apec.org/press/news-releases/2026/0520_SCE"]]},
+  {"id": 19, "y": 2010, "lv": "人力資源部長", "tp": 6, "doc": "2010 年人力資源部長會議聲明", "u": "https://www.apec.org/-/media/APEC/Publications/2010/12/2010-Key-APEC-Documents/2010_sec_apec_keydocs.pdf", "q": "We also agree on the Action Plan attached to and made an integral part of this Statement as a course of action towards inclusive growth and instruct the Human Resources Development Working Group to effectively implement it.", "p": "人力資源發展工作小組落實聲明所附的行動計畫。", "g": [4, 4], "report": false, "why": ["找不到這份行動計畫的落實報告。"], "note": "聲明的附件全文也沒有找到。", "ev": [], "seen": [["工作小組評估報告（2018 年）", "https://www.apec.org/-/media/APEC/Publications/2018/8/SCE-Fora-Assessment---Human-Resources-Development-Working-Group-2018/218_SCE_SCE-Fora-Assessment_HRDWG_2018.pdf"], ["工作小組策略計畫 2017～2020", "https://www.apec.org/docs/default-source/groups/hrd/2019/hrdwg-strategic-plan-2017-2020.pdf"]]},
+  {"id": 20, "y": 2010, "lv": "人力資源部長", "tp": 3, "doc": "2010 年人力資源部長會議聲明", "u": "https://www.apec.org/-/media/APEC/Publications/2010/12/2010-Key-APEC-Documents/2010_sec_apec_keydocs.pdf", "q": "we support China’s initiative to implement the APEC Skills Development Promotion Project and look forward to the subsequent establishment of an APEC Skills Development Promotion Centre (China)", "p": "實施 APEC 技能發展促進計畫，並期待設立促進中心。", "g": [0, 0], "report": false, "why": ["促進中心設在無錫，2011 年開第一次理事會。2014 年部長會議聲明肯定計畫的進展。"], "note": "中心現在是否仍在運作，沒有查到。", "ev": [["2014 年部長會議聲明", "https://www.apec.org/meeting-papers/annual-ministerial-meetings/2014/2014_amm"], ["無錫市政府網頁（2011 年）", "https://hrss.wuxi.gov.cn/doc/2011/05/30/604760.shtml"]]},
+  {"id": 21, "y": 2010, "lv": "人力資源部長", "tp": 6, "doc": "2010 年人力資源部長會議聲明", "u": "https://www.apec.org/-/media/APEC/Publications/2010/12/2010-Key-APEC-Documents/2010_sec_apec_keydocs.pdf", "q": "We agree to convene a Human Resources Development Ministerial Meeting once every four years for high level policy dialogue", "p": "人力資源部長會議每四年開一次。", "g": [1, 1], "report": false, "why": ["2014 年有開，下一次是 2025 年，中間隔了 11 年。"], "ev": [["2025 年人力資源部長會議新聞稿", "https://www.apec.org/press/news-releases/2025/future-of-work-in-focus-as-hrd-ministers-meet-in-jeju"]]},
+  {"id": 22, "y": 2012, "lv": "教育部長", "tp": 2, "doc": "2012 年教育部長會議聲明", "u": "https://www.apec.org/-/media/APEC/Publications/2012/12/2012-Key-APEC-Documents/2012_apec-key-documents.pdf", "q": "we direct the Education Cooperation Project draft an outcome report, tentatively entitled, APEC Educational Cooperation Strategies and be submitted to the 6th AEMM through EDNET by 2016.", "p": "2016 年前，向第 6 屆教育部長會議提交教育合作策略報告。", "g": [0, 0], "report": false, "why": ["2016 年教育部長會議收到教育合作計畫報告，並通過 APEC 教育策略。"], "note": "報告名稱和 2012 年預定的不同。", "ev": [["2016 年教育部長會議聲明", "https://www.apec.org/Meeting-Papers/Sectoral-Ministerial-Meetings/Education/2016_education"]]},
+  {"id": 23, "y": 2012, "lv": "教育部長", "tp": 2, "doc": "2012 年教育部長會議聲明", "u": "https://www.apec.org/-/media/APEC/Publications/2012/12/2012-Key-APEC-Documents/2012_apec-key-documents.pdf", "q": "provide the Ministers with an Annual Report of Progress towards the goals that we have established.", "p": "教育分組每年向部長提交目標進度報告。", "g": [4, 4], "report": true, "why": ["找不到 2012 年之後的年度進度報告。"], "note": "2021 年起的教育策略進度報告是另一套做法，不算這一項。", "ev": [], "seen": [["2016 年教育部長會議聲明", "https://www.apec.org/Meeting-Papers/Sectoral-Ministerial-Meetings/Education/2016_education"], ["教育策略期中檢討（2025 年）", "https://www.apec.org/docs/default-source/groups/hrd/2025/mid-term-progress-review-of-apec-education-strategy-2016-2030.pdf?sfvrsn=ec0e973f_1"]]},
+  {"id": 24, "y": 2014, "lv": "人力資源部長", "tp": 1, "doc": "2014 年人力資源部長會議聲明", "u": "https://www.apec.org/-/media/APEC/Publications/2014/12/2014-Key-APEC-Documents/Key-APEC-Documents-2014v3.pdf", "q": "We commit to taking steps to better track the number of persons with disabilities in our labour markets, to inform and improve the evidence base for our policy decisions.", "p": "改善統計，更清楚掌握勞動市場裡有多少身心障礙者。", "g": [4, 4], "report": false, "why": ["找不到改善統計的公開措施或資料。"], "note": "之後有身心障礙議題的研討會和目標，但都不是統計。", "ev": [], "seen": [["身心障礙之友小組評估報告（2018 年）", "https://www.apec.org/-/media/APEC/Publications/2018/8/SCE-Fora-Assessment---Group-of-Friends-on-Disability-2018/218_SCE_SCE-Fora-Assessment_GoFD_2018.pdf"], ["阿雷基帕目標原文", "https://www.apec.org/docs/default-source/groups/hrd/2024/hrdwgarequipagoals_endorsed.pdf"]]},
+  {"id": 25, "y": 2014, "lv": "人力資源部長", "tp": 6, "doc": "人力資源部長行動計畫 2015～2018", "u": "https://www.apec.org/docs/default-source/groups/hrd/2019/hrdwg-strategic-plan-2017-2020.pdf", "q": "The HRDWG is to produce a report on the performance of this Action Plan for presentation in the next Ministerial Meeting for assessment.", "p": "工作小組監測落實情形，並向下一屆部長會議提績效報告。", "g": [4, 4], "report": true, "why": ["下一屆部長會議在 2025 年召開，找不到這份績效報告。"], "note": "也可能只在內部會議文件裡。", "ev": [], "seen": [["工作小組評估報告（2018 年）", "https://www.apec.org/-/media/APEC/Publications/2018/8/SCE-Fora-Assessment---Human-Resources-Development-Working-Group-2018/218_SCE_SCE-Fora-Assessment_HRDWG_2018.pdf"], ["2025 年人力資源部長會議新聞稿", "https://www.apec.org/press/news-releases/2025/future-of-work-in-focus-as-hrd-ministers-meet-in-jeju"]]},
+  {"id": 26, "y": 2014, "lv": "人力資源部長", "tp": 3, "doc": "人力資源部長行動計畫 2015～2018", "u": "https://www.apec.org/docs/default-source/groups/hrd/2019/hrdwg-strategic-plan-2017-2020.pdf", "q": "We call on APEC members to establish regional training centers, conduct high level dialogues on human capital development and form networks and public private partnerships", "p": "各經濟體設區域訓練中心、辦高階對話、建立公私夥伴網絡。", "g": [1, 1], "report": false, "why": ["2015 年辦了人力建構高階政策對話。中華臺北的官方網頁列有兩處技能建構中心。"], "note": "沒有找到各經濟體設了多少中心的整體盤點。", "ev": [["2015 年高階政策對話新聞稿", "https://www.apec.org/press/news-releases/2015/0507_hcbjs"], ["技能建構中心介紹（中華臺北）", "https://www.wda.gov.tw/en/cp.aspx?n=288"]]},
+  {"id": 27, "y": 2016, "lv": "教育部長", "tp": 2, "doc": "2016 年教育部長會議聲明", "u": "https://www.apec.org/-/media/APEC/Publications/2016/12/Key-APEC-Documents-2016/Key-APEC-Documents-2016.pdf", "q": "We look forward to its implementation through EDNET and other HRDWG networks in collaboration with APEC fora and multi-lateral organizations.", "p": "通過 APEC 教育策略，由教育分組和各網絡落實。", "g": [2, 2], "report": false, "why": ["2025 年教育部長會議肯定各經濟體的執行，同年有期中檢討。"], "note": "策略到 2030 年為止。", "ev": [["2025 年教育部長會議聲明", "https://www.apec.org/meeting-papers/sectoral-ministerial-meetings/education/2025-apec-education-ministerial-meeting"], ["教育策略期中檢討（2025 年）", "https://www.apec.org/docs/default-source/groups/hrd/2025/mid-term-progress-review-of-apec-education-strategy-2016-2030.pdf?sfvrsn=ec0e973f_1"]]},
+  {"id": 28, "y": 2017, "lv": "工作小組", "tp": 2, "doc": "APEC 教育策略行動計畫", "u": "https://www.apec.org/-/media/Files/Groups/HRD/2018/Action-Plan-of-APEC-Education-Strategy-Final.pdf", "q": "There are nine targets and thirty indicators in the Action Plan", "p": "2030 年前達成 9 項目標、30 項指標。", "g": [2, 2], "report": true, "why": ["2025 年的期中檢討認為有明顯進展，仍要繼續推動。"], "note": "指標沒有訂數值，參與檢討的只有 9 個經濟體，達標程度無法判定。", "ev": [["教育策略期中檢討（2025 年）", "https://www.apec.org/docs/default-source/groups/hrd/2025/mid-term-progress-review-of-apec-education-strategy-2016-2030.pdf?sfvrsn=ec0e973f_1"]]},
+  {"id": 29, "y": 2017, "lv": "工作小組", "tp": 2, "doc": "APEC 教育策略行動計畫", "u": "https://www.apec.org/-/media/Files/Groups/HRD/2018/Action-Plan-of-APEC-Education-Strategy-Final.pdf", "q": "EDNET will aggregate the indicators at the HRDWG level and will report the overall progress on implementing the APEC Education Strategy to the APEC Education Ministerial Meeting in 2020.", "p": "教育分組在 2020 年向教育部長會議報告策略的整體進度。", "g": [1, 1], "report": true, "why": ["2020 年沒有開教育部長會議；進度報告在 2021 年的分組會議上簡報，後來另有期中檢討。"], "note": "沒有找到報告送交部長的紀錄。", "ev": [["2021 年教育分組會議新聞", "https://www.apec.org/ednet/news/apec-ednet-member-economies-meet-online-to-review-the-achievements-of-2021-and-plan-for-2022"], ["教育策略期中檢討（2025 年）", "https://www.apec.org/docs/default-source/groups/hrd/2025/mid-term-progress-review-of-apec-education-strategy-2016-2030.pdf?sfvrsn=ec0e973f_1"]]},
+  {"id": 30, "y": 2017, "lv": "其他部長", "tp": 4, "doc": "數位時代人力資源發展框架", "u": "https://www.apec.org/what-we-do/som-steering-committee-on-economic-and-technical-cooperation/human-resources-development/framework", "q": "with progress to be reviewed in 2022 by the Ministers responsible for human resources development.", "p": "框架在 2017～2025 年實施，2022 年由人力資源部長檢視進度。", "g": [1, 5], "report": true, "why": ["框架期間有相關產出，但找不到 2022 年的部長檢視，2014 到 2025 年之間也沒有開部長會議。", "2023 年 5 月還在徵求期中檢討的主持者，只看到活動，沒有看到檢視結果。"], "note": "和第 9 項是同一個框架，出處不同，所以分開列。", "ev": [["2025 年人力資源部長會議新聞稿", "https://www.apec.org/press/news-releases/2025/future-of-work-in-focus-as-hrd-ministers-meet-in-jeju"], ["2023 年人力資源發展工作小組會議摘要", "https://ws.ndc.gov.tw/001/administrator/10/relfile/0/15327/661a5ba6-f6dc-4903-82f2-72d34724ab5a.pdf"]]},
+  {"id": 31, "y": 2017, "lv": "工作小組", "tp": 3, "doc": "工作小組策略計畫 2017～2020", "u": "https://www.apec.org/docs/default-source/groups/hrd/2019/hrdwg-strategic-plan-2017-2020.pdf", "q": "Conduct consultation and develop the concept for an ‘Integrated Referencing Framework for Skills Recognition and Mobility in TVET’", "p": "2017～2018 年提出技職技能互相認可的共同參照架構概念。", "g": [0, 0], "report": false, "why": ["架構概念已經成形，2017 年進行第二階段。"], "note": "只算到「提出概念」，沒有找到經濟體正式採用。", "ev": [["教育策略期中檢討（2025 年）", "https://www.apec.org/docs/default-source/groups/hrd/2025/mid-term-progress-review-of-apec-education-strategy-2016-2030.pdf?sfvrsn=ec0e973f_1"]]},
+  {"id": 32, "y": 2017, "lv": "工作小組", "tp": 3, "doc": "工作小組策略計畫 2017～2020", "u": "https://www.apec.org/docs/default-source/groups/hrd/2019/hrdwg-strategic-plan-2017-2020.pdf", "q": "to identify the core skills required of industry in priority sectors, initially through a Test in the Travel, Tourism and Hospitality Industry", "p": "發展 APEC 職業標準架構，先在觀光餐旅業試行。", "g": [0, 0], "report": false, "why": ["觀光餐旅業的職業標準已經完成，2024 年的試行報告認為適用。"], "note": "評估由計畫自己做，沒有找到 APEC 整體採用的紀錄。", "ev": [["觀光餐旅職業標準試行報告（2024 年）", "https://www.apec.org/publications/2024/08/final-report--sub-regional-pilot-of-the-apec-occupational-standards-for-the-travel--tourism-and-hospitality-industry-in-the-pacific-alliance"]]},
+  {"id": 33, "y": 2022, "lv": "工作小組", "tp": 4, "doc": "工作小組策略計畫 2022～2025", "u": "https://www.apec.org/docs/default-source/groups/hrd/2023/(hrdwg-endorsed)-hrdwg-strategic-plan-2022-2025.pdf", "q": "Conduct the final review of the Framework in 2025 and report to APEC Economic Leaders.", "p": "蒐集數位框架的落實資料，2025 年做期末檢視並報告領袖。", "g": [4, 4], "report": true, "why": ["找不到蒐集結果，也找不到 2025 年的期末檢視。"], "note": "也可能有沒公開的文件。", "ev": [], "seen": [["數位時代人力資源發展框架", "https://www.apec.org/what-we-do/som-steering-committee-on-economic-and-technical-cooperation/human-resources-development/framework"], ["2025 年人力資源部長會議新聞稿", "https://www.apec.org/press/news-releases/2025/future-of-work-in-focus-as-hrd-ministers-meet-in-jeju"]]},
+  {"id": 34, "y": 2024, "lv": "工作小組", "tp": 1, "doc": "阿雷基帕目標（2024 年）", "u": "https://www.apec.org/docs/default-source/groups/hrd/2024/hrdwgarequipagoals_endorsed.pdf", "q": "We will aim to improve vocational training programs to address the needs of people with disabilities and increase people with disabilities’ participation in these programs by 2030.", "p": "2030 年前，提升身心障礙者的職業訓練、正式就業和社會保障涵蓋。", "g": [3, 3], "report": true, "why": ["有相關計畫在進行，但找不到職訓、就業、社會保障的進度數字。"], "ev": [["身心障礙者勞動市場包容計畫（專案資料庫）", "https://pdb.apec.org/Lists/Proposals/DispForm.aspx?ID=6622"], ["阿雷基帕目標原文", "https://www.apec.org/docs/default-source/groups/hrd/2024/hrdwgarequipagoals_endorsed.pdf"]]},
+  {"id": 35, "y": 2024, "lv": "工作小組", "tp": 1, "doc": "阿雷基帕目標（2024 年）", "u": "https://www.apec.org/docs/default-source/groups/hrd/2024/hrdwgarequipagoals_endorsed.pdf", "q": "They will work with economies to establish work plans and support progress across the region from 2024 to 2030, reporting annually to the HRDWG Plenary.", "p": "和各經濟體訂工作計畫，2024～2030 年每年向工作小組報告。", "g": [2, 2], "report": true, "why": ["2025～2026 年的分組行動計畫已納入這些目標，也有相關計畫在進行。"], "note": "沒有找到公開的年度報告。", "ev": [["勞動與社會保障分組行動計畫 2025～2026", "https://www.apec.org/docs/default-source/groups/hrd/2024/apec-hrdwg-lspn-action-plan-2025-2026.pdf?sfvrsn=caa5d27f_1"], ["身心障礙者勞動市場包容計畫（專案資料庫）", "https://pdb.apec.org/Lists/Proposals/DispForm.aspx?ID=6622"]]},
+  {"id": 36, "y": 2015, "lv": "工作小組", "tp": 1, "doc": "身心障礙之友小組職權範圍", "u": "https://www.apec.org/-/media/APEC/Publications/2018/8/SCE-Fora-Assessment---Group-of-Friends-on-Disability-2018/218_SCE_SCE-Fora-Assessment_GoFD_2018.pdf", "q": "A consolidated progress report on activities of the APEC GOFD, including APEC-wide disability-inclusive efforts is required annually at the third SCE meeting.", "p": "成立小組，工作計畫每年更新，每年提進度報告，任期到 2018 年底。", "g": [1, 1], "report": true, "why": ["小組有成立和運作。2018 年的評估報告寫明沒有策略工作計畫。"], "note": "年度報告是否每年都有，無法判定。", "ev": [["身心障礙之友小組評估報告（2018 年）", "https://www.apec.org/-/media/APEC/Publications/2018/8/SCE-Fora-Assessment---Group-of-Friends-on-Disability-2018/218_SCE_SCE-Fora-Assessment_GoFD_2018.pdf"], ["2017 年工作小組與之友小組活動頁", "https://www.apec.org/Press/Photos/2017/0510_HRDWG-GOFD"]]}
+ ]
+}
