@@ -9,6 +9,10 @@ FORCES = {"law", "soon", "soft", "draft"}
 FIELDS = ("g", "n", "b", "f", "y", "w", "k", "r", "s", "i", "u")
 # 法規官方全名照原文寫；只有這裡列名的名稱可以含「我國」。
 OFFICIAL_TITLES = ("境外僱用非我國籍船員許可及管理辦法",)
+BASIS = Path(__file__).with_name("due_diligence_universal.json")
+UNIVERSAL = re.compile(r"一律|不適用|不包含|所有|任何|不分|不限|全體|各業")
+# 依據要寫得出條、款、點、要點，或引一句官方原文。
+CLAUSE = re.compile(r"第\s*\d+\s*[條款點項]|要點（|「.+」")
 # 民國年是 100 到 129 這種三位數接「年」；本頁給各國讀者看，一律用西元。
 ROC_YEAR = re.compile(r"民國|(?<![\d,.])1[0-2]\d\s*(?:年|學年)")
 
@@ -28,8 +32,29 @@ class TaiwanRows(unittest.TestCase):
     def test_url_is_https(self):
         for row in self.rows:
             self.assertTrue(row["u"].startswith("https://"), row["n"])
-            if "u2" in row:
-                self.assertTrue(row["u2"].startswith("https://"), row["n"])
+
+    def test_extra_links(self):
+        for row in self.rows:
+            if "links" not in row:
+                continue
+            links = row["links"]
+            self.assertIsInstance(links, list, row["n"])
+            self.assertTrue(links, row["n"])
+            self.assertEqual(len(links), len(set(links)), row["n"])
+            self.assertNotIn(row["u"], links, row["n"])
+            for url in links:
+                self.assertTrue(url.startswith("https://"), row["n"])
+
+    def test_universal_statements_cite_a_clause(self):
+        # 「不適用」「一律」這類全稱說法最容易寫過頭：每一處都要在對照檔列出依據與本列掛出的網址。
+        basis = json.loads(BASIS.read_text(encoding="utf-8"))
+        for row in self.rows:
+            text = " ".join(row[key] for key in ("s", "k", "r"))
+            for word in sorted(set(UNIVERSAL.findall(text))):
+                entry = basis.get(row["n"], {}).get(word)
+                self.assertIsNotNone(entry, f"{row['n']}: 「{word}」沒有依據")
+                self.assertRegex(entry["ref"], CLAUSE, row["n"])
+                self.assertIn(entry["u"], [row["u"], *row.get("links", [])], row["n"])
 
     def test_force_is_known(self):
         for row in self.rows:
@@ -37,7 +62,7 @@ class TaiwanRows(unittest.TestCase):
 
     def test_wording_for_international_readers(self):
         for row in self.rows:
-            text = " ".join(str(v) for k, v in row.items() if k not in ("u", "u2"))
+            text = " ".join(str(v) for k, v in row.items() if k not in ("u", "links"))
             for title in OFFICIAL_TITLES:
                 text = text.replace(title, "")
             self.assertIsNone(ROC_YEAR.search(text), f"{row['n']}: 用了民國年")

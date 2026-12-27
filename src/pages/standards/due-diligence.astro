@@ -38,7 +38,7 @@ const day = (d: string) => d.split('-').map((x, k) => +x + ['年', '月', '日']
         <button type="button" data-f="" aria-pressed="true">全部 {data.items.length}</button>
         {Object.entries(FORCE).map(([k, v]) => <button type="button" data-f={k} aria-pressed="false"><i class={k} aria-hidden="true"></i>{v} {n(k)}</button>)}
       </div>
-      <p class="dd-hint" aria-live="polite">目前顯示 <span class="dd-shown">{data.items.length}</span> 份</p>
+      <p class="dd-hint" aria-live="polite" aria-atomic="true">目前顯示 <span class="dd-shown">{data.items.length}</span> 份</p>
 
       {places.map((p) => (
         <section class="dd-place">
@@ -63,7 +63,7 @@ const day = (d: string) => d.split('-').map((x, k) => +x + ['年', '月', '日']
                         <div><dt>要求</dt><dd>{i.r}</dd></div>
                         <div><dt>和勞動標準的關係</dt><dd>{i.i}</dd></div>
                       </dl>
-                      <p class="dd-src"><a class="more-link" href={i.u} rel="noopener">開啟官方原文<span class="dd-sr">：{i.n}</span></a>{i.u2 && <a class="more-link" href={i.u2} rel="noopener">相關官方頁面<span class="dd-sr">：{i.n}</span></a>}</p>
+                      <p class="dd-src"><a class="more-link" href={i.u} rel="noopener">開啟官方原文<span class="dd-sr">：{i.n}</span></a>{(i.links ?? []).map((href, k, all) => <a class="more-link" href={href} rel="noopener">相關官方頁面{all.length > 1 ? ` ${k + 1}` : ''}<span class="dd-sr">：{i.n}</span></a>)}</p>
                     </details>
                   ))}
                 </div>

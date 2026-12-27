@@ -162,7 +162,9 @@
    "i": "明文引用 ILO 第 29 號公約",
    "u": "https://investtaiwan.nat.gov.tw/bhr/export/sites/bhr/.file_galleries/ncp/NAP2.pdf",
    "q": 1,
-   "u2": "https://investtaiwan.nat.gov.tw/bhr/announcement/5708efc7-f8f7-11f1-b4e1-70a8d3204220/"
+   "links": [
+    "https://investtaiwan.nat.gov.tw/bhr/announcement/5708efc7-f8f7-11f1-b4e1-70a8d3204220/"
+   ]
   },
   {
    "p": "臺灣",
@@ -179,7 +181,9 @@
    "i": "涵蓋供應鏈勞工權益",
    "u": "https://investtaiwan.nat.gov.tw/bhr/export/sites/bhr/.file_galleries/programme/policy_programme_00003.pdf",
    "q": 1,
-   "u2": "https://investtaiwan.nat.gov.tw/bhr/announcement/30e9645b-153b-a309-2dc8-fe680998af4f/"
+   "links": [
+    "https://investtaiwan.nat.gov.tw/bhr/announcement/30e9645b-153b-a309-2dc8-fe680998af4f/"
+   ]
   },
   {
    "p": "臺灣",
@@ -196,7 +200,9 @@
    "i": "揭露員工與供應鏈的勞動人權",
    "u": "https://www.fsc.gov.tw/ch/home.jsp?id=96&parentpath=0%2C2&mcustomize=news_view.jsp&dataserno=202606020002&dtable=News",
    "q": 1,
-   "u2": "https://investtaiwan.nat.gov.tw/bhr/announcement/5708efc7-f8f7-11f1-b4e1-70a8d3204220/"
+   "links": [
+    "https://investtaiwan.nat.gov.tw/bhr/announcement/5708efc7-f8f7-11f1-b4e1-70a8d3204220/"
+   ]
   },
   {
    "p": "臺灣",
@@ -277,7 +283,9 @@
    "i": "刑事面對應 ILO 第 29 號公約及其議定書",
    "u": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=D0080177",
    "q": 1,
-   "u2": "https://www.immigration.gov.tw/5385/5388/7178/225325/cp_news"
+   "links": [
+    "https://www.immigration.gov.tw/5385/5388/7178/225325/cp_news"
+   ]
   },
   {
    "p": "臺灣",
@@ -326,7 +334,10 @@
    "i": "以公共採購資格連結平等待遇，可對照 ILO 第 94 號與第 111 號公約",
    "u": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=A0030057",
    "q": 1,
-   "u2": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=A0030057&flno=103"
+   "links": [
+    "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=A0030057&flno=103",
+    "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=A0030057&flno=101"
+   ]
   },
   {
    "p": "臺灣",
@@ -343,7 +354,10 @@
    "i": "供應商勞動法遵查核的公開資料來源",
    "u": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=N0030001&flno=80-1",
    "q": 1,
-   "u2": "https://announcement.mol.gov.tw/"
+   "links": [
+    "https://announcement.mol.gov.tw/",
+    "https://law.moj.gov.tw/LawClass/LawHistory.aspx?pcode=N0030001"
+   ]
   },
   {
    "p": "臺灣",
@@ -359,7 +373,10 @@
    "s": "最近修正 2025-01-20，現行有效。行政院 2026-04-09 通過的修正草案見下一列",
    "i": "可對照 ILO 強迫勞動指標與第 111 號公約",
    "u": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0090001",
-   "q": 1
+   "q": 1,
+   "links": [
+    "https://www.mol.gov.tw/1607/1632/1633/89926/post"
+   ]
   },
   {
    "p": "臺灣",
@@ -370,13 +387,17 @@
    "f": "draft",
    "y": "2026",
    "w": "雇主、私立就業服務機構及其從業人員",
-   "k": "擬改為一律不得代管勞工證件，仲介也不得收保證金。",
-   "r": "現行法已禁止違反本人意願留置證件與收取保證金，違者罰 6 萬至 30 萬元（第 5、67 條）。草案改為：雇主招募或僱用時不得留置身分證明文件、侵占財物；仲介另不得收取任何名目的保證金。雇主與仲介即使經當事人同意，也不得代為保管身分證、護照、居留證等重要文件，違者罰 6 萬至 30 萬元。",
+   "k": "擬改為一律不得代管勞工證件，雇主與仲介都不得收保證金。",
+   "r": "現行法已禁止違反本人意願留置證件與收取保證金，違者罰 6 萬至 30 萬元（第 5、67 條）。草案改為：雇主或仲介於招募、僱用或從事就業服務業務時，不得留置身分證明文件、侵占或扣留財物、收取保證金。雇主與仲介即使經當事人同意，也不得代為保管身分證、護照、居留證等重要文件，違者罰 6 萬至 30 萬元。",
    "s": "2026-04-09 行政院通過；2026-04-21 院會交付社會福利及衛生環境委員會審查；2026-12-27 查閱時未見三讀公布，尚未施行",
    "i": "勞動部說明此次修法接軌 ILO 公平招募倡議與強迫勞動 11 項指標",
    "u": "https://www.mol.gov.tw/1607/1632/1633/89926/post",
    "q": 1,
-   "u2": "https://ppg.ly.gov.tw/ppg/bills/201110206470000/details"
+   "links": [
+    "https://ppg.ly.gov.tw/ppg/bills/201110206470000/details",
+    "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0090001",
+    "https://www.ey.gov.tw/Page/9277F759E41CCD91/33e490b7-e949-4dd1-becb-ef6df2326e35"
+   ]
   },
   {
    "p": "臺灣",
@@ -393,7 +414,9 @@
    "i": "對應 ILO 公平招募原則的雇主付費原則",
    "u": "https://www.mol.gov.tw/1607/1632/2660/99871/post",
    "q": 1,
-   "u2": "https://fw.wda.gov.tw/wda-employer/home/hcw"
+   "links": [
+    "https://fw.wda.gov.tw/wda-employer/home/hcw"
+   ]
   },
   {
    "p": "臺灣",
@@ -426,7 +449,9 @@
    "i": "可對照 ILO 工人住宿建議書",
    "u": "https://laws.mol.gov.tw/FLAW/FLAWDAT0202.aspx?id=FL047733",
    "q": 1,
-   "u2": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0090027"
+   "links": [
+    "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0090027"
+   ]
   },
   {
    "p": "臺灣",
@@ -475,7 +500,9 @@
    "i": "以評鑑誘因推動公平招募",
    "u": "https://laws.mol.gov.tw/FLAW/FLAWDAT0202.aspx?id=FL044060",
    "q": 1,
-   "u2": "https://fw.wda.gov.tw/wda-employer/home/hcw"
+   "links": [
+    "https://fw.wda.gov.tw/wda-employer/home/hcw"
+   ]
   },
   {
    "p": "臺灣",
@@ -508,7 +535,9 @@
    "i": "移工留任與轉升的管道",
    "u": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0090064",
    "q": 1,
-   "u2": "https://www.mol.gov.tw/1607/1632/1633/87352/"
+   "links": [
+    "https://www.mol.gov.tw/1607/1632/1633/87352/"
+   ]
   },
   {
    "p": "臺灣",
@@ -541,7 +570,9 @@
    "i": "可對照聯合國指導原則的申訴救濟機制",
    "u": "https://www.mol.gov.tw/1607/1632/1640/44643/",
    "q": 1,
-   "u2": "https://www.mol.gov.tw/1607/1632/1640/15946/"
+   "links": [
+    "https://www.mol.gov.tw/1607/1632/1640/15946/"
+   ]
   },
   {
    "p": "臺灣",
@@ -606,7 +637,10 @@
    "i": "可對照 ILO 第 188 號漁撈工作公約與雇主付費原則",
    "u": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=M0050061",
    "q": 1,
-   "u2": "https://www.fa.gov.tw/view.php?theme=Press_release&subtheme=&id=2285"
+   "links": [
+    "https://www.fa.gov.tw/view.php?theme=Press_release&subtheme=&id=2285",
+    "https://www.moa.gov.tw/ws.php?id=2517544"
+   ]
   },
   {
    "p": "臺灣",
@@ -639,7 +673,9 @@
    "i": "對應 ILO 第 188 號漁撈工作公約",
    "u": "https://www.fa.gov.tw/view.php?theme=Advancenoticeofdraftregulationsandorders&subtheme=&id=76",
    "q": 1,
-   "u2": "https://www.ey.gov.tw/Page/9277F759E41CCD91/31f9d7dc-96d8-48f2-a033-0ec1254fc7e0"
+   "links": [
+    "https://www.ey.gov.tw/Page/9277F759E41CCD91/31f9d7dc-96d8-48f2-a033-0ec1254fc7e0"
+   ]
   },
   {
    "p": "臺灣",
@@ -656,7 +692,9 @@
    "i": "可對照 ILO 工時、工資及僱傭關係相關標準",
    "u": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0030001",
    "q": 1,
-   "u2": "https://www.mol.gov.tw/1607/28690/2282/2284/2290/7134/"
+   "links": [
+    "https://www.mol.gov.tw/1607/28690/2282/2284/2290/7134/"
+   ]
   },
   {
    "p": "臺灣",
@@ -673,7 +711,11 @@
    "i": "可對照 ILO 第 131 號公約",
    "u": "https://laws.mol.gov.tw/FLAW/FLAWDAT0202.aspx?id=FL102659",
    "q": 1,
-   "u2": "https://www.mol.gov.tw/1607/1632/1633/102791/post"
+   "links": [
+    "https://www.mol.gov.tw/1607/1632/1633/102791/post",
+    "https://www.mol.gov.tw/1607/28690/2282/2284/2290/7134/",
+    "https://law.moj.gov.tw/ENG/LawClass/LawAll.aspx?pcode=N0030028"
+   ]
   },
   {
    "p": "臺灣",
@@ -754,7 +796,9 @@
    "i": "可對照 ILO 第 190 號公約的預防與申訴機制",
    "u": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0030019",
    "q": 1,
-   "u2": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0030014"
+   "links": [
+    "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0030014"
+   ]
   },
   {
    "p": "臺灣",
@@ -819,7 +863,9 @@
    "i": "可對照 ILO 第 159 號公約與身心障礙者權利公約第 27 條",
    "u": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=D0050046",
    "q": 1,
-   "u2": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=D0050046&flno=38"
+   "links": [
+    "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=D0050046&flno=38"
+   ]
   },
   {
    "p": "臺灣",
@@ -836,7 +882,9 @@
    "i": "可對照身心障礙者權利公約的合理調整與 ILO 第 159 號公約",
    "u": "https://www.ey.gov.tw/Page/9277F759E41CCD91/6ad4b44c-3015-4325-9533-5deeb444fed7",
    "q": 1,
-   "u2": "https://ppg.ly.gov.tw/ppg/bills/201110180820000/details"
+   "links": [
+    "https://ppg.ly.gov.tw/ppg/bills/201110180820000/details"
+   ]
   },
   {
    "p": "臺灣",
@@ -869,7 +917,9 @@
    "i": "對應平臺經濟的尊嚴勞動議題；可對照 ILO 第 193 號《平臺經濟尊嚴勞動公約》（2026 年 6 月通過）",
    "u": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0020024",
    "q": 1,
-   "u2": "https://www.mol.gov.tw/1607/1632/1633/102791/post"
+   "links": [
+    "https://www.mol.gov.tw/1607/1632/1633/102791/post"
+   ]
   },
   {
    "p": "臺灣",
@@ -938,14 +988,14 @@
   {
    "p": "臺灣",
    "g": "工作條件與平等",
-   "n": "公益揭弊者保護法（不含一般民營企業）",
+   "n": "公益揭弊者保護法（公部門與受政府控制事業）",
    "o": "Public Interest Whistleblower Protection Act",
    "b": "法務部",
    "f": "law",
    "y": "2025 年制定",
-   "w": "政府機關（構）、國營事業及受政府控制的事業、團體或機構；不含一般民營企業",
-   "k": "保護公部門與受政府控制單位的揭弊者，不適用一般民營企業。",
-   "r": "公部門、國營事業及受政府控制的事業、團體或機構的揭弊者具名檢舉弊案，不得因此遭解職、降調、減薪等不利措施；弊案範圍包括違反勞動基準法、勞動檢查法、職業安全衛生法、就業服務法等勞動法規的行為。一般民營企業的員工不適用本法。",
+   "w": "公務員，以及受政府機關（構）、國營事業或受政府控制的事業、團體或機構僱用、定作、委任、派遣、承攬或特約而提供勞務的人及其員工（含承包商及其員工）",
+   "k": "保護檢舉公部門與受政府控制事業弊案的人，承包商及其員工也受保護。",
+   "r": "弊案指公務員或政府機關（構）、受政府控制的事業等人員涉有的法定違法行為，一般民營企業內部的弊案不適用本法；違反勞動基準法、勞動檢查法、職業安全衛生法、就業服務法等勞動法規而危害公共利益且情節重大者屬之（第 3 條）。以僱用、定作、委任、派遣、承攬、特約或其他契約關係提供勞務的相對人及其員工也是揭弊者（第 5 條）；政府機關（構）、法人、團體或個人不得因其具名揭弊而解職、解約、降調、減薪或為其他不利措施（第 8 條）。",
    "s": "2025-01-22 公布，公布後 6 個月施行",
    "i": "對應聯合國指導原則的申訴與反報復保護",
    "u": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=I0070012",
@@ -966,7 +1016,9 @@
    "i": "可對照 ILO 第 155、190 號公約",
    "u": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0060001",
    "q": 1,
-   "u2": "https://www.mol.gov.tw/1607/1632/1633/96581/"
+   "links": [
+    "https://www.mol.gov.tw/1607/1632/1633/96581/"
+   ]
   },
   {
    "p": "臺灣",
@@ -982,7 +1034,10 @@
    "s": "2026-06-23 發布，2026-07-01 施行",
    "i": "可對照 ILO 第 190 號公約與聯合國指導原則的申訴機制",
    "u": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0060085",
-   "q": 1
+   "q": 1,
+   "links": [
+    "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0060001"
+   ]
   },
   {
    "p": "臺灣",
@@ -998,7 +1053,10 @@
    "s": "2026-06-30 發布，2026-07-01 施行；部分規定分階段於 2027-07-01、2028-07-01 施行",
    "i": "對應發包者的供應鏈盡職調查責任",
    "u": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0060088",
-   "q": 1
+   "q": 1,
+   "links": [
+    "https://law.moj.gov.tw/LawClass/LawGetFile.ashx?FileId=0000420477&lan=C"
+   ]
   },
   {
    "p": "臺灣",
@@ -1031,7 +1089,9 @@
    "i": "可對照 ILO 第 155 號公約的預防原則",
    "u": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=N0060009&flno=21-3",
    "q": 1,
-   "u2": "https://www.mol.gov.tw/1607/1632/1633/102791/post"
+   "links": [
+    "https://www.mol.gov.tw/1607/1632/1633/102791/post"
+   ]
   },
   {
    "p": "臺灣",
@@ -1048,7 +1108,9 @@
    "i": "可對照 ILO 第 121 號公約",
    "u": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0050031",
    "q": 1,
-   "u2": "https://www.mol.gov.tw/1607/1632/1640/50670/post"
+   "links": [
+    "https://www.mol.gov.tw/1607/1632/1640/50670/post"
+   ]
   },
   {
    "p": "臺灣",
@@ -1065,7 +1127,9 @@
    "i": "供應鏈、承攬鏈的風險辨識與預防",
    "u": "https://laws.mol.gov.tw/FLAW/FLAWDAT0202.aspx?id=FL015066",
    "q": 1,
-   "u2": "https://www.osha.gov.tw/48110/48417/48419/214908/post"
+   "links": [
+    "https://www.osha.gov.tw/48110/48417/48419/214908/post"
+   ]
   },
   {
    "p": "臺灣",
@@ -1082,7 +1146,9 @@
    "i": "對應聯合國指導原則盡職調查的風險辨識步驟",
    "u": "https://www.osha.gov.tw/48110/48713/48735/212505/post",
    "q": 1,
-   "u2": "https://www.osha.gov.tw/media/vg2bg22u/%E9%A2%A8%E9%9A%AA%E8%A9%95%E4%BC%B0%E6%8C%87%E5%BC%95.pdf"
+   "links": [
+    "https://www.osha.gov.tw/media/vg2bg22u/%E9%A2%A8%E9%9A%AA%E8%A9%95%E4%BC%B0%E6%8C%87%E5%BC%95.pdf"
+   ]
   },
   {
    "p": "臺灣",
@@ -1115,7 +1181,9 @@
    "i": "可對照 ILO 第 190 號公約（含第三方暴力）",
    "u": "https://www.mol.gov.tw/1607/1632/1633/95463/",
    "q": 1,
-   "u2": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=N0060009&flno=324-3"
+   "links": [
+    "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=N0060009&flno=324-3"
+   ]
   },
   {
    "p": "臺灣",
@@ -1164,7 +1232,9 @@
    "i": "勞動檢查是國家保護義務的一環，可對照 ILO 第 81 號公約",
    "u": "https://www.mol.gov.tw/1607/1632/1633/96581/",
    "q": 1,
-   "u2": "https://laws.mol.gov.tw/FLAW/FLAWQRY03.aspx?id=FL106938"
+   "links": [
+    "https://laws.mol.gov.tw/FLAW/FLAWQRY03.aspx?id=FL106938"
+   ]
   },
   {
    "p": "臺灣",
@@ -1180,7 +1250,11 @@
    "s": "2026-06-29 修正，2026-07-01 施行",
    "i": "可對照 ILO 第 155 號公約與第 187 號公約",
    "u": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0060027",
-   "q": 1
+   "q": 1,
+   "links": [
+    "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=N0060027&flno=12-4",
+    "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=N0060027&flno=12-5"
+   ]
   },
   {
    "p": "臺灣",
@@ -1194,9 +1268,12 @@
    "k": "雇主不得因工會活動解僱、減薪或為其他不利待遇。",
    "r": "不得因勞工組織或加入工會、參加活動或擔任職務而拒絕僱用、解僱、降調、減薪或為其他不利待遇，及其他不當勞動行為（第 35 條）。",
    "s": "最近修正 2022-11-30，現行有效",
-   "i": "可對照 ILO 第 87、98 號公約。臺美對等貿易協定承諾 5 年內逐步提升勞工結社權",
+   "i": "可對照 ILO 第 87、98 號公約。臺美對等貿易協定（尚未生效）承諾 5 年內逐步提升勞工結社權",
    "u": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0020001",
-   "q": 1
+   "q": 1,
+   "links": [
+    "https://www.ey.gov.tw/Page/9277F759E41CCD91/472c4eba-b7c3-4a7d-8b39-e482e5a1548d"
+   ]
   },
   {
    "p": "臺灣",
@@ -1213,7 +1290,9 @@
    "i": "可對照 ILO 第 87 號公約的結社自由",
    "u": "https://www.ey.gov.tw/Page/9277F759E41CCD91/6f45cb5d-1f96-46d1-95ea-7b063f286188",
    "q": 1,
-   "u2": "https://cons.judicial.gov.tw/docdata.aspx?fid=38&id=348971"
+   "links": [
+    "https://cons.judicial.gov.tw/docdata.aspx?fid=38&id=348971"
+   ]
   },
   {
    "p": "臺灣",
@@ -1310,7 +1389,9 @@
    "i": "承諾涵蓋結社、集體協商、禁強迫勞動與童工、禁止歧視",
    "u": "https://fta.trade.gov.tw/fta_newzealand.aspx",
    "q": 1,
-   "u2": "https://www.mol.gov.tw/1607/1632/1640/82070/"
+   "links": [
+    "https://www.mol.gov.tw/1607/1632/1640/82070/"
+   ]
   },
   {
    "p": "臺灣",
