@@ -3,6 +3,7 @@
 需要先 npm run build。
 """
 import unittest
+from collections import Counter
 from itertools import combinations
 
 from test_apec_bridges import CASES, DIST, FEED, INSIGHTS, MOU, main_of, node, page
@@ -62,7 +63,11 @@ class Titles(unittest.TestCase):
             with self.subTest(key):
                 if "最多" in h[key]:
                     self.assertRegex(h[key], r"：收錄的 \d+ 筆（部長級以上）裡，.+最多（\d+ 筆）$")
-        self.assertIn("最多", h["all"])
+        # 三類筆數由資料重算：只有一類最多才寫結論，並列時只寫範圍（apec-bilateral.js 的寫法）
+        pool = [e for e in FEED["events"] if e["k"] == 2 or e["lv"] not in ("副部長級", "司局級")]
+        name = dict(enumerate(("會談", "協議", "法規與政策")))
+        (k, top), (_, second) = Counter(e["k"] for e in pool).most_common(2)
+        self.assertEqual(h["all"].partition("：")[2], f"收錄的 {len(pool)} 筆（部長級以上）裡，{name[k]}最多（{top} 筆）" if top > second else "")
         theme = node()["params"]["theme"]["title"]
         if "最多" in theme:
             self.assertIn("筆（全部層級）裡", theme)
