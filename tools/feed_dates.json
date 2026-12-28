@@ -49,9 +49,11 @@
  "https://alp.org.au/news/summer-starts-with-fairer-pay-for-thousands-of-workers": {"date": "2026-12-01", "via": "page", "for": ["澳洲18至20歲零售等業工資往成人費率調升"]},
  "https://anmj.org.au/nurses-and-midwives-work-value-case-what-it-means-for-you": {"date": "2026-12-02", "via": "jsonld", "for": ["澳洲非長照護理人員工資分五段調升"]},
  "https://ansa.it/responsabilmente/notizie/lavoro/2026/11/09/fondo-per-occupazione-persone-disabili-via-libera-a-riparto-86-milioni-in-lombardia_fb294b70-a4cd-4eab-b8c3-f09d21c3e64e.html": {"date": "2026-11-09", "via": "meta", "for": ["義大利倫巴底大區核定2026年身心障礙者就業基金分配8,600萬歐元"]},
+ "https://apec.org": {"date": "2025-12-12", "via": "read", "for": ["APEC 2026中國大陸主辦／Putrajaya進程背景"]},
  "https://apec.org/Meeting-Papers/Leaders-Declarations/2020/2020_aelm/Annex-A": {"kind": "captured", "via": "none", "for": ["APEC 布城願景 2040（Putrajaya Vision 2040）"]},
  "https://apec.org/docs/default-source/groups/ecsg/17_csom_006.pdf": {"kind": "captured", "via": "none", "for": ["APEC CSOM 文件 2017/CSOM/006"]},
  "https://apec.org/docs/default-source/publications/2024/6/224_hrd_online-micro-credentials-toolkit.pdf": {"kind": "captured", "via": "none", "for": ["APEC HRDWG《線上微學分工具包》（2024 年 6 月）"]},
+ "https://apec.org/press/news-releases/2025/china-unveils-apec-2026-theme-and-priorities-in-shenzhen": {"date": "2025-12-12", "via": "read", "for": ["中國大陸公布APEC 2026主題與優先領域", "APEC 2026中國大陸主辦／Putrajaya進程背景"]},
  "https://apec.org/press/news-releases/2026/1104_AMM": {"date": "2026-11-04", "via": "page", "for": ["亞太經合部長呼籲強化區域開放與互聯互通"]},
  "https://apec.org/press/news-releases/2026/1115_ARTA": {"date": "2026-11-15", "via": "page", "for": ["APEC上調2026年區域成長預測至3.4%", "APEC政策支援小組11/15發布區域展望：2026年成長率上修至3.4%"]},
  "https://apec.org/press/news-releases/2026/1115_CSOM": {"date": "2026-11-16", "via": "page", "for": ["APEC資深官員在深圳審議領袖議程"]},
@@ -419,6 +421,7 @@
  "https://newtalk.tw/news/view/2026-11-02/1068733": {"date": "2026-11-02", "via": "read", "for": ["台中美光協議延燒 桃產總質疑勞動部放任美光鑽漏洞"]},
  "https://newtalk.tw/news/view/2026-12-01/1074799": {"date": "2026-12-01", "via": "jsonld", "for": ["新莊建案磚牆倒塌致3死，營造商遭查罰單紀錄"]},
  "https://nieuwsblad.be/regio/limburg/tessenderlo-ham/na-het-faillissement-hoe-groot-zijn-de-kansen-op-een-nieuwe-job-in-limburg-voor-600-vynova-werknemers/164425008.html": {"kind": "captured", "via": "none", "for": ["MOU夥伴VDAB：比利時Vynova化工廠聲請破產，VDAB將設就業輔導小組協助約600名員工"]},
+ "https://nikkei.com/article/DGXZQOUF14ACF0U6A011C2000000": {"date": "2026-10-15", "via": "read", "for": ["大阪府擬自明年度起限制就勞繼續支援B型事業所新設"], "note": "Nikkei report of 2026-10-15; the Yahoo copy and the MBS video are gone"},
  "https://northerndevelopment.bc.ca/news/2-3m-approved-to-support-workforce-training-in-british-columbias-forestry-sector": {"date": "2026-12-22", "via": "page", "for": ["加拿大卑詩省核定逾237萬元支援林業勞動力訓練"]},
  "https://nownews.com/news/6881383": {"date": "2026-10-08", "via": "jsonld", "for": ["NOWnews「移工之島」專題：履約人員名義引進印尼技師遭換約，NGO批勞政監督缺口"]},
  "https://nrzp.cz/2026/11/12/informace-c-67-2026-novela-zakona-o-zamestnanosti": {"date": "2026-11-12", "via": "meta", "for": ["捷克政府通過《就業法》修正案，調整身障者就業支持措施"]},
@@ -534,6 +537,5 @@
  "https://yicaiglobal.com/opinion/wang-lingyi/opinion-three-signs-of-realignment-in-asia-pacific-region-at-apec-mrt-meeting-in-suzhou": {"date": "2026-05-26", "via": "page"},
  "https://yomiuri.co.jp/national/20261010-GYT1T00407": {"date": "2026-10-11", "via": "jsonld", "for": ["日本障礙者雇用代行業務：約50名障礙者到職約9個月即遭集體終止雇用"]},
  "https://youcandonews.com/news/articleView.html?idxno=22477": {"date": "2026-12-01", "via": "jsonld", "for": ["韓國勞動部與身障者雇用公團首辦身障就業穩定節"]},
- "https://zagdim.com/en/real-estate-economic-news/south-korea-e9-foreign-worker-quota-cut-2026": {"date": "2026-12-04", "via": "jsonld", "for": ["韓國2026年外勞配額砍約38%至8萬人"]},
- "https://nikkei.com/article/DGXZQOUF14ACF0U6A011C2000000": {"date": "2026-10-15", "via": "read", "for": ["大阪府擬自明年度起限制就勞繼續支援B型事業所新設"], "note": "Nikkei report of 2026-10-15; the Yahoo copy and the MBS video are gone"}
+ "https://zagdim.com/en/real-estate-economic-news/south-korea-e9-foreign-worker-quota-cut-2026": {"date": "2026-12-04", "via": "jsonld", "for": ["韓國2026年外勞配額砍約38%至8萬人"]}
 }

@@ -15770,7 +15770,7 @@
   "source": "arXiv cs.SE",
   "title": "常規維運如何破壞 LLM Agent Harness 架構模式關聯",
   "original_title": "When Routine Operations Break Architectural Pattern Relationships in LLM Agent Harnesses",
-  "summary": "本文研究 Agent Harness 中工具協調、狀態管理與安全護欄在日常維運（如外掛重啟、規則儲存）下的脆弱性。研究團隊針對五款主流 Harness 與 14 個外掛進行 PatternOps 追蹤，揭示靜默失效的架構關聯風險。許多操作在無程式碼變更下，會因狀態生命週期或執行順序改變而導致安全原則停止評估，讓被禁止的操作被執行。",
+  "summary": "本文研究 Agent Harness 中工具協調、狀態管理與安全護欄在日常維運（如外掛重新套用、儲存允許規則）下的脆弱性。研究團隊針對五款已發布的 Harness 與 14 個獨立撰寫的外掛進行 PatternOps 追蹤，揭示靜默失效的架構關聯風險。許多操作在無程式碼變更下，會因狀態生命週期或執行順序改變而導致安全原則停止評估，讓被禁止的操作被執行。",
   "note": "Boming Xia、Qinghua Lu、Dino Sejdinovic 等",
   "url": "https://arxiv.org/abs/2611.09088"
  },
@@ -17165,7 +17165,7 @@
   "source": "arXiv cs.SE",
   "title": "邊界契約：限定 Coding Agent 在軟體維護中的自主權限",
   "original_title": "Toward Bounding Coding-Agent Autonomy in Software Maintenance: A Pilot Study of Boundary Contracts",
-  "summary": "本文提出「邊界契約」（Boundary Contracts）機制，在 Coding Agent 開始修改儲存庫前，以機器可讀格式明確定義各檔案角色（可編輯、唯讀檢查、必要、受保護）。在 40 項真實企業維護任務的對照實驗中，邊界契約將編輯選取 F1 值從 0.440 提升至 0.682，合格修補程式數量直接翻倍。結果證實明確的權限與範圍契約能顯著防止 Agent 越界亂改與盲目搜尋。",
+  "summary": "本文提出「邊界契約」（Boundary Contracts）機制，在 Coding Agent 開始修改儲存庫前，以機器可讀格式明確定義各檔案角色（可編輯、唯讀檢查、必要、受保護）。這項先導研究取某企業實際儲存庫的 40 項維護任務，比較同一個以 Codex 為基礎的 Agent 有無邊界契約資訊的表現：編輯選取 F1 值由 0.440 提升至 0.682，必要行為涵蓋率由 0.429 提升至 0.673，嚴格認定可接受的修補由 9 件增至 18 件。作者指出本研究尚不能確立邊界契約的普遍效果，僅提供初步證據。",
   "note": "Heeyong Eun、Seungyeon Chung、Hyejee Park 等",
   "url": "https://arxiv.org/abs/2611.01265"
  },
