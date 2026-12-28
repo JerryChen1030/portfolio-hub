@@ -12,11 +12,11 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 LOAD = lambda f: json.loads((ROOT / "src/data" / f).read_text(encoding="utf-8"))
-CASES, FEED, MOU = LOAD("apec-cases.json"), LOAD("feed-events.json"), LOAD("apec-mou.json")
+CASES, FEED, MOU, LAWS = LOAD("apec-cases.json"), LOAD("feed-events.json"), LOAD("apec-mou.json"), LOAD("apec-laws.json")
 ROWS, ZH, EN = CASES["c"], CASES["e"], CASES["en"]
 DIST = ROOT / "dist/apec/economies"
 KINDS = ["會談", "協議", "法規"]
-HEADINGS = ["提案與聯署的案件", "合作對象", "會談、協議與法規", "政府間勞務備忘錄", "往來對象"]
+HEADINGS = ["提案與聯署的案件", "合作對象", "現行主要勞動法規", "會談、協議與法規", "政府間勞務備忘錄", "往來對象"]
 STATES = ["未獲原則核定", "已獲原則核定", "執行中", "已完成", "已撤案", "核定後撤銷", "狀態未載明"]
 
 
@@ -242,7 +242,7 @@ class ApecEconomyPages(unittest.TestCase):
                 shown = page.find(lambda n: "data-tally" in n.attrs)
                 self.assertNotIn("0", [n.text for n in shown])  # 沒有筆數的寫「未收錄」
                 tally = {n.attrs["data-tally"]: 0 if n.text == "未收錄" else int(n.text) for n in shown}
-                self.assertEqual(tally, {"案件": want["total"], **dict(zip(KINDS, want["kinds"])), "備忘錄": want["pacts"]})
+                self.assertEqual(tally, {"案件": want["total"], "現行法規": sum(v["e"] == EN[e] and "u" in v for v in LAWS["laws"]), **dict(zip(KINDS, want["kinds"])), "備忘錄": want["pacts"]})
                 cases = self.items(self.section(e, "cases"), "case")
                 self.assertEqual([self.https(n)[0] for n in cases], want["cases"])
                 events = self.items(self.section(e, "talks"), "event")
@@ -293,6 +293,28 @@ class ApecEconomyPages(unittest.TestCase):
                         want.append((url(r), r[4], r[3], f"{r[0]}・{CASES['f'][r[1]][0]}・{STATES[r[7]]}",
                                      "・".join(x for x in (f"提案方：{names(r[5]) or '未載明'}", with_, "來源：官方") if x)))
                     self.assertEqual(got, want)
+
+    def test_every_page_answers_the_same_law_questions(self):
+        """21 頁都是同樣幾項、同樣順序；查得到的有連結、制定年與來源，查不到的寫查過哪裡。"""
+        self.assertEqual((len(LAWS["topics"]), len(LAWS["laws"])), (8, 21 * 8))
+        self.assertEqual(len({(v["e"], v["p"]) for v in LAWS["laws"]}), 21 * 8)
+        for e in range(21):
+            rows = sorted((v for v in LAWS["laws"] if v["e"] == EN[e]), key=lambda v: v["p"])
+            items = self.items(self.section(e, "laws"), "law")
+            self.assertEqual([n.find(lambda n: n.cls("tag"))[0].text for n in items], LAWS["topics"], ZH[e])
+            for v, n in zip(rows, items):
+                with self.subTest(economy=ZH[e], topic=LAWS["topics"][v["p"]]):
+                    self.assertIn(v["s"], n.text)
+                    self.assertEqual(self.https(n), [u for u in (v.get("u"), v.get("au") if v.get("a") else None) if u])
+                    if "u" in v:
+                        if "y" in v:
+                            self.assertIn(f"制定 {v['y'].replace('-', '/')}", n.text)
+                        else:
+                            self.assertEqual(v["st"], "由其他法規範")
+                            self.assertNotIn("制定 ", n.text)
+                        self.assertIn(f"來源：{v['src']}", n.text)
+                    else:
+                        self.assertIn(f"查過：{v['w']}", n.text)
 
     def test_gap_note_is_the_data_text(self):
         for e, page in enumerate(self.pages):
@@ -348,7 +370,7 @@ class ApecEconomyPages(unittest.TestCase):
 
     def test_every_record_has_a_link_and_a_source_type(self):
         for e, page in enumerate(self.pages):
-            for n in page.find(lambda n: "data-item" in n.attrs):
+            for n in page.find(lambda n: "data-item" in n.attrs and n.attrs.get("data-st") not in ("查過沒有", "打不開")):  # 這兩種沒有連結，另有測試查它寫了查過哪裡
                 self.assertTrue(self.https(n), (ZH[e], n.text[:60]))
                 self.assertRegex(n.text, r"來源：\S+")
             for card in page.find(lambda n: n.tag == "li" and n.cls("mou")):

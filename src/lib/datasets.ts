@@ -13,6 +13,7 @@ import { LINE_NAME } from '../data/taxonomy';
 import cases from '../data/apec-cases.json';
 import feed from '../data/feed-events.json';
 import mou from '../data/apec-mou.json';
+import laws from '../data/apec-laws.json';
 import insights from '../data/apec-insights.json';
 import hrdwg from '../data/apec-hrdwg.json';
 import dd from '../data/due-diligence.json';
@@ -118,6 +119,14 @@ async function build(site: URL): Promise<Dataset[]> {
     key: 'apec-talks', name: 'APEC 經濟體的勞動會談、協議與法規', page: '/apec/bilateral/', unit: '筆', update: `程式收錄與逐筆核對並用，核對日 ${slash(feed.checked)}`, period: span(events.map((v) => v.d)),
     cols: ['日期', '類別', '標題', '摘要', '參與方', '層級', '進展', '主題', '收錄方式', '另見', '來源類型', '原始連結'], link: '原始連結', kind: '來源類型',
     values: events.map((v) => [v.d, EVENT_KINDS[v.k], v.t, v.s, v.a.map(zh), v.lv, v.st, v.tp, v.auto ? '自動整理' : '', v.m, v.src, v.u]),
+  });
+
+  // 查不到的格子沒有連結，只在專頁列出，不放進下載檔
+  const lawRows = (laws.laws as any[]).filter((v) => v.u);
+  add({
+    key: 'apec-laws', name: 'APEC 經濟體現行主要勞動法規', page: '/apec/#economies', unit: '部', update: `人工核對後更新，核對日 ${slash(laws.checked)}`, period: `查證日 ${slash(laws.checked)} 的狀態`,
+    cols: ['經濟體', '項目', '結論', '中文名稱（本站翻譯）', '原文名稱', '制定', '最近修正', '修正內容', '重點', '修正的連結', '來源類型', '原始連結'], link: '原始連結', kind: '來源類型',
+    values: lawRows.map((v) => [zh(v.e), laws.topics[v.p], v.st, v.n, v.o, v.y, v.a, v.an, v.s, v.au, v.src, v.u]),
   });
 
   const memoRows: unknown[][] = [];

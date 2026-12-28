@@ -25,7 +25,7 @@ const partnersOf = (me, docs) => [...byPair(docs.filter((d) => d.a.includes(me))
 }));
 
 /** @param i 經濟體在 apec-cases.json 的 e／en 裡的序號 */
-export function economy(i, { cases, feed, mou }) {
+export function economy(i, { cases, feed, mou, laws }) {
   const en = cases.en[i], rows = cases.c;
   const names = { ...feed.names, ...mou.names };
   const zh = (n) => { const k = cases.en.indexOf(n); return k < 0 ? (names[n] || n) : cases.e[k]; };
@@ -60,6 +60,8 @@ export function economy(i, { cases, feed, mou }) {
     gave, got, ownSigned: own.of, ownSignedH: own.hof,
     events, kindCounts: KINDS.map((_, k) => events.filter((v) => v.k === k).length),
     pacts, partners,
+    // 現行主要勞動法規：每頁同樣幾項、同樣順序，查不到的也列
+    laws: laws.laws.filter((v) => v.e === en).sort((a, b) => a.p - b.p).map((v) => ({ ...v, topic: laws.topics[v.p] })),
     gap: feed.gaps[en] || '',
   };
 }
