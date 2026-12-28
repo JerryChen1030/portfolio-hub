@@ -328,12 +328,12 @@ class ApecEconomyPages(unittest.TestCase):
                 by_url = {}
                 for v in FEED["events"]:
                     if EN[e] in v["a"]:
-                        by_url.setdefault(v["u"], []).append([KINDS[v["k"]], v["d"].replace("-", "/"), v["t"], v["s"]])
+                        by_url.setdefault(v["u"], []).append([KINDS[v["k"]], v["d"].replace("-", "/"), v["t"], v["s"], *v.get("m", [])])
                 got = {}
                 for li in self.items(self.section(e, "talks"), "event"):
                     head = li.find(lambda n: n.tag == "span")
                     body = li.find(lambda n: n.tag == "p")
-                    got.setdefault(self.https(li)[0], []).append([head[0].text, head[1].text, body[1].text, body[2].text])
+                    got.setdefault(self.https(li)[0], []).append([head[0].text, head[1].text, body[1].text, body[2].text, *self.https(li)[1:]])
                 self.assertEqual({u: sorted(x) for u, x in got.items()}, {u: sorted(x) for u, x in by_url.items()})
                 for b in page.find(lambda n: "data-partner" in n.attrs):
                     summary = b.find(lambda n: n.tag == "summary")[0].find(lambda n: n.cls("sub"))[0].text.strip()
