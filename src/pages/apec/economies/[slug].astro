@@ -138,7 +138,7 @@ const ld = JSON.stringify({
             {v.u && <p class="sub" lang={/^[ -~]+$/.test(v.o!) ? 'en' : undefined}>{v.o}</p>}
             <p>{v.s}</p>
             {v.u
-              ? <p class="sub">{v.y && `制定 ${slash(v.y)}・`}{v.a && <Fragment>最近修正 {v.au ? <a href={v.au}>{slash(v.a)}</a> : slash(v.a)}{v.an && `：${v.an}`}・</Fragment>}來源：{v.src}{v.ou && <Fragment>・<a href={v.ou}>法規原文</a>（{v.on}）</Fragment>}</p>
+              ? <p class="sub">{v.y && `制定 ${slash(v.y)}・`}{v.a && <Fragment>最近修正 {v.au ? <a href={v.au}>{slash(v.a)}</a> : slash(v.a)}{v.an && `：${v.an}`}・</Fragment>}來源：{v.src}{v.ou && <Fragment>・<a href={v.ou}>法規原文</a>（{v.on}）</Fragment>}{v.eu && <Fragment>・<a href={v.eu}>佐證</a>（{v.en}）</Fragment>}</p>
               : <p class="sub">查過：{v.w}</p>}
           </li>))}</ul>
         <p class="top"><a href="#main">回頁首</a></p>

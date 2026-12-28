@@ -26,7 +26,7 @@ export function checkEvents(feed: Feed, economies: string[]): void {
 }
 
 // 建置時檢查 apec-laws.json（現行主要勞動法規，人工核對後更新）：每個經濟體每一項都要有結論，查不到也要寫查過哪裡。
-interface Law { e: string; p: number; st: string; n?: string; o?: string; y?: string; a?: string; an?: string; s: string; u?: string; src?: string; au?: string; w?: string; ou?: string; on?: string }
+interface Law { e: string; p: number; st: string; n?: string; o?: string; y?: string; a?: string; an?: string; s: string; u?: string; src?: string; au?: string; w?: string; ou?: string; on?: string; eu?: string; en?: string }
 interface Laws { checked: string; topics: string[]; laws: Law[] }
 const LAW_STATES = ['有專法', '由其他法規範', '查過沒有', '打不開'];
 
@@ -46,6 +46,7 @@ export function checkLaws(data: Laws, economies: string[]): void {
       if (v.a && (!day.test(v.a) || v.a < v.y!.slice(0, 4))) bad('修正日格式錯誤或早於制定年');
       if (v.au && !/^https:\/\//.test(v.au)) bad('修正的連結必須是 https');
       if (v.ou && (!/^https:\/\//.test(v.ou) || !v.on)) bad('法規原文的連結必須是 https，並寫出處');
+      if (v.eu && (!/^https:\/\//.test(v.eu) || !v.en)) bad('佐證的連結必須是 https，並寫出處');
     } else if (!v.w || v.u) bad('查不到的要寫查過哪些來源，不附連結');
   }
   if (seen.size !== economies.length * data.topics.length) throw new Error(`apec-laws.json: 要有 ${economies.length * data.topics.length} 格，現在 ${seen.size} 格`);
