@@ -174,13 +174,12 @@
   "tags": [
    "職業訓練與技能"
   ],
-  "doc_type": "新聞",
+  "doc_type": "研究報告",
   "date": "2026-12-24",
   "source": "ILO",
   "title": "ILO發布泰國營造業數位與綠色雙轉型技能藍圖提案",
   "summary": "國際勞工組織於2026年12月24日發布泰國營造業雙轉型藍圖提案報告，檢視數位與綠色轉型下的技能需求。評估依據企業與勞工調查、三方利害關係人諮詢及全國驗證工作坊，指出建築資訊模型、永續營造、廢棄物管理與氣候韌性基礎設施能力需求成長，並列出勞動力短缺、勞動力老化、青年吸引力不足及訓練供給與產業需求落差等挑戰。報告提出立即性訓練介入與長期建議，包括強化產業主導的技能發展、現代化技職教育與訓練、深化三方合作及建立青年職涯路徑；評估屬東協青年數位與綠色技能專案，由韓國政府透過ILO與韓國夥伴計畫支持。",
-  "url": "https://www.ilo.org/publications/blueprint-proposal-achieving-twin-transition-thailand%E2%80%99s-construction-sector",
-  "dateKind": "captured"
+  "url": "https://www.ilo.org/publications/blueprint-proposal-achieving-twin-transition-thailand%E2%80%99s-construction-sector"
  },
  {
   "id": "m459",
@@ -1230,6 +1229,21 @@
   "summary": "澳洲新南威爾斯州政府2026年12月17日開放Community Enhanced Delivery 2027補助申請，申請至2027年1月29日截止，單案補助5,000至250,000澳元，只限已依2026/27年度成人與社區教育契約受補助並執行該州成人與社區教育計畫的機構，專案須於2027年1月1日前開始、2027年12月31日前完成。補助對象是面臨社會、經濟、語言或學習障礙的弱勢學習者，經費要用於既有契約之外的職業與非職業包裹支持，目標是提高入學、留存、進階與完成，並連結進一步就學、就業或社區參與；審查同時看需求證據、方案可執行性、地方夥伴關係與成本效益。",
   "region": "澳紐",
   "url": "https://www.nsw.gov.au/grants-and-funding/community-enhanced-delivery-2027"
+ },
+ {
+  "id": "m455",
+  "kind": "news",
+  "line": "gov",
+  "tags": [
+   "社會保障"
+  ],
+  "doc_type": "新聞",
+  "date": "2026-12-17",
+  "source": "加拿大政府",
+  "title": "加拿大CPP基礎提撥率2027年1月1日起降至9.50%",
+  "summary": "加拿大稅務局薪資扣繳指引頁面日期為2026年12月17日。指引指出，加拿大政府於2026年4月28日宣布，加拿大退休金計畫基礎提撥率自2027年1月1日起由9.90%降至9.50%，勞工與雇主各自負擔的基礎費率由4.95%降至4.75%，第一附加與第二附加提撥率不受影響。指引並載明2027年最高可提撥所得為76,700加元，建議雇主自2027年1月第一期薪資起使用新扣繳表。",
+  "region": "其他",
+  "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4008-payroll-deductions-supplementary-tables/t4008pe-jan/t4008pe-january-general-information.html"
  },
  {
   "id": "m365",
@@ -7016,20 +7030,5 @@
   "title": "APEC CSOM 文件 2017/CSOM/006",
   "summary": "APEC網際網路與數位經濟路徑圖於2017年定稿，是一份動態文件，引導各經濟體推動數位經濟發展。路徑圖列出11個重點領域：數位基礎設施發展、促進互通性、達成普及寬頻、整體政府政策架構、監管一致與合作、賦能技術與創新採用、增進ICT使用信任與安全、尊重國內法下促進資訊與數據自由流動、改善基準衡量、提升包容性，以及促進電子商務與數位貿易合作。各領域由相關論壇分工推進，並隨技術與政策演變持續更新，作為APEC數位議程的共同框架。路徑圖不具約束力，靠各經濟體自願對齊與能力建構推進，後續APEC數位議程如AI倡議與數據流動討論皆以此為基礎。包容性與信任安全被列為獨立領域，顯示數位發展不只談基礎建設，也談參與機會與風險治理。",
   "url": "https://www.apec.org/docs/default-source/groups/ecsg/17_csom_006.pdf"
- },
- {
-  "id": "m455",
-  "kind": "news",
-  "line": "gov",
-  "tags": [
-   "社會保障"
-  ],
-  "doc_type": "新聞",
-  "date": "2013-12-13",
-  "source": "加拿大政府",
-  "title": "加拿大CPP基礎提撥率2027年1月1日起降至9.50%",
-  "summary": "加拿大稅務局薪資扣繳指引頁面日期為2026年12月17日。指引指出，加拿大政府於2026年4月28日宣布，加拿大退休金計畫基礎提撥率自2027年1月1日起由9.90%降至9.50%，勞工與雇主各自負擔的基礎費率由4.95%降至4.75%，第一附加與第二附加提撥率不受影響。指引並載明2027年最高可提撥所得為76,700加元，建議雇主自2027年1月第一期薪資起使用新扣繳表。",
-  "region": "其他",
-  "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4008-payroll-deductions-supplementary-tables/t4008pe-jan/t4008pe-january-general-information.html"
  }
 ]
