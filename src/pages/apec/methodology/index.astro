@@ -176,27 +176,27 @@ const tor = 'https://www.apec.org/docs/default-source/groups/hrd/2026/tor-for-hr
 <style>
   .md { overflow-wrap: anywhere; }
   .md section { display: grid; gap: 10px; grid-template-columns: minmax(0, 1fr); }
-  .md h2 { font-size: 21px; margin-top: 6px; }
-  .md h3 { font-size: 16px; margin-top: 8px; }
+  .md h2 { font-size: var(--fs-l); margin-top: 6px; }
+  .md h3 { font-size: var(--fs-m); margin-top: 8px; }
   .md p { max-width: 48em; }
   .md .dot { list-style: disc; margin: 0; padding-left: 1.3em; display: grid; gap: 6px; max-width: 50em; }
   .md ol.dot { list-style: decimal; }
-  .jump { display: flex; flex-wrap: wrap; gap: 0 1.3rem; font-size: 15px; }
+  .jump { display: flex; flex-wrap: wrap; gap: 0 1.3rem; font-size: var(--fs-n); }
   .jump a { display: inline-flex; align-items: center; min-height: 44px; color: var(--link); }
   .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; align-items: start; }
-  table { border-collapse: collapse; width: 100%; font-size: 15px; font-variant-numeric: tabular-nums; }
+  table { border-collapse: collapse; width: 100%; font-size: var(--fs-n); font-variant-numeric: tabular-nums; }
   caption { text-align: left; font-weight: 700; color: var(--fg-strong); padding-bottom: 4px; }
   th, td { border-top: 1px solid var(--line); padding: 6px 0; text-align: left; font-weight: 400; }
-  thead th { color: var(--soft); font-size: 14px; }
+  thead th { color: var(--soft); }
   td, th + th { text-align: right; }
   .groups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
   .grp { background: var(--raise); border-radius: 8px; padding: 14px 16px; min-width: 0; display: grid; gap: 8px; align-content: start; }
   .grp h3 { margin: 0; }
   dl { margin: 0; display: grid; gap: 8px; }
-  dt { font-size: 14px; color: var(--soft); }
-  dd { margin: 0; display: flex; flex-wrap: wrap; gap: 0 14px; font-size: 15px; }
+  dt { font-size: var(--fs-n); color: var(--soft); }
+  dd { margin: 0; display: flex; flex-wrap: wrap; gap: 0 14px; font-size: var(--fs-n); }
   dd a, dd span { display: inline-flex; align-items: center; min-height: 44px; }
   dd span { color: var(--soft); }
-  summary { cursor: pointer; min-height: 44px; line-height: 44px; color: var(--link); }
+  summary { color: var(--link); }
   @media (max-width: 760px) { .pair, .groups { grid-template-columns: minmax(0, 1fr); } }
 </style>

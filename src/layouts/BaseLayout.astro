@@ -19,6 +19,8 @@ const isCurrent = (href: string) => (href === '/' ? path === '/' : path.startsWi
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    {/* 手機系統調大文字時跟著放大。只有字級全用 rem 的頁面能開，其他頁還有用 px 的地方 */}
+    {path.startsWith('/apec/') && <meta name="text-scale" content="scale" />}
     <meta name="description" content={description} />
     {path.startsWith('/apec/') && <link rel="canonical" href={new URL(path, Astro.site).href} />}
     <meta name="color-scheme" content="dark light" />

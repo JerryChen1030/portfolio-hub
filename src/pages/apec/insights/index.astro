@@ -390,9 +390,9 @@ const ld = JSON.stringify({
                   : <p>{c.why[0]}</p>}
                 {c.note && <p class="sub">要留意：{c.note}</p>}
                 {c.was && <p class="sub">2026/12/27 重判過，原本是{c.was[0] === c.was[1] ? `「${d.grades[c.was[0]]}」` : c.was.map((g) => `「${d.grades[g]}」`).join('和')}。</p>}
-                <p class="src"><b>承諾原文</b><a href={c.u}>{c.doc}</a></p>
-                {c.ev.length > 0 && <p class="src"><b>後續證據</b>{c.ev.map(([t, u], k) => <Fragment>{k > 0 && '、'}<a href={u}>{t}</a></Fragment>)}</p>}
-                {c.seen && <p class="src"><b>查過的文件</b>{c.seen.map(([t, u], k) => <Fragment>{k > 0 && '、'}<a href={u}>{t}</a></Fragment>)}</p>}
+                <p class="src taps"><b>承諾原文</b><a href={c.u}>{c.doc}</a></p>
+                {c.ev.length > 0 && <p class="src taps"><b>後續證據</b>{c.ev.map(([t, u], k) => <Fragment>{k > 0 && '、'}<a href={u}>{t}</a></Fragment>)}</p>}
+                {c.seen && <p class="src taps"><b>查過的文件</b>{c.seen.map(([t, u], k) => <Fragment>{k > 0 && '、'}<a href={u}>{t}</a></Fragment>)}</p>}
                 <details><summary>英文原句</summary><blockquote lang="en">{c.q}</blockquote></details>
               </li>))}</ol>
           </details></div>))}
@@ -500,7 +500,7 @@ const ld = JSON.stringify({
             <li>把長期趨勢當成曲線後，{d.policy.items.length} 個主題校正後都不顯著（q 在 {d.policy.q.join('～')} 之間）。當成直線時，部分主題會變成顯著。結果隨假設改變，所以不採用。</li>
           </ul>
           <div class="scroll" tabindex="0" role="region" aria-label="檢查了哪些政策文件">
-            <table class="tbl" id="policy">
+            <table class="tbl taps" id="policy">
               <thead><tr><th scope="col">主題</th><th scope="col">文件</th><th scope="col">年</th><th scope="col">當年以前</th><th scope="col">隔年以後</th></tr></thead>
               <tbody>{d.policy.items.map((x) => <tr><th scope="row">{x.k}</th><td><a href={x.u}>{x.doc}</a></td><td>{x.y}</td>{[x.before, x.after].map((v) => <td>{v[0]}／{num(v[1])} 件</td>)}</tr>)}</tbody>
             </table>
@@ -542,19 +542,19 @@ const ld = JSON.stringify({
   :global(:root[data-theme="light"]) .ins { --alt: #c2500f; }
   .ins .page-head { padding-block: 2rem 1.1rem; margin-bottom: -20px; }
   .ins #findings { margin-top: -4px; }
-  .jump { display: flex; gap: 0 1.3rem; overflow-x: auto; white-space: nowrap; font-size: 15px; }
+  .jump { display: flex; gap: 0 1.3rem; overflow-x: auto; white-space: nowrap; font-size: var(--fs-n); }
   .jump a { flex: none; color: var(--link); min-height: 44px; display: inline-flex; align-items: center; }
   .ins section { display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr); }
-  .ins h2 { font-size: 22px; }
-  .ins h3 { font-size: 16.5px; line-height: 1.5; }
-  .ins h4 { font-size: 16px; line-height: 1.55; margin: 0; color: var(--fg-strong); font-weight: 700; }
-  .ins .sub { font-size: 14.5px; }
+  .ins h2 { font-size: var(--fs-l); }
+  .ins h3 { font-size: var(--fs-m); line-height: 1.5; }
+  .ins h4 { font-size: var(--fs-m); line-height: 1.55; margin: 0; color: var(--fg-strong); font-weight: 700; }
+  .ins .sub { font-size: var(--fs-n); }
   .intro { max-width: 46em; }
   .prose { max-width: 46em; display: grid; gap: 14px; line-height: 1.85; }
   .prose h3 { margin-top: 10px; }
   .gate { margin: 0; padding-left: 1.4em; display: grid; gap: 8px; }
   .race > div { display: grid; margin-top: 12px; max-width: 760px; }
-  .rc { display: grid; grid-template-columns: 12.5em minmax(0, 1fr) 3em; gap: 12px; align-items: center; min-height: 34px; font-size: 15px; line-height: 1.35; }
+  .rc { display: grid; grid-template-columns: 12.5em minmax(0, 1fr) 3em; gap: 12px; align-items: center; min-height: 34px; font-size: var(--fs-n); line-height: 1.35; }
   .rc i { position: relative; height: 100%; border-bottom: 1px solid var(--line); }
   .rc s { position: absolute; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: var(--alt); text-decoration: none; }
   .rc s.one { background: var(--soft); }
@@ -573,7 +573,7 @@ const ld = JSON.stringify({
   .duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; align-items: start; }
   .duo > * { min-width: 0; }
   figure { margin: 0; }
-  .cols { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: min(14px, 2%); margin-top: 28px; font-size: 14px; color: var(--soft); text-align: center; }
+  .cols { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: min(14px, 2%); margin-top: 28px; font-size: var(--fs-n); color: var(--soft); text-align: center; }
   .cols > div { display: grid; gap: 4px; }
   .plot { display: block; position: relative; height: 180px; border-bottom: 1px solid var(--rule); }
   .plot u { position: absolute; bottom: 0; left: 50%; width: min(52px, 82%); transform: translateX(-50%); background: var(--mark); border-radius: 4px 4px 0 0; text-decoration: none; }
@@ -585,11 +585,11 @@ const ld = JSON.stringify({
   .plot i::after { bottom: 0; }
   .plot em { position: absolute; bottom: 6px; inset-inline: 0; font-style: normal; line-height: 1.35; }
   .plot s { position: absolute; left: 4%; right: 4%; height: 4px; background: var(--alt); box-shadow: 0 0 0 2px var(--bg); text-decoration: none; }
-  .cols small { display: block; font-size: 13px; }
+  .cols small { display: block; font-size: var(--fs-s); }
   .cc { font-style: normal; }
-  .axis { font-size: 13.5px; color: var(--soft); text-align: center; }
-  .hb { display: grid; grid-template-columns: minmax(0, 13.5em) minmax(0, 1fr) 2.4em; gap: 10px; align-items: center; min-height: 44px; font-size: 15px; line-height: 1.4; }
-  .hb small { display: block; color: var(--soft); font-size: 13.5px; }
+  .axis { font-size: var(--fs-n); color: var(--soft); text-align: center; }
+  .hb { display: grid; grid-template-columns: minmax(0, 13.5em) minmax(0, 1fr) 2.4em; gap: 10px; align-items: center; min-height: 44px; font-size: var(--fs-n); line-height: 1.4; }
+  .hb small { display: block; color: var(--soft); font-size: var(--fs-s); }
   .hb i { height: 12px; background: var(--track); border-radius: 0 4px 4px 0; }
   .hb u { display: block; height: 100%; background: var(--mark); border-radius: 0 4px 4px 0; text-decoration: none; }
   .hb u.g { background: var(--off); }
@@ -599,17 +599,17 @@ const ld = JSON.stringify({
   .ins section a.hb { text-decoration: none; }
   .ins section a.hb:hover span { text-decoration: underline; }
   .ins .dot { list-style: disc; padding-left: 1.2em; display: grid; gap: 8px; align-content: start; }
-  .tbl { border-collapse: collapse; font-size: 15px; width: 100%; font-variant-numeric: tabular-nums; }
+  .tbl { border-collapse: collapse; font-size: var(--fs-n); width: 100%; font-variant-numeric: tabular-nums; }
   .tbl :is(th, td) { padding: 7px 12px; text-align: right; border-top: 1px solid var(--line); white-space: nowrap; font-weight: 400; }
-  .tbl thead th { border-top: 0; color: var(--soft); font-size: 14px; }
+  .tbl thead th { border-top: 0; color: var(--soft); }
   .tbl th:first-child { text-align: left; }
   .tbl tbody th { color: var(--fg-strong); }
   .ins details { margin-top: 0; }
-  .ins summary { min-height: 44px; line-height: 44px; color: var(--link); }
+  .ins summary { color: var(--link); }
   .ins details > * + * { margin-top: 8px; }
   .pick { display: grid; grid-template-columns: repeat(2, minmax(0, 20em)); gap: 12px; margin-top: 8px; }
-  .pick label { display: grid; gap: 4px; font-size: 14.5px; color: var(--soft); }
-  .pick select { font: inherit; font-size: 16px; min-height: 44px; width: 100%; min-width: 0; border: 1px solid var(--soft); border-radius: 6px; background: var(--raise); color: var(--fg-strong); padding: 4px 10px; }
+  .pick label { display: grid; gap: 4px; font-size: var(--fs-n); color: var(--soft); }
+  .pick select { font: inherit; font-size: var(--fs-m); min-height: 44px; width: 100%; min-width: 0; border: 1px solid var(--soft); border-radius: 6px; background: var(--raise); color: var(--fg-strong); padding: 4px 10px; }
   .pick select:focus-visible { outline: 3px solid var(--mark); outline-offset: 2px; }
   .nil, .hint { display: none; }
   .grp > details > ol { scroll-margin-top: 64px; }
@@ -621,12 +621,12 @@ const ld = JSON.stringify({
   .s3::before, .s4::before { border-color: var(--soft); }
   .sd::before { border-color: var(--alt); background: var(--alt); }
   .grp ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; }
-  .grp li { border-bottom: 1px solid var(--line); padding: 14px 0 6px; display: grid; gap: 5px; align-content: start; font-size: 15.5px; }
+  .grp li { border-bottom: 1px solid var(--line); padding: 14px 0 6px; display: grid; gap: 5px; align-content: start; }
   .grp dl { margin: 0; display: grid; gap: 6px; }
   .grp dd { margin: 0; }
-  .src { font-size: 14.5px; line-height: 1.6; }
+  .src { font-size: var(--fs-n); line-height: 1.6; }
   .src b { font-weight: 600; color: var(--soft); margin-right: 10px; }
-  .grp blockquote { margin: 0 0 8px; padding-left: 12px; border-left: 2px solid var(--line); font-size: 14.5px; }
+  .grp blockquote { margin: 0 0 8px; padding-left: 12px; border-left: 2px solid var(--line); font-size: var(--fs-n); }
   .yr { margin-top: 10px; }
   .en { border-top: 1px solid var(--line); padding-top: 14px; max-width: 50em; display: grid; gap: 8px; scroll-margin-top: 12px; }
   .tbl.txt :is(th, td), #power :is(th, td):is(:nth-child(2), :nth-child(3)) { text-align: left; white-space: normal; line-height: 1.55; vertical-align: top; }
@@ -643,16 +643,19 @@ const ld = JSON.stringify({
     .ins section a.hb { grid-template-columns: minmax(0, 9.5em) minmax(0, 1fr) 3.4em; }
     .ins .page-head { padding-block: 1.1rem .8rem; }
     .jump { flex-wrap: wrap; overflow: visible; }
-    .rc { grid-template-columns: 8.5em minmax(0, 1fr) 2.8em; gap: 8px; min-height: 44px; font-size: 14.5px; }
+    .rc { grid-template-columns: minmax(0, 8.5em) minmax(4rem, 1fr) 2.8em; gap: 8px; min-height: 44px; }
     .tbl.txt :is(th, td) { min-width: 8em; }
     .tbl.txt th:first-child { width: auto; }
     .tbl :is(th, td) { padding-inline: 8px; }
   }
   @media (max-width: 480px) {
     .pick { grid-template-columns: minmax(0, 1fr); }
-    .cols { font-size: 13px; }
+    .cols { font-size: var(--fs-s); }
     .cc { display: none; }
-    :is(#tiers, #qap) :is(th, td) { white-space: normal; padding-inline: 5px; }
-    #tiers .sub { display: block; font-size: 13px; }
+    :is(#tiers, #qap) :is(th, td) { white-space: normal; overflow-wrap: normal; word-break: keep-all; padding-inline: 5px; }
+    :is(#tiers, #qap) :is(th, td):last-child { word-break: normal; }
+    #tiers :is(td, tbody th) { white-space: nowrap; }
+    #tiers th:first-child { min-width: 0; }
+    #tiers .sub { display: block; font-size: var(--fs-s); }
   }
 </style>

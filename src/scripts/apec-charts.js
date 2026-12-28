@@ -2,6 +2,7 @@
 // 議題與論壇圖、圓環圖、關係圖放在頁面下方、預設收合：清單與按鈕一開始就備好，圖等展開、量得到寬度才畫。
 // 不用套件、不連外；資料由各頁傳入，文字一律用 textContent，連結只接受 https。樣式在 src/styles/apec-charts.css。
 import { byPair, why } from '../lib/apec-ties.js';
+import { byTouch, tuck } from './apec-more.js';
 
 const $ = (i) => document.getElementById(i);
 const el = (t, c, x) => { const n = document.createElement(t); if (c) n.className = c; if (x != null) n.textContent = x; return n; };
@@ -13,6 +14,12 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 // 圖在收合區裡時，收著不畫（量到的寬度是 0 或不可靠），展開那一刻才畫；之後寬度變了才重畫
 const watch = (box, fn) => { let w = 0, t = 0; const fold = box.closest?.('details'); const go = () => { if (fold && !fold.open) return; const n = Math.round(box.clientWidth) - (innerWidth > 820 ? 16 : 8); if (n > 0 && n !== w) { w = n; fn(n); } }; go(); const sizes = new ResizeObserver(() => { clearTimeout(t); t = setTimeout(go, 150); }); sizes.observe(box); fold?.addEventListener('toggle', go); };
 
+// 圖裡的字級（和 apec-charts.css 的 .ac svg text 同一個算法），用來留文字的位置
+const glyph = () => (globalThis.getComputedStyle ? Math.min(16, Math.max(13, parseFloat(getComputedStyle(document.documentElement).fontSize) * .875)) : 14);
+
+// 手指點圖：圓點小又靠得近，取 24px 內最近的一個；附近沒有圓點就照常點線或名稱。dots 每個要有 x、y、r、go
+const nearTap = (svg, W, H, dots) => svg.addEventListener?.('click', (e) => { if (!byTouch(e) || e.target.closest?.('.gn2 text')) return; const b = svg.getBoundingClientRect(), px = (e.clientX - b.left) * W / b.width, py = (e.clientY - b.top) * H / b.height, [n, d] = dots.map((n) => [n, Math.hypot(n.x - px, n.y - py) - n.r]).sort((x, y) => x[1] - y[1])[0] || []; if (n && d <= 24) { e.stopPropagation(); n.go(); } }, true);
+
 // 滑過或點到有 data-tip 的圖形就顯示說明
 const tip = el('div', 'ac-tip'); tip.hidden = true; document.body.append(tip);
 addEventListener('pointerover', (e) => { const n = e.target.closest?.('[data-tip]'); tip.hidden = !n; if (n) tip.textContent = n.dataset.tip; });
@@ -21,7 +28,7 @@ addEventListener('scroll', () => { tip.hidden = true; }, { passive: true });
 
 // 右側清單共用：一列一條，或一份份文件
 const rows = (q, color) => { const m = Math.max(1, ...q.map((x) => x[1])); return add(el('ul', 'ac-list'), ...q.map(([t, n, fn, label]) => { const b = el(fn ? 'button' : 'div', 'ac-item'), g = el('span', 'ac-bar'), i = el('i'); if (fn) { b.type = 'button'; b.onclick = fn; } i.style.width = n / m * 100 + '%'; if (color) i.style.background = color; g.append(i); return add(el('li'), add(b, el('span', '', t), g, el('em', '', label || n))); })); };
-const docs = (list, make) => { const u = el('ul', 'ac-docs'), out = el('div'); list.forEach((d, i) => { const li = make(d); li.hidden = i >= 8; u.append(li); }); out.append(u); if (list.length > 8) { const b = el('button', 'ac-btn', `再看 ${list.length - 8} 筆`); b.type = 'button'; b.onclick = () => { u.querySelectorAll('li').forEach((l) => { l.hidden = false; }); b.remove(); }; out.append(b); } return out; };
+const docs = (list, make) => { const u = el('ul', 'ac-docs'), out = el('div'); const items = list.map(make); u.append(...items); out.append(u); if (list.length > 8) { const b = el('button', 'ac-btn', `再看 ${list.length - 8} 筆`); b.type = 'button'; tuck(items, 8, b); out.append(b); } return out; };
 const back = (t, fn) => { const b = el('button', 'ac-btn', t); b.type = 'button'; b.onclick = fn; return b; };
 
 /** 把網站的資料檔轉成圖用的欄位 */
@@ -47,15 +54,16 @@ export function flow({ eco, forums, issues, cases: K }) {
   const caseRow = (r) => add(el('li'), add(el('p'), link(r[2], `https://pdb.apec.org/Lists/${r[8][0] === 'p' ? 'Proposals' : 'Concept%20Notes'}/DispForm.aspx?ID=${r[8].slice(1)}`)), el('p', 'sub', [r[0], forums[r[1]][0] + (r[7] ? `（${col[r[7] - 1][0]}）` : ''), '提案：' + (r[3].map(nm).join('、') || '未載明'), ST[r[5]]].join('・')));
   const choose = (p) => { pick = p; show(); };
   function draw(W) {
-    const slim = W < 600, xl = slim ? 124 : 158, xr = W - (slim ? 62 : 196), gap = slim ? 13 : 12, top = 10, H = slim ? 620 : 640;
-    const total = sum(() => true), k = (H - top * 2 - gap * (col.length - 1)) / total, yl = [], yr = [];
-    const lh = total * k + (issues.length - 1) * gap * 1.3; let y = (H - lh) / 2;
-    issues.forEach((_, i) => { yl.push(y); y += sum((f) => f.i === i) * k + gap * 1.3; }); y = top; col.forEach((_, j) => { yr.push(y); y += sum((f) => f.j === j) * k + gap; });
+    const slim = W < 600, fs = glyph(), xl = slim ? Math.max(...issues.map((t) => t.length)) * fs + 10 : 158 * Math.max(1, fs / 14), xr = W - (slim ? 4.6 * fs : 196 * Math.max(1, fs / 14)), gap = slim ? 2 : 12, top = 10;
+    // 手機上每個名稱至少留 44px 高，手指才點得準；圖因此高一點
+    const total = sum(() => true), ln = issues.map((_, i) => sum((f) => f.i === i)), rn = col.map((_, j) => sum((f) => f.j === j)), k = (slim ? 300 : 620 - gap * (col.length - 1)) / total;
+    const pad = (n) => (slim ? Math.max(0, 44 - n * k) / 2 : 0), need = (q, g) => q.reduce((h, n) => h + n * k + pad(n) * 2 + g, -g), gl_ = slim ? gap : gap * 1.3, H = slim ? Math.round(Math.max(need(ln, gl_), need(rn, gap)) + top * 2) : 640;
+    const stack = (q, g) => { let y = (H - need(q, g)) / 2; return q.map((n) => { const at = y + pad(n); y = at + n * k + pad(n) + g; return at; }); }, yl = stack(ln, gl_), yr = stack(rn, gap);
     const ol = [...yl], or = [...yr], gl = s('g', {}), gn = s('g', {});
     F.forEach((f) => { const h = f.q.length * k, a = ol[f.i] + h / 2, b = or[f.j] + h / 2, m = (xl + xr) / 2; ol[f.i] += h; or[f.j] += h;
       f.e = s('path', { class: 'fl', d: `M${xl + 6} ${a}C${m} ${a} ${m} ${b} ${xr - 6} ${b}`, 'stroke-width': Math.max(1.2, h), stroke: f.j < 4 ? 'var(--mark)' : 'var(--alt)', 'data-tip': `${issues[f.i]}・${name(f.j)}：${f.q.length} 件` }); f.e.onclick = () => choose({ i: f.i, j: f.j }); gl.append(f.e); });
     nodes = [];
-    const node = (key, v, x, y0, n, t1, t2, right, cases = n) => { const h = Math.max(2, n * k), g = s('g', { class: 'fn', 'data-tip': `${t1}${t2 ? ' ' + t2 : ''}：${cases} 件${cases < n ? `（不重複；連線合計 ${n} 件）` : ''}` },s('rect', { x: right ? x - 6 : 0, y: y0 + h / 2 - Math.max(h + 6, 24) / 2, width: right ? W - x + 6 : x + 6, height: Math.max(h + 6, 24), fill: 'transparent' }), s('rect', { class: 'b', x: right ? x - 6 : x, y: y0, width: 6, height: h }));
+    const node = (key, v, x, y0, n, t1, t2, right, cases = n) => { const h = Math.max(2, n * k), g = s('g', { class: 'fn', 'data-tip': `${t1}${t2 ? ' ' + t2 : ''}：${cases} 件${cases < n ? `（不重複；連線合計 ${n} 件）` : ''}` },s('rect', { x: right ? x - 6 : 0, y: y0 + h / 2 - Math.max(h + (slim ? 0 : 6), slim ? 44 : 24) / 2, width: right ? W - x + 6 : x + 6, height: Math.max(h + (slim ? 0 : 6), slim ? 44 : 24), fill: 'transparent' }), s('rect', { class: 'b', x: right ? x - 6 : x, y: y0, width: 6, height: h }));
       const tx = s('text', { x: right ? x + 7 : x - 7, y: y0 + h / 2 + 4.5, 'text-anchor': right ? 'start' : 'end' }); tx.textContent = t1; if (t2 && !slim) { const u = s('tspan', { dx: 6 }); u.style.fill = 'var(--sub)'; u.textContent = t2; tx.append(u); } g.append(tx); g.onclick = () => choose(pick && pick[key] === v && pick[key === 'i' ? 'j' : 'i'] == null ? null : { [key]: v }); nodes.push({ key, v, g }); gn.append(g); };
     issues.forEach((t, i) => node('i', i, xl, yl[i], sum((f) => f.i === i), t, '', false)); col.forEach(([t, u], j) => node('j', j, xr, yr[j], sum((f) => f.j === j), t, u, true, unique(j)));
     svg = s('svg', { viewBox: `0 0 ${W} ${H}`, height: H, role: 'img', 'aria-label': '十個議題和各分組、論壇的案件數，旁邊清單有同樣的內容' }, gl, gn); $('flow-box').replaceChildren(svg); show();
@@ -98,15 +106,20 @@ export function economy({ eco, names, cosponsor: C, meet, pick }) {
     if (W > 0) circle(o, val); aside(o, val, ev);
   }
   function circle(o, val) {
-    const slim = W < 560, H = Math.round(slim ? W * 1.3 : Math.min(W * .84, 600)), R = Math.min(W / 2 - (slim ? 88 : 125), H / 2 - 36), V = slim ? H / 2 - 36 : R, cx = W / 2, cy = H / 2, top = Math.max(5, ...val.flat()), gl = s('g', { fill: 'none', 'stroke-linecap': 'round', 'stroke-opacity': .75 }), gn = s('g', {});
+    const slim = W < 560, H = Math.round(slim ? W * 1.3 : Math.min(W * .84, 600)), R = Math.min(W / 2 - (slim ? 88 : 125) * Math.max(1, glyph() / 14), H / 2 - 36), V = slim ? H / 2 - 36 : R, cx = W / 2, cy = H / 2, top = Math.max(5, ...val.flat()), gl = s('g', { fill: 'none', 'stroke-linecap': 'round', 'stroke-opacity': .75 }), gn = s('g', {}), dots = [];
+    // 透明的點擊圓最大只到隔壁的一半，彼此不蓋住
+    const spot = o.map((_, k) => { const a = -Math.PI / 2 + k * 2 * Math.PI / o.length; return [R * Math.cos(a), V * Math.sin(a)]; }), room = Math.min(22, ...spot.map(([x, y], k) => { const [p, q] = spot[(k + 1) % spot.length]; return Math.hypot(x - p, y - q) / 2; }));
     o.forEach((i, k) => {
       const a = -Math.PI / 2 + k * 2 * Math.PI / o.length, c = Math.cos(a), n = Math.sin(a), x = cx + R * c, y = cy + V * n, [out, inn] = val[k];
       [[out, '--mark', 1, mode === 'ev' ? `${nm(sel)}與${nm(i)}：${out} 筆會談或協議` : `${nm(sel)}聯署${nm(i)}的案：${out} 案`], [inn, '--alt', -1, `${nm(i)}聯署${nm(sel)}的案：${inn} 案`]].forEach(([v, color, d, t]) => { if (v) gl.append(s('path', { d: `M${cx} ${cy}Q${(cx + x) / 2 - n * 20 * d} ${(cy + y) / 2 + c * 20 * d} ${x} ${y}`, stroke: `var(${color})`, 'stroke-width': 1.5 + v / top * (slim ? 8 : 11), 'data-tip': t })); });
       const mid = Math.abs(c) < .1, t = s('text', { x: cx + (R + 13) * c, y: cy + (V + 13) * n + 4.5 + (mid ? n * 5 : 0), 'text-anchor': mid ? 'middle' : c > 0 ? 'start' : 'end' }); t.textContent = nm(i); if (!(out + inn)) t.style.fill = 'var(--sub)';
-      const g = s('g', { class: 'gn2', 'data-tip': `換成${nm(i)}` }, s('circle', { cx: x, cy: y, r: 16, fill: 'transparent' }), s('circle', { cx: x, cy: y, r: out + inn ? 6 : 4, fill: out + inn ? 'var(--ink)' : 'var(--rule)', stroke: 'var(--card)', 'stroke-width': 2 }), t); g.style.cursor = 'pointer'; g.onclick = () => pick(i); gn.append(g);
+      const g = s('g', { class: 'gn2', 'data-tip': `換成${nm(i)}` }, s('circle', { cx: x, cy: y, r: room, fill: 'transparent' }), s('circle', { cx: x, cy: y, r: out + inn ? 6 : 4, fill: out + inn ? 'var(--ink)' : 'var(--rule)', stroke: 'var(--card)', 'stroke-width': 2 }), t); g.style.cursor = 'pointer'; g.onclick = () => pick(i); gn.append(g); dots.push({ x, y, r: 0, go: g.onclick });
     });
-    const w = nm(sel).length * 16 + 26, t = s('text', { x: cx, y: cy + 5.5, 'text-anchor': 'middle' }); t.textContent = nm(sel); t.style.cssText = 'font-weight:700;font-size:16px';
-    $('net-box').replaceChildren(s('svg', { viewBox: `0 0 ${W} ${H}`, height: H, role: 'img', 'aria-label': `${nm(sel)}與其他經濟體的往來，旁邊清單有同樣的內容` }, gl, gn, s('rect', { x: cx - w / 2, y: cy - 17, width: w, height: 34, rx: 4, fill: 'var(--card)', stroke: 'var(--mark)', 'stroke-width': 1.5 }), t));
+    // 名稱長、圖又窄時分兩行，框才不會蓋到左右兩邊的圓點
+    const me = nm(sel), cut = me.length * 8 + 21 > R ? me.length >> 1 : 0, lines = cut ? [me.slice(0, cut), me.slice(cut)] : [me], tall = lines.length * 20 + 14;
+    const w = Math.max(...lines.map((x) => x.length)) * 16 + (cut ? 16 : 26), t = lines.map((x, k) => { const n = s('text', { x: cx, y: cy + 5.5 + (k - (lines.length - 1) / 2) * 20, 'text-anchor': 'middle' }); n.textContent = x; n.style.cssText = 'font-weight:700;font-size:16px'; return n; });
+    const S = s('svg', { viewBox: `0 0 ${W} ${H}`, height: H, role: 'img', 'aria-label': `${nm(sel)}與其他經濟體的往來，旁邊清單有同樣的內容` }, gl, gn, s('rect', { x: cx - w / 2, y: cy - tall / 2, width: w, height: tall, rx: 4, fill: 'var(--card)', stroke: 'var(--mark)', 'stroke-width': 1.5 }), ...t);
+    nearTap(S, W, H, dots); $('net-box').replaceChildren(S);
   }
   function aside(o, val, ev) {
     $('net-s').textContent = mode === 'ev' ? '線越粗，共同參加的會談與協議越多，含多邊場合，不分層級。點外圈的名字換一個經濟體。' : '線越粗案件越多。點外圈的名字換一個經濟體。';
@@ -169,9 +182,10 @@ export function relation(id, { eco, names, themes, docs: ties }) {
       const t = s('text', { y: n.r + 13, 'text-anchor': 'middle', class: 'halo' }); t.textContent = zn(n.id);
       n.g.append(s('circle', { r: Math.max(n.r, 14), class: 'pad' }), s('circle', { r: n.r }), t); gn.prepend(n.g);
       n.g.onpointerdown = (e) => { let moved = false; const x0 = e.clientX, y0 = e.clientY; if (e.pointerType !== 'mouse') return; e.preventDefault(); n.g.setPointerCapture(e.pointerId); n.g.onpointermove = (p) => { if (!moved && Math.hypot(p.clientX - x0, p.clientY - y0) < 4) return; moved = true; drag = n; const b = S.getBoundingClientRect(); n.x = (p.clientX - b.left) * W / b.width; n.y = (p.clientY - b.top) * H / b.height; run(.35); }; n.g.onpointerup = n.g.onpointercancel = () => { n.g.onpointermove = n.g.onpointerup = n.g.onpointercancel = null; drag = null; n.moved = moved; }; };
-      n.g.onclick = () => { if (n.moved) { n.moved = false; return; } line = null; pick = pick === n.id ? null : n.id; show(); };
+      n.go = n.g.onclick = () => { if (n.moved) { n.moved = false; return; } line = null; pick = pick === n.id ? null : n.id; show(); };
     });
     S = s('svg', { viewBox: `0 0 ${W} ${H}`, height: H, role: 'img', 'aria-label': `${N.length} 個經濟體、國家或組織，${L.length} 組關係，旁邊清單有同樣的內容` }, gl, gn); box.replaceChildren(S);
+    nearTap(S, W, H, N);
     heat = 0; for (let i = 0; i < (calm ? 320 : 220); i++) step(Math.max(.03, 1 - i / 320)); place(); if (!calm) run(.3);
   }
   function show() {

@@ -8,6 +8,7 @@ import { tieDocs } from "../lib/apec-ties.js";
 import { overlaps, rangeText, sortItems } from "../lib/daterange.js";
 import { timeRange } from "./time-range.js";
 import { pageOf } from "../lib/apec-slugs.js";
+import { byTouch, tuck } from "./apec-more.js";
 // 只需要經濟體名稱，由頁面帶進來，不為此載入整份案件資料。
 const [zh,en]=JSON.parse(document.getElementById("eco").dataset.names);
 const D={e:zh.map((n,i)=>[n,en[i]]),ev:events_},YN=Math.max(2026,...events_.events.map(v=>+v.d.slice(0,4)),+new Date().toLocaleDateString("en-CA",{timeZone:"Asia/Taipei"}).slice(0,4));
@@ -33,10 +34,15 @@ function events(){const i=sel,en=wide?"":D.e[i][1],every=wide?EV.filter(v=>+v.d.
  tr.note(L.map(v=>v.d));
  if(!line.length){B.replaceChildren(hd,chips,el("p","","這段期間沒有收錄，不代表沒有發生。"));return}
  const y0=Math.max(2016,P0),t0=y0*12,t1=YN*12+11,ps=d=>{const[y,m,q]=d.split("-").map(Number);return((y*12+m-1-t0)+((q||15)-1)/31)/(t1-t0+1)*100},N=["會談","協議","法規與政策"],tl=el("div");
- N.forEach((n,k)=>{const tr=el("div","trk"),q=line.filter(v=>v.k===k),put=[];q.forEach(v=>{const x=ps(v.d),h=put.filter(p=>Math.abs(p-x)<1.7).length;put.push(x);const a=el("a",v.st==="草案審議"?"open":"");go(a,v.u);a.style.left=x+"%";a.style.bottom=4+Math.min(h,3)*13+"px";a.title=`${v.d} ${v.t}`;a.setAttribute("aria-label",a.title);tr.append(a)});tl.append(add(el("div","lane"),el("span","",`${n} ${q.length}`),tr))});
- const tk=el("div","tick");for(let y=y0;y<=YN;y+=y0<2020?2:1){const s=el("span","n",y);s.style.left=ps(y+"-01-01")+"%";tk.append(s)}tl.append(add(el("div","lane"),el("span"),tk),el("p","sub","時間軸固定是 2016 年起的全部期間，不跟時間段改變。實心：已舉行、簽署、通過或生效。空心：草案。點圓點看原始網頁。"));
- const g=el("div","evs");N.forEach((n,k)=>{const q=L.filter(v=>v.k===k),b=el("div"),u=el("ul","cases");q.forEach((v,x)=>{const w=el("p"),a=el("a","",v.t);go(a,v.u);w.append(a);const o=v.a.filter(z=>wide||z!==en).map(zn).join("、"),li=add(el("li"),el("p","sub n",v.d.replaceAll("-","/")),w,el("p","",v.s),...(v.m?[add(el("p","sub","另見："),...v.m.flatMap((m,j)=>{const b=el("a","",new URL(m).hostname.replace(/^www\./,""));go(b,m);return j?["、",b]:[b]}))]:[]),el("p","sub",[o,v.lv||(k<2?"層級未載明":""),(v.fm||[]).join("、"),v.st,"來源："+v.src,v.auto?"自動整理":""].filter(Boolean).join("・")),(v.tp||[]).length?add(el("div","tags small"),...v.tp.map(t=>el("span","",t))):"");li.hidden=x>=LIM;u.append(li)});add(b,el("h3","",n),q.length?u:el("p","sub","沒有收錄"));
-  if(q.length>LIM){const m=el("button","more-btn",`再看 ${q.length-LIM} 筆`);m.type="button";m.onclick=()=>{u.querySelectorAll("li").forEach(l=>l.hidden=false);m.remove()};b.append(m)}
+ N.forEach((n,k)=>{const tr=el("div","trk"),q=line.filter(v=>v.k===k),put=[];q.forEach(v=>{const x=ps(v.d),h=put.filter(p=>Math.abs(p-x)<1.7).length;put.push(x);const a=el("a",v.st==="草案審議"?"open":"");go(a,v.u);a.style.left=x+"%";a.style.bottom=4+Math.min(h,3)*13+"px";a.title=`${v.d} ${v.t}`;a.setAttribute("aria-label",a.title);tr.append(a)});
+  // 圓點小、又常疊在一起，手指很難點準：碰到這一帶就把附近幾筆列在下面，滑鼠與鍵盤照舊直接開
+  const near=el("ul","near");near.hidden=true;near.setAttribute("aria-live","polite");
+  tr.onclick=e=>{if(!byTouch(e))return;e.preventDefault();const by=[...tr.children].map(a=>{const r=a.getBoundingClientRect();return[Math.hypot(r.left+r.width/2-e.clientX,r.top+r.height/2-e.clientY),a]}).filter(([d])=>d<=26).sort((a,b)=>a[0]-b[0]).slice(0,8);
+   near.replaceChildren(...by.map(([,o])=>{const a=el("a","",o.title);go(a,o.href);return add(el("li"),a)}));near.hidden=!by.length};
+  tl.append(add(el("div","lane"),el("span","",`${n} ${q.length}`),tr),near)});
+ const tk=el("div","tick");for(let y=y0;y<=YN;y+=y0<2020?2:1){const s=el("span","n",y);s.style.left=ps(y+"-01-01")+"%";tk.append(s)}tl.append(add(el("div","lane years"),el("span"),tk),el("p","sub","時間軸固定是 2016 年起的全部期間，不跟時間段改變。實心：已舉行、簽署、通過或生效。空心：草案。點圓點看原始網頁；用手指點，會在下面列出附近幾筆。"));
+ const g=el("div","evs");N.forEach((n,k)=>{const q=L.filter(v=>v.k===k),b=el("div"),u=el("ul","cases");q.forEach(v=>{const w=el("p"),a=el("a","",v.t);go(a,v.u);w.append(a);const o=v.a.filter(z=>wide||z!==en).map(zn).join("、"),li=add(el("li"),el("p","sub n",v.d.replaceAll("-","/")),w,el("p","",v.s),...(v.m?[add(el("p","sub","另見："),...v.m.flatMap((m,j)=>{const b=el("a","",new URL(m).hostname.replace(/^www\./,""));go(b,m);return j?["、",b]:[b]}))]:[]),el("p","sub",[o,v.lv||(k<2?"層級未載明":""),(v.fm||[]).join("、"),v.st,"來源："+v.src,v.auto?"自動整理":""].filter(Boolean).join("・")),(v.tp||[]).length?add(el("div","tags small"),...v.tp.map(t=>el("span","",t))):"");u.append(li)});add(b,el("h3","",n),q.length?u:el("p","sub","沒有收錄"));
+  if(q.length>LIM){const m=el("button","more-btn",`再看 ${q.length-LIM} 筆`);m.type="button";tuck([...u.children],LIM,m);b.append(m)}
   // 選了經濟體：它的專頁列全部層級、全部期間，不受這一頁的篩選影響
   if(!wide){const a=el("a","",`到${nm(i)}專頁看完整清單`);a.href=`${pageOf(en)}#talks`;b.append(add(el("p","full"),a))}g.append(b)});
  B.replaceChildren(hd,chips,tl,g)}

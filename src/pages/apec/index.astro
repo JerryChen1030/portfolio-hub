@@ -45,32 +45,32 @@ const held = (m: { y: string; w: string }) => {
       <section>
         <h2>接下來的日程</h2>
         <p class="cd" id="cd" hidden><strong></strong><span></span></p>
-        <ol class="next">{d.next.map((x) => <li data-day={/^\d/.test(x.d) ? x.d.split('～')[0] : undefined}><b>{x.d}</b><a href={x.u}>{x.t}</a><span>{x.s}</span></li>)}</ol>
+        <ol class="next taps">{d.next.map((x) => <li data-day={/^\d/.test(x.d) ? x.d.split('～')[0] : undefined}><b>{x.d}</b><a href={x.u}>{x.t}</a><span>{x.s}</span></li>)}</ol>
       </section>
 
       <section id="economies">
         <h2>21 個經濟體專頁</h2>
         <p class="sub">每個經濟體一頁：提案與聯署、合作對象、會談、協議、法規與勞務備忘錄。依 APEC 順序排列。</p>
-        <ul class="ecos">{cases.en.map((n, i) => <li><a href={pageOf(n)}>{cases.e[i]}</a></li>)}</ul>
+        <ul class="ecos taps">{cases.en.map((n, i) => <li><a href={pageOf(n)}>{cases.e[i]}</a></li>)}</ul>
       </section>
 
       <section>
         <h2>治理與報告架構</h2>
-        <ol class="chain">{d.chain.map((x) => <li><a href={x.u}>{x.n}</a><span>{x.s}{x.su && <>（<a class="ref" href={x.su}>2019 年工作計畫</a>）</>}</span></li>)}</ol>
+        <ol class="chain">{d.chain.map((x) => <li><a class="tap" href={x.u}>{x.n}</a><span>{x.s}{x.su && <>（<a class="ref" href={x.su}>2019 年工作計畫</a>）</>}</span></li>)}</ol>
         <div class="nets">
           {d.nets.map((n) => (
             <article>
               <h3><b>{n.k}</b>{n.n}</h3>
-              <dl>
+              <dl class="taps">
                 <div><dt>職掌</dt><dd><a href={n.u}>{n.scope}</a></dd></div>
                 <div><dt>主持</dt><dd>{n.lu ? <a href={n.lu}>{n.lead}</a> : n.lead}</dd></div>
                 <div><dt>計畫</dt><dd><a href={n.pu}>{n.plan}</a></dd></div>
                 <div><dt>常合作</dt><dd><a href={n.wu}>{n.with_}</a></dd></div>
               </dl>
               <h4>公開成果</h4>
-              <ul data-list={n.k}>{newest(n.out, (o) => o.y).map((o) => <li data-date={o.y}><a href={o.u}>{o.t}</a><span>{o.y}</span></li>)}</ul>
+              <ul class="taps" data-list={n.k}>{newest(n.out, (o) => o.y).map((o) => <li data-date={o.y}><a href={o.u}>{o.t}</a><span>{o.y}</span></li>)}</ul>
               <p class="sub" data-empty={n.k} hidden>這個時間段沒有公開成果。</p>
-              <p><a class="go" href={`/apec/projects/?fo=n${n.f}`}>看 {n.k} 2022 年以來的案件</a></p>
+              <p><a class="go tap" href={`/apec/projects/?fo=n${n.f}`}>看 {n.k} 2022 年以來的案件</a></p>
             </article>
           ))}
         </div>
@@ -81,7 +81,7 @@ const held = (m: { y: string; w: string }) => {
         <h2>{crossTitle(cases, issueNames)}</h2>
         <p class="sub">依 2022～2026 年的案件數排列：每個議題列出 HRDWG 各分組與其他論壇的案件數，其他論壇最多列 4 個。點分組或論壇看案件，點議題看專頁。</p>
         <div class="scroll" tabindex="0" role="region" aria-label="議題與合作論壇">
-          <table class="tb link cards">
+          <table class="tb link cards taps">
             <thead><tr><th scope="col">議題</th><th scope="col">HRDWG 分組</th><th scope="col">其他論壇</th></tr></thead>
             <tbody>{links.map((l) => (
               <tr>
@@ -104,7 +104,7 @@ const held = (m: { y: string; w: string }) => {
         <h2>領袖與部長會議政策指引</h2>
         <p class="sub">標「明列」的，文件直接寫出 HRDWG；其餘是依內容對到分組，屬本站判斷。</p>
         <div class="scroll" tabindex="0" role="region" aria-label="領袖與部長會議政策指引">
-          <table class="tb cards">
+          <table class="tb cards taps">
             <thead><tr><th scope="col">時間</th><th scope="col">文件</th><th scope="col">指引內容</th><th scope="col">對應分組</th></tr></thead>
             <tbody data-list="tasks">{newest(d.tasks, (t) => t.d).map((t) => (
               <tr data-date={t.d}>
@@ -121,7 +121,7 @@ const held = (m: { y: string; w: string }) => {
       <section>
         <h2>近五年年會重點</h2>
         <div class="scroll" tabindex="0" role="region" aria-label="近五年年會">
-          <table class="tb cards">
+          <table class="tb cards taps">
             <thead><tr><th scope="col">年會</th><th scope="col">HRDWG 大會</th><th scope="col">CBN 能力建構</th><th scope="col">LSPN 勞動與社會保障</th><th scope="col">EDNET 教育</th></tr></thead>
             <tbody data-list="meets">{newest(d.meets, held).map((m) => (
               <tr data-date={held(m)}><td data-l="年會"><a href={m.u}>{m.y}</a><br /><span>{m.w}</span></td><td data-l="HRDWG 大會">{m.h}{'u2' in m && m.u2 ? <>（<a href={m.u2 as string}>聲明</a>）</> : null}</td><td data-l="CBN 能力建構">{m.c}</td><td data-l="LSPN 勞動與社會保障">{m.l}</td><td data-l="EDNET 教育">{m.e}</td></tr>))}</tbody>
@@ -132,13 +132,13 @@ const held = (m: { y: string; w: string }) => {
 
       <section>
         <h2>議事規則</h2>
-        <ul class="rules">{d.rules.map((r) => <li><b>{r.k}</b><span>{r.s}</span><a href={r.u}>職權範圍{r.p}</a></li>)}</ul>
+        <ul class="rules taps">{d.rules.map((r) => <li><b>{r.k}</b><span>{r.s}</span><a href={r.u}>職權範圍{r.p}</a></li>)}</ul>
         <p class="sub">2026 年以前，概念文件要 6 個共同提案（<a href="https://report.ndc.gov.tw/ReportFront/PageSystem/reportFileDownload/C11301205/001">2024 年年會報告</a>）。專案資料庫裡的自籌案常少於這個數。</p>
       </section>
 
       <section class="how">
         <h2>原始文件與方法論</h2>
-        <p class="docs">{d.docs.map((x) => <a href={x.u}>{x.t}</a>)}</p>
+        <p class="docs taps">{d.docs.map((x) => <a href={x.u}>{x.t}</a>)}</p>
         <p>每項都附官方連結，{d.at.replaceAll('-', '/')} 逐項開啟原文核對；沒查到公開紀錄的就留白。<a href="/apec/methodology/">收錄標準、查核方式與已知缺口</a></p>
       </section>
     </div>
@@ -159,15 +159,15 @@ const held = (m: { y: string; w: string }) => {
 </BaseLayout>
 
 <style>
-  .hr { display: grid; gap: 2.6rem; }
+  .hr { display: grid; gap: 2.6rem; font-size: var(--fs-m); line-height: 1.75; }
   .hr > * { min-width: 0; }
   .hr .page-head { margin-bottom: 0; }
-  .hr h2 { font-size: 1.3rem; color: var(--fg-strong); margin: 0 0 .7rem; }
+  .hr h2 { font-size: var(--fs-l); color: var(--fg-strong); margin: 0 0 .7rem; }
   .hr a { color: inherit; text-decoration: underline; text-decoration-color: var(--link); text-underline-offset: 3px; }
   .hr a:focus-visible, .scroll:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
-  .sub { color: var(--soft); font-size: .94rem; margin: 0 0 .7rem; line-height: 1.65; }
+  .sub { color: var(--soft); font-size: var(--fs-n); margin: 0 0 .7rem; line-height: 1.65; }
   .hr ol, .hr ul { list-style: none; margin: 0; padding: 0; }
-  .cd { display: flex; align-items: center; gap: 1rem; margin: 0 0 .8rem; color: var(--fg-strong); font-weight: 700; font-size: 1.1rem; }
+  .cd { display: flex; align-items: center; gap: 1rem; margin: 0 0 .8rem; color: var(--fg-strong); font-weight: 700; }
   .cd[hidden] { display: none; }
   .cd strong { font-size: clamp(4rem, 12vw, 6rem); line-height: 1; font-variant-numeric: tabular-nums; }
   .next li { display: grid; grid-template-columns: 9.5rem 14rem minmax(0, 1fr); gap: .2rem 1rem; padding: .5rem 0; border-top: 1px solid var(--line); line-height: 1.6; }
@@ -181,35 +181,35 @@ const held = (m: { y: string; w: string }) => {
   .chain span { color: var(--soft); }
   .nets { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-top: 1.2rem; }
   .nets article { background: var(--raise); border-radius: 10px; padding: 1.1rem 1.2rem; display: grid; gap: .7rem; align-content: start; min-width: 0; }
-  .nets h3 { margin: 0; font-size: 1rem; font-weight: 500; color: var(--soft); }
-  .nets h3 b { display: block; font-size: 1.5rem; color: var(--fg-strong); line-height: 1.2; }
-  .nets h4 { margin: .2rem 0 -.4rem; font-size: .88rem; color: var(--soft); font-weight: 600; }
+  .nets h3 { margin: 0; font-size: var(--fs-n); font-weight: 500; color: var(--soft); }
+  .nets h3 b { display: block; font-size: var(--fs-l); color: var(--fg-strong); line-height: 1.2; }
+  .nets h4 { margin: .2rem 0 -.4rem; font-size: var(--fs-n); color: var(--soft); font-weight: 600; }
   .nets dl { margin: 0; display: grid; gap: .55rem; }
-  .nets dt { font-size: .82rem; color: var(--soft); }
-  .nets dd { margin: 0; font-size: .95rem; line-height: 1.6; }
-  .nets ul li { display: flex; justify-content: space-between; gap: .8rem; font-size: .93rem; padding: .25rem 0; line-height: 1.5; }
+  .nets dt { font-size: var(--fs-n); color: var(--soft); }
+  .nets dd { margin: 0; line-height: 1.6; }
+  .nets ul li { display: flex; justify-content: space-between; gap: .8rem; padding: .25rem 0; line-height: 1.5; }
   .nets ul span { color: var(--soft); font-variant-numeric: tabular-nums; }
   .nets p { margin: 0; }
-  .go { font-weight: 700; font-size: .95rem; }
-  .fotc { margin: 1rem 0 0; font-size: .97rem; line-height: 1.7; }
+  .go { font-weight: 700; }
+  .fotc { margin: 1rem 0 0; line-height: 1.7; }
   .fotc a:first-child { font-weight: 700; }
   .scroll { overflow-x: auto; }
-  .tb { border-collapse: collapse; width: 100%; font-size: .95rem; line-height: 1.6; min-width: 46rem; }
+  .tb { border-collapse: collapse; width: 100%; line-height: 1.6; min-width: 46rem; }
   .tb th, .tb td { text-align: left; vertical-align: top; padding: .6rem .9rem .6rem 0; border-top: 1px solid var(--line); }
-  .tb thead th { color: var(--soft); font-size: .86rem; font-weight: 600; border-top: 0; }
+  .tb thead th { color: var(--soft); font-size: var(--fs-n); font-weight: 600; border-top: 0; }
   .tb tbody th { font-weight: 700; color: var(--fg-strong); white-space: nowrap; }
-  .tb td span { color: var(--soft); font-size: .88rem; }
+  .tb td span { color: var(--soft); font-size: var(--fs-n); }
   .nw { white-space: nowrap; }
   .tb em { font-style: normal; margin-right: .5rem; }
-  .tb strong { color: var(--link); font-size: .86rem; }
+  .tb strong { color: var(--link); font-size: var(--fs-n); }
   .link td a { display: inline-block; margin-right: 1.1rem; white-space: nowrap; }
   .link i { font-style: normal; color: var(--soft); margin-left: .3rem; font-variant-numeric: tabular-nums; }
   .rules li { display: grid; grid-template-columns: 10rem minmax(0, 1fr) auto; gap: .2rem 1rem; padding: .5rem 0; border-top: 1px solid var(--line); line-height: 1.6; }
   .rules b { color: var(--fg-strong); }
-  .rules a { font-size: .9rem; color: var(--soft); }
+  .rules a { font-size: var(--fs-n); color: var(--soft); }
   .rules + .sub { margin-top: .7rem; }
   .how { border-top: 1px solid var(--line); padding-top: 1.4rem; }
-  .how p { font-size: .95rem; line-height: 1.7; margin: .4rem 0; }
+  .how p { line-height: 1.7; margin: .4rem 0; }
   .docs { display: flex; flex-wrap: wrap; gap: .3rem 1.2rem; }
   @media (max-width: 860px) { .nets { grid-template-columns: minmax(0, 1fr); } }
   .ecos { display: grid; grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr)); gap: 0 1rem; }
@@ -224,7 +224,7 @@ const held = (m: { y: string; w: string }) => {
     .cards thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
     .cards tr { border-top: 1px solid var(--line); padding: .7rem 0; }
     .tb.cards tbody th, .tb.cards td { border: 0; padding: .15rem 0; white-space: normal; overflow-wrap: anywhere; }
-    .cards td::before { content: attr(data-l); display: block; color: var(--soft); font-size: .8rem; }
+    .cards td::before { content: attr(data-l); display: block; color: var(--soft); font-size: var(--fs-n); }
     .cards td[data-l='時間']::before, .cards td[data-l='年會']::before { content: none; }
     .link.cards td a { white-space: normal; }
   }
