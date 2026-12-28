@@ -81,7 +81,15 @@
   "Nicaragua": "尼加拉瓜",
   "Panama": "巴拿馬",
   "Lesotho": "賴索托",
-  "Guatemala": "瓜地馬拉"
+  "Guatemala": "瓜地馬拉",
+  "Guyana": "蓋亞那",
+  "Iceland": "冰島",
+  "Lithuania": "立陶宛",
+  "Sweden": "瑞典",
+  "Armenia": "亞美尼亞",
+  "Azerbaijan": "亞塞拜然",
+  "Kazakhstan": "哈薩克",
+  "Turkmenistan": "土庫曼"
  },
  "themes": [
   "移工",
@@ -525,6 +533,33 @@
    ],
    "fm": [
     "雙邊"
+   ]
+  },
+  {
+   "d": "2026-10",
+   "k": 0,
+   "t": "獨立國協勞動社保諮詢理事會第39屆會議巴庫舉行",
+   "s": "獨立國協勞動、就業與社會保護諮詢理事會第39屆會議在巴庫舉行，八國代表與會。俄羅斯勞動部第一次長介紹七年人力需求預測、再培訓與職業標準、育兒家庭支持及社會服務數位化。",
+   "a": [
+    "Russia",
+    "Azerbaijan",
+    "Belarus",
+    "Kazakhstan",
+    "Kyrgyz Republic",
+    "Tajikistan",
+    "Turkmenistan",
+    "Uzbekistan"
+   ],
+   "lv": "副部長級",
+   "st": "已舉行",
+   "src": "官方",
+   "u": "https://mintrud.gov.ru/social/social/1397",
+   "tp": [
+    "技能與職訓",
+    "AI與數位"
+   ],
+   "fm": [
+    "多邊"
    ]
   },
   {
@@ -1132,6 +1167,24 @@
    ]
   },
   {
+   "d": "2026-07-15",
+   "k": 0,
+   "t": "第12屆金磚勞動就業部長會議，俄羅斯與印度、伊朗會談",
+   "s": "俄羅斯勞動部長出席在印度海德拉巴舉行的金磚勞動就業部長會議，場邊與印度勞動暨就業部長、伊朗合作社勞動暨社會福利部長等舉行雙邊會談。",
+   "a": [
+    "Russia",
+    "India",
+    "Iran"
+   ],
+   "lv": "部長級",
+   "st": "已舉行",
+   "src": "官方",
+   "u": "https://mintrud.gov.ru/social/cooperation/235",
+   "fm": [
+    "多邊"
+   ]
+  },
+  {
    "d": "2026-07-08",
    "k": 0,
    "t": "澳洲與巴紐第六屆年度領袖對話談PALM勞動流動",
@@ -1319,6 +1372,75 @@
    ]
   },
   {
+   "d": "2026-06",
+   "k": 0,
+   "t": "秘魯勞動次長在日內瓦會見烏拉圭與瓜地馬拉次長",
+   "s": "國際勞工大會期間，秘魯與烏拉圭、瓜地馬拉的勞動次長各談一場，議題含平台經濟規範、社會對話、勞動正規化、非正規就業衡量與勞動檢查。",
+   "a": [
+    "Peru",
+    "Uruguay",
+    "Guatemala"
+   ],
+   "lv": "副部長級",
+   "st": "已舉行",
+   "src": "官媒",
+   "u": "https://elperuano.pe/noticia/297786-mtpe-peru-impulsa-la-igualdad-salarial-en-foro-mundial-y-refuerza-cooperacion-laboral-en-ginebra",
+   "tp": [
+    "勞資關係",
+    "AI與數位"
+   ],
+   "fm": [
+    "第三地"
+   ]
+  },
+  {
+   "d": "2026-06",
+   "k": 0,
+   "t": "加拿大就業部長在日內瓦G7場邊舉行雙邊會談",
+   "s": "加拿大就業與家庭部長出席G7勞動就業部長會議，並與西班牙、墨西哥、美國、歐盟、英國、德國、法國對應官員會晤；議題含技能培訓、人工智慧與勞動市場包容。",
+   "a": [
+    "Canada",
+    "United States",
+    "Mexico",
+    "Spain",
+    "EU",
+    "United Kingdom",
+    "Germany",
+    "France"
+   ],
+   "lv": "部長級",
+   "st": "已舉行",
+   "src": "官方",
+   "u": "https://www.canada.ca/en/employment-social-development/news/2026/06/minister-hajdu-strengthens-canadas-partnerships-with-employment-ministers-at-the-g7.html",
+   "tp": [
+    "技能與職訓",
+    "AI與數位"
+   ],
+   "fm": [
+    "第三地"
+   ]
+  },
+  {
+   "d": "2026-05-27",
+   "k": 0,
+   "t": "香港勞工及福利局局長在北京與人社部副部長會面",
+   "s": "香港勞工及福利局局長訪京期間與中國大陸人力資源和社會保障部副部長會面，就人才政策交換意見，介紹香港引進人才的工作與成果。",
+   "a": [
+    "Hong Kong, China",
+    "China"
+   ],
+   "lv": "部長級",
+   "st": "已舉行",
+   "src": "官方",
+   "u": "https://www.info.gov.hk/gia/general/202605/28/P2026052800448.htm",
+   "tp": [
+    "移工"
+   ],
+   "fm": [
+    "雙邊"
+   ]
+  },
+  {
    "d": "2026-05-22",
    "k": 1,
    "t": "歐墨現代化全球協定含勞動承諾",
@@ -1339,6 +1461,31 @@
    ]
   },
   {
+   "d": "2026-05-22",
+   "k": 0,
+   "t": "墨西哥勞動部長出席拉美及加勒比勞動部長會議",
+   "s": "波哥大部長會議聚焦勞動移民與尊嚴勞動，5月22日閉幕，通過波哥大宣言並簽署多邊備忘錄，內容含技能認證，以及設置移工與勞動權利觀測機制的承諾。",
+   "a": [
+    "Mexico",
+    "Colombia",
+    "Uruguay"
+   ],
+   "lv": "部長級",
+   "st": "已舉行",
+   "src": "官方",
+   "u": "https://www.gub.uy/ministerio-trabajo-seguridad-social/comunicacion/noticias/castillo-llamo-fortalecer-politicas-regionales-para-migracion-laboral",
+   "m": [
+    "https://www.ilo.org/es/resource/noticias/ministras-y-ministros-de-trabajo-de-america-latina-y-el-caribe-se"
+   ],
+   "tp": [
+    "移工",
+    "技能與職訓"
+   ],
+   "fm": [
+    "多邊"
+   ]
+  },
+  {
    "d": "2026-05-01",
    "k": 2,
    "t": "香港最低工資每年檢討，時薪調至43.1港元",
@@ -1352,6 +1499,31 @@
    "u": "https://www.labour.gov.hk/eng/news/mwo.htm",
    "tp": [
     "工資與工時"
+   ]
+  },
+  {
+   "d": "2026-05",
+   "k": 0,
+   "t": "秘魯勞動部長在波哥大分別會見三國勞動部長",
+   "s": "拉美及加勒比勞動部長會議期間，秘魯與薩爾瓦多、瓜地馬拉、巴西的勞動部長各舉行一場雙邊會談；會議通過勞動移民宣言與備忘錄。",
+   "a": [
+    "Peru",
+    "El Salvador",
+    "Guatemala",
+    "Brazil"
+   ],
+   "lv": "部長級",
+   "st": "已舉行",
+   "src": "官媒",
+   "u": "https://elperuano.pe/noticia/296334-titular-del-mtpe-suscribe-memorando-de-migracion-laboral-digna-en-cita-de-ministros-de-la-region",
+   "m": [
+    "https://gestion.pe/peru/peru-y-colombia-avanzan-en-migracion-laboral-para-el-reconocimiento-de-competencias-y-la-formacion-para-el-empleo-decente-integracion-regional-noticia/"
+   ],
+   "tp": [
+    "移工"
+   ],
+   "fm": [
+    "第三地"
    ]
   },
   {
@@ -1626,6 +1798,26 @@
    ]
   },
   {
+   "d": "2025-12-25",
+   "k": 0,
+   "t": "越南內政部副部長與日本厚勞政務官會談社會保障協定",
+   "s": "赴日參加社會保障協定政府談判的越南內政部副部長，與日本厚生勞動大臣政務官會談，談協定締結與在日越南勞工工作環境整備。",
+   "a": [
+    "Viet Nam",
+    "Japan"
+   ],
+   "lv": "副部長級",
+   "st": "已舉行",
+   "src": "官方",
+   "u": "https://www.mhlw.go.jp/stf/photo_report/2025/ph1225-01.html",
+   "tp": [
+    "社會保險"
+   ],
+   "fm": [
+    "雙邊"
+   ]
+  },
+  {
    "d": "2025-12-15",
    "k": 0,
    "t": "韓寮元首會談後更新僱用許可制備忘錄",
@@ -1763,6 +1955,26 @@
    ]
   },
   {
+   "d": "2025-12",
+   "k": 0,
+   "t": "第10屆臺灣與菲律賓勞工會議在臺灣舉行",
+   "s": "臺灣勞動部次長與菲律賓移工部次長出席，同意更新直接聘僱備忘錄並擴及旅宿業技術工作、建立技術能力認可及直接引進制度、防制失聯與詐騙招募。",
+   "a": [
+    "Chinese Taipei",
+    "Philippines"
+   ],
+   "lv": "副部長級",
+   "st": "已舉行",
+   "src": "官方",
+   "u": "https://www.mol.gov.tw/1607/1632/1640/87044/post",
+   "tp": [
+    "移工"
+   ],
+   "fm": [
+    "雙邊"
+   ]
+  },
+  {
    "d": "2025-11-12",
    "k": 1,
    "t": "越南與寮國簽署勞動與有功人員合作備忘錄",
@@ -1897,6 +2109,44 @@
    ],
    "fm": [
     "雙邊"
+   ]
+  },
+  {
+   "d": "2025-11",
+   "k": 0,
+   "t": "俄羅斯勞動部長在杜哈會晤印度、卡達勞動部長",
+   "s": "第二屆世界社會發展高峰會期間，俄羅斯勞動部長與印度勞動暨就業部長、卡達勞工部長各舉行一場雙邊會談，討論社會保護與勞動關係合作。",
+   "a": [
+    "Russia",
+    "India",
+    "Qatar"
+   ],
+   "lv": "部長級",
+   "st": "已舉行",
+   "src": "官方",
+   "u": "https://mintrud.gov.ru/social/cooperation/234",
+   "tp": [
+    "勞資關係"
+   ],
+   "fm": [
+    "第三地"
+   ]
+  },
+  {
+   "d": "2025-10-30",
+   "k": 0,
+   "t": "獨立國協勞動就業社保諮詢理事會塔什干會議",
+   "s": "俄羅斯勞動部國務秘書兼次長出席10月30至31日在塔什干舉行的獨立國協勞動、就業與社會保護諮詢理事會第38屆會議。年度回顧只列出會議，沒有寫議題與成果。",
+   "a": [
+    "Russia",
+    "Uzbekistan"
+   ],
+   "lv": "副部長級",
+   "st": "已舉行",
+   "src": "官方",
+   "u": "https://mintrud.gov.ru/ministry/inter/2025",
+   "fm": [
+    "多邊"
    ]
   },
   {
@@ -2129,6 +2379,23 @@
    "tp": [
     "社會保險",
     "職業安全"
+   ]
+  },
+  {
+   "d": "2025-09-16",
+   "k": 0,
+   "t": "俄羅斯與伊拉克勞動部長索契會談並簽備忘錄",
+   "s": "全俄勞動保護週期間，俄羅斯勞動部長與伊拉克勞動暨社會事務部長在索契舉行雙邊會談，並簽署合作備忘錄。",
+   "a": [
+    "Russia",
+    "Iraq"
+   ],
+   "lv": "部長級",
+   "st": "已舉行",
+   "src": "官方",
+   "u": "https://mintrud.gov.ru/ministry/inter/2025",
+   "fm": [
+    "雙邊"
    ]
   },
   {
@@ -2428,6 +2695,51 @@
    ]
   },
   {
+   "d": "2025-06-09",
+   "k": 0,
+   "t": "智利與墨西哥勞動部長在日內瓦會談",
+   "s": "國際勞工大會期間，兩國勞動部長6月9日會面，交流智利勞動政策的進展與挑戰。智利勞動部6月13日另發布，兩國部長在日內瓦簽署合作備忘錄，主題含尊嚴勞動、縮短工時、性別平等與社會對話。",
+   "a": [
+    "Chile",
+    "Mexico"
+   ],
+   "lv": "部長級",
+   "st": "已舉行",
+   "src": "官方",
+   "u": "https://www.mintrab.gob.cl/chile-sella-compromiso-historico-con-la-seguridad-laboral-al-depositar-convenio-155-ante-la-oit-en-ginebra/",
+   "m": [
+    "https://primerafuente.cl/internacional/2025/06/13/ministro-boccardo-representa-a-chile-junto-a-la-cut-y-cpc-ante-el-grupo-de-paises-de-latinoamerica-y-el-caribe-grulac/"
+   ],
+   "tp": [
+    "性別",
+    "工資與工時",
+    "勞資關係"
+   ],
+   "fm": [
+    "第三地"
+   ]
+  },
+  {
+   "d": "2025-06-06",
+   "k": 0,
+   "t": "香港勞工及福利局局長在日內瓦會見人社部副部長",
+   "s": "國際勞工大會期間，香港勞工及福利局局長在會場與中國大陸人力資源和社會保障部副部長會面交流，並向中國大陸代表團的勞資政三方代表介紹香港深化勞工權益保障及規管職工會的工作。",
+   "a": [
+    "Hong Kong, China",
+    "China"
+   ],
+   "lv": "部長級",
+   "st": "已舉行",
+   "src": "官方",
+   "u": "https://www.info.gov.hk/gia/general/202506/07/P2025060700024.htm",
+   "tp": [
+    "勞資關係"
+   ],
+   "fm": [
+    "第三地"
+   ]
+  },
+  {
    "d": "2025-06-04",
    "k": 2,
    "t": "日本立法課雇主防治顧客騷擾義務",
@@ -2445,6 +2757,26 @@
    ]
   },
   {
+   "d": "2025-06",
+   "k": 0,
+   "t": "秘魯與厄瓜多勞動部長在日內瓦舉行雙邊會談",
+   "s": "國際勞工大會期間，兩國勞動部長討論自營作業者的特別加保制度，以及預定2025年10月簽署的防制非正規就業合作協定。",
+   "a": [
+    "Peru",
+    "Ecuador"
+   ],
+   "lv": "部長級",
+   "st": "已舉行",
+   "src": "媒體",
+   "u": "https://kchcomunicacion.com/2025/06/17/ministra-del-trabajo-participo-de-la-113a-conferencia-internacional-del-trabajo-en-ginebra/",
+   "tp": [
+    "社會保險"
+   ],
+   "fm": [
+    "第三地"
+   ]
+  },
+  {
    "d": "2025-05-28",
    "k": 2,
    "t": "美國海關對一艘中國大陸籍漁船的漁獲發布暫扣令",
@@ -2457,6 +2789,26 @@
    "st": "已生效",
    "src": "官方",
    "u": "https://content.govdelivery.com/accounts/USDHSCBP/bulletins/3e282c2"
+  },
+  {
+   "d": "2025-05-15",
+   "k": 0,
+   "t": "馬來西亞與孟加拉同意強化勞力管理協調",
+   "s": "馬來西亞人力資源部長會晤孟加拉主管海外就業部門的顧問等人，雙方同意透過聯合工作小組強化勞力管理的技術協調。",
+   "a": [
+    "Malaysia",
+    "Bangladesh"
+   ],
+   "lv": "部長級",
+   "st": "已舉行",
+   "src": "媒體",
+   "u": "https://thestar.com.my/news/nation/2025/05/17/hire-foreign-workers-based-on-needs-not-profit-says-sim",
+   "tp": [
+    "移工"
+   ],
+   "fm": [
+    "雙邊"
+   ]
   },
   {
    "d": "2025-05-14",
@@ -2644,6 +2996,23 @@
    ]
   },
   {
+   "d": "2025-04-25",
+   "k": 0,
+   "t": "金磚勞動就業部長會議在巴西利亞舉行，俄羅斯派次長",
+   "s": "俄羅斯勞動部次長率團出席在巴西利亞舉行的金磚國家勞動就業部長會議。俄羅斯勞動部的年度國際合作回顧只列出會議，沒有寫議題與成果。",
+   "a": [
+    "Russia",
+    "Brazil"
+   ],
+   "lv": "副部長級",
+   "st": "已舉行",
+   "src": "官方",
+   "u": "https://mintrud.gov.ru/ministry/inter/2025",
+   "fm": [
+    "多邊"
+   ]
+  },
+  {
    "d": "2025-04-23",
    "k": 1,
    "t": "泰國與柬埔寨簽署勞動合作備忘錄與僱用協議",
@@ -2658,6 +3027,28 @@
    "u": "https://www.mol.go.th/en/news/labour-minister-joins-pms-delegation-to-cambodia-to-sign-labour-mou-and-agreement-on-fair-employment-systems-and-protecting-workers-rights-in-both-countries",
    "tp": [
     "移工"
+   ]
+  },
+  {
+   "d": "2025-04-11",
+   "k": 0,
+   "t": "香港勞工及福利局局長拜會馬來西亞人力資源部長",
+   "s": "雙方在馬來西亞會晤，討論人力發展合作，包括職業安全衛生、技能訓練與勞工福利，並交換營造與製造業做法及人才吸引議題。",
+   "a": [
+    "Hong Kong, China",
+    "Malaysia"
+   ],
+   "lv": "部長級",
+   "st": "已舉行",
+   "src": "媒體",
+   "u": "https://www.thestar.com.my/news/nation/2025/04/18/malaysia-hong-kong-explore-strategic-cooperation-in-human-capital-labour-policy",
+   "tp": [
+    "移工",
+    "職業安全",
+    "技能與職訓"
+   ],
+   "fm": [
+    "雙邊"
    ]
   },
   {
@@ -2708,6 +3099,48 @@
    ],
    "tp": [
     "就業服務"
+   ]
+  },
+  {
+   "d": "2025-04",
+   "k": 0,
+   "t": "秘魯、厄瓜多與蓋亞那部長在利馬商談勞動合作",
+   "s": "秘魯勞動部長在利馬接待厄瓜多勞動部長與蓋亞那部長，介紹弱勢者就業安置與青年就業力措施並參訪就業中心，盼推動就業技術合作、交流做法並訂定共同工作議程。",
+   "a": [
+    "Peru",
+    "Ecuador",
+    "Guyana"
+   ],
+   "lv": "部長級",
+   "st": "已舉行",
+   "src": "媒體",
+   "u": "https://minart.pe/2025/04/04/cooperacion-internacional-ministros-de-trabajo-de-peru-ecuador-y-guyana-fortalecen-alianzas/",
+   "tp": [
+    "青年",
+    "就業服務"
+   ],
+   "fm": [
+    "多邊"
+   ]
+  },
+  {
+   "d": "2025-04",
+   "k": 0,
+   "t": "中國大陸人社部長訪秘魯，與秘魯勞動部長會談",
+   "s": "金磚勞動就業部長會議前，中國大陸人力資源和社會保障部部長訪問秘魯，與勞動和就業促進部長會談，簽署促進高質量充分就業合作備忘錄。",
+   "a": [
+    "China",
+    "Peru"
+   ],
+   "lv": "部長級",
+   "st": "已舉行",
+   "src": "官方",
+   "u": "https://chinajob.mohrss.gov.cn/c/2025-04-27/432422.shtml",
+   "tp": [
+    "就業服務"
+   ],
+   "fm": [
+    "雙邊"
    ]
   },
   {
@@ -2800,6 +3233,26 @@
    ]
   },
   {
+   "d": "2025-02-21",
+   "k": 0,
+   "t": "俄羅斯勞動次長會晤吉爾吉斯勞動部長",
+   "s": "俄羅斯勞動暨社會保護部次長會見由吉爾吉斯勞動、社會保障暨移民部長率領的代表團，討論兩部合作與勞動領域經驗交流，包括勞動定額與推行職業標準。",
+   "a": [
+    "Russia",
+    "Kyrgyz Republic"
+   ],
+   "lv": "部長級",
+   "st": "已舉行",
+   "src": "官方",
+   "u": "https://mintrud.gov.ru/ministry/inter/2025",
+   "tp": [
+    "技能與職訓"
+   ],
+   "fm": [
+    "雙邊"
+   ]
+  },
+  {
    "d": "2025-02-01",
    "k": 2,
    "t": "馬來西亞最低月薪調高至1,700令吉生效",
@@ -2867,6 +3320,26 @@
    "u": "https://en.vietnamplus.vn/vietnam-finland-seal-mou-on-labour-migration-cooperation-post308225.vnp",
    "tp": [
     "移工"
+   ]
+  },
+  {
+   "d": "2025-01-13",
+   "k": 0,
+   "t": "越南與芬蘭部長會談並簽勞動移民備忘錄",
+   "s": "越南勞動、榮軍暨社會部長與芬蘭就業部長在河內會談，簽署為期五年的勞動移民合作備忘錄。",
+   "a": [
+    "Viet Nam",
+    "Finland"
+   ],
+   "lv": "部長級",
+   "st": "已舉行",
+   "src": "官媒",
+   "u": "https://en.vietnamplus.vn/vietnam-finland-seal-mou-on-labour-migration-cooperation-post308225.vnp",
+   "tp": [
+    "移工"
+   ],
+   "fm": [
+    "雙邊"
    ]
   },
   {
@@ -2997,6 +3470,29 @@
    ],
    "fm": [
     "雙邊"
+   ]
+  },
+  {
+   "d": "2024-12-06",
+   "k": 0,
+   "t": "俄羅斯與白俄羅斯勞動部聯席部務會議線上舉行",
+   "s": "俄羅斯與白俄羅斯勞動部線上舉行聯席會議，俄羅斯勞動部長出席，討論職業標準體系、社會保險基金數位化、勞工資格要求調和與勞動力需求預測。",
+   "a": [
+    "Russia",
+    "Belarus"
+   ],
+   "lv": "部長級",
+   "st": "已舉行",
+   "src": "官方",
+   "u": "https://mintrud.gov.ru/social/cooperation/233",
+   "tp": [
+    "社會保險",
+    "技能與職訓",
+    "AI與數位"
+   ],
+   "fm": [
+    "雙邊",
+    "視訊"
    ]
   },
   {
@@ -3541,6 +4037,31 @@
    ]
   },
   {
+   "d": "2024-07-04",
+   "k": 0,
+   "t": "秘魯與厄瓜多勞動部長簽署勞動合作協定",
+   "s": "第15屆雙邊內閣會議在利馬舉行，兩國勞動部長簽署合作協定，涵蓋青年就業、公共就業服務、防制童工與強迫勞動、社會對話及勞動正規化。",
+   "a": [
+    "Peru",
+    "Ecuador"
+   ],
+   "lv": "部長級",
+   "st": "已舉行",
+   "src": "官媒",
+   "u": "https://www.elperuano.pe/noticia/247083-gobiernos-de-ecuador-y-peru-firman-convenio-para-abordar-desafios-laborales-comunes",
+   "m": [
+    "https://www.infobae.com/america/agencias/2024/07/04/peru-y-ecuador-se-comprometen-a-impulsar-el-empleo-juvenil-e-inclusivo/"
+   ],
+   "tp": [
+    "青年",
+    "就業服務",
+    "勞資關係"
+   ],
+   "fm": [
+    "雙邊"
+   ]
+  },
+  {
    "d": "2024-07-03",
    "k": 2,
    "t": "汶萊規定雇主為外籍員工投保醫療保險",
@@ -3832,6 +4353,27 @@
    ]
   },
   {
+   "d": "2024-06",
+   "k": 0,
+   "t": "馬來西亞人力資源部長在日內瓦會晤菲律賓、尼泊爾部長",
+   "s": "馬來西亞人力資源部長在國際勞工大會期間，分別與菲律賓、尼泊爾對口舉行雙邊會談，加強勞力來源國合作並重申保障兩國勞工福祉。",
+   "a": [
+    "Malaysia",
+    "Philippines",
+    "Nepal"
+   ],
+   "lv": "部長級",
+   "st": "已舉行",
+   "src": "官媒",
+   "u": "https://www.bernama.com/en/general/news.php?id=2308449",
+   "tp": [
+    "移工"
+   ],
+   "fm": [
+    "第三地"
+   ]
+  },
+  {
    "d": "2024-05-24",
    "k": 0,
    "t": "馬來西亞人力資源部長拜會日本厚勞大臣",
@@ -3888,6 +4430,27 @@
    ]
   },
   {
+   "d": "2024-05-06",
+   "k": 0,
+   "t": "香港行政長官會晤中國大陸人社部部長",
+   "s": "香港行政長官與中國大陸人力資源和社會保障部部長會面，就吸引全球人才、深化內地與香港人才協作交換意見，並提及職業技能人才培養及資格互認。",
+   "a": [
+    "Hong Kong, China",
+    "China"
+   ],
+   "lv": "部長級",
+   "st": "已舉行",
+   "src": "官方",
+   "u": "https://www.info.gov.hk/gia/general/202405/06/P2024050600507.htm",
+   "tp": [
+    "移工",
+    "技能與職訓"
+   ],
+   "fm": [
+    "雙邊"
+   ]
+  },
+  {
    "d": "2024-05-01",
    "k": 1,
    "t": "紐西蘭與歐盟自由貿易協定生效",
@@ -3941,6 +4504,27 @@
    ]
   },
   {
+   "d": "2024-04-10",
+   "k": 0,
+   "t": "泰國勞工部長拜會日本厚生勞動大臣",
+   "s": "泰國勞工部長在東京拜會日本厚生勞動大臣，就技能實習及審議中的育成就勞制度、擴大接收泰國移工與今後合作交換意見。",
+   "a": [
+    "Thailand",
+    "Japan"
+   ],
+   "lv": "部長級",
+   "st": "已舉行",
+   "src": "官方",
+   "u": "https://www.mhlw.go.jp/stf/photo/2024/04/ph0410-01.html",
+   "tp": [
+    "移工",
+    "技能與職訓"
+   ],
+   "fm": [
+    "雙邊"
+   ]
+  },
+  {
    "d": "2024-04",
    "k": 2,
    "t": "智利40小時工時法開始分階段實施",
@@ -3971,6 +4555,26 @@
    "tp": [
     "性別",
     "社會保險"
+   ]
+  },
+  {
+   "d": "2024-03",
+   "k": 0,
+   "t": "俄羅斯勞動部長訪亞塞拜然會晤勞動部長",
+   "s": "俄羅斯勞動部長3月5至7日訪問亞塞拜然，與勞動暨社會保護部長會談社會勞動領域的雙邊關係並商定擴大合作的方向，另參訪社會服務機構，交流社會服務數位化。",
+   "a": [
+    "Russia",
+    "Azerbaijan"
+   ],
+   "lv": "部長級",
+   "st": "已舉行",
+   "src": "官方",
+   "u": "https://mintrud.gov.ru/social/cooperation/229",
+   "tp": [
+    "AI與數位"
+   ],
+   "fm": [
+    "雙邊"
    ]
   },
   {
@@ -4155,6 +4759,28 @@
    ]
   },
   {
+   "d": "2023-12-18",
+   "k": 0,
+   "t": "越南勞動部長拜會日本厚生勞動大臣",
+   "s": "越南勞動、榮軍暨社會部長拜會日本厚生勞動大臣，就技能實習、特定技能制度與社會保障協定等今後合作交換意見。",
+   "a": [
+    "Viet Nam",
+    "Japan"
+   ],
+   "lv": "部長級",
+   "st": "已舉行",
+   "src": "官方",
+   "u": "https://www.mhlw.go.jp/stf/photo/2023/12/ph1218-02.html",
+   "tp": [
+    "移工",
+    "社會保險",
+    "技能與職訓"
+   ],
+   "fm": [
+    "雙邊"
+   ]
+  },
+  {
    "d": "2023-12-14",
    "k": 2,
    "t": "澳洲公平工作修正法（堵塞漏洞）完成立法",
@@ -4286,6 +4912,26 @@
    "tp": [
     "移工",
     "技能與職訓"
+   ]
+  },
+  {
+   "d": "2023-10-30",
+   "k": 0,
+   "t": "臺灣勞動部長接見美國各州勞工首長訪團",
+   "s": "臺灣勞動部長接見美國阿拉巴馬等四州勞工行政首長與聯邦調解調停署、國家勞資關係委員會高階官員，深化臺灣與美國的勞動事務合作。",
+   "a": [
+    "Chinese Taipei",
+    "United States"
+   ],
+   "lv": "部長級",
+   "st": "已舉行",
+   "src": "官方",
+   "u": "https://www.mol.gov.tw/1607/1632/1640/64895/post",
+   "tp": [
+    "勞資關係"
+   ],
+   "fm": [
+    "雙邊"
    ]
   },
   {
@@ -4515,6 +5161,27 @@
    ]
   },
   {
+   "d": "2023-07-06",
+   "k": 0,
+   "t": "越南勞動部長在河內接見新加坡人力部長",
+   "s": "越南勞動、榮軍暨社會部長在河內接見新加坡人力部長，籲兩國深化合作，就職業教育與勞工數位技能培養交流經驗。",
+   "a": [
+    "Viet Nam",
+    "Singapore"
+   ],
+   "lv": "部長級",
+   "st": "已舉行",
+   "src": "官媒",
+   "u": "https://en.vietnamplus.vn/vietnam-singapore-intensify-cooperation-in-human-resources-training/255914.vnp",
+   "tp": [
+    "技能與職訓",
+    "AI與數位"
+   ],
+   "fm": [
+    "雙邊"
+   ]
+  },
+  {
    "d": "2023-07",
    "k": 2,
    "t": "汶萊分階段實施最低工資第一階段",
@@ -4741,6 +5408,26 @@
    ]
   },
   {
+   "d": "2023-05-09",
+   "k": 0,
+   "t": "香港勞工及福利局局長在北京與人社部副部長工作會議",
+   "s": "香港勞工及福利局局長拜會中國大陸人力資源和社會保障部副部長，就吸引人才、勞工政策與國際勞工組織事宜舉行工作會議。",
+   "a": [
+    "Hong Kong, China",
+    "China"
+   ],
+   "lv": "部長級",
+   "st": "已舉行",
+   "src": "官方",
+   "u": "https://www.info.gov.hk/gia/general/202305/09/P2023050900183.htm",
+   "tp": [
+    "移工"
+   ],
+   "fm": [
+    "雙邊"
+   ]
+  },
+  {
    "d": "2023-05-05",
    "k": 1,
    "t": "澳洲與英國自由貿易協定宣布5月31日生效",
@@ -4798,6 +5485,24 @@
    ],
    "fm": [
     "雙邊"
+   ]
+  },
+  {
+   "d": "2023-05",
+   "k": 0,
+   "t": "沙烏地與印尼勞動部長視訊舉行雙邊會談",
+   "s": "沙烏地人力資源暨社會發展部長與印尼人力部長視訊會談，討論雙邊關係與加強合作，並檢視沙烏地勞動部門在保護勞工權益等方面的工作。官方稿5月16日刊登，未載明會談日。",
+   "a": [
+    "Indonesia",
+    "Saudi Arabia"
+   ],
+   "lv": "部長級",
+   "st": "已舉行",
+   "src": "官方",
+   "u": "https://hrsd.gov.sa/en/media-center/news/171720233",
+   "fm": [
+    "雙邊",
+    "視訊"
    ]
   },
   {
@@ -4948,6 +5653,29 @@
    ]
   },
   {
+   "d": "2023-03-18",
+   "k": 0,
+   "t": "印尼與馬來西亞部長在吉隆坡續談移工保護",
+   "s": "兩國部長在吉隆坡會談，討論家事移工備忘錄的公平執法、遣返、再校準政策、系統整合與招募資訊傳播。",
+   "a": [
+    "Indonesia",
+    "Malaysia"
+   ],
+   "lv": "部長級",
+   "st": "已舉行",
+   "src": "官方",
+   "u": "https://kemnaker.go.id/news/detail/indonesia-dan-malaysia-kembali-bahas-optimalisasi-pelindungan-pekerja-migran-indonesia",
+   "m": [
+    "https://www.jpnn.com/news/menaker-ida-bertemu-menteri-sivakumar-di-kuala-lumpur-bahas-hal-penting-ada-apa"
+   ],
+   "tp": [
+    "移工"
+   ],
+   "fm": [
+    "雙邊"
+   ]
+  },
+  {
    "d": "2023-03-10",
    "k": 2,
    "t": "澳洲修正有薪育嬰假制度",
@@ -4962,6 +5690,29 @@
    "tp": [
     "性別",
     "社會保險"
+   ]
+  },
+  {
+   "d": "2023-02-20",
+   "k": 0,
+   "t": "馬來西亞人力資源部長訪雅加達談印尼移工",
+   "s": "兩國部長在印尼人力部會談，討論印尼家事移工問題與備忘錄執行，印尼要求公平執法，並指勞力再校準2.0計畫與單一管道規定牴觸。",
+   "a": [
+    "Indonesia",
+    "Malaysia"
+   ],
+   "lv": "部長級",
+   "st": "已舉行",
+   "src": "官方",
+   "u": "https://kemnaker.go.id/news/detail/indonesia-dan-malaysia-terus-upayakan-penyelesaian-berbagai-permasalahan-pmi-di-malaysia",
+   "m": [
+    "https://www.malaymail.com/news/malaysia/2023/02/20/sivakumar-cost-of-hiring-of-indonesian-domestic-workers-to-be-reviewed/55911"
+   ],
+   "tp": [
+    "移工"
+   ],
+   "fm": [
+    "雙邊"
    ]
   },
   {
@@ -5014,6 +5765,27 @@
    "st": "已舉行",
    "src": "官方",
    "u": "https://www.pm.gov.au/media/joint-statement",
+   "tp": [
+    "移工",
+    "技能與職訓"
+   ],
+   "fm": [
+    "雙邊"
+   ]
+  },
+  {
+   "d": "2023-02-09",
+   "k": 0,
+   "t": "菲律賓移工部長拜會日本厚勞副大臣",
+   "s": "菲律賓移工部長拜會日本厚生勞動副大臣，就技能實習、特定技能及經濟夥伴協定下菲籍護理與照顧人員的接收狀況與合作交換意見。",
+   "a": [
+    "Philippines",
+    "Japan"
+   ],
+   "lv": "部長級",
+   "st": "已舉行",
+   "src": "官方",
+   "u": "https://www.mhlw.go.jp/stf/photo/2023/02/ph0209-01.html",
    "tp": [
     "移工",
     "技能與職訓"
@@ -5138,6 +5910,27 @@
    "u": "https://ustr.gov/about-us/policy-offices/press-office/press-releases/2023/january/united-states-and-japan-launch-task-force-promote-human-rights-and-international-labor-standards",
    "tp": [
     "勞資關係"
+   ]
+  },
+  {
+   "d": "2023-01-06",
+   "k": 0,
+   "t": "香港勞工及福利局局長拜會新加坡人力部長",
+   "s": "香港勞工及福利局局長訪問新加坡期間拜會人力部長，就兩地人口老化與勞動力萎縮下如何吸引人才交換意見。",
+   "a": [
+    "Hong Kong, China",
+    "Singapore"
+   ],
+   "lv": "部長級",
+   "st": "已舉行",
+   "src": "官方",
+   "u": "https://www.info.gov.hk/gia/general/202301/07/P2023010700469.htm",
+   "tp": [
+    "移工",
+    "高齡"
+   ],
+   "fm": [
+    "雙邊"
    ]
   },
   {
@@ -5284,6 +6077,26 @@
    ]
   },
   {
+   "d": "2022-12-08",
+   "k": 0,
+   "t": "美國貿易代表會晤加拿大勞動部長談強迫勞動",
+   "s": "美國貿易代表與加拿大勞動部長會晤，討論消除全球供應鏈強迫勞動的作為，以及持續合作促進公平負責任的成長。",
+   "a": [
+    "United States",
+    "Canada"
+   ],
+   "lv": "部長級",
+   "st": "已舉行",
+   "src": "官方",
+   "u": "https://ustr.gov/about-us/policy-offices/press-office/press-releases/2022/december/readout-ambassador-katherine-tais-meeting-canadas-minister-labor-seamus-oregan",
+   "tp": [
+    "勞資關係"
+   ],
+   "fm": [
+    "雙邊"
+   ]
+  },
+  {
    "d": "2022-12-06",
    "k": 2,
    "t": "澳洲通過公平工作修正法（工作更有保障、薪資更好）",
@@ -5334,6 +6147,26 @@
    "tp": [
     "工資與工時",
     "職業安全"
+   ]
+  },
+  {
+   "d": "2022-12-01",
+   "k": 0,
+   "t": "韓國與烏茲別克勞動部長在首爾更新僱用許可制備忘錄",
+   "s": "韓國雇用勞動部長在首爾與烏茲別克主管部長更新僱用許可制備忘錄，並討論勞工順利入境、在韓支援與期滿安全返國。",
+   "a": [
+    "Korea",
+    "Uzbekistan"
+   ],
+   "lv": "部長級",
+   "st": "已舉行",
+   "src": "官方",
+   "u": "https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=14311",
+   "tp": [
+    "移工"
+   ],
+   "fm": [
+    "雙邊"
    ]
   },
   {
@@ -5410,6 +6243,26 @@
    ]
   },
   {
+   "d": "2022-11-10",
+   "k": 0,
+   "t": "越南與柬埔寨勞動部長在金邊會談移工管理",
+   "s": "越南勞動、榮軍暨社會部長與柬埔寨勞工與職業訓練部長在金邊會談，同意加強兩國移徙管理合作，定期交換在對方境內工作勞工的資訊。",
+   "a": [
+    "Viet Nam",
+    "Cambodia"
+   ],
+   "lv": "部長級",
+   "st": "已舉行",
+   "src": "媒體",
+   "u": "https://dantri.com.vn/lao-dong-viec-lam/trien-khai-nhanh-thoa-thuan-hop-tac-giua-hai-bo-lao-dong-viet-nam-campuchia-20221111062929371.htm",
+   "tp": [
+    "移工"
+   ],
+   "fm": [
+    "雙邊"
+   ]
+  },
+  {
    "d": "2022-11-09",
    "k": 2,
    "t": "澳洲立法給予10天有薪家暴假",
@@ -5441,6 +6294,51 @@
    "u": "https://en.people.cn/n3/2022/1031/c90000-10165583.html",
    "tp": [
     "性別"
+   ]
+  },
+  {
+   "d": "2022-10-29",
+   "k": 0,
+   "t": "菲律賓主持第20屆東協加三勞動部長會議",
+   "s": "菲律賓勞動就業部長在馬尼拉主持東協加三勞動部長會議，中國大陸、日本、韓國勞動部長參與，同意擴大創業合作並以綠色與數位產業為重點。",
+   "a": [
+    "Philippines",
+    "ASEAN",
+    "China",
+    "Japan",
+    "Korea"
+   ],
+   "lv": "部長級",
+   "st": "已舉行",
+   "src": "媒體",
+   "u": "https://www.manilatimes.net/2022/11/01/news/ph-leads-asean-push-for-skills-devt/1864559",
+   "tp": [
+    "AI與數位"
+   ],
+   "fm": [
+    "多邊"
+   ]
+  },
+  {
+   "d": "2022-10-28",
+   "k": 0,
+   "t": "汶萊內政部長出席第27屆東協勞工部長會議",
+   "s": "會議在馬尼拉大都會舉行，支持移工社會保障可攜性宣言並通過勞動檢查工作計畫。汶萊部長強調勞動執法、不當招募與人口販運需集體因應。",
+   "a": [
+    "Brunei Darussalam",
+    "ASEAN"
+   ],
+   "lv": "部長級",
+   "st": "已舉行",
+   "src": "官方",
+   "u": "https://www.moha.gov.bn/27th-asean-labour-ministers-meeting-27th-almm-dan-12th-asean-plus-three-labour-ministers-meeting-12th-almm3/",
+   "tp": [
+    "移工",
+    "社會保險",
+    "勞資關係"
+   ],
+   "fm": [
+    "多邊"
    ]
   },
   {
@@ -5494,6 +6392,47 @@
    "u": "https://www.tbsnews.net/node/514618",
    "tp": [
     "移工"
+   ]
+  },
+  {
+   "d": "2022-10-06",
+   "k": 0,
+   "t": "緬甸勞動部次長在曼谷會見泰國勞工部長",
+   "s": "緬甸勞動部次長率團在曼谷會見泰國勞工部長，泰方請緬方向在泰緬甸移工核發身分證明，細節由兩國主管司局再談。",
+   "a": [
+    "Thailand",
+    "Myanmar"
+   ],
+   "lv": "部長級",
+   "st": "已舉行",
+   "src": "官媒",
+   "u": "https://www.gnlm.com.mm/mol-deputy-minister-meets-thai-labour-minister/",
+   "tp": [
+    "移工"
+   ],
+   "fm": [
+    "雙邊"
+   ]
+  },
+  {
+   "d": "2022-09-29",
+   "k": 0,
+   "t": "泰國勞工部長拜會日本厚生勞動大臣",
+   "s": "泰國勞工部長在東京拜會日本厚生勞動大臣，就技能實習與特定技能等制度下在日泰國移工的接收狀況及今後合作方向交換意見。",
+   "a": [
+    "Thailand",
+    "Japan"
+   ],
+   "lv": "部長級",
+   "st": "已舉行",
+   "src": "官方",
+   "u": "https://www.mhlw.go.jp/stf/photo/2022/09/ph0929-02.html",
+   "tp": [
+    "移工",
+    "技能與職訓"
+   ],
+   "fm": [
+    "雙邊"
    ]
   },
   {
@@ -5573,6 +6512,26 @@
    ]
   },
   {
+   "d": "2022-09",
+   "k": 0,
+   "t": "菲律賓移工部長與沙烏地人資部長談定協議",
+   "s": "菲律賓移工部長與沙烏地人力資源及社會發展部長談定協議，雙方將採取措施支持菲律賓移工的尊嚴與生產性就業並保障其權利，配合恢復派遣。",
+   "a": [
+    "Philippines",
+    "Saudi Arabia"
+   ],
+   "lv": "部長級",
+   "st": "已舉行",
+   "src": "媒體",
+   "u": "https://www.gmanetwork.com/news/pinoyabroad/dispatch/844745/dmw-saudi-arabia-deployment-ban-to-be-lifted-on-november-7/story/",
+   "tp": [
+    "移工"
+   ],
+   "fm": [
+    "雙邊"
+   ]
+  },
+  {
    "d": "2022-08-12",
    "k": 1,
    "t": "中國大陸向ILO送存第29號與第105號強迫勞動公約批准書",
@@ -5585,6 +6544,27 @@
    "st": "已生效",
    "src": "國際組織",
    "u": "https://www.ilo.org/resource/news/china-ratifies-two-ilo-fundamental-conventions-forced-labour"
+  },
+  {
+   "d": "2022-07-28",
+   "k": 0,
+   "t": "印尼與馬來西亞部長簽署家事移工備忘錄執行聯合聲明",
+   "s": "聯合工作小組首次會議後，兩國部長在雅加達簽署聯合聲明，以單一管道系統為唯一招募機制，同意8月1日起恢復派遣，並合作打擊人口販運與銜接社會保險。",
+   "a": [
+    "Indonesia",
+    "Malaysia"
+   ],
+   "lv": "部長級",
+   "st": "已舉行",
+   "src": "官方",
+   "u": "https://kemnaker.go.id/news/detail/ri-malaysia-teken-joint-statement-pelaksanaan-mou-penempatan-dan-pelindungan-pekerja-migran-sektor-domestik",
+   "tp": [
+    "移工",
+    "社會保險"
+   ],
+   "fm": [
+    "雙邊"
+   ]
   },
   {
    "d": "2022-07-19",
@@ -5695,6 +6675,54 @@
    ]
   },
   {
+   "d": "2022-06-02",
+   "k": 0,
+   "t": "馬來西亞與孟加拉部長在達卡談移工福利",
+   "s": "馬來西亞人力資源部長6月2日在達卡與孟加拉主管部長會談，討論移工福利與福祉等議題。",
+   "a": [
+    "Malaysia",
+    "Bangladesh"
+   ],
+   "lv": "部長級",
+   "st": "已舉行",
+   "src": "媒體",
+   "u": "https://www.thestar.com.my/news/nation/2022/06/02/fruitful-meeting-with-bangladesh-govt-over-migrant-workers-issue-says-saravanan",
+   "tp": [
+    "移工"
+   ],
+   "fm": [
+    "雙邊"
+   ]
+  },
+  {
+   "d": "2022-06",
+   "k": 0,
+   "t": "加拿大勞動部長在勞工大會舉行系列雙邊會談",
+   "s": "第110屆國際勞工大會期間，加拿大勞動部長與烏克蘭、瑞典、德國、印度、印尼、智利、立陶宛代表舉行雙邊會談，議題含供應鏈強迫勞動、勞工保護與性別平等。",
+   "a": [
+    "Canada",
+    "Ukraine",
+    "Sweden",
+    "Germany",
+    "India",
+    "Indonesia",
+    "Chile",
+    "Lithuania",
+    "ILO"
+   ],
+   "lv": "部長級",
+   "st": "已舉行",
+   "src": "官方",
+   "u": "https://www.canada.ca/en/employment-social-development/news/2022/06/minister-oregan-concludes-participation-in-the-110th-session-of-the-international-labour-conference.html",
+   "tp": [
+    "性別",
+    "勞資關係"
+   ],
+   "fm": [
+    "第三地"
+   ]
+  },
+  {
    "d": "2022-05-24",
    "k": 0,
    "t": "G7沃夫斯堡勞動就業部長會議",
@@ -5730,6 +6758,26 @@
    "u": "https://www.subrei.gob.cl/acuerdos-comerciales/acuerdos-comerciales-vigentes/ecuador",
    "tp": [
     "勞資關係"
+   ]
+  },
+  {
+   "d": "2022-05",
+   "k": 0,
+   "t": "越南勞動部長在美會晤美國勞工部官員",
+   "s": "越南勞動、榮軍暨社會部長訪美期間，與美國勞工部主管國際勞動事務的官員雙邊會談，雙方同意續辦兩部年度勞動對話。",
+   "a": [
+    "Viet Nam",
+    "United States"
+   ],
+   "lv": "部長級",
+   "st": "已舉行",
+   "src": "媒體",
+   "u": "https://daibieunhandan.vn/viet-nam-hoa-ky-noi-lai-doi-thoai-lao-dong-va-mo-rong-hop-tac-ve-lao-dong-10286381.html",
+   "m": [
+    "https://www.dol.gov/newsroom/releases/ilab/ilab20220512"
+   ],
+   "fm": [
+    "雙邊"
    ]
   },
   {
@@ -5865,6 +6913,26 @@
    "st": "已生效",
    "src": "國際組織",
    "u": "https://www.ilo.org/resource/news/malaysia-ratifies-protocol-2014-forced-labour-convention"
+  },
+  {
+   "d": "2022-03-15",
+   "k": 0,
+   "t": "沙烏地人資部次長與泰國勞工部舉行勞務研討",
+   "s": "沙烏地國際事務次長率團在曼谷與泰國勞工部舉行研討會，泰方常務次長出席，討論勞動市場資料、衛生人力、勞工輸送程序與勞務輸送接收協定等議題。",
+   "a": [
+    "Thailand",
+    "Saudi Arabia"
+   ],
+   "lv": "副部長級",
+   "st": "已舉行",
+   "src": "官方",
+   "u": "https://www.mol.go.th/en/news/thailand-and-saudi-arabia-build-relationship-and-commence-symposium-to-exchange-information-to-drive-collaboration-framework-on-labour",
+   "tp": [
+    "移工"
+   ],
+   "fm": [
+    "雙邊"
+   ]
   },
   {
    "d": "2022-03-13",
@@ -6005,6 +7073,27 @@
    ]
   },
   {
+   "d": "2022-01-24",
+   "k": 0,
+   "t": "馬來西亞與印尼部長在雅加達敲定家事移工招募試辦",
+   "s": "兩國人力部長在雅加達會談，同意在備忘錄簽署後試辦招募1萬名印尼家事勞工，備忘錄涵蓋每戶一名家事勞工、單一管道、薪資與招募費用。",
+   "a": [
+    "Malaysia",
+    "Indonesia"
+   ],
+   "lv": "部長級",
+   "st": "已舉行",
+   "src": "媒體",
+   "u": "https://www.malaymail.com/news/malaysia/2022/01/24/hr-minister-pilot-project-to-recruit-10000-domestic-helpers-from-indonesia/2037196",
+   "tp": [
+    "移工",
+    "工資與工時"
+   ],
+   "fm": [
+    "雙邊"
+   ]
+  },
+  {
    "d": "2021-12-30",
    "k": 2,
    "t": "菲律賓簽署法律設立移工部（RA 11641）",
@@ -6069,6 +7158,28 @@
    ]
   },
   {
+   "d": "2021-12-20",
+   "k": 0,
+   "t": "俄羅斯與亞塞拜然勞動部長視訊會談就業與社會保護",
+   "s": "俄羅斯與亞塞拜然勞動部長視訊會談，討論勞動、就業與社會保護合作，包括俄羅斯數位轉型與年金協定的可能性。",
+   "a": [
+    "Russia",
+    "Azerbaijan"
+   ],
+   "lv": "部長級",
+   "st": "已舉行",
+   "src": "官方",
+   "u": "https://mintrud.gov.ru/social/cooperation/228",
+   "tp": [
+    "社會保險",
+    "AI與數位"
+   ],
+   "fm": [
+    "雙邊",
+    "視訊"
+   ]
+  },
+  {
    "d": "2021-12-19",
    "k": 1,
    "t": "馬來西亞與孟加拉簽署五年期外籍勞工招募備忘錄",
@@ -6125,6 +7236,30 @@
    ]
   },
   {
+   "d": "2021-11-19",
+   "k": 0,
+   "t": "韓國雇用勞動部長與美國貿易代表會談勞動合作",
+   "s": "韓國雇用勞動部長會見來訪的美國貿易代表，確認落實韓美自由貿易協定勞動章合作機制，協議2022年上半年召開第二次勞動協議會，並推動在第三國的兩國企業遵守當地勞動法的能力建構。",
+   "a": [
+    "Korea",
+    "United States"
+   ],
+   "lv": "部長級",
+   "st": "已舉行",
+   "src": "官方",
+   "u": "https://eiec.kdi.re.kr/policy/materialView.do?num=220383",
+   "m": [
+    "https://www.korea.kr/news/pressReleaseView.do?newsId=156481668",
+    "https://ustr.gov/about-us/policy-offices/press-office/press-releases/2021/november/readout-ambassador-katherine-tais-meeting-korean-minister-employment-and-labor-kyung-duk"
+   ],
+   "tp": [
+    "勞資關係"
+   ],
+   "fm": [
+    "雙邊"
+   ]
+  },
+  {
    "d": "2021-11-02",
    "k": 2,
    "t": "新加坡國會通過退休與再僱用及公積金修正法案",
@@ -6177,6 +7312,86 @@
    "tp": [
     "移工",
     "技能與職訓"
+   ]
+  },
+  {
+   "d": "2021-10-27",
+   "k": 0,
+   "t": "印尼與阿聯部長在杜拜談家事移工單一管道",
+   "s": "兩國部長在杜拜出席阿布達比對話期間會談，討論以單一管道系統有限度派遣印尼家事勞工，人力合作備忘錄仍在協商更新。",
+   "a": [
+    "Indonesia",
+    "United Arab Emirates"
+   ],
+   "lv": "部長級",
+   "st": "已舉行",
+   "src": "媒體",
+   "u": "https://pasardana.id/news/2021/11/1/di-dubai-menaker-ida-bahas-penempatan-pmi-satu-kanal",
+   "tp": [
+    "移工"
+   ],
+   "fm": [
+    "第三地"
+   ]
+  },
+  {
+   "d": "2021-10-26",
+   "k": 0,
+   "t": "俄羅斯與烏茲別克勞動部長莫斯科會談勞動市場",
+   "s": "俄羅斯勞動暨社會保護部長與烏茲別克主管就業的部長舉行雙邊會談，討論勞動市場情勢。",
+   "a": [
+    "Russia",
+    "Uzbekistan"
+   ],
+   "lv": "部長級",
+   "st": "已舉行",
+   "src": "官方",
+   "u": "https://mintrud.gov.ru/employment/95",
+   "fm": [
+    "雙邊"
+   ]
+  },
+  {
+   "d": "2021-10-21",
+   "k": 0,
+   "t": "印尼人力部長與英國就業及年金大臣在雅加達會談",
+   "s": "兩國部長在雅加達印尼人力部會談，討論勞動合作、職業安全衛生檢查數位監控系統、身心障礙者就業，以及印尼主辦G20的議題。",
+   "a": [
+    "Indonesia",
+    "United Kingdom"
+   ],
+   "lv": "部長級",
+   "st": "已舉行",
+   "src": "媒體",
+   "u": "https://harianumumsinarpagi.com/2021/10/21/menaker-dan-therese-coppey-bahas-kerjasama-dengan-pemerintah-inggris/",
+   "tp": [
+    "職業安全",
+    "身障",
+    "AI與數位"
+   ],
+   "fm": [
+    "雙邊"
+   ]
+  },
+  {
+   "d": "2021-09-29",
+   "k": 0,
+   "t": "墨西哥與俄羅斯勞動部長會談並簽署備忘錄",
+   "s": "俄羅斯勞動與社會保護部長在墨西哥城與墨西哥勞動部長會談並簽署備忘錄，議題含青年就業、勞動條件、職業安全衛生與疫後勞動危機因應。",
+   "a": [
+    "Mexico",
+    "Russia"
+   ],
+   "lv": "部長級",
+   "st": "已舉行",
+   "src": "官方",
+   "u": "https://www.gob.mx/stps/prensa/firman-memorandum-de-entendimiento-entre-la-stps-y-el-ministerio-del-trabajo-y-proteccion-social-de-rusia",
+   "tp": [
+    "職業安全",
+    "青年"
+   ],
+   "fm": [
+    "雙邊"
    ]
   },
   {
@@ -6253,6 +7468,29 @@
    ]
   },
   {
+   "d": "2021-07-08",
+   "k": 0,
+   "t": "美國貿易代表在墨西哥城會見墨西哥勞動部長",
+   "s": "雙方討論勞工權利、美墨加協定勞動理事會成果，以及勞動承諾的落實，包括禁止進口強迫勞動製品。",
+   "a": [
+    "United States",
+    "Mexico"
+   ],
+   "lv": "部長級",
+   "st": "已舉行",
+   "src": "官方",
+   "u": "https://www.ustr.gov/about-us/policy-offices/press-office/press-releases/2021/july/readout-ambassador-katherine-tai-meeting-mexicos-secretary-labor-and-social-welfare-luisa-maria",
+   "m": [
+    "https://ustr.gov/about-us/policy-offices/press-office/press-releases/2021/july/readout-ambassador-katherine-tai-meeting-mexicos-secretary-labor-and-social-welfare-luisa-maria"
+   ],
+   "tp": [
+    "勞資關係"
+   ],
+   "fm": [
+    "雙邊"
+   ]
+  },
+  {
    "d": "2021-07-02",
    "k": 2,
    "t": "俄羅斯第311-FZ號法改革職安規定",
@@ -6293,16 +7531,23 @@
    "d": "2021-06-23",
    "k": 0,
    "t": "G20卡塔尼亞勞動就業部長會議",
-   "s": "日本厚生勞動大臣以線上方式出席，會議通過促進勞動市場與社會包容、永續且具韌性復甦的部長宣言，討論女性就業品質與薪酬平等、社會保護及數位時代的工作組織。",
+   "s": "日本厚生勞動大臣以線上方式出席，會議通過促進勞動市場與社會包容、永續且具韌性復甦的部長宣言，討論女性就業品質與薪酬平等、社會保護及數位時代的工作組織。新加坡人力部長出席；汶萊內政部長代表東協出席。前一日（22日）另舉行教育與勞動就業部長聯席會議，通過以從教育到就業轉銜為主題的聯合宣言。",
    "a": [
     "Japan",
     "Italy",
+    "Singapore",
+    "Brunei Darussalam",
     "G20"
    ],
    "lv": "部長級",
    "st": "已舉行",
    "src": "官方",
    "u": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000167444_0011_00002.html",
+   "m": [
+    "https://www.mom.gov.sg/newsroom/press-releases/2021/2306-singapore-affirms-commitment-to-support-more-women-in-workforce-at-g20-lemm",
+    "https://www.moha.gov.bn/g20-labour-and-employment-ministers-meeting/",
+    "https://www.mhlw.go.jp/stf/photo/2021/06/ph0622-03.html"
+   ],
    "tp": [
     "性別",
     "社會保險",
@@ -6383,6 +7628,27 @@
    "tp": [
     "工資與工時",
     "職業安全"
+   ]
+  },
+  {
+   "d": "2021-05-06",
+   "k": 0,
+   "t": "印尼與馬來西亞部長視訊談家事移工備忘錄",
+   "s": "兩國人力部長視訊會談，討論家事移工招募備忘錄更新，印尼主張單一管道招募與職務明確化，馬方表示支持並擬推出協助移工的應用程式。",
+   "a": [
+    "Indonesia",
+    "Malaysia"
+   ],
+   "lv": "部長級",
+   "st": "已舉行",
+   "src": "媒體",
+   "u": "https://www.nu.or.id/ketenagakerjaan/indonesia-dan-malaysia-matangkan-kerja-sama-bilateral-terkait-pelindungan-pmi-jQHVA",
+   "tp": [
+    "移工"
+   ],
+   "fm": [
+    "雙邊",
+    "視訊"
    ]
   },
   {
@@ -6537,6 +7803,27 @@
    "tp": [
     "勞資關係",
     "高齡"
+   ]
+  },
+  {
+   "d": "2021-01-26",
+   "k": 0,
+   "t": "中國大陸與德國勞動部門副首長視訊研討職業教育",
+   "s": "中國大陸人力資源和社會保障部副部長與德國聯邦勞動社會部國務秘書以視訊開啟兩天的工作坊，討論結構轉型下的職業教育訓練與繼續教育。",
+   "a": [
+    "China",
+    "Germany"
+   ],
+   "lv": "副部長級",
+   "st": "已舉行",
+   "src": "官方",
+   "u": "https://www.bmas.de/EN/Services/Press/recent-publications/2021/virtual-exchange-of-ideas-with-china-about-vocational-education-and-training.html",
+   "tp": [
+    "技能與職訓"
+   ],
+   "fm": [
+    "雙邊",
+    "視訊"
    ]
   },
   {
@@ -6740,21 +8027,74 @@
    "d": "2020-10-28",
    "k": 0,
    "t": "第26屆東協勞工部長會議以視訊舉行",
-   "s": "會議主題是提升東協勞工的競爭力、韌性與敏捷，採納2021至2025年工作計畫等文件。汶萊內政部長出席，同日並舉行東協加三會議。",
+   "s": "會議主題是提升東協勞工的競爭力、韌性與敏捷，採納2021至2025年工作計畫等文件。汶萊內政部長出席，同日並舉行東協加三會議。越南與印尼部長也出席，印尼接任主席。",
    "a": [
     "Brunei Darussalam",
+    "Viet Nam",
+    "Indonesia",
     "ASEAN"
    ],
    "lv": "部長級",
    "st": "已舉行",
    "src": "官方",
    "u": "https://www.moha.gov.bn/minister-of-home-affairs-attends-the-26th-asean-labour-ministerial-meeting-26th-almm-and-the-11th-asean-labour-ministerial-meeting-plus-three-11th-almm-3/",
+   "m": [
+    "https://vietnamnews.vn/society/803987/asean-labour-ministers-commit-to-developing-competitive-responsive-and-flexible-workforce.html",
+    "https://money.kompas.com/read/2020/10/29/084739126/jabat-ketua-asean-ketenagakerjaan-2020-2022-indonesia-bakal-usung-3-tema"
+   ],
    "tp": [
     "技能與職訓",
     "就業服務"
    ],
    "fm": [
     "多邊"
+   ]
+  },
+  {
+   "d": "2020-10-28",
+   "k": 0,
+   "t": "日本厚勞大臣出席東協加三勞動部長視訊會議",
+   "s": "日本厚生勞動大臣向第11屆東協加三勞動部長線上會議發表開幕影像致詞；主題為強化勞工競爭力與韌性以實現未來工作，並討論疫情下保就業與生計。",
+   "a": [
+    "Japan",
+    "ASEAN",
+    "China",
+    "Korea"
+   ],
+   "lv": "部長級",
+   "st": "已舉行",
+   "src": "官方",
+   "u": "https://www.mhlw.go.jp/stf/photo/2020/10/ph1028-01.html",
+   "tp": [
+    "技能與職訓"
+   ],
+   "fm": [
+    "多邊",
+    "視訊"
+   ]
+  },
+  {
+   "d": "2020-10-09",
+   "k": 0,
+   "t": "俄羅斯主持金磚勞動就業部長視訊會議",
+   "s": "俄羅斯勞動部長主持第六屆金磚勞動就業部長會議，重點議題包括金磚國家建立安全勞動文化的做法。",
+   "a": [
+    "Russia",
+    "Brazil",
+    "India",
+    "China",
+    "South Africa"
+   ],
+   "lv": "部長級",
+   "st": "已舉行",
+   "src": "官方",
+   "u": "https://mintrud.gov.ru/employment/cooperation/19",
+   "tp": [
+    "職業安全"
+   ],
+   "fm": [
+    "多邊",
+    "視訊"
    ]
   },
   {
@@ -6789,6 +8129,27 @@
    "tp": [
     "工資與工時",
     "勞資關係"
+   ]
+  },
+  {
+   "d": "2020-09-16",
+   "k": 0,
+   "t": "汶萊內政部長出席東協人力資源發展部長級會議",
+   "s": "汶萊內政部長視訊出席東協因應工作世界變遷的人力資源發展高階部長級會議，會議通過人力資源發展宣言路線圖並啟動東協技職教育理事會。",
+   "a": [
+    "Brunei Darussalam",
+    "ASEAN"
+   ],
+   "lv": "部長級",
+   "st": "已舉行",
+   "src": "官方",
+   "u": "https://www.moha.gov.bn/the-asean-high-level-ministerial-conference-on-human-resource-development-for-the-changing-world-of-work/",
+   "tp": [
+    "技能與職訓"
+   ],
+   "fm": [
+    "多邊",
+    "視訊"
    ]
   },
   {
@@ -6926,6 +8287,33 @@
    "u": "https://english.www.gov.cn/policies/latestreleases/202001/07/content_WS5e148c74c6d0cee5d284b565.html",
    "tp": [
     "工資與工時"
+   ]
+  },
+  {
+   "d": "2020-04-23",
+   "k": 0,
+   "t": "G20勞動就業部長因疫情舉行特別視訊會議",
+   "s": "G20勞動就業部長因疫情舉行視訊特別會議並發表聯合聲明，重點在保住就業與收入、保護弱勢勞工。俄羅斯部長支持聲明草案；印尼部長主張全球團結與中長期復甦規劃；新加坡部長說明薪資補助、移工稅費減免等做法。",
+   "a": [
+    "Russia",
+    "Indonesia",
+    "Singapore",
+    "G20"
+   ],
+   "lv": "部長級",
+   "st": "已舉行",
+   "src": "官方",
+   "u": "https://mintrud.gov.ru/employment/cooperation/17",
+   "m": [
+    "https://www.mom.gov.sg/newsroom/speeches/2020/0424-speech-by-minister-for-manpower-mrs-josephine-teo-at-g20-extraordinary-lemm-2020"
+   ],
+   "tp": [
+    "移工",
+    "工資與工時"
+   ],
+   "fm": [
+    "多邊",
+    "視訊"
    ]
   },
   {
@@ -7196,6 +8584,28 @@
    ]
   },
   {
+   "d": "2019-12-06",
+   "k": 0,
+   "t": "俄羅斯與白俄羅斯勞動部聯席部務會議在莫斯科舉行",
+   "s": "兩國勞動暨社會保護部長共同主持聯席會議，討論社會保障資訊系統、職業傷害預防與勞動法職安章節修訂、電子工作紀錄與電子病假。",
+   "a": [
+    "Russia",
+    "Belarus"
+   ],
+   "lv": "部長級",
+   "st": "已舉行",
+   "src": "官方",
+   "u": "https://mintrud.gov.ru/social/193",
+   "tp": [
+    "社會保險",
+    "職業安全",
+    "勞資關係"
+   ],
+   "fm": [
+    "雙邊"
+   ]
+  },
+  {
    "d": "2019-12-03",
    "k": 1,
    "t": "俄蒙簽署社會與勞動合作備忘錄",
@@ -7212,6 +8622,28 @@
     "社會保險",
     "技能與職訓",
     "職業安全"
+   ]
+  },
+  {
+   "d": "2019-12-03",
+   "k": 0,
+   "t": "俄羅斯與蒙古總理會談期間簽署社會勞動合作備忘錄",
+   "s": "俄羅斯與蒙古總理12月3日在莫斯科會談，期間由俄羅斯勞動與社會保護部長和蒙古外交部長簽署社會勞動領域合作備忘錄，涵蓋勞動市場政策、職業訓練與就業、工資、社會夥伴關係、社會保險與年金。",
+   "a": [
+    "Russia",
+    "Mongolia"
+   ],
+   "lv": "元首或總理",
+   "st": "已舉行",
+   "src": "官方",
+   "u": "https://mintrud.gov.ru/social/190",
+   "tp": [
+    "社會保險",
+    "技能與職訓",
+    "工資與工時"
+   ],
+   "fm": [
+    "雙邊"
    ]
   },
   {
@@ -7327,6 +8759,52 @@
    ]
   },
   {
+   "d": "2019-09-19",
+   "k": 0,
+   "t": "金磚勞動就業部長會議巴西利亞舉行",
+   "s": "第五屆金磚勞動就業部長會議於9月19至20日舉行，聚焦社會勞動領域現實議題並通過聯合宣言；俄方由勞動部次長率團。",
+   "a": [
+    "Russia",
+    "Brazil",
+    "India",
+    "China",
+    "South Africa"
+   ],
+   "lv": "副部長級",
+   "st": "已舉行",
+   "src": "官方",
+   "u": "https://mintrud.gov.ru/labour/cooperation/76",
+   "m": [
+    "https://mintrud.gov.ru/employment/cooperation/12"
+   ],
+   "fm": [
+    "多邊"
+   ]
+  },
+  {
+   "d": "2019-09-17",
+   "k": 0,
+   "t": "泰國與柬埔寨勞動部長在暹粒會談柬埔寨移工證件",
+   "s": "泰國勞工部長與柬埔寨勞工與職業訓練部長在暹粒會面，泰方要求赴泰求職的柬埔寨移工先取得本國正式文件，並以此為條件延長工作許可。",
+   "a": [
+    "Thailand",
+    "Cambodia"
+   ],
+   "lv": "部長級",
+   "st": "已舉行",
+   "src": "官媒",
+   "u": "https://www.xinhuanet.com/english/2019-09/17/c_138399043.htm",
+   "m": [
+    "https://www.nationthailand.com/news/30376349"
+   ],
+   "tp": [
+    "移工"
+   ],
+   "fm": [
+    "雙邊"
+   ]
+  },
+  {
    "d": "2019-09-16",
    "k": 0,
    "t": "第九屆新加坡印尼經濟工作組部長會議談人力資本",
@@ -7403,6 +8881,48 @@
    ]
   },
   {
+   "d": "2019-09",
+   "k": 0,
+   "t": "俄羅斯與法國勞動部長在松山G20場邊會談",
+   "s": "俄羅斯與法國勞動部長在日本松山舉行的G20勞動部長會議場邊會談，討論職業標準與職能合作意向聲明草案，以及尊嚴安全勞動與優質就業。",
+   "a": [
+    "Russia",
+    "France"
+   ],
+   "lv": "部長級",
+   "st": "已舉行",
+   "src": "官方",
+   "u": "https://mintrud.gov.ru/labour/cooperation/75",
+   "tp": [
+    "職業安全",
+    "技能與職訓"
+   ],
+   "fm": [
+    "第三地"
+   ]
+  },
+  {
+   "d": "2019-09",
+   "k": 0,
+   "t": "俄羅斯與土耳其勞動部長在松山G20場邊會談社會保障協定",
+   "s": "俄羅斯勞動部長與土耳其家庭、勞動暨社會服務部長會談社會保障協定草案，涵蓋保險年金、生育給付與職災補償等。",
+   "a": [
+    "Russia",
+    "Turkey"
+   ],
+   "lv": "部長級",
+   "st": "已舉行",
+   "src": "官方",
+   "u": "https://mintrud.gov.ru/labour/cooperation/75",
+   "tp": [
+    "社會保險",
+    "性別"
+   ],
+   "fm": [
+    "第三地"
+   ]
+  },
+  {
    "d": "2019-08-28",
    "k": 0,
    "t": "新加坡與卡達部長會議同意交流勞動檢查經驗",
@@ -7438,6 +8958,26 @@
    "u": "https://www.dfat.gov.au/geo/papua-new-guinea/australia-papua-new-guinea-ministerial-forums/27th-papua-new-guinea-australia-ministerial-forum-joint-communique",
    "tp": [
     "移工"
+   ],
+   "fm": [
+    "雙邊"
+   ]
+  },
+  {
+   "d": "2019-08-06",
+   "k": 0,
+   "t": "印尼與馬來西亞人力部長在莎阿南談職訓",
+   "s": "兩國人力部長在馬來西亞雪蘭莪州莎阿南會談，交換勞動政策與計畫資訊，討論工業4.0對就業的影響，以及以職業訓練提升人力競爭力。",
+   "a": [
+    "Indonesia",
+    "Malaysia"
+   ],
+   "lv": "部長級",
+   "st": "已舉行",
+   "src": "媒體",
+   "u": "https://katadata.co.id/berita/2019/08/06/kunjungi-malaysia-menaker-bicarakan-kerja-sama-vokasi",
+   "tp": [
+    "技能與職訓"
    ],
    "fm": [
     "雙邊"
@@ -7592,6 +9132,25 @@
    ]
   },
   {
+   "d": "2019-06-17",
+   "k": 0,
+   "t": "日本厚勞副大臣在國際勞工大會期間會談菲、馬、澳三國部長",
+   "s": "第108屆國際勞工大會期間，日本厚生勞動副大臣先後會談菲律賓勞動僱用部長、馬來西亞人力資源部長、澳洲就業與技能部長，談加強與日本的合作，以及同年秋天松山G20勞動就業部長會議的籌備。",
+   "a": [
+    "Philippines",
+    "Japan",
+    "Malaysia",
+    "Australia"
+   ],
+   "lv": "部長級",
+   "st": "已舉行",
+   "src": "官方",
+   "u": "https://www.mhlw.go.jp/photo/2019/06/ph0617-01.html",
+   "fm": [
+    "第三地"
+   ]
+  },
+  {
    "d": "2019-06-14",
    "k": 2,
    "t": "越南國會批准ILO第98號公約",
@@ -7671,6 +9230,31 @@
    ]
   },
   {
+   "d": "2019-06",
+   "k": 0,
+   "t": "俄羅斯勞動部長在日內瓦勞工大會舉行多場雙邊會談",
+   "s": "國際勞工大會期間，俄羅斯勞動部長6月10至11日在日內瓦分別會晤烏拉圭、冰島、沙烏地阿拉伯部長及烏茲別克副總理與就業部長，談社會保障協定、人才培訓、G20議程與組織招募烏茲別克勞工。",
+   "a": [
+    "Russia",
+    "Uruguay",
+    "Iceland",
+    "Saudi Arabia",
+    "Uzbekistan"
+   ],
+   "lv": "部長級",
+   "st": "已舉行",
+   "src": "官方",
+   "u": "https://mintrud.gov.ru/labour/cooperation/72",
+   "tp": [
+    "移工",
+    "社會保險",
+    "技能與職訓"
+   ],
+   "fm": [
+    "第三地"
+   ]
+  },
+  {
    "d": "2019-05-29",
    "k": 2,
    "t": "日本立法要求雇主防治職場權勢騷擾",
@@ -7686,6 +9270,26 @@
     "勞資關係",
     "性別",
     "職業安全"
+   ]
+  },
+  {
+   "d": "2019-05-24",
+   "k": 0,
+   "t": "俄羅斯勞動部長訪巴庫簽勞動就業合作協定",
+   "s": "俄羅斯勞動部長與亞塞拜然勞動暨社會保護部長會談就業、人口、年金與長期照顧等，並簽署勞動、就業與社會保護合作協定。",
+   "a": [
+    "Russia",
+    "Azerbaijan"
+   ],
+   "lv": "部長級",
+   "st": "已舉行",
+   "src": "官方",
+   "u": "https://mintrud.gov.ru/social/cooperation/220",
+   "tp": [
+    "社會保險"
+   ],
+   "fm": [
+    "雙邊"
    ]
   },
   {
@@ -7776,6 +9380,26 @@
    ]
   },
   {
+   "d": "2019-03-28",
+   "k": 0,
+   "t": "第6屆越寮勞動與社會福利部長會議",
+   "s": "越南勞動、榮軍暨社會部長與寮國勞動暨社會福利部長3月28日在永珍共同主持會議。越方請寮方繼續支持在投資計畫工作的越南勞工，並承諾宣導寮國外籍勞工法規；寮方提議檢討勞動合作協定等執行成果，訂定後續計畫。",
+   "a": [
+    "Viet Nam",
+    "Lao PDR"
+   ],
+   "lv": "部長級",
+   "st": "已舉行",
+   "src": "官媒",
+   "u": "https://en.vietnamplus.vn/vietnam-laos-discuss-boosting-labour-social-welfare-cooperation-post149078.vnp",
+   "tp": [
+    "移工"
+   ],
+   "fm": [
+    "雙邊"
+   ]
+  },
+  {
    "d": "2019-03-25",
    "k": 1,
    "t": "越南批准ILO第159號身心障礙者職業重建與就業公約",
@@ -7808,6 +9432,26 @@
    "u": "https://www.mofa.go.jp/press/release/press4e_002381.html",
    "tp": [
     "移工"
+   ]
+  },
+  {
+   "d": "2019-03",
+   "k": 0,
+   "t": "卡達勞動部長訪美會晤勞工部長並簽勞動合作備忘錄",
+   "s": "卡達行政發展、勞動暨社會事務部長與美國勞工部長會面討論共同關切事項，雙方勞動合作備忘錄提供技術合作架構。",
+   "a": [
+    "United States",
+    "Qatar"
+   ],
+   "lv": "部長級",
+   "st": "已舉行",
+   "src": "官方",
+   "u": "https://washington.embassy.qa/en/news/detail/2019/03/18/qatar-s-minister-of-administrative-development-labour-and-social-affairs-meets-us-officials-signs-mou-on-labour-cooperation",
+   "tp": [
+    "勞資關係"
+   ],
+   "fm": [
+    "雙邊"
    ]
   },
   {
@@ -8196,6 +9840,27 @@
    ]
   },
   {
+   "d": "2018-12-07",
+   "k": 0,
+   "t": "俄羅斯與白俄羅斯勞動部長明斯克會談職安與社福資訊化",
+   "s": "俄羅斯與白俄羅斯勞動暨社會保護部長在明斯克開會，討論降低工作年齡人口死亡率、改善勞動條件與差別保險費率，以及社會領域資訊系統。",
+   "a": [
+    "Russia",
+    "Belarus"
+   ],
+   "lv": "部長級",
+   "st": "已舉行",
+   "src": "官方",
+   "u": "https://mintrud.gov.ru/social/68",
+   "tp": [
+    "職業安全",
+    "AI與數位"
+   ],
+   "fm": [
+    "雙邊"
+   ]
+  },
+  {
    "d": "2018-12-05",
    "k": 2,
    "t": "紐西蘭國會通過僱傭關係修正法",
@@ -8248,6 +9913,26 @@
    "st": "已生效",
    "src": "國際組織",
    "u": "https://www.ilo.org/resource/news/peru-ratifies-domestic-workers-convention-2011-no-189"
+  },
+  {
+   "d": "2018-11-26",
+   "k": 0,
+   "t": "臺灣勞動部長接見美國聯邦暨各州勞工行政首長訪團",
+   "s": "臺灣勞動部長接見美國聯邦暨各州勞工行政首長訪團10人，含美國國家勞資關係委員會主席，期盼續談備忘錄後續執行。",
+   "a": [
+    "Chinese Taipei",
+    "United States"
+   ],
+   "lv": "部長級",
+   "st": "已舉行",
+   "src": "官方",
+   "u": "https://www.mol.gov.tw/1607/1632/1640/44235/post",
+   "tp": [
+    "勞資關係"
+   ],
+   "fm": [
+    "雙邊"
+   ]
   },
   {
    "d": "2018-11-23",
@@ -8317,6 +10002,26 @@
    ]
   },
   {
+   "d": "2018-10-28",
+   "k": 0,
+   "t": "尼泊爾與馬來西亞勞工部長會談並簽署勞工備忘錄",
+   "s": "兩國勞工部長10月28日在加德滿都舉行部長級會議，其後簽署勞工供應合作備忘錄。",
+   "a": [
+    "Malaysia",
+    "Nepal"
+   ],
+   "lv": "部長級",
+   "st": "已舉行",
+   "src": "媒體",
+   "u": "https://thehimalayantimes.com/nepal/nepal-malaysia-sign-labour-pact",
+   "tp": [
+    "移工"
+   ],
+   "fm": [
+    "雙邊"
+   ]
+  },
+  {
    "d": "2018-10-25",
    "k": 2,
    "t": "加拿大C-65職場騷擾暴力防治法",
@@ -8370,6 +10075,26 @@
    ]
   },
   {
+   "d": "2018-10-11",
+   "k": 0,
+   "t": "第1屆臺灣與歐盟勞動諮商會議在布魯塞爾舉行",
+   "s": "臺灣勞動部常務次長率團赴布魯塞爾，與歐盟就業總署副總署長等舉行首次勞動諮商，聚焦產業結構調整的勞工協助措施與青年失業。",
+   "a": [
+    "Chinese Taipei",
+    "EU"
+   ],
+   "lv": "副部長級",
+   "st": "已舉行",
+   "src": "官方",
+   "u": "https://www.mol.gov.tw/1607/1632/1640/20639/post",
+   "tp": [
+    "青年"
+   ],
+   "fm": [
+    "雙邊"
+   ]
+  },
+  {
    "d": "2018-10-03",
    "k": 2,
    "t": "俄羅斯簽署法律提高退休年齡",
@@ -8384,6 +10109,50 @@
    "tp": [
     "社會保險",
     "高齡"
+   ]
+  },
+  {
+   "d": "2018-10",
+   "k": 0,
+   "t": "秘魯與厄瓜多勞動部長簽署合作行動計畫",
+   "s": "第12屆雙邊內閣會議期間，兩國勞動部長在基多簽署合作協定行動計畫，涵蓋勞動正規化、移工與青年就業、消除童工、勞動檢查及公共就業服務。",
+   "a": [
+    "Peru",
+    "Ecuador"
+   ],
+   "lv": "部長級",
+   "st": "已舉行",
+   "src": "官媒",
+   "u": "https://andina.pe/agencia/noticia-ministerio-trabajo-impulsara-acuerdo-cooperacion-ecuador-730861.aspx",
+   "tp": [
+    "移工",
+    "青年",
+    "就業服務"
+   ],
+   "fm": [
+    "雙邊"
+   ]
+  },
+  {
+   "d": "2018-10",
+   "k": 0,
+   "t": "俄羅斯與烏茲別克勞動部長簽署社會勞動合作備忘錄",
+   "s": "俄羅斯總統10月18至19日對烏茲別克國是訪問期間，兩國勞動部長簽署兩部合作備忘錄，範圍含就業促進、失業者職訓、職業安全、工傷賠償、工資與組織引進外籍勞工。",
+   "a": [
+    "Russia",
+    "Uzbekistan"
+   ],
+   "lv": "部長級",
+   "st": "已舉行",
+   "src": "官方",
+   "u": "https://mintrud.gov.ru/social/cooperation/217",
+   "tp": [
+    "移工",
+    "職業安全",
+    "技能與職訓"
+   ],
+   "fm": [
+    "雙邊"
    ]
   },
   {
@@ -8446,6 +10215,106 @@
    ]
   },
   {
+   "d": "2018-09",
+   "k": 0,
+   "t": "墨西哥與加拿大勞動部長在G20場邊會談",
+   "s": "在門多薩G20勞動與教育部長聯席會議期間，雙方同意處理墨西哥季節農業工人赴加拿大的簽證問題，加快生物辨識作業；墨西哥請加拿大在2020年前給予辦理上的過渡安排，加拿大部長同意轉達。官方稿9月6日發布，未載明會談日。",
+   "a": [
+    "Mexico",
+    "Canada"
+   ],
+   "lv": "部長級",
+   "st": "已舉行",
+   "src": "官方",
+   "u": "https://www.gob.mx/stps/prensa/avanzan-mexico-canada-estados-unidos-y-espana-en-materia-de-empleo",
+   "tp": [
+    "移工"
+   ],
+   "fm": [
+    "第三地"
+   ]
+  },
+  {
+   "d": "2018-09",
+   "k": 0,
+   "t": "墨西哥與美國勞動部長在G20場邊會談",
+   "s": "在門多薩G20部長會議期間，兩國勞動部長討論勞動政策協調，以及善用貿易協定使勞工受益。官方稿9月6日發布，未載明會談日。",
+   "a": [
+    "Mexico",
+    "United States"
+   ],
+   "lv": "部長級",
+   "st": "已舉行",
+   "src": "官方",
+   "u": "https://www.gob.mx/stps/prensa/avanzan-mexico-canada-estados-unidos-y-espana-en-materia-de-empleo",
+   "fm": [
+    "第三地"
+   ]
+  },
+  {
+   "d": "2018-09",
+   "k": 0,
+   "t": "墨西哥與西班牙勞動部長在G20場邊會談",
+   "s": "在門多薩G20部長會議期間，雙方就創造就業、提高薪資、勞動檢查與勞動改革交流經驗。官方稿9月6日發布，未載明會談日。",
+   "a": [
+    "Mexico",
+    "Spain"
+   ],
+   "lv": "部長級",
+   "st": "已舉行",
+   "src": "官方",
+   "u": "https://www.gob.mx/stps/prensa/avanzan-mexico-canada-estados-unidos-y-espana-en-materia-de-empleo",
+   "tp": [
+    "工資與工時",
+    "勞資關係"
+   ],
+   "fm": [
+    "第三地"
+   ]
+  },
+  {
+   "d": "2018-09",
+   "k": 0,
+   "t": "俄羅斯與烏茲別克勞動部長莫斯科會談勞動移民與技能",
+   "s": "兩國部長討論勞動移民與移工權益保護、職業技能發展、人口政策與社會勞動研究，並歡迎兩部合作備忘錄草案，預定2018年秋季簽署。",
+   "a": [
+    "Russia",
+    "Uzbekistan"
+   ],
+   "lv": "部長級",
+   "st": "已舉行",
+   "src": "官方",
+   "u": "https://mintrud.gov.ru/social/cooperation/216",
+   "tp": [
+    "移工",
+    "技能與職訓"
+   ],
+   "fm": [
+    "雙邊"
+   ]
+  },
+  {
+   "d": "2018-08-27",
+   "k": 0,
+   "t": "俄羅斯與塞爾維亞勞動部長莫斯科會談",
+   "s": "兩國勞動部長在俄羅斯勞動部舉行工作會晤，討論年金、生育政策、育嬰假期間社會保險，以及已獲批准的俄羅斯與塞爾維亞的社會保障協定實施與行政協議。",
+   "a": [
+    "Russia",
+    "Serbia"
+   ],
+   "lv": "部長級",
+   "st": "已舉行",
+   "src": "官方",
+   "u": "https://mintrud.gov.ru/social/cooperation/215",
+   "tp": [
+    "社會保險",
+    "性別"
+   ],
+   "fm": [
+    "雙邊"
+   ]
+  },
+  {
    "d": "2018-08-17",
    "k": 2,
    "t": "菲律賓職業安全衛生標準法（RA 11058）公布",
@@ -8459,6 +10328,34 @@
    "u": "https://lawphil.net/statutes/repacts/ra2018/ra_11058_2018.html",
    "tp": [
     "職業安全"
+   ]
+  },
+  {
+   "d": "2018-08-02",
+   "k": 0,
+   "t": "第4屆金磚勞動就業部長會議在南非舉行並簽署社會勞動合作備忘錄",
+   "s": "第4屆金磚勞動就業部長會議8月2至3日在南非德班附近舉行，簽署社會與勞動領域合作備忘錄，涵蓋勞動法、就業政策、非正式就業、職業訓練、社會保護與職業安全衛生；議題另有青年就業、同工同酬與社會對話。俄羅斯由勞動部次長簽署。",
+   "a": [
+    "China",
+    "Russia",
+    "Brazil",
+    "India",
+    "South Africa"
+   ],
+   "lv": "部長級",
+   "st": "已舉行",
+   "src": "官方",
+   "u": "https://mintrud.gov.ru/social/cooperation/214",
+   "m": [
+    "https://www.gov.za/node/781330"
+   ],
+   "tp": [
+    "職業安全",
+    "技能與職訓",
+    "青年"
+   ],
+   "fm": [
+    "多邊"
    ]
   },
   {
@@ -8502,6 +10399,26 @@
     "社會保險",
     "技能與職訓",
     "職業安全"
+   ]
+  },
+  {
+   "d": "2018-07-09",
+   "k": 0,
+   "t": "中國大陸與德國勞動部長在政府磋商期間會談",
+   "s": "中國大陸人力資源和社會保障部部長與德國聯邦勞動部長會談就業與社會政策、G20合作，聚焦未來工作與青年就業，並簽署實習生交流協議。",
+   "a": [
+    "China",
+    "Germany"
+   ],
+   "lv": "部長級",
+   "st": "已舉行",
+   "src": "官方",
+   "u": "https://www.bmas.de/EN/Services/Press/recent-publications/2018/federal-minister-hubertus-heil-meets-his-chinese-counterpart.html",
+   "tp": [
+    "青年"
+   ],
+   "fm": [
+    "雙邊"
    ]
   },
   {
@@ -8689,6 +10606,26 @@
    ]
   },
   {
+   "d": "2018-05",
+   "k": 0,
+   "t": "菲律賓勞工部長在科威特會見勞動部長談家事勞工",
+   "s": "菲律賓勞工就業部長在科威特會見社會事務暨勞動部長，科威特方面說明家事勞工管轄由內政部移至勞動部。兩國保障菲律賓移工的文件5月11日簽署，另一篇報導載明由雙方外交部長簽字。",
+   "a": [
+    "Philippines",
+    "Kuwait"
+   ],
+   "lv": "部長級",
+   "st": "已舉行",
+   "src": "媒體",
+   "u": "https://www.philstar.com/headlines/2018/05/13/1814832/duterte-kuwait-salaam",
+   "tp": [
+    "移工"
+   ],
+   "fm": [
+    "雙邊"
+   ]
+  },
+  {
    "d": "2018-04-06",
    "k": 0,
    "t": "第26屆巴紐與澳洲部長論壇談季節工人數成長",
@@ -8855,6 +10792,82 @@
    ]
   },
   {
+   "d": "2017-12-22",
+   "k": 0,
+   "t": "泰國與柬埔寨勞動部長討論加速柬埔寨移工身分查驗",
+   "s": "泰國勞工部長接待柬埔寨勞工部長，討論合作加速柬埔寨勞工的國籍身分查驗。",
+   "a": [
+    "Thailand",
+    "Cambodia"
+   ],
+   "lv": "部長級",
+   "st": "已舉行",
+   "src": "官方",
+   "u": "https://www.mol.go.th/en/news/ministry-of-labor-and-cambodian-ministry-of-labor-accelerated-nationality-verification",
+   "tp": [
+    "移工"
+   ],
+   "fm": [
+    "雙邊"
+   ]
+  },
+  {
+   "d": "2017-11-20",
+   "k": 0,
+   "t": "俄羅斯與塞爾維亞勞動部長貝爾格勒會談",
+   "s": "兩國部長會談社會保障條約（涵蓋年金與工傷給付），並討論勞動合法化、公共就業服務與人口政策，同意就就業、勞動移民與職場安全交流經驗。",
+   "a": [
+    "Russia",
+    "Serbia"
+   ],
+   "lv": "部長級",
+   "st": "已舉行",
+   "src": "官方",
+   "u": "https://mintrud.gov.ru/social/cooperation/207",
+   "m": [
+    "https://mintrud.gov.ru/social/cooperation/209"
+   ],
+   "tp": [
+    "移工",
+    "社會保險",
+    "職業安全"
+   ],
+   "fm": [
+    "雙邊"
+   ]
+  },
+  {
+   "d": "2017-11-17",
+   "k": 0,
+   "t": "獨立國協勞動移民社保諮詢理事會聖彼得堡會議",
+   "s": "俄羅斯勞動部長主持理事會第30屆會議，多國部長出席，討論共同勞動市場、移工登記等資訊技術應用、高齡化，以及成員國間按比例原則締結社會保障條約。",
+   "a": [
+    "Russia",
+    "Armenia",
+    "Belarus",
+    "Kazakhstan",
+    "Kyrgyz Republic",
+    "Turkmenistan",
+    "Uzbekistan",
+    "Azerbaijan"
+   ],
+   "lv": "部長級",
+   "st": "已舉行",
+   "src": "官方",
+   "u": "https://mintrud.gov.ru/social/2",
+   "m": [
+    "https://eccis.org/news/22855/o_dejatelnosti_konsultativnogo_soveta_po_trudu_zanjatosti_i_socialnoj_zaschite_naselenija_gosudarstv_%e2%80%93_uchastnikov_sng_v_2017%e2%80%932021_godah"
+   ],
+   "tp": [
+    "移工",
+    "社會保險",
+    "高齡"
+   ],
+   "fm": [
+    "多邊"
+   ]
+  },
+  {
    "d": "2017-11-14",
    "k": 1,
    "t": "東協領袖簽署移工權利保護共識",
@@ -8884,6 +10897,28 @@
     "https://asean.org/wp-content/uploads/Action-Plan-of-ASEAN-Consensus_EXTRACT-FOR-ASEAN-WEBSITE_25-NOV-2020.pdf",
     "https://www.mfa.gov.sg/newsroom/press-statements-transcripts-and-photos/asean-cs-chairstatement-14-nov-2018/",
     "https://www.ilo.org/sites/default/files/wcmsp5/groups/public/@asia/@ro-bangkok/documents/publication/wcms_655176.pdf"
+   ]
+  },
+  {
+   "d": "2017-11-02",
+   "k": 0,
+   "t": "俄羅斯勞動部長訪塔什干會晤烏茲別克就業部長",
+   "s": "俄羅斯勞動部長訪問烏茲別克，與主管就業的部長會談，涉及工傷職業病賠償協定監測、組織招募烏茲別克公民赴俄臨時工作，並參訪職業訓練中心。",
+   "a": [
+    "Russia",
+    "Uzbekistan"
+   ],
+   "lv": "部長級",
+   "st": "已舉行",
+   "src": "官方",
+   "u": "https://mintrud.gov.ru/labour/cooperation/67",
+   "tp": [
+    "移工",
+    "職業安全",
+    "技能與職訓"
+   ],
+   "fm": [
+    "雙邊"
    ]
   },
   {
@@ -8924,6 +10959,26 @@
    ]
   },
   {
+   "d": "2017-10",
+   "k": 0,
+   "t": "沙烏地與印尼勞動部長在吉達簽署家事移工會議紀錄",
+   "s": "沙烏地勞動暨社會發展部長與印尼人力部長2017年10月在吉達簽署招募印尼家事勞工的會議紀錄。",
+   "a": [
+    "Indonesia",
+    "Saudi Arabia"
+   ],
+   "lv": "部長級",
+   "st": "已舉行",
+   "src": "媒體",
+   "u": "https://www.argaam.com/ar/article/articledetail/id/541241",
+   "tp": [
+    "移工"
+   ],
+   "fm": [
+    "雙邊"
+   ]
+  },
+  {
    "d": "2017-09-29",
    "k": 0,
    "t": "G7杜林勞動部長會議",
@@ -8960,6 +11015,26 @@
    "u": "https://gazette.gc.ca/rp-pr/p2/2017/2017-09-07-x1/html/si-tr47-eng.html",
    "tp": [
     "勞資關係"
+   ]
+  },
+  {
+   "d": "2017-09-16",
+   "k": 0,
+   "t": "印尼與新加坡人力部長同意擴大職訓合作",
+   "s": "兩國人力部長在新加坡非正式會面，同意擴大技職教育訓練合作，包括課程編製、講師培訓、設施改善、實習與勞動市場資訊。",
+   "a": [
+    "Indonesia",
+    "Singapore"
+   ],
+   "lv": "部長級",
+   "st": "已舉行",
+   "src": "媒體",
+   "u": "https://spiritnews.co.id/2017/09/16/pemerintah-ri-dan-singapura-sepakat-tingkatkan-kerjasama-pelatihan-vokasi/",
+   "tp": [
+    "技能與職訓"
+   ],
+   "fm": [
+    "雙邊"
    ]
   },
   {
@@ -9003,6 +11078,49 @@
    ]
   },
   {
+   "d": "2017-09-03",
+   "k": 0,
+   "t": "東協勞工部長在新加坡簽署職安衛聯合聲明",
+   "s": "東協勞工部長在新加坡第21屆世界職業安全衛生大會期間召開特別會議，簽署改善職業安全衛生以促進永續經濟成長聲明，承諾檢討職安衛法規、強化檢查能力與風險管理，並改善資料蒐集。",
+   "a": [
+    "Singapore",
+    "ASEAN"
+   ],
+   "lv": "部長級",
+   "st": "已舉行",
+   "src": "官方",
+   "u": "https://asean.mfa.gov.sg/newsroom/latest-news-in-asean-2017-09-03-1-03-sep-2017/",
+   "m": [
+    "https://ppsdm.kemnaker.go.id/uncategorized/menaker-hadiri-pertemuan-keselamatan-dan-kesehatan-kerja-k3-tingkat-asean-di-singapura/"
+   ],
+   "tp": [
+    "職業安全"
+   ],
+   "fm": [
+    "多邊"
+   ]
+  },
+  {
+   "d": "2017-09",
+   "k": 0,
+   "t": "加拿大與美國勞動部長在杜林G7場邊會談技能培訓",
+   "s": "加拿大就業部長出席杜林G7勞動就業部長會議期間，會晤美國勞工部長，討論兩國在技能與培訓上的共同目標。",
+   "a": [
+    "Canada",
+    "United States"
+   ],
+   "lv": "部長級",
+   "st": "已舉行",
+   "src": "官方",
+   "u": "https://www.canada.ca/en/employment-social-development/news/2017/09/minister_hajdu_concludessuccessfulg7labourandemploymentministers.html",
+   "tp": [
+    "技能與職訓"
+   ],
+   "fm": [
+    "第三地"
+   ]
+  },
+  {
    "d": "2017-08-31",
    "k": 2,
    "t": "泰國勞動保護法第6號修正",
@@ -9036,6 +11154,46 @@
    "u": "https://www.agc.gov.bn//wp-content/uploads/2026/07/s-68-2017-e-employment-amendment-order-2017.pdf",
    "tp": [
     "工資與工時"
+   ]
+  },
+  {
+   "d": "2017-08-18",
+   "k": 0,
+   "t": "印尼與菲律賓勞動部長在雅加達會談移工文書",
+   "s": "兩國勞動部長在雅加達會談，討論東協移工保護文書的進度與完成步驟；印尼並提議東協認真討論移工的人權保障，包括證件不全或未循正規管道的移工。",
+   "a": [
+    "Indonesia",
+    "Philippines"
+   ],
+   "lv": "部長級",
+   "st": "已舉行",
+   "src": "媒體",
+   "u": "https://www.hukumonline.com/berita/a/indonesia-filipina-bahas-instrumen-perlindungan-buruh-migran-asean-lt599aa5c8639e8/",
+   "m": [
+    "https://ppsdm.kemnaker.go.id/uncategorized/indonesia-filifina-rundingkan-instrumen-perlindungan-pekerja-migran-asean/"
+   ],
+   "tp": [
+    "移工"
+   ],
+   "fm": [
+    "雙邊"
+   ]
+  },
+  {
+   "d": "2017-08-04",
+   "k": 0,
+   "t": "寮國與越南勞動部長會面並簽署合作備忘錄",
+   "s": "寮國勞動暨社會福利部長與越南勞動、榮軍暨社會部長在越南會面簽署合作備忘錄，雙方同意合作向當地企業宣導兩國政府協定。",
+   "a": [
+    "Viet Nam",
+    "Lao PDR"
+   ],
+   "lv": "部長級",
+   "st": "已舉行",
+   "src": "官媒",
+   "u": "https://kpl.gov.la/En/Detail.aspx?id=26855",
+   "fm": [
+    "雙邊"
    ]
   },
   {
@@ -9078,6 +11236,49 @@
    "tp": [
     "技能與職訓",
     "就業服務"
+   ],
+   "fm": [
+    "雙邊"
+   ]
+  },
+  {
+   "d": "2017-07-07",
+   "k": 0,
+   "t": "泰緬勞動部長同意成立聯合工作委員會",
+   "s": "泰緬勞動主管部長在奈比多會面，同意成立聯合工作委員會，處理泰國移工聘僱新規定引發的問題。",
+   "a": [
+    "Thailand",
+    "Myanmar"
+   ],
+   "lv": "部長級",
+   "st": "已舉行",
+   "src": "媒體",
+   "u": "https://data.unhcr.org/es/news/16403",
+   "m": [
+    "https://www.mol.go.th/en/news/cambodia-joins-in-foreign-worker-management-efforts"
+   ],
+   "tp": [
+    "移工"
+   ],
+   "fm": [
+    "雙邊"
+   ]
+  },
+  {
+   "d": "2017-07-06",
+   "k": 0,
+   "t": "泰國與柬埔寨勞動部長在曼谷會談移工管理",
+   "s": "泰國勞工部長接待柬埔寨勞工與職業訓練部長，討論移工問題解決方式與消除人口販運風險；柬方並說明護照發放進度，請泰方協助無證勞工合法居留工作。",
+   "a": [
+    "Thailand",
+    "Cambodia"
+   ],
+   "lv": "部長級",
+   "st": "已舉行",
+   "src": "官方",
+   "u": "https://www.mol.go.th/en/news/cambodia-joins-in-foreign-worker-management-efforts",
+   "tp": [
+    "移工"
    ],
    "fm": [
     "雙邊"
@@ -9233,6 +11434,44 @@
    ]
   },
   {
+   "d": "2017-05",
+   "k": 0,
+   "t": "墨西哥與美國勞動部長在德國G20場邊會談",
+   "s": "兩國勞動部長在德國G20勞動就業部長會議期間會面，同意繼續研擬雙邊勞動議程，並指示雙方團隊儘快開會，規劃後續行動。",
+   "a": [
+    "Mexico",
+    "United States"
+   ],
+   "lv": "部長級",
+   "st": "已舉行",
+   "src": "媒體",
+   "u": "https://mvsnoticias.com/economia/2017/5/18/mexico-eeuu-integraran-agenda-comun-en-materia-laboral-353690.html",
+   "fm": [
+    "第三地"
+   ]
+  },
+  {
+   "d": "2017-05",
+   "k": 0,
+   "t": "俄羅斯與德國勞動部長在G20勞動部長會議場邊會談",
+   "s": "兩國勞動部長在德國巴特諾因阿爾舉行的G20勞動就業部長會議場邊會談，討論自僱者勞動權利、社會勞動領域數位化與勞動關係電子登記。",
+   "a": [
+    "Russia",
+    "Germany"
+   ],
+   "lv": "部長級",
+   "st": "已舉行",
+   "src": "官方",
+   "u": "https://mintrud.gov.ru/labour/cooperation/55",
+   "tp": [
+    "勞資關係",
+    "AI與數位"
+   ],
+   "fm": [
+    "第三地"
+   ]
+  },
+  {
    "d": "2017-04-24",
    "k": 0,
    "t": "香港勞工及福利局局長會見柬埔寨勞工及職訓部長",
@@ -9308,6 +11547,28 @@
    ]
   },
   {
+   "d": "2017-03-28",
+   "k": 0,
+   "t": "俄羅斯與烏茲別克勞動部長莫斯科會談移工與工傷賠償",
+   "s": "雙方簽署1994年工傷賠償權利互認協定的監測程序，討論烏茲別克公民赴俄工作組織招募協定草案，並同意繼續社會勞動領域合作；烏茲別克方面表示有意就勞動移民、社會保險、職業安全與勞動檢查交流經驗。",
+   "a": [
+    "Russia",
+    "Uzbekistan"
+   ],
+   "lv": "部長級",
+   "st": "已舉行",
+   "src": "官方",
+   "u": "https://mintrud.gov.ru/social/cooperation/33",
+   "tp": [
+    "移工",
+    "社會保險",
+    "職業安全"
+   ],
+   "fm": [
+    "雙邊"
+   ]
+  },
+  {
    "d": "2017-03-22",
    "k": 1,
    "t": "越南與柬埔寨簽署勞動合作備忘錄",
@@ -9341,6 +11602,50 @@
    "u": "https://www.dfat.gov.au/geo/papua-new-guinea/australia-papua-new-guinea-ministerial-forums/25th-australia-papua-new-guinea-ministerial-forum-joint-communique",
    "tp": [
     "移工"
+   ],
+   "fm": [
+    "雙邊"
+   ]
+  },
+  {
+   "d": "2017-02-28",
+   "k": 0,
+   "t": "俄羅斯與吉爾吉斯勞動部長會談社會勞動合作",
+   "s": "兩國勞動部長於2月28日會面，討論社會勞動合作協定的落實，涉及社會保護、在職者社會保險、勞動關係與就業、身心障礙者復健及醫療社會鑑定。",
+   "a": [
+    "Russia",
+    "Kyrgyz Republic"
+   ],
+   "lv": "部長級",
+   "st": "已舉行",
+   "src": "官方",
+   "u": "https://mintrud.gov.ru/social/cooperation/29",
+   "tp": [
+    "社會保險",
+    "身障",
+    "勞資關係"
+   ],
+   "fm": [
+    "雙邊"
+   ]
+  },
+  {
+   "d": "2017-02-08",
+   "k": 0,
+   "t": "泰國與韓國勞動部長在首爾會談僱用許可制",
+   "s": "泰國勞工部長受邀訪問韓國，2月8日舉行部長會談，討論僱用許可制派遣、提高泰國移工名額、職業安全資訊交流與技能發展支援。",
+   "a": [
+    "Thailand",
+    "Korea"
+   ],
+   "lv": "部長級",
+   "st": "已舉行",
+   "src": "官方",
+   "u": "https://www.mol.go.th/news/%E0%B8%AA%E0%B8%A3%E0%B8%B8%E0%B8%9B%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B9%80%E0%B8%A2%E0%B8%B7%E0%B8%AD%E0%B8%99%E0%B8%AA%E0%B8%B2%E0%B8%98%E0%B8%B2%E0%B8%A3%E0%B8%93%E0%B8%A3%E0%B8%B1%E0%B8%90%E0%B9%80",
+   "tp": [
+    "移工",
+    "職業安全",
+    "技能與職訓"
    ],
    "fm": [
     "雙邊"
@@ -9397,6 +11702,48 @@
    "u": "https://www.mol.gov.tw/1607/1632/1640/19763/",
    "tp": [
     "工資與工時"
+   ]
+  },
+  {
+   "d": "2016-12",
+   "k": 0,
+   "t": "智利與阿根廷舉行勞動就業社會保障雙邊論壇",
+   "s": "智利勞動部長在第5屆雙邊勞動、就業與社會保障論壇與阿根廷勞動部次長會談，議題含職能認證、社會保險、勞動法執行與職業安全衛生，訂定2016至2017年行動計畫。",
+   "a": [
+    "Chile",
+    "Argentina"
+   ],
+   "lv": "部長級",
+   "st": "已舉行",
+   "src": "官方",
+   "u": "https://www.mintrab.gob.cl/ministra-krauss-participa-de-foro-binacional-de-asuntos-laborales-empleo-y-seguridad-social-entre-argentina-y-chile/",
+   "tp": [
+    "社會保險",
+    "職業安全",
+    "技能與職訓"
+   ],
+   "fm": [
+    "雙邊"
+   ]
+  },
+  {
+   "d": "2016-11-24",
+   "k": 0,
+   "t": "智利勞動部長與瑞典就業及融合部長會談",
+   "s": "智利勞動與社會保障部長與瑞典就業及融合部長交流勞動經驗，並討論旅居瑞典智利人的保證年金能否匯付至智利。",
+   "a": [
+    "Chile",
+    "Sweden"
+   ],
+   "lv": "部長級",
+   "st": "已舉行",
+   "src": "官方",
+   "u": "https://www.mintrab.gob.cl/ministra-krauss-se-reune-con-su-par-sueca-ylva-johansson/",
+   "tp": [
+    "社會保險"
+   ],
+   "fm": [
+    "雙邊"
    ]
   },
   {
@@ -9494,6 +11841,23 @@
    ]
   },
   {
+   "d": "2016-07-28",
+   "k": 0,
+   "t": "香港勞工及福利局局長在北京會晤人社部副部長",
+   "s": "香港勞工及福利局局長訪京，與中國大陸人力資源和社會保障部副部長會面，就兩地勞動市場最新情況交流意見。",
+   "a": [
+    "Hong Kong, China",
+    "China"
+   ],
+   "lv": "部長級",
+   "st": "已舉行",
+   "src": "官方",
+   "u": "https://www.info.gov.hk/gia/general/201607/28/P2016072800737.htm",
+   "fm": [
+    "雙邊"
+   ]
+  },
+  {
    "d": "2016-07-21",
    "k": 2,
    "t": "菲律賓反就業年齡歧視法（RA 10911）",
@@ -9551,6 +11915,72 @@
    "u": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000132635.html",
    "tp": [
     "就業服務"
+   ],
+   "fm": [
+    "第三地"
+   ]
+  },
+  {
+   "d": "2016-07",
+   "k": 0,
+   "t": "墨西哥與沙烏地阿拉伯勞動部長簽署勞動合作備忘錄",
+   "s": "G20勞動就業部長會議期間，兩國勞動部長在北京簽署備忘錄，範圍含人力資源、職業安全衛生、勞資爭議處理及勞動市場資訊與統計。",
+   "a": [
+    "Mexico",
+    "Saudi Arabia"
+   ],
+   "lv": "部長級",
+   "st": "已舉行",
+   "src": "官方",
+   "u": "https://www.gob.mx/stps/prensa/suscriben-mexico-y-arabia-saudita-acuerdo-en-materia-laboral?idiom=es",
+   "m": [
+    "https://lasillarota.com/dinero/2016/7/14/firman-mexico-arabia-saudita-acuerdo-en-materia-laboral-75571.html"
+   ],
+   "tp": [
+    "職業安全",
+    "勞資關係"
+   ],
+   "fm": [
+    "第三地"
+   ]
+  },
+  {
+   "d": "2016-07",
+   "k": 0,
+   "t": "墨西哥與西班牙勞動部長在G20場邊會談",
+   "s": "墨西哥勞動部長與西班牙就業部長檢視2014年勞動備忘錄，內容含勞動檢查、職業安全衛生、青年就業與職能認證，以及檢查合作計畫成果。",
+   "a": [
+    "Mexico",
+    "Spain"
+   ],
+   "lv": "部長級",
+   "st": "已舉行",
+   "src": "媒體",
+   "u": "https://mexico.quadratin.com.mx/suscriben-mexico-arabia-saudita-acuerdo-materia-laboral/",
+   "tp": [
+    "職業安全",
+    "技能與職訓",
+    "青年"
+   ],
+   "fm": [
+    "第三地"
+   ]
+  },
+  {
+   "d": "2016-07",
+   "k": 0,
+   "t": "墨西哥勞動部長與英國就業事務副大臣在G20期間會談",
+   "s": "雙方在G20勞動就業部長會議期間，討論以培育勞動力與鼓勵創業帶動就業及經濟成長的整合性公共政策。",
+   "a": [
+    "Mexico",
+    "United Kingdom"
+   ],
+   "lv": "部長級",
+   "st": "已舉行",
+   "src": "媒體",
+   "u": "https://mexico.quadratin.com.mx/suscriben-mexico-arabia-saudita-acuerdo-materia-laboral/",
+   "tp": [
+    "技能與職訓"
    ],
    "fm": [
     "第三地"
@@ -9676,6 +12106,32 @@
    "u": "https://en.vietnamplus.vn/vietnam-rok-re-sign-mou-on-labour-reception-post93348.vnp",
    "tp": [
     "移工"
+   ]
+  },
+  {
+   "d": "2016-05-17",
+   "k": 0,
+   "t": "韓國與越南勞動部長在河內會談並簽僱用許可制備忘錄",
+   "s": "韓國僱用勞動部長與越南勞動部長在河內簽署僱用許可制勞工派遣備忘錄，恢復例行派遣，並討論在越韓國籍技術人員、就業資訊系統與職業安全合作。",
+   "a": [
+    "Korea",
+    "Viet Nam"
+   ],
+   "lv": "部長級",
+   "st": "已舉行",
+   "src": "媒體",
+   "u": "https://baodautu.vn/binh-thuong-hoa-viec-phai-cu-va-tiep-nhan-lao-dong-viet-nam-sang-lam-viec-tai-han-quoc-d44778.html",
+   "m": [
+    "https://m.go.seoul.co.kr/news/2016/05/16/20160516012020",
+    "https://e.vnexpress.net/news/news/s-korea-to-reopen-labor-market-to-vietnamese-migrant-workers-3403443.html"
+   ],
+   "tp": [
+    "移工",
+    "職業安全",
+    "就業服務"
+   ],
+   "fm": [
+    "雙邊"
    ]
   },
   {
@@ -9843,29 +12299,72 @@
    "fm": [
     "雙邊"
    ]
+  },
+  {
+   "d": "2016-03-02",
+   "k": 0,
+   "t": "泰國勞工部長拜會卡達勞動部長談引進勞工",
+   "s": "泰國勞工部長在卡達拜會行政發展、勞動暨社會事務部長，討論卡達自泰國引進勞工。",
+   "a": [
+    "Thailand",
+    "Qatar"
+   ],
+   "lv": "部長級",
+   "st": "已舉行",
+   "src": "官方",
+   "u": "https://doha.thaiembassy.org/en/content/65247-thailand-minister-of-labour-visited-qatar-for-promoting-thai-labor-market-in-qatar?page=5d7e6a3c15e39c032c006d93&menu=5d7e6a3e15e39c032c006e49",
+   "tp": [
+    "移工"
+   ],
+   "fm": [
+    "雙邊"
+   ]
+  },
+  {
+   "d": "2016-01",
+   "k": 0,
+   "t": "加拿大就業部長在巴黎經合組織場合會晤四國勞動主管",
+   "s": "加拿大就業、勞動力發展及勞動部長在巴黎出席經合組織會議（1月14至15日）期間，會晤美國勞工部長、英國就業事務國務大臣、哥倫比亞勞動部長與墨西哥勞動暨社會福利部長，交換勞動市場與人力發展的做法。",
+   "a": [
+    "Canada",
+    "United States",
+    "United Kingdom",
+    "Colombia",
+    "Mexico"
+   ],
+   "lv": "部長級",
+   "st": "已舉行",
+   "src": "官方",
+   "u": "https://www.canada.ca/en/employment-social-development/news/2016/01/minister-mihychuk-talks-youth-jobs-and-global-best-practices.html",
+   "tp": [
+    "技能與職訓"
+   ],
+   "fm": [
+    "第三地"
+   ]
   }
  ],
  "gaps": {
-  "Korea": "2016～2022 年的部長級雙邊會談只補到幾場，沒有逐年查；與英國自由貿易協定的勞動條款沒有收。僱用許可制備忘錄另見下方。",
-  "Japan": "2016～2021 年只補到多邊會議與少數雙邊會談，沒有逐年查；2021 年育兒照護休業法修正沒有收。勞務備忘錄另見下方「政府間勞務備忘錄」。",
-  "China": "2018～2025 年的部長級雙邊勞動會談幾乎查不到公開紀錄；與約旦、模里西斯等國的勞務協定沒有收。",
-  "Indonesia": "2016～2024 年與日本、韓國、德國等國的部長級會談，沒有查到打得開的原頁，只補到 2022 年與韓國的一場。",
-  "Philippines": "2016～2022 年的部長級會談只查到與臺灣、香港的場次；法規沒有全面盤點。",
-  "Malaysia": "人力資源部網站在本站查證時打不開；2016～2023 年的部長級雙邊會談沒有查到打得開的原頁，2017 年就業保險法、自僱者社會保險法沒有收成事件。",
-  "Thailand": "2016～2021 年與緬甸、柬埔寨、寮國的部長級會談沒有逐年查；2017 年第 5 號勞動保護法修正沒有查到打得開的來源。",
-  "Singapore": "2023年以前的會談多為領袖會談與經濟工作組會議，勞動部門首長的雙邊會談沒有查到打得開的頁面；國際勞工組織2018年出版的報告提到當時沒有雙邊社會保險協定，之後也沒有查到簽署。",
-  "Brunei Darussalam": "官方公開的資料少。印尼仍在爭取簽移工備忘錄，到2026年4月沒有查到汶萊的回應或簽署；與馬來西亞也沒有查到勞務備忘錄。",
-  "Australia": "勞動或技能部長級的雙邊會談沒有查到，收到的多是總理會談；外交貿易部網站在本站查證時打不開；2024 年育嬰假加計退休金提撥法沒有收。",
-  "New Zealand": "法規網站在本站查證時打不開，修法以國會紀錄與媒體報導為主；勞動部長級的雙邊會談沒有查到。",
-  "Papua New Guinea": "勞工部長單獨的雙邊會談沒有查到，查到的是與澳洲的部長論壇；法規網站在本站查證時連不上，僱傭法、勞資關係法與勞工賠償法仍在檢討，沒有查到通過新法。身心障礙服務法的法定生效日也沒有查到。",
-  "United States": "勞工部網站在本站查證時打不開；2016～2017、2019 年與 2024 年以後的勞工部長雙邊會談沒有查到。2023 年與巴西的勞動合作備忘錄查不到簽署日，沒有收。自由貿易協定勞動專章沒有逐一收。海關暫扣令只收 2025 年起、涉及 APEC 經濟體的公告，2026-12-27 與海關執法公告頁核對過。",
-  "Canada": "2016～2018 年的部長級雙邊會談沒有查到。雙邊勞務協議另見下方。",
-  "Mexico": "2016～2018 年與 2024 年的部長級會談沒有查到；與美國勞工部長的雙邊會談，沒有查到打得開的官方頁。",
-  "Chile": "2023 年以後的部長級雙邊勞動會談沒有查到；2016 年起其他自由貿易協定的勞動專章沒有逐一查。",
-  "Peru": "部長級會談只查到與智利的場次；職業安全衛生法與青年職訓相關修正沒有收。",
-  "Russia": "勞動部網站的年度回顧有些年份打不開；2025 年與中國大陸、馬來西亞的部長會談沒有收。",
-  "Hong Kong, China": "2018 年與 2020～2022 年的部長級會談沒有查到；沒有查到與菲律賓、印尼就外籍家庭傭工簽的政府間書面協議。",
-  "Chinese Taipei": "與越南、泰國的部長級會談沒有查到；2016 年後就業服務法、勞動基準法的其他修正沒有逐一收。勞務協定另見下方。",
-  "Viet Nam": "2016～2021 年的部長級勞動會談沒有查到；法規收得比其他經濟體細，含部分施行細則。"
+  "Korea": "2018、2019、2024 年沒有查到可收的會談。會談只做過一輪逐年補查，沒查到不代表沒有舉行。與英國自由貿易協定的勞動條款沒有收。僱用許可制備忘錄另見下方。",
+  "Japan": "每年都有收到會談，但不是每一場都收得到。會談只做過一輪逐年補查，沒查到不代表沒有舉行。2021 年育兒照護休業法修正沒有收。勞務備忘錄另見下方「政府間勞務備忘錄」。",
+  "China": "每年都有收到會談，但不是每一場都收得到。會談只做過一輪逐年補查，沒查到不代表沒有舉行。與約旦、模里西斯等國的勞務協定沒有收。",
+  "Indonesia": "每年都有收到會談，但不是每一場都收得到。會談只做過一輪逐年補查，沒查到不代表沒有舉行。",
+  "Philippines": "2020、2021 年沒有查到可收的會談。會談只做過一輪逐年補查，沒查到不代表沒有舉行。法規沒有全面盤點。",
+  "Malaysia": "2017、2020 年沒有查到可收的會談（人力資源部網站在本站查證時打不開）。會談只做過一輪逐年補查，沒查到不代表沒有舉行。2017 年就業保險法、自僱者社會保險法沒有收成事件。",
+  "Thailand": "2018、2020、2021、2023 年沒有查到可收的會談。會談只做過一輪逐年補查，沒查到不代表沒有舉行。2017 年第 5 號勞動保護法修正沒有查到打得開的來源。",
+  "Singapore": "2025 年沒有查到可收的會談。會談只做過一輪逐年補查，沒查到不代表沒有舉行。國際勞工組織2018年出版的報告提到當時沒有雙邊社會保險協定，之後也沒有查到簽署。",
+  "Brunei Darussalam": "2016、2017、2019、2024、2025 年沒有查到可收的會談（官方公開的資料少）。會談只做過一輪逐年補查，沒查到不代表沒有舉行。印尼仍在爭取簽移工備忘錄，到2026年4月沒有查到汶萊的回應或簽署；與馬來西亞也沒有查到勞務備忘錄。",
+  "Australia": "2020、2022 年沒有查到可收的會談（部長與外交貿易部網站擋下自動查閱，查得不完整）。會談只做過一輪逐年補查，沒查到不代表沒有舉行。勞動或技能部長單獨的雙邊會談很少，多數是總理會談。2024 年育嬰假加計退休金提撥法沒有收。",
+  "New Zealand": "2016～2019、2022、2023、2025、2026 年沒有查到可收的會談（政府新聞網站讀不到內容，查得不完整）。會談只做過一輪逐年補查，沒查到不代表沒有舉行。勞動部長單獨的雙邊會談沒有查到。法規網站在本站查證時打不開，修法以國會紀錄與媒體報導為主。",
+  "Papua New Guinea": "2022 年沒有查到可收的會談（查得不完整）。會談只做過一輪逐年補查，沒查到不代表沒有舉行。勞工部長單獨的雙邊會談沒有查到，查到的是與澳洲的部長論壇。法規網站在本站查證時連不上，僱傭法、勞資關係法與勞工賠償法仍在檢討，沒有查到通過新法。身心障礙服務法的法定生效日也沒有查到。",
+  "United States": "2020 年沒有查到可收的會談（勞工部網站在本站查證時打不開）。會談只做過一輪逐年補查，沒查到不代表沒有舉行。2023 年與巴西的勞動合作備忘錄查不到簽署日，沒有收。自由貿易協定勞動專章沒有逐一收。海關暫扣令只收 2025 年起、涉及 APEC 經濟體的公告，2026-12-27 與海關執法公告頁核對過。",
+  "Canada": "2020 年沒有查到可收的會談。會談只做過一輪逐年補查，沒查到不代表沒有舉行。雙邊勞務協議另見下方。",
+  "Mexico": "2020、2022、2024 年沒有查到可收的會談。會談只做過一輪逐年補查，沒查到不代表沒有舉行。",
+  "Chile": "2018～2021、2023、2024、2026 年沒有查到可收的會談（2026 年與西班牙的一場，官方頁沒寫談了什麼，沒有收）。會談只做過一輪逐年補查，沒查到不代表沒有舉行。2016 年起其他自由貿易協定的勞動專章沒有逐一查。",
+  "Peru": "2016、2019～2023 年沒有查到可收的會談。會談只做過一輪逐年補查，沒查到不代表沒有舉行。職業安全衛生法與青年職訓相關修正沒有收。",
+  "Russia": "2016、2023 年沒有查到可收的會談（官網部分舊頁打不開）。會談只做過一輪逐年補查，沒查到不代表沒有舉行。2025 年與中國大陸、馬來西亞的部長會談沒有收。",
+  "Hong Kong, China": "2018、2020～2022 年沒有查到可收的會談。會談只做過一輪逐年補查，沒查到不代表沒有舉行。沒有查到與菲律賓、印尼就外籍家庭傭工簽的政府間書面協議。",
+  "Chinese Taipei": "2016、2019～2022 年沒有查到可收的會談（歷史新聞只抽查部分分頁）。會談只做過一輪逐年補查，沒查到不代表沒有舉行。2016 年後就業服務法、勞動基準法的其他修正沒有逐一收。勞務協定另見下方。",
+  "Viet Nam": "2018、2021 年沒有查到可收的會談。會談只做過一輪逐年補查，沒查到不代表沒有舉行。法規收得比其他經濟體細，含部分施行細則。"
  }
 }
