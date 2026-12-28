@@ -701,6 +701,49 @@
    ]
   },
   {
+   "d": "2026-08-26",
+   "k": 0,
+   "t": "汶萊與泰國部長會談就業合作備忘錄",
+   "s": "兩國部長在曼谷東協勞工部長會議（8月26至27日）場邊會談，討論就業合作備忘錄的進展與零工經濟的工作機會。官方刊物沒有寫會談是哪一天。",
+   "a": [
+    "Brunei Darussalam",
+    "Thailand"
+   ],
+   "lv": "部長級",
+   "st": "已舉行",
+   "src": "官方",
+   "u": "https://www.pelitabrunei.gov.bn/berita/nasional/meningkatkan-kerjasama-memperkukuh-kemahiran-mobiliti-tenaga-kerja",
+   "tp": [
+    "移工",
+    "就業服務"
+   ],
+   "fm": [
+    "第三地"
+   ]
+  },
+  {
+   "d": "2026-08-26",
+   "k": 0,
+   "t": "新加坡代理人力部長與汶萊內政部長談外籍人力管理",
+   "s": "兩國部長在曼谷東協勞工部長會議（8月26至27日）場邊會談，談到漸進式薪資、畢業生就業力、技能發展與外籍人力管理。官方刊物沒有寫會談是哪一天。",
+   "a": [
+    "Brunei Darussalam",
+    "Singapore"
+   ],
+   "lv": "部長級",
+   "st": "已舉行",
+   "src": "官方",
+   "u": "https://www.pelitabrunei.gov.bn/berita/nasional/meningkatkan-kerjasama-memperkukuh-kemahiran-mobiliti-tenaga-kerja",
+   "tp": [
+    "移工",
+    "技能與職訓",
+    "工資與工時"
+   ],
+   "fm": [
+    "第三地"
+   ]
+  },
+  {
    "d": "2026-08-24",
    "k": 2,
    "t": "越南國會通過修正海外契約勞工法",
@@ -3427,6 +3470,23 @@
    ]
   },
   {
+   "d": "2024-07-03",
+   "k": 2,
+   "t": "汶萊規定雇主為外籍員工投保醫療保險",
+   "s": "雇主要在外籍員工前往汶萊之前投保，僱用期間的醫療與手術保額至少10萬元（法條寫$100,000，沒有寫幣別），不含門診。",
+   "a": [
+    "Brunei Darussalam"
+   ],
+   "lv": "政府",
+   "st": "已生效",
+   "src": "官方",
+   "u": "https://www.agc.gov.bn//wp-content/uploads/2026/07/s-33-2024-e-employment-amendment-order-2024.pdf",
+   "tp": [
+    "移工",
+    "社會保險"
+   ]
+  },
+  {
    "d": "2024-07-02",
    "k": 2,
    "t": "印尼2024年第4號母嬰福利法",
@@ -4116,18 +4176,21 @@
    ]
   },
   {
-   "d": "2023-11",
+   "d": "2023-11-06",
    "k": 1,
    "t": "汶萊與東帝汶簽署勞動力流動備忘錄",
-   "s": "東帝汶總統國是訪問汶萊期間簽署，東帝汶勞工可赴汶萊邊做邊學。",
+   "s": "東帝汶總統國是訪問汶萊期間簽署，汶萊企業可以僱用東帝汶勞工，東帝汶勞工可以邊做邊學。",
    "a": [
     "Brunei Darussalam",
     "Timor-Leste"
    ],
    "lv": "元首或總理",
    "st": "已簽署",
-   "src": "媒體",
-   "u": "https://macaonews.org/news/lusofonia/timor-leste-brunei-cooperation-ramos-horta/",
+   "src": "官媒",
+   "u": "https://en.tatoli.tl/2023/11/07/tl-brunei-darussalam-sign-mou-on-labor-cooperation/14/",
+   "m": [
+    "https://macaonews.org/news/lusofonia/timor-leste-brunei-cooperation-ramos-horta/"
+   ],
    "tp": [
     "移工",
     "技能與職訓"
@@ -4236,6 +4299,26 @@
    ],
    "fm": [
     "第三地"
+   ]
+  },
+  {
+   "d": "2023-09-19",
+   "k": 0,
+   "t": "印尼與汶萊部長會談移工保護",
+   "s": "印尼勞動部長在汶萊與內政部長會談移工保護，表示兩國還沒有勞動合作協議，並就權利義務、安置費用、五類家事工作、勞動契約與爭議解決提出建議。",
+   "a": [
+    "Brunei Darussalam",
+    "Indonesia"
+   ],
+   "lv": "部長級",
+   "st": "已舉行",
+   "src": "媒體",
+   "u": "https://tabloidmaritim.com/2023/09/20/kunjungi-brunei-menaker-tegaskan-pemerintah-miliki-komitmen-serius-lindungi-pekerja-migran/",
+   "tp": [
+    "移工"
+   ],
+   "fm": [
+    "雙邊"
    ]
   },
   {
@@ -5274,6 +5357,26 @@
    ]
   },
   {
+   "d": "2022-09-17",
+   "k": 0,
+   "t": "首屆印度新加坡部長圓桌會議談技能發展",
+   "s": "會議在新德里舉行，討論糧食與能源安全、數位化、綠色科技與技能發展。新聞稿沒有寫技能發展的具體內容。",
+   "a": [
+    "Singapore",
+    "India"
+   ],
+   "lv": "部長級",
+   "st": "已舉行",
+   "src": "官方",
+   "u": "https://www.mfa.gov.sg/newsroom/press-statements-transcripts-and-photos/20220917ismr-17-sep-2022/",
+   "tp": [
+    "技能與職訓"
+   ],
+   "fm": [
+    "雙邊"
+   ]
+  },
+  {
    "d": "2022-09-11",
    "k": 2,
    "t": "秘魯公布第31572號法（遠距工作法）",
@@ -5882,17 +5985,21 @@
    ]
   },
   {
-   "d": "2021-11-01",
+   "d": "2021-11-02",
    "k": 2,
-   "t": "新加坡提出退休與再僱用修正法案及公積金修正法案",
-   "s": "部長可將退休年齡設至65歲、再僱用年齡設至70歲；首階段調整為63歲與68歲。",
+   "t": "新加坡國會通過退休與再僱用及公積金修正法案",
+   "s": "部長可將退休年齡訂到最高65歲、再僱用年齡訂到最高70歲；2022年7月起先調為63歲與68歲。公積金修正法案同日通過。",
    "a": [
     "Singapore"
    ],
-   "lv": "政府",
-   "st": "草案審議",
+   "lv": "國會",
+   "st": "已通過",
    "src": "官方",
-   "u": "https://www.mom.gov.sg/newsroom/press-releases/2021/1101-retirement-and-re-employment-amendment-bill-2021-and-cpf-amendment-bill-2021",
+   "u": "https://sso.agc.gov.sg/Acts-Supp/38-2021/Published/20211207?DocDate=20211207",
+   "m": [
+    "https://www.parliament.gov.sg/docs/default-source/default-document-library/v-p-2nov21.pdf?sfvrsn=50c36a6a_0",
+    "https://www.mom.gov.sg/newsroom/press-releases/2021/1101-retirement-and-re-employment-amendment-bill-2021-and-cpf-amendment-bill-2021"
+   ],
    "tp": [
     "高齡"
    ]
@@ -6470,6 +6577,27 @@
    ]
   },
   {
+   "d": "2020-10-28",
+   "k": 0,
+   "t": "第26屆東協勞工部長會議以視訊舉行",
+   "s": "會議主題是提升東協勞工的競爭力、韌性與敏捷，採納2021至2025年工作計畫等文件。汶萊內政部長出席，同日並舉行東協加三會議。",
+   "a": [
+    "Brunei Darussalam",
+    "ASEAN"
+   ],
+   "lv": "部長級",
+   "st": "已舉行",
+   "src": "官方",
+   "u": "https://www.moha.gov.bn/minister-of-home-affairs-attends-the-26th-asean-labour-ministerial-meeting-26th-almm-and-the-11th-asean-labour-ministerial-meeting-plus-three-11th-almm-3/",
+   "tp": [
+    "技能與職訓",
+    "就業服務"
+   ],
+   "fm": [
+    "多邊"
+   ]
+  },
+  {
    "d": "2020-10-05",
    "k": 2,
    "t": "印尼國會通過就業創造綜合法",
@@ -6742,6 +6870,25 @@
    ]
   },
   {
+   "d": "2020-03-09",
+   "k": 2,
+   "t": "汶萊修正僱傭令，放寬病假的年資條件",
+   "s": "部長經蘇丹核准，可以公告另訂請病假所需的年資；同日施行的公告定為不少於1個月。修正令2020年4月1日制定，追溯自3月9日施行。",
+   "a": [
+    "Brunei Darussalam"
+   ],
+   "lv": "政府",
+   "st": "已生效",
+   "src": "官方",
+   "u": "https://www.agc.gov.bn//wp-content/uploads/2026/07/s-21-2020-e-employment-amendment-order-2020.pdf",
+   "m": [
+    "https://www.agc.gov.bn/wp-content/uploads/2026/07/N1-EMPLOYMENT-DIFFERENT-PERIOD-UNDER-SECTION-721-NOTIFICATION.pdf"
+   ],
+   "tp": [
+    "工資與工時"
+   ]
+  },
+  {
    "d": "2020-02-11",
    "k": 1,
    "t": "秘魯澳洲自由貿易協定生效含勞動章",
@@ -7000,6 +7147,46 @@
    ]
   },
   {
+   "d": "2019-10-08",
+   "k": 0,
+   "t": "新加坡與印尼領袖會談提升人力技能",
+   "s": "兩國領袖認為培育人力與提升技能很重要，以配合產業需要並支持經濟往來。",
+   "a": [
+    "Singapore",
+    "Indonesia"
+   ],
+   "lv": "元首或總理",
+   "st": "已舉行",
+   "src": "官方",
+   "u": "https://www.mfa.gov.sg/newsroom/press-statements-transcripts-and-photos/081019-singapore-indonesia-leaders-retreat-8-oct-08-oct-2019/",
+   "tp": [
+    "技能與職訓"
+   ],
+   "fm": [
+    "雙邊"
+   ]
+  },
+  {
+   "d": "2019-09-16",
+   "k": 0,
+   "t": "第九屆新加坡印尼經濟工作組部長會議談人力資本",
+   "s": "會議在雅加達舉行，部長討論基礎建設、人力資本發展與數位經濟的合作。新加坡貿工部長另外拜會印尼部長，談到職業訓練。",
+   "a": [
+    "Singapore",
+    "Indonesia"
+   ],
+   "lv": "部長級",
+   "st": "已舉行",
+   "src": "官方",
+   "u": "https://isomer-user-content.by.gov.sg/1004/39d0a5b7-1a1f-4c7e-a7ff-a147f4077f7f/Visit-by-Minister-Chan-Chun-Sing-to-Jakarta-Indonesia-from-16-to-18-Sep-2019.pdf",
+   "tp": [
+    "技能與職訓"
+   ],
+   "fm": [
+    "雙邊"
+   ]
+  },
+  {
    "d": "2019-09-03",
    "k": 2,
    "t": "新加坡通過新版工傷賠償法",
@@ -7053,6 +7240,27 @@
    "tp": [
     "社會保險",
     "移工"
+   ]
+  },
+  {
+   "d": "2019-08-28",
+   "k": 0,
+   "t": "新加坡與卡達部長會議同意交流勞動檢查經驗",
+   "s": "兩國聯合聲明載明，人力與勞動部門同意分享勞動檢查、職場安全衛生、外籍家事勞工管理與勞工支持的經驗。",
+   "a": [
+    "Singapore",
+    "Qatar"
+   ],
+   "lv": "部長級",
+   "st": "已舉行",
+   "src": "官方",
+   "u": "https://www.mfa.gov.sg/newsroom/press-statements-transcripts-and-photos/280819-qatar-post-visit-28-aug-2019/",
+   "tp": [
+    "移工",
+    "職業安全"
+   ],
+   "fm": [
+    "雙邊"
    ]
   },
   {
@@ -7999,6 +8207,26 @@
    ]
   },
   {
+   "d": "2018-09-07",
+   "k": 0,
+   "t": "第八屆新加坡印尼經濟工作組部長會議談技術培訓",
+   "s": "六個合作領域包含人力。部長同意深化培訓與能力建設，包括技術技能發展與師資培訓，並共同簽署聯合報告。",
+   "a": [
+    "Singapore",
+    "Indonesia"
+   ],
+   "lv": "部長級",
+   "st": "已舉行",
+   "src": "官方",
+   "u": "https://isomer-user-content.by.gov.sg/1004/b8917ce5-ceca-4668-8f9e-aced8c5b9719/press-release-for-spore-indo-6-wg---v2.pdf",
+   "tp": [
+    "技能與職訓"
+   ],
+   "fm": [
+    "雙邊"
+   ]
+  },
+  {
    "d": "2018-09-06",
    "k": 0,
    "t": "G20門多薩勞動就業部長會議",
@@ -8183,6 +8411,26 @@
    ]
   },
   {
+   "d": "2018-06-01",
+   "k": 0,
+   "t": "新加坡與印度總理會談技能發展合作",
+   "s": "兩國總理肯定技能發展合作的進展，期待古瓦哈蒂的東北技能中心啟用，並歡迎簽署護理人員資格互認協議。",
+   "a": [
+    "Singapore",
+    "India"
+   ],
+   "lv": "元首或總理",
+   "st": "已舉行",
+   "src": "官方",
+   "u": "https://new-delhi.mfa.gov.sg/mission-updates/joint-statement-by-the-republic-of-singapore-and-the-republic-of-india-01-jun-2018/",
+   "tp": [
+    "技能與職訓"
+   ],
+   "fm": [
+    "雙邊"
+   ]
+  },
+  {
    "d": "2018-05-28",
    "k": 1,
    "t": "加以自由貿易協定現代化，新增勞動章",
@@ -8351,6 +8599,26 @@
    "u": "https://edit.wti.org/document/show/a07c46c7-acba-47b5-8977-e632d14736b6",
    "tp": [
     "勞資關係"
+   ]
+  },
+  {
+   "d": "2018-01-16",
+   "k": 0,
+   "t": "新加坡與馬來西亞領袖峰會談柔佛熟練勞動力",
+   "s": "聯合聲明肯定產業合作工作組以熟練勞動力強化柔佛的產業。2017年合辦師資培訓，23人到新加坡受訓，另外70人在馬來西亞受訓。",
+   "a": [
+    "Singapore",
+    "Malaysia"
+   ],
+   "lv": "元首或總理",
+   "st": "已舉行",
+   "src": "官方",
+   "u": "https://kl.mfa.gov.sg/mission-updates/16jan2018-16-jan-2018/",
+   "tp": [
+    "技能與職訓"
+   ],
+   "fm": [
+    "雙邊"
    ]
   },
   {
@@ -8551,6 +8819,22 @@
    ],
    "tp": [
     "高齡",
+    "工資與工時"
+   ]
+  },
+  {
+   "d": "2017-08-21",
+   "k": 2,
+   "t": "汶萊修正僱傭令，授權訂定最低工資",
+   "s": "新增第74A條：部長經蘇丹核准，可以公報命令訂定任何類別員工的最低工資，雇主給付不得低於該數額。2023年的最低工資令就是依這一條訂定。",
+   "a": [
+    "Brunei Darussalam"
+   ],
+   "lv": "政府",
+   "st": "已生效",
+   "src": "官方",
+   "u": "https://www.agc.gov.bn//wp-content/uploads/2026/07/s-68-2017-e-employment-amendment-order-2017.pdf",
+   "tp": [
     "工資與工時"
    ]
   },
@@ -8857,6 +9141,26 @@
    "u": "https://www.canada.ca/en/employment-social-development/news/2016/12/agreement-social-security-between-canada-china-comes-into-force-january-1-2017.html",
    "tp": [
     "社會保險"
+   ]
+  },
+  {
+   "d": "2016-12-13",
+   "k": 0,
+   "t": "新加坡與馬來西亞總理會談技職師資培訓",
+   "s": "兩國總理在領袖非正式峰會鼓勵討論技職教育訓練的合作，期待2017年與柔佛七所院校合作的師資培訓計畫。",
+   "a": [
+    "Singapore",
+    "Malaysia"
+   ],
+   "lv": "元首或總理",
+   "st": "已舉行",
+   "src": "官方",
+   "u": "https://www.mfa.gov.sg/newsroom/press-statements-transcripts-and-photos/joint-statement-by-prime-minister-dato-sri-mohd-najib-tun-abdul-razak-and-prime-minister-lee-hsien-l-13-dec-2016/",
+   "tp": [
+    "技能與職訓"
+   ],
+   "fm": [
+    "雙邊"
    ]
   },
   {
@@ -9289,11 +9593,11 @@
   "Philippines": "2016～2022 年的部長級會談只查到與臺灣、香港的場次；法規沒有全面盤點。",
   "Malaysia": "人力資源部網站在本站查證時打不開；2016～2023 年的部長級雙邊會談沒有查到打得開的原頁，2017 年就業保險法、自僱者社會保險法沒有收成事件。",
   "Thailand": "2016～2021 年與緬甸、柬埔寨、寮國的部長級會談沒有逐年查；2017 年第 5 號勞動保護法修正沒有查到打得開的來源。",
-  "Singapore": "2016～2023 年的部長級雙邊會談沒有查到打得開的頁面；沒有查到任何社會保險協定；2021 年退休及再僱用法修正沒有收。",
-  "Brunei Darussalam": "官方公開的資料少；僱傭令 2017、2020、2024 年的修正令只查到編號，內容讀不到，沒有收。與印尼的移工備忘錄查不到首簽日與現況。",
+  "Singapore": "2023年以前的會談多為領袖會談與經濟工作組會議，勞動部門首長的雙邊會談沒有查到打得開的頁面；沒有查到任何社會保險協定。",
+  "Brunei Darussalam": "官方公開的資料少。印尼勞動部長2023年9月表示兩國還沒有勞動合作協議，之後沒有查到簽署；與馬來西亞也沒有查到勞務備忘錄。",
   "Australia": "勞動或技能部長級的雙邊會談沒有查到，收到的多是總理會談；外交貿易部網站在本站查證時打不開；2024 年育嬰假加計退休金提撥法沒有收。",
   "New Zealand": "法規網站在本站查證時打不開，修法以國會紀錄與媒體報導為主；勞動部長級的雙邊會談沒有查到。",
-  "Papua New Guinea": "勞工部長級的雙邊會談沒有查到；法規網站在本站查證時連不上，僱傭法與勞工賠償法仍在檢討，沒有查到通過新法。",
+  "Papua New Guinea": "勞工部長級的正式雙邊會談沒有查到；法規網站在本站查證時連不上，僱傭法與勞工賠償法仍在檢討，沒有查到通過新法。身心障礙服務法的法定生效日也沒有查到。",
   "United States": "勞工部網站在本站查證時打不開；2016～2017、2019 年與 2024 年以後的勞工部長雙邊會談沒有查到。2023 年與巴西的勞動合作備忘錄查不到簽署日，沒有收。自由貿易協定勞動專章沒有逐一收。海關暫扣令只收 2025 年起、涉及 APEC 經濟體的公告，2026-12-27 與海關執法公告頁核對過。",
   "Canada": "2016～2018 年的部長級雙邊會談沒有查到。雙邊勞務協議另見下方。",
   "Mexico": "2016～2018 年與 2024 年的部長級會談沒有查到；與美國勞工部長的雙邊會談，沒有查到打得開的官方頁。",
