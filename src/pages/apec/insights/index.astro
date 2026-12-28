@@ -12,6 +12,7 @@ import KeyFindings from '../../../components/KeyFindings.astro';
 import { insightFindings } from '../../../lib/apec-findings.js';
 
 const M = d.model, P = d.pairs, V = P.versions, H = M.hr, T = M.threshold, now = pairStats({ cases, feed, mou });
+const pv = (p) => (p < 0.001 ? '<0.001' : p);
 const wide = Math.max(now.yes.mean, now.no.mean) * 1.2;
 const tiers = d.tiers as { t: string; n: number; ok: number; rate: number; gap?: number; ci?: number[] }[];
 const [, t2, t3, t4, t5] = tiers;
@@ -105,7 +106,7 @@ const ld = JSON.stringify({
           <li><p><b>聯署多的案件，較常獲原則核定。</b>大約 {M.knot.at} 個以後，看不出再增加。這是全部 {d.notes.forums} 個論壇的結果；只看人力資源發展工作小組（HRDWG），證據較弱，向其他論壇借資訊也補不起來。</p><p class="sub"><span class="lv ok">較可信</span>換過幾種算法，方向都一樣，跨年預測也用得上；但案件資料只有一個來源。</p></li>
           <li><p><b>過去核定率高的提案方，之後仍較常獲核定。</b>有些經濟體一直比較高，有些一直比較低；同一個經濟體前後的變化，看不出關係。</p><p class="sub"><span class="lv ok">較可信</span>加入申請金額再算，結果相近；但放進預測模型，整體排序沒有更準。</p></li>
           <li><p><b>挑出來查的 36 項承諾裡，兩份判定都是「達成」的有 {done} 項，</b>多半是交出一份文件或架構。</p><p class="sub"><span class="lv">只當線索</span>這 36 項不是全部承諾；判定靠公開文件，多半是 APEC 自己寫的。</p></li>
-          <li><p><b>有雙邊勞動協議或備忘錄的經濟體，互相聯署看起來較多，</b>但可能只是兩邊本來就比較活躍。</p><p class="sub"><span class="lv">只當線索</span>扣掉活躍程度後，換不同算法，結果強弱不一。</p></li>
+          <li><p><b>有雙邊勞動協議或備忘錄的經濟體，互相聯署較多，</b>但這不代表文件帶來聯署。</p><p class="sub"><span class="lv">只當線索</span>扣掉活躍程度後，結果隨文件種類改變；拿掉社會保險協定，差別就不明顯。</p></li>
           <li><p><b>政策文件有沒有帶動案件、某一件案子會不會過，</b>這些資料回答不了。</p><p class="sub"><span class="lv no">無法判斷</span>分不出是文件還是整體趨勢；各年核定率差很多，事先估不準。</p></li>
         </ol>
         <p class="sub">可信程度：「較可信」是換幾種算法，方向都一樣；「只當線索」是方向可以參考，但件數少、不完整或結果不穩；「無法判斷」是現有資料回答不了。</p>
@@ -317,29 +318,33 @@ const ld = JSON.stringify({
           </figure>
           <div class="prose">
             <p>這個差距不能照字面解讀。有些經濟體提案多、聯署多，雙邊文件也多，兩件事會因此一起出現。常用的迴歸檢定假設每一組互相獨立，但同一個經濟體會出現在 20 組裡，假設不成立，所以改用名稱對調的做法：把 21 個經濟體的名稱隨機互換兩萬次，看真實的差距排在哪裡。</p>
-            <p>直接比較，差距不容易用運氣解釋。但提案數和聯署數都校正之後，2022 年起的案件就看不出差別了；換成全部主題的 {P.cases} 件，又看得出來。結論隨算法改變，所以只能說「看起來較多」。不能說簽了文件就會互相聯署，反過來也不行。</p>
+            <p>直接比較，差距不容易用運氣解釋（p{V[0].direct < 0.001 ? '<0.001' : `=${V[0].direct}`}）。提案數和聯署數都校正之後，全部文件一起看仍有差別（p={V[0].both}）；但拿掉社會保險協定，差別就不明顯了（p={V[1].both}）。</p>
+            <p>社會保險協定多半簽在所得較高的經濟體之間，這些經濟體本來就可能比較常合作。把經濟合作暨發展組織的 {P.oecd} 個成員和其他經濟體分成兩群、各自比較，社會保險協定的差別就看不出來（p={V[2].strata}）。勞動協議與備忘錄則相反，分兩群比較之後 p={V[1].strata}，剛好低於 0.05。</p>
+            <p>結論隨文件種類和算法改變，所以只當線索。不能說簽了文件就會互相聯署，反過來也不行。</p>
             <p>沒有收錄，不代表沒有文件。收錄了哪些，見<a href="/apec/bilateral/">會談、協議與備忘錄</a>。</p>
           </div>
         </div>
         <details>
           <summary>看統計數字</summary>
-          <p>方法是把 21 個經濟體的名稱隨機對調 20,000 次，看實際差距有多少見。雙邊文件還在補收，所以用 {slash(P.at)} 的兩個版本各算一次，結論相同。上圖每次更新網站都重算，組數可能差幾組。</p>
+          <p>方法是把 21 個經濟體的名稱隨機對調 20,000 次，看實際差距有多少見。下表用 {slash(P.at)} 的資料計算。上圖每次更新網站都重算，組數可能差幾組。</p>
           <div class="scroll" tabindex="0" role="region" aria-label="雙邊文件的檢定結果">
             <table class="tbl" id="qap">
-              <thead><tr><th scope="col">p 值</th>{V.map((v) => <th scope="col">{v.groups} 組的版本</th>)}</tr></thead>
+              <thead><tr><th scope="col">p 值</th>{V.map((v) => <th scope="col">{v.k}（{v.groups} 組）</th>)}</tr></thead>
               <tbody>
-                <tr><th scope="row">直接比較</th>{V.map((v) => <td>{v.p}</td>)}</tr>
-                <tr><th scope="row">校正提案數</th>{V.map((v) => <td>{v.perProposal}</td>)}</tr>
-                <tr><th scope="row">提案數和聯署數都校正</th>{V.map((v) => <td>{v.both}</td>)}</tr>
-                <tr><th scope="row">去掉已失效、洽商中的文件</th>{V.map((v) => <td>{v.live[1]}（{v.live[0]} 組）</td>)}</tr>
-                <tr><th scope="row">同上，兩邊都校正</th>{V.map((v) => <td>{v.live[2]}</td>)}</tr>
-                <tr><th scope="row">只看備忘錄</th>{V.map((v) => <td>{v.mou[1]}（{v.mou[0]} 組）</td>)}</tr>
-                <tr><th scope="row">只看 HRDWG 案件</th>{V.map((v) => <td>{v.hrdwg}</td>)}</tr>
-                <tr><th scope="row">全部主題 {P.cases} 件</th>{V.map((v) => <td>{v.all[0]}</td>)}</tr>
-                <tr><th scope="row">同上，兩邊都校正</th>{V.map((v) => <td>{v.all[1]}</td>)}</tr>
+                <tr><th scope="row">直接比較</th>{V.map((v) => <td>{pv(v.direct)}</td>)}</tr>
+                <tr><th scope="row">校正提案數</th>{V.map((v) => <td>{pv(v.perProposal)}</td>)}</tr>
+                <tr><th scope="row">提案數和聯署數都校正</th>{V.map((v) => <td>{pv(v.both)}</td>)}</tr>
+                <tr><th scope="row">兩邊都校正，分兩群比較</th>{V.map((v) => <td>{pv(v.strata)}</td>)}</tr>
+                <tr><th scope="row">兩邊都校正，去掉已失效、洽商中的文件</th>{V.map((v) => <td>{pv(v.live)}</td>)}</tr>
+                <tr><th scope="row">兩邊都校正，去掉資料較少的三個經濟體</th>{V.map((v) => <td>{pv(v.less3)}</td>)}</tr>
+                <tr><th scope="row">只看 HRDWG 案件，直接比較</th>{V.map((v) => <td>{pv(v.hrdwg)}</td>)}</tr>
+                <tr><th scope="row">全部主題 {P.cases} 件，直接比較</th>{V.map((v) => <td>{pv(v.all)}</td>)}</tr>
+                <tr><th scope="row">全部主題，兩邊都校正</th>{V.map((v) => <td>{pv(v.allBoth)}</td>)}</tr>
+                <tr><th scope="row">全部主題，兩邊都校正，分兩群比較</th>{V.map((v) => <td>{pv(v.allStrata)}</td>)}</tr>
               </tbody>
             </table>
           </div>
+          <p>{slash(P.before.at)} 的版本只收錄到 {P.before.groups} 組，兩邊都校正後 p={P.before.both}，當時寫的是看不出差別。隔天補收了大量文件，其中社會保險協定最多，結果因此改變。表上有 {V.length * 10} 個 p 值，沒有校正多重比較，單看一格低於 0.05 不足採信。社會保險協定只有部分經濟體公布完整清單，收錄程度不一致。有三個經濟體的會談與文件還沒查齊，去掉再算，結論不變。</p>
           <p>原先寫好的規則把會談和三方協定也算進去，那樣是 {P.plan.groups} 組：直接比較 p={P.plan.p}；兩邊都校正 p={P.plan.both}，剛好低於 0.05，但換亂數重跑，落在 {P.plan.seeds.join('～')} 之間。後來發現會談不是文件，才改成現在的定義。這是看過結果後才改的，所以採較保守的寫法。</p>
         </details>
       </section>
@@ -422,7 +427,7 @@ const ld = JSON.stringify({
               <tr><th scope="row">成組剔除與打亂變數</th><td>哪些條件真的有預測力</td><td>剔除：{kept.map((g) => g.k).join('、')}；打亂：{ML.scramble.slice(0, 3).map((x) => x.k).join('、')}</td></tr>
               <tr><th scope="row">組內隨機打亂 {ML.shuffle.times} 次</th><td>模型的表現是不是運氣</td><td>不是；只靠論壇和期別有 {f3(ML.shuffle.mean)}，真實資料 {f3(ML.full)}</td></tr>
               <tr><th scope="row">分組校準</th><td>估的機率準不準</td><td>順序對，水準偏低</td></tr>
-              <tr><th scope="row">名稱對調檢定（QAP）</th><td>雙邊文件和互相聯署有沒有關係</td><td>隨算法改變，只當線索</td></tr>
+              <tr><th scope="row">名稱對調檢定（QAP）</th><td>雙邊文件和互相聯署有沒有關係</td><td>隨文件種類和算法改變，只當線索</td></tr>
               <tr><th scope="row">卜瓦松迴歸加假想年份</th><td>政策文件發布後案件有沒有變多</td><td>隨趨勢假設改變，不採用</td></tr>
               <tr><th scope="row">撤案比例</th><td>核定後哪些案件會撤回</td><td>只算比例：{ML.withdraw.years.join('～')} 年 {num(ML.withdraw.n[1])} 件撤回 {ML.withdraw.n[0]} 件；用 APEC 經費的 {ML.withdraw.funded}%，自籌的 {ML.withdraw.selfFunded}%。沒有檢定，不下結論</td></tr>
             </tbody>
