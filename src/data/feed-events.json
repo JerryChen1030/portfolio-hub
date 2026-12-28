@@ -1417,12 +1417,12 @@
    "d": "2025-04-29",
    "k": 1,
    "t": "俄羅斯與烏茲別克勞務移民工作小組簽署議定書",
-   "s": "兩國跨部門工作小組首次會議簽署議定書，同意加強監督移工權益，由雙方檢察機關督導執行。",
+   "s": "兩國跨部門工作小組首次會議簽署議定書，雙方代表團均由副總檢察長率領，同意加強監督移工權益，由雙方檢察機關督導執行。",
    "a": [
     "Russia",
     "Uzbekistan"
    ],
-   "lv": "司局級",
+   "lv": "副部長級",
    "st": "已簽署",
    "src": "媒體",
    "u": "https://www.kun.uz/en/news/2025/04/30/russia-commits-to-ensuring-rights-of-uzbek-migrants-in-a-new-agreement",
@@ -2605,7 +2605,7 @@
   {
    "d": "2022-12-06",
    "k": 2,
-   "t": "澳洲通過公平工作修正法（更安全工作、更好薪資）",
+   "t": "澳洲通過公平工作修正法（工作更有保障、薪資更好）",
    "s": "聯邦立法登記冊列該法為2022年第79號法；內容含多雇主協商、限制定期契約、薪資保密禁令等。",
    "a": [
     "Australia"
@@ -2855,6 +2855,9 @@
    "u": "https://www.nortonrosefulbright.com/en-au/knowledge/publications/d718dfca/the-australia-india-free-trade-agreement-a-multi-billion-dollar-opportunity",
    "tp": [
     "移工"
+   ],
+   "m": [
+    "https://pmtranscripts.pmc.gov.au/release/transcript-43930"
    ]
   },
   {
@@ -2906,7 +2909,7 @@
    "d": "2022-03-11",
    "k": 2,
    "t": "智利公布數位平臺勞動法第21.431號",
-   "s": "修正《勞動法典》，把平臺勞動分為受僱與獨立兩類，依實際工作情形個案認定。獨立工作者可拒絕派單，每24小時須有連續12小時離線，每小時最低報酬為月最低工資除以174再加20%。2022年9月1日起施行。",
+   "s": "修正《勞動法典》，把平臺勞動分為受僱與獨立兩類，依實際工作情形個案認定。獨立工作者可拒絕派單，每24小時須有連續12小時離線，每小時最低報酬以月最低工資除以法定時數再加20%計算；該除數經其後的第21.561號法調降，現行為174。2022年9月1日起施行。",
    "a": [
     "Chile"
    ],
@@ -2918,6 +2921,9 @@
     "勞資關係",
     "工資與工時",
     "AI與數位"
+   ],
+   "m": [
+    "https://dt.gob.cl/legislacion/1624/w3-article-125559.html"
    ]
   },
   {
@@ -3464,7 +3470,7 @@
    "d": "2019-08",
    "k": 1,
    "t": "越南與韓國簽署勞動就業合作備忘錄",
-   "s": "兩國勞動部門次長簽署備忘錄，涵蓋人力資源發展、職安衛、勞動檢查與勞資關係；報導日期為8月28日或30日。",
+   "s": "兩國勞動部門次長簽署備忘錄，涵蓋人力資源發展、勞動與勞動市場、職安衛、勞動檢查與勞資關係；越南政府網站於2019年8月30日報導，未載明簽署日。",
    "a": [
     "Viet Nam",
     "Korea"
@@ -4019,7 +4025,7 @@
    "d": "2017-11-14",
    "k": 1,
    "t": "東協領袖簽署移工權利保護共識",
-   "s": "東協十國領袖在馬尼拉第31屆峰會簽署，延續2007年宿霧宣言，處理移工及家屬的權利與各國義務。文件不具法律拘束力，各國可自行決定執行方式；2018年11月另通過2018至2025年行動計畫。",
+   "s": "東協十國領袖在馬尼拉第31屆峰會簽署，延續2007年宿霧宣言，處理移工及家屬的權利與各國義務。文件不具法律拘束力，依各國現行法律、法規及政策執行；2018年11月第33屆東協峰會樂見落實本共識的2018至2025年行動計畫迅速擬定完成。",
    "a": [
     "Brunei Darussalam",
     "Cambodia",
@@ -4039,6 +4045,12 @@
    "u": "https://www.ilo.org/resource/news/asean-leaders-sign-consensus-protection-and-promotion-rights-migrant",
    "tp": [
     "移工"
+   ],
+   "m": [
+    "https://asean.org/wp-content/uploads/2018/03/3.-March-2018-ASEAN-Consensus-on-the-Protection-and-Promotion-of-the-Rights-of-Migrant-Workers.pdf",
+    "https://asean.org/wp-content/uploads/Action-Plan-of-ASEAN-Consensus_EXTRACT-FOR-ASEAN-WEBSITE_25-NOV-2020.pdf",
+    "https://www.mfa.gov.sg/newsroom/press-statements-transcripts-and-photos/asean-cs-chairstatement-14-nov-2018/",
+    "https://www.ilo.org/sites/default/files/wcmsp5/groups/public/@asia/@ro-bangkok/documents/publication/wcms_655176.pdf"
    ]
   },
   {
@@ -4316,7 +4328,7 @@
    "d": "2016-05-17",
    "k": 1,
    "t": "越南與韓國重新簽署僱用許可制勞務備忘錄",
-   "s": "雙方重簽定期備忘錄，越南勞工恢復依僱用許可制赴韓工作。",
+   "s": "雙方重簽備忘錄，越南勞工自2017年起恢復依僱用許可制赴韓工作。",
    "a": [
     "Korea",
     "Viet Nam"
