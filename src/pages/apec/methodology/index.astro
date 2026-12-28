@@ -6,6 +6,10 @@ import '../../../styles/apec.css';
 import cases from '../../../data/apec-cases.json';
 import feed from '../../../data/feed-events.json';
 import mou from '../../../data/apec-mou.json';
+import laws from '../../../data/apec-laws.json';
+import coverage from '../../../data/apec-coverage.json';
+import { coverageRows } from '../../../lib/apec-coverage.js';
+import { pageOf } from '../../../lib/apec-slugs.js';
 import insights from '../../../data/apec-insights.json';
 import hrdwgData from '../../../data/apec-hrdwg.json';
 import { ISSUES, total, hrdwg, crossCount } from '../../../lib/apec-cases';
@@ -24,6 +28,7 @@ const tally = (list: string[]) => [...list.reduce((m, k) => m.set(k, (m.get(k) ?
 const eventSources = tally(feed.events.map((v) => v.src));
 const memoSources = tally(mou.pacts.flatMap((p) => p.e.map((x) => x[3])));
 const S = memoStatus(mou);
+const C = coverageRows({ cases, feed, mou, laws, coverage });
 const zh = (n: string) => { const k = cases.en.indexOf(n); return k < 0 ? (mou.names as Record<string, string>)[n] ?? (feed.names as Record<string, string>)[n] ?? n : cases.e[k]; };
 const guide = 'https://www.apec.org/docs/default-source/aboutus/policiesandprocedures/2023/apecpubs_guide_aug-2023.pdf?sfvrsn=9a3adb67_2';
 const tor = 'https://www.apec.org/docs/default-source/groups/hrd/2026/tor-for-hrdwg_cbn_ednet_lspn_2026-2029.pdf?sfvrsn=90abff9d_1';
@@ -42,7 +47,7 @@ const tor = 'https://www.apec.org/docs/default-source/groups/hrd/2026/tor-for-hr
         <li>會談、協議、法規與備忘錄，每一筆都附原始連結與來源類型。</li>
         <li>沒有收錄，不代表沒有發生。各經濟體公開程度不同；清單依件數排序只供查找，不代表表現高低。</li>
       </ul>
-      <nav class="jump" aria-label="本頁內容"><a href="#scope">收錄標準</a><a href="#sources">來源分級</a><a href="#agreement">分類一致率</a><a href="#naming">命名原則</a><a href="#count">提案與聯署怎麼算</a><a href="#gaps">已知缺口</a><a href="#bridge">分類對照</a></nav>
+      <nav class="jump" aria-label="本頁內容"><a href="#scope">收錄標準</a><a href="#sources">來源分級</a><a href="#agreement">分類一致率</a><a href="#naming">命名原則</a><a href="#count">提案與聯署怎麼算</a><a href="#gaps">已知缺口</a><a href="#coverage">各經濟體收錄程度</a><a href="#bridge">分類對照</a></nav>
 
       <section id="scope">
         <h2>收錄與排除標準</h2>
@@ -120,7 +125,7 @@ const tor = 'https://www.apec.org/docs/default-source/groups/hrd/2026/tor-for-hr
         <h3>會談、協議與法規</h3>
         <ul class="dot">
           <li>各地官網公開程度不同，沒有列出不代表沒有發生，筆數多寡也不代表關係好壞。</li>
-          <li>各經濟體的收錄密度不一。{Object.keys(feed.gaps).length} 個經濟體有另外記下的缺口，寫在<a href="/apec/#economies">各經濟體專頁</a>。</li>
+          <li>各經濟體的收錄密度不一。{Object.keys(feed.gaps).length} 個經濟體有另外記下的缺口，寫在<a href="/apec/#economies">各經濟體專頁</a>，並列在下方的<a href="#coverage">收錄程度對照表</a>。</li>
         </ul>
         <h3>政府間勞務備忘錄</h3>
         <ul class="dot">
@@ -133,6 +138,28 @@ const tor = 'https://www.apec.org/docs/default-source/groups/hrd/2026/tor-for-hr
         </details>
         <h3>承諾與案件分析</h3>
         <ul class="dot"><li>承諾的判定靠公開文件，多半是 APEC 自己寫的；「找不到」不代表沒有做。分析的限制與算法見<a href="/apec/insights/#limits">案件與承諾分析</a>。</li></ul>
+      </section>
+
+      <section id="coverage">
+        <h2>21 個經濟體各收錄了多少</h2>
+        <p>{slash(coverage.checked)} 用同一張檢查表逐一查過：現行主要勞動法規 {laws.topics.length} 項，以及會談、協議、修法與備忘錄。數字隨資料更新重算。表格只反映本站的收錄情形，不評價各經濟體，也不能拿來比誰做得多。案件取自 APEC 專案資料庫，這裡只算 2022 年起的。</p>
+        <div class="scroll" tabindex="0" role="region" aria-label="21 個經濟體的收錄程度對照表">
+          <table class="cov">
+            <caption>各經濟體的收錄筆數</caption>
+            <thead><tr><th scope="col">經濟體</th><th scope="col">提案</th><th scope="col">聯署</th><th scope="col">現行法規</th><th scope="col">會談</th><th scope="col">協議</th><th scope="col">修法</th><th scope="col">備忘錄</th></tr></thead>
+            <tbody>{C.map((r) => <tr data-cov={r.en}><th scope="row"><a href={pageOf(r.en)}>{r.zh}</a></th>{r.n.map((n) => <td>{n}</td>)}</tr>)}</tbody>
+          </table>
+        </div>
+        <p class="sub">會談、協議與修法只收 2016 年起；備忘錄不限年份。每一類先收較重要的，不是全部；還沒收的寫在下方。0 是查過但沒有收到可查證的公開資料。</p>
+        <h3>查過哪些來源、還缺什麼</h3>
+        {C.map((r) => (
+          <details data-searched={r.en}>
+            <summary>{r.zh}</summary>
+            <ul class="dot">
+              {r.searched.map(([area, result, where]) => <li><b>{area}：</b>{result}。查過：{where}</li>)}
+              <li><b>已知缺口：</b>{r.gap}</li>
+            </ul>
+          </details>))}
       </section>
 
       <section id="bridge">
@@ -189,6 +216,9 @@ const tor = 'https://www.apec.org/docs/default-source/groups/hrd/2026/tor-for-hr
   th, td { border-top: 1px solid var(--line); padding: 6px 0; text-align: left; font-weight: 400; }
   thead th { color: var(--soft); }
   td, th + th { text-align: right; }
+  .cov th, .cov td { padding: 6px; white-space: nowrap; }
+  .cov a { display: inline-flex; align-items: center; min-height: 32px; }
+  .cov caption { padding: 8px 10px 4px; }
   .groups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
   .grp { background: var(--raise); border-radius: 8px; padding: 14px 16px; min-width: 0; display: grid; gap: 8px; align-content: start; }
   .grp h3 { margin: 0; }
