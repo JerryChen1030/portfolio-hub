@@ -128,6 +128,22 @@ class Pages(unittest.TestCase):
         self.assertEqual(len(gaps), len(MOU["gaps"]))
         self.assertTrue(page("apec").find(lambda n: n.attrs.get("id") == "economies"))
 
+    def test_coverage_table_equals_an_independent_recount(self):
+        laws, cov = load("apec-laws")["laws"], load("apec-coverage")["searched"]
+        rows = {n.attrs["data-cov"]: [int(td.text) for td in n.find(lambda x: x.tag == "td")] for n in self.main.find(lambda n: "data-cov" in n.attrs)}
+        self.assertEqual(list(rows), CASES["en"])
+        for i, e in enumerate(CASES["en"]):
+            with self.subTest(e):
+                recent = [r for r in CASES["c"] if r[0] >= 2022]
+                kinds = [v["k"] for v in FEED["events"] if e in v["a"]]
+                self.assertEqual(rows[e], [sum(i in r[5] for r in recent), sum(i in r[6] for r in recent), sum(v["e"] == e and "u" in v for v in laws),
+                                           *(kinds.count(k) for k in range(3)), sum(e in (p["r"], p["s"]) for p in MOU["pacts"])])
+                self.assertEqual(set(cov[e]), {"會談", "協議", "修法", "備忘錄"})
+                box = self.main.find(lambda n: n.attrs.get("data-searched") == e)[0].text
+                for area, (result, where) in cov[e].items():
+                    self.assertIn(f"{area}：{result}。查過：{where}", box)
+        self.assertIn("不評價各經濟體", self.main.text)
+
     def test_every_apec_page_and_the_sitemap_lead_here(self):
         self.assertIn("/apec/methodology/</loc>", (DIST / "sitemap.xml").read_text(encoding="utf-8"))
         for p in ("apec", "apec/projects", "apec/economies", "apec/bilateral", "apec/insights", "apec/economies/chile", "apec/topics/women"):
