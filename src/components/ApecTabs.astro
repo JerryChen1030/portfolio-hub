@@ -1,5 +1,6 @@
 ---
-// APEC 底下的分頁共用。
+// APEC 底下的分頁共用；每一頁都有它，共用的字級與觸控規則也從這裡載入。
+import '../styles/apec-base.css';
 const { at } = Astro.props as { at: 'home' | 'projects' | 'economies' | 'bilateral' | 'insights' | 'method' };
 const tabs = [['home', '/apec/', '小組與三個分組'], ['projects', '/apec/projects/', '議題與案件'], ['economies', '/apec/economies/', '各經濟體的提案與聯署'], ['bilateral', '/apec/bilateral/', '會談、協議與備忘錄'], ['insights', '/apec/insights/', '案件與承諾分析'], ['method', '/apec/methodology/', '方法論與資料說明']];
 ---

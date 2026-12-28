@@ -23,7 +23,7 @@
 }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
-body { background-color: var(--bg); background-image: var(--bg-layers); background-repeat: no-repeat; background-attachment: fixed; color: var(--fg); font-family: var(--sans); font-size: 18.5px; line-height: 1.85; margin: 0; line-break: strict;
+body { background-color: var(--bg); background-image: var(--bg-layers); background-repeat: no-repeat; background-attachment: fixed; color: var(--fg); font-family: var(--sans); font-size: 1.15625rem; line-height: 1.85; margin: 0; line-break: strict;
   padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 0 5rem; }
 a { color: inherit; text-decoration: none; }
 a.title:hover, a:hover .title { color: var(--link); }
@@ -55,6 +55,8 @@ nav a[aria-current="page"] { color: var(--fg-strong); font-weight: 700; box-shad
 .page.solo { grid-template-columns: minmax(0, 760px); }
 .lrail, .rrail { padding-top: 2.5rem; }
 .lrail { position: sticky; top: 0; max-height: 100vh; overflow-y: auto; padding-bottom: 2rem; scrollbar-width: thin; }
+/* 手機的網址列會收放，用看得到的高度。分開寫，建置時才不會把上面那行退路併掉 */
+@supports (height: 100dvh) { .lrail { max-height: 100dvh; } }
 .rail-h { margin: 0 0 .6rem; font-size: .95rem; font-weight: 700; color: var(--fg-strong); }
 .rail-sec { margin-bottom: 1.9rem; }
 .rail-note { margin: -.2rem 0 .6rem; font-size: .8rem; color: var(--muted); line-height: 1.5; }
@@ -151,7 +153,8 @@ details.tag-group .chips { padding-top: .45rem; }
 .item .meta a { color: var(--link); }
 .item:target { background: linear-gradient(90deg, var(--raise), transparent); }
 .empty { padding: 2rem 0; color: var(--muted); }
-[hidden] { display: none !important; }
+/* until-found 是收起來、但頁內搜尋找得到的內容，留給瀏覽器自己收（src/scripts/apec-more.js） */
+[hidden]:not([hidden="until-found"]) { display: none !important; }
 
 /* 右欄 */
 .rlist { list-style: none; margin: 0; padding: 0; counter-reset: r; }
@@ -206,7 +209,7 @@ footer.site a { color: var(--link); }
   .rrail { grid-column: 1; grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 700px) {
-  body { font-size: 17px; }
+  body { font-size: 1.0625rem; }
   .lead .title { font-size: 1.7rem; }
   .side-pick { grid-template-columns: minmax(0, 1fr); }
   .side-pick .title { font-size: 1.35rem; }

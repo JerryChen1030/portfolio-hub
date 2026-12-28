@@ -27,7 +27,7 @@ const TOP=(k,text)=>D.e.map((_,i)=>[i,N[i][k]]).filter(x=>x[1]).sort((a,b)=>b[1]
 const pair=(a,b)=>{const x=share(ALL,a,b,P0);return x.of?`${nm(a)}提出且有列聯署方的 HRDWG 案 ${x.of} 件中，${nm(b)}聯署 ${x.n} 件`:`${nm(a)}沒有提出有列聯署方的 HRDWG 案`};
 function panel(){const i=sel,all=i<0?inPeriod(ALL,P0):involved(ALL,i,P0),pool=signed(ALL,P0),L=el("div","left"),hd=el("div");
  add(hd,el("h2","",i<0?"21 個經濟體":nm(i)),el("p","sub",i<0?"點上面的方格看單一經濟體，再點一次取消。":D.e[i][1]));add(L,hd);
- if(i>=0){const a=el("a","","看完整專頁");a.href=pageOf(D.e[i][1]);hd.append(a)}
+ if(i>=0){const a=el("a","tap","看完整專頁");a.href=pageOf(D.e[i][1]);hd.append(a)}
  if(i<0)add(L,el("p","",`${PL[P0]}共收 ${all.length} 件，其中 HRDWG ${all.filter(r=>!r[1]).length} 件。${coverage(P0)?coverage(P0)+"。":""}下方圖表只算 HRDWG 有列聯署方的 ${pool.length} 件。`),el("p","",`提案最多：${TOP("p",proposalText)}。`),el("p","",`聯署最多：${TOP("c",cosignText)}。`));
  else{const lab=el("label","vs","對照另一個經濟體"),S=el("select");S.id="vs";
   [[-1,"不對照"],...D.e.map((e,k)=>[k,e[0]]).filter(x=>x[0]!==i)].forEach(([v,n])=>{const o=el("option","",n);o.value=v;S.append(o)});S.value=vs;S.onchange=()=>{vs=+S.value;panel();charts(sel,P0,vs);keep();$("vs").focus()};
@@ -42,7 +42,7 @@ function panel(){const i=sel,all=i<0?inPeriod(ALL,P0):involved(ALL,i,P0),pool=si
   const who=i<0?`${by}・${r[6].length?`${r[6].length} 個經濟體聯署`:"未列聯署方"}`:r[5].includes(i)?"提案":`聯署・${by}`;u.append(add(el("li"),w,en,el("p","sub",[r[0],cases.f[r[1]][0],who,ST[r[7]]].join("・"))))});
  add(R,el("h3","",shown.length>6?`${first} 6 件，共 ${shown.length} 件`:`${own?"這個時間段":"全部"} ${shown.length} 件`),el("p","sub",`${own?`清單依你選的時間段；左邊的數字與圖表是${PL[P0]}。`:`清單跟上面的「${PL[P0]}」。`}${own&&coverage(+tr.range().from.slice(0,4)||2006)?coverage(+tr.range().from.slice(0,4)||2006)+"。":""}同年先列 HRDWG。`),shown.length?u:el("p","sub",(own?"這個時間段":PL[P0])+"沒有列名"));
  // 案件總表預設從 2022 年起；清單範圍不同時要帶過去。
- if(shown.length>6){const m=el("a","","在案件總表看全部案件"),q=new URLSearchParams();if(i>=0)q.set("e",i);tr.params(q);if(!own&&P0!==2022)q.set("from",`${P0}-01-01`);m.href=`/apec/projects/${q.size?`?${q}`:""}`;R.append(m)}$("panel").replaceChildren(L,R)}
+ if(shown.length>6){const m=el("a","tap","在案件總表看全部案件"),q=new URLSearchParams();if(i>=0)q.set("e",i);tr.params(q);if(!own&&P0!==2022)q.set("from",`${P0}-01-01`);m.href=`/apec/projects/${q.size?`?${q}`:""}`;R.append(m)}$("panel").replaceChildren(L,R)}
 [["s-az","az"],["s-n","n"]].forEach(([id,k])=>$(id).onclick=()=>{by=k;$("s-az").setAttribute("aria-pressed",k==="az");$("s-n").setAttribute("aria-pressed",k==="n");grid()});
 const nm=i=>D.e[i][0];
 function period(y){P0=y;N=D.e.map((_,i)=>counts(ALL,i,y));max=Math.max(...N.map(n=>n.c));M=D.e.map((_,p)=>D.e.map((_,q)=>share(ALL,p,q,y).n));NP=D.e.map((_,i)=>share(ALL,i,i,y).of);document.querySelectorAll("[data-y]").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.y===y));grid();pick(sel)}

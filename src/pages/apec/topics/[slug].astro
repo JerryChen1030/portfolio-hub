@@ -121,18 +121,18 @@ const parties = [
   .tp { overflow-wrap: anywhere; }
   .page-head p { margin-top: .4rem; }
   .others ul { display: flex; flex-wrap: wrap; gap: .4rem; }
-  .others a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 .9rem; border: 1px solid var(--rule); border-radius: 22px; font-size: 15px; text-decoration: none; }
+  .others a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 .9rem; border: 1px solid var(--rule); border-radius: 22px; font-size: var(--fs-n); text-decoration: none; }
   .others a[aria-current='page'] { background: var(--pick); border-color: var(--mark); color: var(--fg-strong); font-weight: 700; }
   .others { margin-top: -20px; }
   .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; margin-top: 10px; align-items: start; }
   .pair > * { min-width: 0; }
-  table { border-collapse: collapse; width: 100%; font-size: 15px; }
+  table { border-collapse: collapse; width: 100%; font-size: var(--fs-n); }
   th, td { border-top: 1px solid var(--line); padding: .3rem 0; text-align: left; vertical-align: middle; height: 44px; }
-  thead th { border-top: 0; color: var(--soft); font-size: 14px; height: auto; }
+  thead th { border-top: 0; color: var(--soft); height: auto; }
   tbody th { font-weight: 400; padding-right: 1rem; }
   th + th, td { text-align: right; width: 4.5rem; font-variant-numeric: tabular-nums; }
   td a { display: inline-flex; align-items: center; justify-content: flex-end; min-height: 44px; min-width: 44px; }
-  .rank li { position: relative; display: flex; justify-content: space-between; align-items: center; gap: 1rem; min-height: 44px; border-top: 1px solid var(--line); }
+  .rank li { position: relative; display: flex; justify-content: space-between; align-items: center; gap: 1rem; min-height: 46px; border-top: 1px solid var(--line); }
   .rank a::after { content: ''; position: absolute; inset: 0; }
   .hit { display: inline-flex; align-items: center; min-height: 44px; }
   @media (max-width: 760px) { .pair { grid-template-columns: minmax(0, 1fr); } }

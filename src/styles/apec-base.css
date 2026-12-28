@@ -1,0 +1,30 @@
+/* /apec/ 各頁共用的字級與觸控規則，由 ApecTabs.astro 載入。
+   字級只用這四級加頁首大標，單位一律 rem，跟著瀏覽器的預設字級走；手機上內文與說明都不小於 16px。 */
+:root { --fs-s: .8125rem; --fs-n: .9375rem; --fs-m: 1.0625rem; --fs-l: 1.375rem; }
+.page .tr legend { font-size: var(--fs-m); }
+.page .tr :is(button, label, .tr-line, .tr-hint) { font-size: var(--fs-n); }
+/* 外框會裁掉往外畫的焦點框，改畫在按鈕裡面 */
+.page :is(.seg, .ac-seg) button:focus-visible { outline-offset: -3px; }
+/* 「再看幾筆」收起來的項目：瀏覽器只收內容，留白與框線要自己收 */
+.page [hidden="until-found"] { min-height: 0 !important; margin: 0 !important; padding: 0 !important; border: 0 !important; }
+
+@media (max-width: 820px) {
+  :root { --fs-n: 1rem; }
+  /* 寬表格在自己的框內捲動，首欄固定 */
+  .page .scroll { scroll-padding-left: 9rem; overscroll-behavior-x: contain; }
+  .page .scroll table tr > :first-child { position: sticky; left: 0; z-index: 1; }
+  .apec .scroll table tr > :first-child { background: var(--card); }
+  .apec .scroll table tbody tr > :first-child { width: auto; min-width: 5.5rem; max-width: min(9rem, 42vw); white-space: normal; overflow-wrap: anywhere; }
+}
+/* 頁首與頁尾的連結也一樣。寫在這裡只影響 /apec/，其他頁的頁首高度不變 */
+@media (max-width: 960px), (pointer: coarse) {
+  .mast nav ul { gap: 0 1.1rem; }
+  .mast nav a, .mast .brand a, footer.site a { display: inline-flex; align-items: center; min-width: 44px; min-height: 44px; }
+}
+/* 手機與觸控螢幕：獨立的連結與按鈕至少 44×44。句子裡的連結不撐高，免得行距忽大忽小 */
+@media (max-width: 820px), (pointer: coarse) {
+  .page :is(button, select, input, summary) { min-height: 44px; }
+  .page :is(button, a:not(.trk a)) { min-width: 44px; }
+  .page :is(input[type="radio"], input[type="checkbox"]) { min-height: 0; }
+  .page :is(.taps a, a.tap, .cases li > a, .cases li > p > a, .ac-docs a, .mou-e a, .mou-q a) { display: inline-flex; align-items: center; min-width: 44px; min-height: 44px; }
+}

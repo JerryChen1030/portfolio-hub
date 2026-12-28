@@ -1,35 +1,36 @@
 /* APEC 各頁共用的圖（src/scripts/apec-charts.js）。顏色沿用全站變數；藍、橘兩色在深淺底都驗過對比與色盲可辨，另有文字標示。 */
-.ac{--card:var(--raise);--track:var(--raise2);--ink:var(--fg-strong);--sub:var(--soft);--pick:#1c3047;--mark:#338ced;--alt:#e76624;display:grid;gap:14px;font-size:16px;line-height:1.65;color:var(--fg)}
+.ac{--card:var(--raise);--track:var(--raise2);--ink:var(--fg-strong);--sub:var(--soft);--pick:#1c3047;--mark:#338ced;--alt:#e76624;display:grid;gap:14px;font-size:var(--fs-m);line-height:1.65;color:var(--fg)}
 :root[data-theme="light"] .ac{--pick:#e4effc;--mark:#257de0;--alt:#f47230}
-.ac.ac{&>*{min-width:0}h2,h3,p,ul{margin:0;padding:0}ul{list-style:none}h2{font-size:20px;line-height:1.4;color:var(--ink);font-weight:700}h3{font-size:16px;line-height:1.5;color:var(--ink);font-weight:700}
-.sub{color:var(--sub);font-size:15px;max-width:44em}a{color:inherit;text-decoration:underline;text-decoration-color:var(--mark);text-underline-offset:3px;overflow-wrap:anywhere}
+.ac.ac{&>*{min-width:0}h2,h3,p,ul{margin:0;padding:0}ul{list-style:none}h2{font-size:var(--fs-l);line-height:1.4;color:var(--ink);font-weight:700}h3{font-size:var(--fs-m);line-height:1.5;color:var(--ink);font-weight:700}
+.sub{color:var(--sub);font-size:var(--fs-n);max-width:44em}a{color:inherit;text-decoration:underline;text-decoration-color:var(--mark);text-underline-offset:3px;overflow-wrap:anywhere}
 :is(button,a):focus-visible{outline:3px solid var(--mark);outline-offset:2px}}
 .ac .ac-row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px}
 .ac .ac-seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--rule);border-radius:6px;overflow:hidden}
-.ac .ac-seg button{border:0;background:var(--card);color:var(--sub);font:inherit;font-size:15px;padding:8px 14px;min-height:44px;cursor:pointer}
+.ac .ac-seg button{border:0;background:var(--card);color:var(--sub);font:inherit;font-size:var(--fs-n);padding:8px 14px;min-height:44px;cursor:pointer}
 .ac .ac-chips{display:flex;flex-wrap:wrap;gap:8px}
-.ac .ac-chips button{flex:none;border:1px solid var(--rule);border-radius:22px;background:var(--card);color:var(--sub);font:inherit;font-size:15px;padding:6px 14px;min-height:44px;cursor:pointer}
+.ac .ac-chips button{flex:none;border:1px solid var(--rule);border-radius:22px;background:var(--card);color:var(--sub);font:inherit;font-size:var(--fs-n);padding:6px 14px;min-height:44px;cursor:pointer}
 .ac :is(.ac-seg,.ac-chips) button[aria-pressed="true"]{background:var(--pick);color:var(--ink);font-weight:700;border-color:var(--mark)}
 .ac .ac-two{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:24px;align-items:start}.ac .ac-two>*{min-width:0}
 .ac .ac-box{background:var(--card);border-radius:8px;padding:8px}.ac .ac-box svg{display:block;width:100%;touch-action:pan-y}
 .ac .ac-side{max-height:640px;overflow-y:auto;padding-right:4px}
-.ac .ac-key{display:flex;flex-wrap:wrap;gap:4px 20px;font-size:15px;color:var(--sub)}.ac .ac-key b{font-weight:700;color:var(--ink)}
+.ac .ac-key{display:flex;flex-wrap:wrap;gap:4px 20px;font-size:var(--fs-n);color:var(--sub)}.ac .ac-key b{font-weight:700;color:var(--ink)}
 .ac .ac-key i{display:inline-block;width:18px;height:8px;border-radius:2px;margin-right:7px;vertical-align:2px}
-.ac svg text{font-family:var(--sans);font-size:13px;fill:var(--ink)}.ac .halo{paint-order:stroke;stroke:var(--card);stroke-width:3.5px}
+/* 圖裡的字跟著瀏覽器字級放大到 16px 為止，再大會互相蓋住；旁邊的清單有同樣的內容 */
+.ac svg text{font-family:var(--sans);font-size:clamp(13px,.875rem,16px);fill:var(--ink)}.ac .halo{paint-order:stroke;stroke:var(--card);stroke-width:3.5px}
 .ac .ac-list{margin-top:6px}
-.ac .ac-item{all:unset;box-sizing:border-box;width:100%;display:grid;grid-template-columns:9.2em minmax(0,1fr) auto;gap:10px;align-items:center;font-size:15px;line-height:1.35;min-height:44px}
+.ac .ac-item{all:unset;box-sizing:border-box;width:100%;display:grid;grid-template-columns:min(9.2em,45%) minmax(0,1fr) auto;gap:10px;align-items:center;font-size:var(--fs-n);line-height:1.35;min-height:44px}
 .ac button.ac-item{cursor:pointer}.ac button.ac-item:hover>span:first-child{text-decoration:underline}.ac button.ac-item:focus-visible{outline:3px solid var(--mark);outline-offset:-3px}
 .ac .ac-item em{font-style:normal;color:var(--sub);font-variant-numeric:tabular-nums;min-width:2.2em;text-align:right}
 .ac .ac-bar{height:9px;background:var(--track);border-radius:0 4px 4px 0;display:block}.ac .ac-bar i{display:block;height:100%;background:var(--mark);border-radius:0 4px 4px 0}
-.ac .ac-docs li{border-top:1px solid var(--line);padding-block:10px;font-size:15px;line-height:1.55}.ac .ac-docs li:first-child{border-top:0}.ac.ac .ac-docs .sub{font-size:14px}
-.ac .ac-btn{border:1px solid var(--rule);background:none;color:var(--ink);font:inherit;font-size:15px;border-radius:6px;padding:6px 16px;min-height:44px;margin:10px 8px 0 0;cursor:pointer}
+.ac .ac-docs li{border-top:1px solid var(--line);padding-block:10px;line-height:1.55}.ac .ac-docs li:first-child{border-top:0}
+.ac .ac-btn{border:1px solid var(--rule);background:none;color:var(--ink);font:inherit;font-size:var(--fs-n);border-radius:6px;padding:6px 16px;min-height:44px;margin:10px 8px 0 0;cursor:pointer}
 /* 國與國關係圖旁的名單 */
 .ac.ac .ac-pick{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.ac .ac-pick .ac-btn{margin:0;padding:4px 12px}
 /* 放在頁面下方、預設收合的圖 */
 .ac.ac .ac-fold{margin:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .ac.ac .ac-fold>summary{display:flex;flex-wrap:wrap;align-items:center;gap:2px 12px;min-height:56px;padding:8px 0;cursor:pointer;list-style:none}
 .ac .ac-fold>summary::-webkit-details-marker{display:none}
-.ac .ac-fold>summary::before{content:"＋";color:var(--mark);font-weight:700;font-size:20px;line-height:1}.ac .ac-fold[open]>summary::before{content:"－"}
+.ac .ac-fold>summary::before{content:"＋";color:var(--mark);font-weight:700;font-size:var(--fs-l);line-height:1}.ac .ac-fold[open]>summary::before{content:"－"}
 .ac .ac-fold>summary:focus-visible{outline:3px solid var(--mark);outline-offset:2px}
 .ac.ac .ac-fold>p{padding-bottom:14px}.ac .ac-in{display:grid;gap:14px;padding-bottom:18px}.ac .ac-in[hidden]{display:none}.ac .ac-in>*{min-width:0}
 /* 沒有 JavaScript 時：收合的圖畫不出來，整塊不顯示；做不到的操作提示（.need-js）也不顯示 */
@@ -62,9 +63,9 @@
 .ac .fn.me text{font-weight:700}
 /* 直條圖 */
 .ac .ac-bars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}.ac .ac-bars>*{min-width:0}
-.ac .ac-cols{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:min(10px,1.4%);height:190px;margin-top:8px}.ac .ac-cols.short{height:164px}
-.ac .ac-cols div{display:grid;grid-template-rows:22px 1fr 24px;text-align:center;font-size:14px;color:var(--sub)}.ac .ac-cols.many div,.ac .ac-cols.short div{font-size:13px}
+.ac .ac-cols{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(min-content,1fr);overflow-x:auto;gap:min(10px,1.4%);height:12rem;margin-top:8px}.ac .ac-cols.short{height:10.25rem}
+.ac .ac-cols div{display:grid;grid-template-rows:1.4rem 1fr 1.5rem;text-align:center;font-size:var(--fs-s);color:var(--sub)}
 .ac .ac-cols :is(b,.n){font-weight:500;white-space:nowrap;font-variant-numeric:tabular-nums}.ac .ac-cols b{color:var(--ink)}
 .ac .ac-cols u{align-self:end;justify-self:center;width:min(34px,84%);background:var(--mark);border-radius:4px 4px 0 0}.ac .ac-cols .base{border-bottom:1px solid var(--rule);display:grid}
-.ac-tip{position:fixed;z-index:9;pointer-events:none;background:var(--fg-strong);color:var(--bg);font-size:14px;line-height:1.45;padding:6px 10px;border-radius:5px;max-width:270px}.ac-tip[hidden]{display:none}
-@media(max-width:820px){.ac .ac-two,.ac .ac-bars{grid-template-columns:minmax(0,1fr)}.ac .ac-side{max-height:none}.ac .ac-chips{flex-wrap:nowrap;overflow-x:auto;padding:3px}.ac .ac-box{padding:4px}}
+.ac-tip{position:fixed;z-index:9;pointer-events:none;background:var(--fg-strong);color:var(--bg);font-size:var(--fs-n);line-height:1.45;padding:6px 10px;border-radius:5px;max-width:270px}.ac-tip[hidden]{display:none}
+@media(max-width:820px){.ac .ac-two,.ac .ac-bars{grid-template-columns:minmax(0,1fr)}.ac .ac-side{max-height:none}.ac .ac-box{padding:4px}}

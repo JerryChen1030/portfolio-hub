@@ -1,6 +1,7 @@
 // /apec/ 的「勞務備忘錄」區塊：對照表加清單。資料在 src/data/apec-mou.json，建置時由 src/lib/apec.ts 檢查。
 import data from '../data/apec-mou.json';
 import { sortItems } from '../lib/daterange.js';
+import { tuck } from './apec-more.js';
 export const mouNames = data.names;
 const P = data.pacts, LIM = 8;
 const last = (p) => p.e.filter((e) => e[0] <= today).map((e) => e[0]).pop() || p.e[0][0];
@@ -65,9 +66,10 @@ export function mou({ $, el, add, go, zn, sel, tr, cat = () => '', dropCat = () 
     });
     const hid = inRange.length - L.length;
     $('mou-c').textContent = `${cell ? `${zn(cell[1])}派遣到${zn(cell[0])}：${L.length} 份` : `${mode === 'sel' ? zn(sel()) : modes.find((m) => m[0] === mode)[1]}：${L.length} 份${mode === 'sel' && L.some((p) => p.mu) ? `，含雙向 ${L.filter((p) => p.mu).length} 份` : ''}`}${hid ? `（另有 ${hid} 份的現況沒有勾選）` : ''}`;
-    L.forEach((p, i) => { const c = card(p); c.hidden = i >= LIM; u.append(c); });
+    const cards = L.map(card);
+    u.append(...cards);
     box.replaceChildren(L.length ? u : el('p', 'sub', hid ? '勾選的現況裡沒有，上面的鈕可以加回其他現況。' : `${tr.own() ? '這個時間段' : '目前'}沒有收錄，不代表沒有簽過。`));
-    if (L.length > LIM) { const m = el('button', 'more-btn', `再看 ${L.length - LIM} 份`); m.type = 'button'; m.onclick = () => { u.querySelectorAll('li').forEach((x) => { x.hidden = false; }); m.remove(); }; box.append(m); }
+    if (L.length > LIM) { const m = el('button', 'more-btn', `再看 ${L.length - LIM} 份`); m.type = 'button'; tuck(cards, LIM, m); box.append(m); }
     const notes = data.notes.filter((n) => L.some((p) => p.r === n.r && p.p === n.p));
     if (notes.length) { const d = add(el('details', 'mou-d'), el('summary', '', `共用註記（${notes.length}）`)); notes.forEach((n) => add(d, el('p', '', `${zn(n.r)}${n.p}：${n.t}`), refs('來源：', n.q))); box.append(d); }
     document.querySelectorAll('#mou-seg button').forEach((b) => { b.setAttribute('aria-pressed', !cell && b.dataset.m === mode); if (b.dataset.m === 'sel') { b.hidden = !sel(); b.textContent = sel() ? zn(sel()) : ''; } });
@@ -79,8 +81,8 @@ export function mou({ $, el, add, go, zn, sel, tr, cat = () => '', dropCat = () 
     const two = (n) => P.filter((p) => p.mu && has(p, n)).length;
     const R = cnt('r').filter((x) => x[1] > 1).map((x) => x[0]), sent = Object.fromEntries(cnt('s')), S = [...new Set([...Object.keys(sent), ...P.filter((p) => p.mu).flatMap((p) => [p.r, p.s])])].map((n) => [n, sent[n] || 0]).sort((a, b) => b[1] + two(b[0]) - a[1] - two(a[0]) || (a[0] < b[0] ? -1 : 1)), mx = 4, hd = el('tr'), bd = el('tbody');
     add(hd, el('td', 'self'), ...R.map((r) => el('th', '', zn(r))));
-    S.forEach(([s, n], i) => {
-      const tr = add(el('tr'), el('th', '', `${zn(s)}（${[n || '', two(s) ? `雙向 ${two(s)}` : ''].filter(Boolean).join('＋')}）`)); tr.hidden = i >= 16;
+    S.forEach(([s, n]) => {
+      const tr = add(el('tr'), el('th', '', `${zn(s)}（${[n || '', two(s) ? `雙向 ${two(s)}` : ''].filter(Boolean).join('＋')}）`));
       R.forEach((r) => {
         const q = one.filter((p) => p.r === r && p.s === s), c = el('td', q.length ? '' : 'off');
         if (q.length) { const b = el('button', '', q.length); b.type = 'button'; b.title = `${zn(s)} → ${zn(r)}：${q.map((p) => p.p).join('、')}`; b.setAttribute('aria-label', b.title); b.onclick = () => { cell = cell && cell[0] === r && cell[1] === s ? null : [r, s]; dropCat(); list(); }; c.style.background = `color-mix(in srgb,var(--mark) ${14 + Math.min(q.length, mx) / mx * 46}%,var(--card))`; c.append(b); }
@@ -89,8 +91,6 @@ export function mou({ $, el, add, go, zn, sel, tr, cat = () => '', dropCat = () 
       bd.append(tr);
     });
     $('mou-mx').replaceChildren(add(el('thead'), hd), bd);
-    const rest = S.length - 16;
-    if (rest > 0) { const m = el('button', 'more-btn', `再看 ${rest} 列`); m.type = 'button'; m.onclick = () => { bd.querySelectorAll('tr').forEach((t) => { t.hidden = false; }); m.remove(); }; $('mou-more').replaceChildren(m); }
   }
   const NOTERM = '條文沒有寫明期限', num = (s) => P.filter((p) => state(p).startsWith(s)).length;
   $('mou-n').textContent = `${P.length} 份協議、${P.reduce((n, p) => n + p.e.length, 0)} 個時間點，${P.filter((p) => p.x || (p.tm && p.tm !== NOTERM)).length} 份查到期限規定，${P.filter((p) => p.tm === NOTERM).length} 份條文沒有寫期限；現行 ${num('現行')} 份、運作中（依官方頁）${num('運作中')} 份、現況未載明 ${num('現況未載明')} 份，${data.checked.replaceAll('-', '/')} 查證`;

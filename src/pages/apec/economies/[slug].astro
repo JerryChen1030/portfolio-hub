@@ -201,21 +201,21 @@ const ld = JSON.stringify({
   .sum { display: grid; gap: .5rem; }
   .tally { display: flex; flex-wrap: wrap; gap: .5rem; }
   .tally a { display: grid; min-width: 5.5rem; min-height: 44px; padding: .4rem .8rem; background: var(--raise); border-radius: 6px; text-decoration: none; color: var(--soft); }
-  .tally b { font-size: 1.4rem; line-height: 1.3; }
-  .tally b.nil { font-size: .95rem; font-weight: 400; color: var(--soft); line-height: 1.9; }
+  .tally b { font-size: var(--fs-l); line-height: 1.3; }
+  .tally b.nil { font-size: var(--fs-n); font-weight: 400; color: var(--soft); line-height: 1.9; }
   [data-cases] { margin-top: 18px; }
-  .issues ul { display: flex; flex-wrap: wrap; gap: 0 1.2rem; font-size: 15px; }
+  .issues ul { display: flex; flex-wrap: wrap; gap: 0 1.2rem; font-size: var(--fs-n); }
   .issues li { display: inline-flex; align-items: center; gap: .3rem; }
   .issues a { display: inline-flex; align-items: center; min-height: 44px; }
   .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 28px; row-gap: 0; align-content: start; }
   .hit, .top a { display: inline-flex; align-items: center; min-height: 44px; }
-  .top { text-align: right; font-size: 14px; }
+  .top { text-align: right; font-size: var(--fs-n); }
   .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; margin-top: 10px; }
   .pair > div { min-width: 0; }
   /* 名稱連結蓋住整列，整列都點得到 */
-  .rank li { position: relative; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .1rem 1rem; min-height: 44px; border-top: 1px solid var(--line); padding: .35rem 0; }
+  .rank li { position: relative; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .1rem 1rem; min-height: 46px; border-top: 1px solid var(--line); padding: .35rem 0; }
   .rank a::after { content: ''; position: absolute; inset: 0; }
-  .rank small { font-weight: 400; color: var(--soft); font-size: .85em; }
+  .rank small { font-weight: 400; color: var(--soft); font-size: var(--fs-n); }
   .kinds { border: 0; padding: 0; margin: 8px 0; display: flex; flex-wrap: wrap; gap: .2rem 1.2rem; }
   .kinds legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .kinds label, .rest { display: inline-flex; align-items: center; gap: .35rem; min-height: 44px; cursor: pointer; }
@@ -223,8 +223,8 @@ const ld = JSON.stringify({
   .none { display: none; }
   #talks:has(#kind-0:checked) li:not([data-k='0']), #talks:has(#kind-1:checked) li:not([data-k='1']), #talks:has(#kind-2:checked) li:not([data-k='2']) { display: none; }
   #talks:has(#kind-0:checked) .none-0, #talks:has(#kind-1:checked) .none-1, #talks:has(#kind-2:checked) .none-2 { display: block; }
-  /* 備忘錄：看全部時先列 10 份（順序和 MOU_LIMIT 一致）；選了現況就列出該現況的全部 */
-  #mou:has(#mst-all:checked):has(#mou-rest:not(:checked)) :global(li.mou:nth-child(n + 11)) { display: none; }
+  /* 備忘錄：看全部時先列 10 份（和 MOU_LIMIT 一致，有 JavaScript 時由 apec-economy-page.js 收）；選了現況就列出該現況的全部 */
+  #mou:not([data-js]):has(#mst-all:checked):has(#mou-rest:not(:checked)) :global(li.mou:nth-child(n + 11)) { display: none; }
   #mou:has(.kinds input:not(#mst-all):checked) .rest { display: none; }
   #mou:has(#mst-0:checked) :global(li.mou:not([data-s='0'])), #mou:has(#mst-1:checked) :global(li.mou:not([data-s='1'])),
   #mou:has(#mst-2:checked) :global(li.mou:not([data-s='2'])), #mou:has(#mst-3:checked) :global(li.mou:not([data-s='3'])),
