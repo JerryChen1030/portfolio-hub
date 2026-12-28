@@ -6,8 +6,9 @@ import '../../../styles/apec.css';
 import cases from '../../../data/apec-cases.json';
 import feed from '../../../data/feed-events.json';
 import mou from '../../../data/apec-mou.json';
+import laws from '../../../data/apec-laws.json';
 import { SLUGS, pageOf } from '../../../lib/apec-slugs.js';
-import { checkEvents, checkPacts } from '../../../lib/apec';
+import { checkEvents, checkLaws, checkPacts } from '../../../lib/apec';
 import { economy, gapParts, CASE_LIMIT, EMPTY, NONE, KINDS } from '../../../lib/apec-economy.js';
 import { proposalText, cosignText } from '../../../lib/apec-counts.js';
 import { mouCards } from '../../../lib/apec-mou-cards.js';
@@ -19,13 +20,14 @@ const MOU_LIMIT = 10;
 export function getStaticPaths() {
   checkEvents(feed, cases.en);
   checkPacts(mou, [...cases.en, ...Object.keys(feed.names)]);
+  checkLaws(laws, cases.en);
   const known = Object.keys(SLUGS);
   if (known.length !== cases.en.length || known.some((n, i) => n !== cases.en[i])) throw new Error('apec-slugs.js 要和 apec-cases.json 的經濟體一一對應、順序相同');
   return cases.en.map((en, i) => ({ params: { slug: SLUGS[en as keyof typeof SLUGS] }, props: { i } }));
 }
 
 const { i } = Astro.props;
-const E = economy(i, { cases, feed, mou });
+const E = economy(i, { cases, feed, mou, laws });
 const names = { ...feed.names, ...mou.names } as Record<string, string>;
 const zh = (n: string) => { const k = cases.en.indexOf(n); return k < 0 ? (names[n] || n) : cases.e[k]; };
 const cards = mouCards(E.en, zh);
@@ -40,16 +42,16 @@ const blocks = [
   { key: 'c', name: '聯署', rows: E.cosigned, fold: false },
 ];
 const tally = [
-  ['案件', E.total, '#cases'], ...KINDS.map((n, k) => [n, E.kindCounts[k], '#talks', k]), ['備忘錄', E.pacts.length, '#mou'],
+  ['案件', E.total, '#cases'], ['現行法規', E.laws.filter((v) => v.u).length, '#laws'], ...KINDS.map((n, k) => [n, E.kindCounts[k], '#talks', k]), ['備忘錄', E.pacts.length, '#mou'],
 ] as [string, number, string, number?][];
 const groups = (rows: typeof E.proposed, fold: boolean) => [rows.slice(0, CASE_LIMIT), fold ? rows.slice(CASE_LIMIT) : []];
 
-const title = `${E.zh}：APEC 人力案件、勞動會談、協議與備忘錄`;
-const description = `${E.zh}（${E.en}）在 APEC 專案資料庫的提案與聯署、合作對象，以及勞動與技能領域的會談、協議、法規與政府間勞務備忘錄，每筆附原始連結與來源類型。`;
+const title = `${E.zh}：APEC 人力案件、勞動法規、會談、協議與備忘錄`;
+const description = `${E.zh}（${E.en}）在 APEC 專案資料庫的提案與聯署、合作對象，以及現行主要勞動法規、勞動與技能領域的會談、協議、修法與政府間勞務備忘錄，每筆附原始連結與來源類型。`;
 const url = new URL(Astro.url.pathname, Astro.site).href;
 const ld = JSON.stringify({
   '@context': 'https://schema.org', '@type': 'CollectionPage', name: title, description, url, inLanguage: 'zh-Hant',
-  dateModified: [cases.at, feed.checked, mou.checked].sort().at(-1), about: { '@type': 'Thing', name: E.en },
+  dateModified: [cases.at, feed.checked, mou.checked, laws.checked].sort().at(-1), about: { '@type': 'Thing', name: E.en },
   breadcrumb: { '@type': 'BreadcrumbList', itemListElement: [['APEC 人力資源議題', '/apec/'], ['各經濟體的提案與聯署', '/apec/economies/'], [E.zh, pageOf(E.en)]].map(([name, p], k) => ({ '@type': 'ListItem', position: k + 1, name, item: new URL(p, Astro.site).href })) },
 }).replaceAll('<', '\\u003c');
 ---
@@ -65,7 +67,7 @@ const ld = JSON.stringify({
 
       <div class="sum">
         <ul class="tally" aria-label="收錄筆數">{tally.map(([n, v, h, k]) => <li><a href={h} data-pick={k}>{n}<b class={v ? 'n' : 'nil'} data-tally={n}>{v || '未收錄'}</b></a></li>)}</ul>
-        <p class="sub">更新日：案件 {slash(cases.at)}、會談協議法規 {slash(feed.checked)}、備忘錄 {slash(mou.checked)}。</p>
+        <p class="sub">更新日：案件 {slash(cases.at)}、會談協議法規 {slash(feed.checked)}、備忘錄 {slash(mou.checked)}、現行法規 {slash(laws.checked)}。</p>
         <p class="sub" data-gap>已知缺口：{E.gap ? gapParts(E.gap).map((part, k) => <Fragment>{k > 0 && <a href="#mou">另見下方「政府間勞務備忘錄」</a>}{part}</Fragment>) : '尚未另外記錄。'}</p>
         <p><b>沒有收錄，不代表沒有發生。</b></p>
       </div>
@@ -123,6 +125,22 @@ const ld = JSON.stringify({
               {g.list.length ? <ul class="rank">{g.list.map((x) => <li><a href={pageOf(cases.en[x.k])}>{cases.e[x.k]}</a><span class="n">{x.n}／{x.of} 件<small>（HRDWG {x.hn}／{x.hof}）</small></span></li>)}</ul> : <p data-none>{NONE}</p>}
             </div>))}
         </div>
+        <p class="top"><a href="#main">回頁首</a></p>
+      </section>
+
+      <section id="laws">
+        <h2>現行主要勞動法規</h2>
+        <p class="sub">21 個經濟體都查同樣 {laws.topics.length} 項，順序相同，不限年份。聯邦制只列聯邦層級。中文名稱是本站翻譯；「最近修正」是查證日為止查到的重大修正，不是完整修法沿革，適用時以官方現行條文為準。</p>
+        <ul class="cases two">{E.laws.map((v) => (
+          <li data-item="law" data-st={v.st}>
+            <p class="sub"><span class="tag">{v.topic}</span>{v.st !== '有專法' && ` ${v.st}`}</p>
+            {v.u && <p><a href={v.u}>{v.n}</a></p>}
+            {v.u && <p class="sub" lang={/^[ -~]+$/.test(v.o!) ? 'en' : undefined}>{v.o}</p>}
+            <p>{v.s}</p>
+            {v.u
+              ? <p class="sub">{v.y && `制定 ${slash(v.y)}・`}{v.a && <Fragment>最近修正 {v.au ? <a href={v.au}>{slash(v.a)}</a> : slash(v.a)}{v.an && `：${v.an}`}・</Fragment>}來源：{v.src}</p>
+              : <p class="sub">查過：{v.w}</p>}
+          </li>))}</ul>
         <p class="top"><a href="#main">回頁首</a></p>
       </section>
 

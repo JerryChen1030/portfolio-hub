@@ -21,6 +21,7 @@ SETS = {
     "apec-cases": ("原始連結", "來源類型", len(CASES["c"])),
     "apec-concept-notes": ("url", "source_type", INSIGHTS["notes"]["n"]),
     "apec-talks": ("原始連結", "來源類型", len(FEED["events"])),
+    "apec-laws": ("原始連結", "來源類型", sum("u" in v for v in load("apec-laws")["laws"])),
     "apec-memos": ("原始連結", "來源類型", len(MOU["pacts"])),
     "apec-commitments": ("原始連結", "來源類型", len(INSIGHTS["commitments"])),
     "apec-guidance": ("原始連結", "來源類型", len(load("apec-hrdwg")["tasks"])),

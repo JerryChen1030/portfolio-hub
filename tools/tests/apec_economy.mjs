@@ -6,7 +6,7 @@
 import { readFileSync } from 'node:fs';
 
 const json = (f) => JSON.parse(readFileSync(new URL(`../../src/data/${f}`, import.meta.url), 'utf8'));
-const cases = json('apec-cases.json'), feed = json('feed-events.json'), mou = json('apec-mou.json');
+const cases = json('apec-cases.json'), feed = json('feed-events.json'), mou = json('apec-mou.json'), laws = json('apec-laws.json');
 
 class El {
   constructor(tag) { this.tag = tag; this.children = []; this.attrs = {}; this.style = {}; this.own = ''; this.dataset = {}; this.clientWidth = 900; this.classList = { add() {}, toggle() {} }; }
@@ -59,7 +59,7 @@ for (const y of [2022, 2017, 2006]) rings[y] = cases.en.map((_, i) => { draw(i, 
 process.stdout.write(JSON.stringify({
   limit: CASE_LIMIT, empty: EMPTY, none: NONE, slugs: SLUGS, pairs, rings,
   pages: cases.en.map((_, i) => {
-    const E = economy(i, { cases, feed, mou });
+    const E = economy(i, { cases, feed, mou, laws });
     return {
       total: E.total, cases: [...E.proposed, ...E.cosigned.slice(0, CASE_LIMIT)].map((c) => c.url), kinds: E.kindCounts, events: E.events.map((v) => v.u), pacts: E.pacts.length,
       gave: E.gave.map((x) => [x.k, x.n, x.of, x.hn, x.hof]), got: E.got.map((x) => [x.k, x.n, x.of, x.hn, x.hof]), own: [E.ownSigned, E.ownSignedH],

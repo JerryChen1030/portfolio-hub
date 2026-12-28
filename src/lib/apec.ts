@@ -25,6 +25,31 @@ export function checkEvents(feed: Feed, economies: string[]): void {
   }
 }
 
+// 建置時檢查 apec-laws.json（現行主要勞動法規，人工核對後更新）：每個經濟體每一項都要有結論，查不到也要寫查過哪裡。
+interface Law { e: string; p: number; st: string; n?: string; o?: string; y?: string; a?: string; an?: string; s: string; u?: string; src?: string; au?: string; w?: string }
+interface Laws { checked: string; topics: string[]; laws: Law[] }
+const LAW_STATES = ['有專法', '由其他法規範', '查過沒有', '打不開'];
+
+export function checkLaws(data: Laws, economies: string[]): void {
+  const day = /^(1[89]|20)\d\d(-(0[1-9]|1[0-2])(-(0[1-9]|[12]\d|3[01]))?)?$/;
+  const seen = new Set<string>();
+  for (const v of data.laws) {
+    const key = `${v.e}|${data.topics[v.p]}`;
+    const bad = (m: string) => { throw new Error(`apec-laws.json ${key}: ${m}`); };
+    if (!economies.includes(v.e) || !data.topics[v.p]) bad('經濟體或項目不在清單');
+    if (seen.has(key)) bad('重複');
+    seen.add(key);
+    if (!LAW_STATES.includes(v.st) || !v.s) bad('缺少結論或說明');
+    if (LAW_STATES.indexOf(v.st) < 2) {
+      if (!v.n || !v.o || (v.y ? !day.test(v.y) : v.st === '有專法' || !!v.a)) bad('缺少名稱、原名或制定年');
+      if (!SOURCES.includes(v.src ?? '') || !/^https:\/\//.test(v.u ?? '')) bad('缺少來源類型，或連結不是 https');
+      if (v.a && (!day.test(v.a) || v.a < v.y!.slice(0, 4))) bad('修正日格式錯誤或早於制定年');
+      if (v.au && !/^https:\/\//.test(v.au)) bad('修正的連結必須是 https');
+    } else if (!v.w || v.u) bad('查不到的要寫查過哪些來源，不附連結');
+  }
+  if (seen.size !== economies.length * data.topics.length) throw new Error(`apec-laws.json: 要有 ${economies.length * data.topics.length} 格，現在 ${seen.size} 格`);
+}
+
 // 建置時檢查 apec-mou.json（勞務備忘錄，人工核對後更新）：名稱、日期、連結、重複。
 interface Pacts { checked: string; names: Record<string, string>; gaps: [string, string, string[][]?][]; notes: { r: string; p: string; t: string; q: string[][] }[]; pacts: { r: string; s: string; p: string; st: string; b?: string; w?: string; t: string; n?: string; e: string[][]; ef?: string; tm?: string; rn?: string; ar?: number; x?: string; xc?: number; xb?: string; q?: string[][] }[] }
 const PACT_STATES = ['現行', '運作中', '現況未載明', '已簽、尚未生效', '洽商中', '已屆滿、洽簽新約', '已失效'];
