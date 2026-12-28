@@ -159,7 +159,7 @@ const ld = JSON.stringify({
                 <p class="sub"><span class="tag">{KINDS[v.k]}</span> <span class="n">{slash(v.d)}</span></p>
                 <p><a href={v.u}>{v.t}</a></p>
                 <p>{v.s}</p>
-                <p class="sub">{[v.others.join('、'), v.lv || (v.k < 2 ? '層級未載明' : ''), (v.fm || []).join('、'), v.st, `來源：${v.src}`, v.auto ? '自動整理' : ''].filter(Boolean).join('・')}</p>
+                <p class="sub">{[v.others.join('、'), v.lv || (v.k < 2 ? '層級未載明' : ''), (v.fm || []).join('、'), v.st, `來源：${v.src}`, v.auto ? '自動整理' : ''].filter(Boolean).join('・')}{v.m?.length ? <Fragment>・另見 {v.m.map((u, i) => <Fragment>{i ? '、' : ''}<a href={u}>{new URL(u).hostname.replace(/^www\./, '')}</a></Fragment>)}</Fragment> : null}</p>
               </li>))}</ul>
             {KINDS.map((_, k) => E.kindCounts[k] ? null : <p class={`none none-${k}`}>{EMPTY}</p>)}
           </Fragment>
