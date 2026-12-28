@@ -123,7 +123,7 @@ const ld = JSON.stringify({
         <h2>一、問題與研究設計</h2>
         <div class="prose">
           <p>APEC 的運作建立在自願和共識上，<a href="https://www.apec.org/about-us/how-apec-operates">決定沒有法律拘束力</a>。政策要往前走，靠的是兩樣東西：經濟體提出來的案件，以及領袖和部長寫進文件的承諾。案件有審查結果，承諾有文字紀錄，兩者都可以回頭檢查。</p>
-          <p>案件的程序是這樣：提案方先交最多五頁的<a href="https://www.apec.org/projects/applying-for-funds">概念文件</a>，獲原則核定（Approved In-Principle）的才進到計畫書階段。官方資料庫公開每件的提案方、聯署方、論壇、主題、申請金額和審查結果，但沒有公開審查分數和意見。所以這裡能問的是「什麼樣的案件較常獲核定」，不能問「為什麼獲核定」。</p>
+          <p>案件的程序是這樣：提案方先交最多五頁的<a href="https://www.apec.org/projects/applying-for-funds">概念文件</a>，獲原則核定（Approved In-Principle）的才進到計畫書階段。官方資料庫公開每件的提案方、聯署方、論壇、主題、申請金額和審查結果，但沒有公開審查分數和意見。2010～2017 年有 548 件（各年約 23%～47%）另外留有一個排序數字，<a href="https://pdb.apec.org/_api/web/lists/getbytitle('Concept%20Notes')/items?$select=Id,ProjectYear,PDMPriority&$filter=PDMPriority%20gt%200">從資料庫的資料介面查得到</a>，案件網頁上那一欄是空白；2018 年起沒有這項資料。官方指南沒有說明它怎麼排，這裡也沒有拿來分析。所以這裡能問的是「什麼樣的案件較常獲核定」，不能問「為什麼獲核定」。</p>
           <p>難處在於，各論壇、各期的核定率本來就不同。同一年裡，有的論壇幾乎全過，有的大半落選。直接把全部案件混在一起比，會把論壇之間的差別誤認成案件條件的作用。因此分析用了三種檢查，各條件適用的不完全相同：</p>
           <ol class="gate">
             <li><b>同組比較。</b>只比同論壇、同年、同一期的案件。同一組裡有獲核定也有未獲核定的才能比，共 {num(d.notes.compared)} 件、{d.notes.groups} 組；另外 {num(d.notes.n - d.notes.compared)} 件所在的組全過或全沒過（包括組裡只有一件的），這裡用不上。</li>
@@ -137,7 +137,7 @@ const ld = JSON.stringify({
 
       <section id="cases">
         <h2>二、統計檢定：什麼樣的案件較常獲原則核定</h2>
-        <p class="intro">{years} 年共 {num(d.notes.n)} 件，獲核定的占 {d.notes.rate}%。聯署 {tiers[0].t} 個的案件核定 {tiers[0].rate}%，{t5.t.replace('以上', '個以上')}的核定 {t5.rate}%。改成只和同論壇、同一期的案件比，差距還在，所以不是「聯署多的論壇剛好比較容易過」。</p>
+        <p class="intro">案件送審前，本來就要先取得論壇要求的最低聯署數：<a href="https://www.apec.org/docs/default-source/projects/resources/project-forms-and-resources/guidebook-on-apec-projects_updated-june-2023_apas.pdf">現行指南</a>規定至少 2 個，有的論壇要求更多。所以下面比的是，超過最低要求之後，聯署多的案件是不是較常通過。{years} 年共 {num(d.notes.n)} 件，獲核定的占 {d.notes.rate}%。聯署 {tiers[0].t} 個的案件核定 {tiers[0].rate}%，{t5.t.replace('以上', '個以上')}的核定 {t5.rate}%。改成只和同論壇、同一期的案件比，差距還在，所以不是「聯署多的論壇剛好比較容易過」。</p>
         <div class="duo">
           <figure>
             <figcaption><h3>{rising ? '聯署越多，核定率越高' : '聯署數與核定率'}</h3><p class="sub">各級的實際核定率，直接數件數，還沒有校正。</p></figcaption>
