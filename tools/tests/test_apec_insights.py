@@ -231,6 +231,12 @@ class InsightsPage(unittest.TestCase):
         for s in (f"2022 年起與人力有關的 {len(rows)} 件案件，其中 {sum(bool(r[6]) for r in rows)} 件", f"有文件 {median(yes):g} 件，沒有 {median(no):g} 件"):
             self.assertIn(s, self.section("pairs").text)
         self.assertGreater(sum(yes) / len(yes), sum(no) / len(no), "有文件的組不再較多，頁面的說法要改")
+        v, before = D["pairs"]["versions"], D["pairs"]["before"]
+        self.assertLessEqual(abs(len(yes) - v[0]["groups"]), 8, "收錄的組數變多，檢定表要重算")
+        self.assertEqual([x["k"] for x in v], ["全部文件", "不含社會保險協定", "只看社會保險協定"])
+        for s in (f"仍有差別（p={v[0]['both']:g}）", f"就不明顯了（p={v[1]['both']:g}）", f"看不出來（p={v[2]['strata']:g}）", f"只收錄到 {before['groups']} 組，兩邊都校正後 p={before['both']:g}"):
+            self.assertIn(s, self.section("pairs").text)
+        self.assertTrue(v[0]["both"] < 0.05 < v[1]["both"] and v[2]["strata"] > 0.05 > v[1]["strata"], "檢定結果變了，頁面的說法要改")
 
     def test_every_commitment_is_listed_with_its_links(self):
         found = {}

@@ -541,59 +541,16 @@
   ]
  },
  "pairs": {
-  "at": "2026-12-27",
+  "at": "2026-12-28",
   "cases": 959,
   "versions": [
-   {
-    "groups": 31,
-    "p": 0.04,
-    "perProposal": 0.031,
-    "both": 0.15,
-    "live": [
-     29,
-     0.024,
-     0.088
-    ],
-    "mou": [
-     29,
-     0.053
-    ],
-    "hrdwg": 0.23,
-    "all": [
-     0.024,
-     0.004
-    ]
-   },
-   {
-    "groups": 32,
-    "p": 0.022,
-    "perProposal": 0.021,
-    "both": 0.12,
-    "live": [
-     30,
-     0.013,
-     0.069
-    ],
-    "mou": [
-     30,
-     0.032
-    ],
-    "hrdwg": 0.17,
-    "all": [
-     0.012,
-     0.003
-    ]
-   }
+   {"k": "全部文件", "groups": 63, "direct": 0.0009, "perProposal": 0.0008, "both": 0.004, "strata": 0.021, "live": 0.002, "less3": 0.002, "hrdwg": 0.15, "all": 0.001, "allBoth": 0.0001, "allStrata": 0.0002, "n": [62, 58]},
+   {"k": "不含社會保險協定", "groups": 46, "direct": 0.001, "perProposal": 0.014, "both": 0.14, "strata": 0.04, "live": 0.087, "less3": 0.13, "hrdwg": 0.036, "all": 0.0002, "allBoth": 0.018, "allStrata": 0.003, "n": [45, 41]},
+   {"k": "只看社會保險協定", "groups": 29, "direct": 0.11, "perProposal": 0.038, "both": 0.015, "strata": 0.25, "live": 0.015, "less3": 0.022, "hrdwg": 0.87, "all": 0.22, "allBoth": 0.0003, "allStrata": 0.049, "n": [29, 29]}
   ],
-  "plan": {
-   "groups": 34,
-   "p": 0.011,
-   "both": 0.049,
-   "seeds": [
-    0.049,
-    0.053
-   ]
-  }
+  "plan": {"groups": 34, "p": 0.011, "both": 0.049, "seeds": [0.049, 0.053]},
+  "oecd": 8,
+  "before": {"at": "2026-12-27", "groups": 32, "both": 0.12}
  },
  "grades": [
   "達成",
