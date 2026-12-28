@@ -325,7 +325,7 @@
  "https://knews.com.tw/news/3C211FCDCF02C1C203283B4DA1C31EA2": {"date": "2026-11-11", "via": "jsonld", "for": ["審計部指徵才薪資揭露門檻4萬元逾7年未調，函請勞動部檢討"]},
  "https://knews.com.tw/news/818244A4EABB9798D8A5890459BE6B20": {"date": "2026-11-23", "via": "jsonld", "for": ["臺灣高雄水泥廠移工遭輸送帶捲夾亡！清料未停機 勞檢處勒令停工"]},
  "https://korea.kr/briefing/pressReleaseView.do?newsId=156794909": {"date": "2026-12-22", "via": "jsonld", "for": ["韓國公布2025年生命階段別行政統計，青年占總人口28.6%"]},
- "https://korea.kr/news/policyNewsView.do?newsId=148978474": {"kind": "captured", "via": "none", "again": true, "for": ["韓國擬整合訓練卡與終身學習券為國民能力帳戶，2027年上半年公布細節"]},
+ "https://korea.kr/news/policyNewsView.do?newsId=148978474": {"date": "2026-12-22", "via": "jsonld", "for": ["韓國擬整合訓練卡與終身學習券為國民能力帳戶，2027年上半年公布細節"]},
  "https://korea.kr/news/policyNewsView.do?newsId=148978482": {"date": "2026-12-22", "via": "jsonld", "for": ["韓國2027年民生投入50兆韓元，就業訓練11.5兆涵蓋239萬人"]},
  "https://korea.net/Government/Briefing-Room/Press-Releases/view?articleId=2015482&insttCode=A260113&type=N": {"kind": "captured", "via": "none", "for": ["韓國2026年外國人僱用許可分五輪申請"]},
  "https://krivet.re.kr/kor/sub.do?menuSn=23&pstNo=NH0000000852": {"date": "2026-10-16", "via": "label", "for": ["韓國職業能力研究院：人工智慧個人化生涯教育效益成本比估達3.2倍"]},
