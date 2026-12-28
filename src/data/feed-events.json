@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-26",
+ "checked": "2026-12-28",
  "names": {
   "Bulgaria": "保加利亞",
   "Lao PDR": "寮國",
@@ -52,7 +52,28 @@
   "Pakistan": "巴基斯坦",
   "Mongolia": "蒙古",
   "Colombia": "哥倫比亞",
-  "Fiji": "斐濟"
+  "Fiji": "斐濟",
+  "Vanuatu": "萬那杜",
+  "Samoa": "薩摩亞",
+  "Ecuador": "厄瓜多",
+  "Solomon Islands": "索羅門群島",
+  "Nauru": "諾魯",
+  "Tuvalu": "吐瓦魯",
+  "Tonga": "東加",
+  "Kiribati": "吉里巴斯",
+  "Cook Islands": "庫克群島",
+  "Niue": "紐埃",
+  "Ukraine": "烏克蘭",
+  "Argentina": "阿根廷",
+  "Uruguay": "烏拉圭",
+  "Iran": "伊朗",
+  "Ethiopia": "衣索比亞",
+  "Iraq": "伊拉克",
+  "Serbia": "塞爾維亞",
+  "Belarus": "白俄羅斯",
+  "Kyrgyz Republic": "吉爾吉斯",
+  "G7": "G7",
+  "Oman": "阿曼"
  },
  "themes": [
   "移工",
@@ -88,6 +109,27 @@
    ],
    "tp": [
     "移工"
+   ]
+  },
+  {
+   "d": "2026-12-17",
+   "k": 1,
+   "t": "秘魯勞動部與韓國KOICA簽職訓備忘錄",
+   "s": "秘魯勞動及就業促進部長與韓國國際協力團（KOICA）代表簽署備忘錄，培訓造船與製造業技術人才；研擬中的FAST計畫擬培訓840人、強化20名講師，並辦理職能認證。",
+   "a": [
+    "Peru",
+    "Korea"
+   ],
+   "lv": "部長級",
+   "st": "已簽署",
+   "src": "官媒",
+   "u": "https://elperuano.pe/noticia/311324-mtpe-y-koica-formaran-tecnicos-para-el-desarrollo-de-la-industria-naval-y-manufacturera-en-el-peru",
+   "m": [
+    "https://portalportuario.cl/mtpe-y-agencia-surcoreana-impulsan-formacion-de-tecnicos-peruanos-para-desarrollar-industria-naval-y-manufacturera"
+   ],
+   "tp": [
+    "技能與職訓",
+    "青年"
    ]
   },
   {
@@ -141,6 +183,48 @@
     "技能與職訓",
     "就業服務",
     "AI與數位"
+   ]
+  },
+  {
+   "d": "2026-12-08",
+   "k": 0,
+   "t": "印尼移工保護部長與星代理人力部長會談",
+   "s": "印尼移工保護部長在新加坡與人力部代理部長會談，提議開放照護、護理與製造業等正式部門，討論技能訓練、工時、資料庫串接，並推動簽署勞動合作備忘錄，尚未簽署。",
+   "a": [
+    "Singapore",
+    "Indonesia"
+   ],
+   "lv": "部長級",
+   "st": "已舉行",
+   "src": "官媒",
+   "u": "https://en.antaranews.com/news/448591/indonesia-urges-singapore-to-open-formal-jobs-for-migrant-workers",
+   "tp": [
+    "移工",
+    "技能與職訓",
+    "工資與工時"
+   ],
+   "fm": [
+    "雙邊"
+   ]
+  },
+  {
+   "d": "2026-12",
+   "k": 0,
+   "t": "巴基斯坦向汶萊提議簽署勞動合作備忘錄",
+   "s": "汶萊部長率團訪問伊斯蘭馬巴德，與巴基斯坦海外僑民部長會談擴大人力交流。巴基斯坦提議簽署勞動合作備忘錄並成立聯合工作小組，可供應醫療、資訊、工程與營造等技術人力。媒體12月27日報導，沒有載明會談日。",
+   "a": [
+    "Brunei Darussalam",
+    "Pakistan"
+   ],
+   "lv": "部長級",
+   "st": "已舉行",
+   "src": "官媒",
+   "u": "https://www.radio.gov.pk/27-12-2026/pakistan-brunei-discuss-expanding-manpower-exchange",
+   "tp": [
+    "移工"
+   ],
+   "fm": [
+    "雙邊"
    ]
   },
   {
@@ -270,6 +354,27 @@
    ]
   },
   {
+   "d": "2026-11-03",
+   "k": 1,
+   "t": "汶萊與阿曼簽署勞動與人力發展備忘錄",
+   "s": "阿曼蘇丹國是訪問汶萊期間，雙方在斯里巴加灣見證簽署多項文件，其中阿曼勞工部與汶萊內政部簽署勞動與人力資源發展合作備忘錄。",
+   "a": [
+    "Brunei Darussalam",
+    "Oman"
+   ],
+   "lv": "部長級",
+   "st": "已簽署",
+   "src": "官方",
+   "u": "https://www.fm.gov.om/en/63616/",
+   "m": [
+    "https://www.fm.gov.om/en/63761/"
+   ],
+   "tp": [
+    "技能與職訓",
+    "就業服務"
+   ]
+  },
+  {
    "d": "2026-10-21",
    "k": 2,
    "t": "越南國會審議社會保險法與就業法修正草案",
@@ -284,6 +389,48 @@
    "tp": [
     "社會保險",
     "就業服務"
+   ]
+  },
+  {
+   "d": "2026-10-06",
+   "k": 0,
+   "t": "印尼與馬來西亞部長會商移工備忘錄續約",
+   "s": "印尼移工保護部長與馬來西亞人力資源部長在雅加達會談，同意加速備忘錄續約協商並力求2026年內完成，移工年齡上限由40歲提高為45歲。馬來西亞提議串接外籍勞工管理系統，協定擬涵蓋社會保險。",
+   "a": [
+    "Indonesia",
+    "Malaysia"
+   ],
+   "lv": "部長級",
+   "st": "已舉行",
+   "src": "官媒",
+   "u": "https://en.antaranews.com/news/434472/indonesia-malaysia-push-to-renew-migrant-worker-deal-by-2026",
+   "tp": [
+    "移工",
+    "社會保險"
+   ],
+   "fm": [
+    "雙邊"
+   ]
+  },
+  {
+   "d": "2026-10-06",
+   "k": 2,
+   "t": "印尼國會通過勞動保護法，勞動規範另立專法",
+   "s": "國會通過勞動保護法，回應憲法法院要求將勞動規範自就業創造法分離的裁決；全法23章313條，涵蓋工資、社會保障、僱用型態、解僱、資遣準備金、職安與罰則。",
+   "a": [
+    "Indonesia"
+   ],
+   "lv": "國會",
+   "st": "已通過",
+   "src": "官媒",
+   "u": "https://en.antaranews.com/news/434304/house-approves-bill-on-labor-protection-for-enactment-into-law",
+   "m": [
+    "https://rri.co.id/en/national/2790708/house-approves-labor-protection-bill"
+   ],
+   "tp": [
+    "工資與工時",
+    "勞資關係",
+    "社會保險"
    ]
   },
   {
@@ -359,6 +506,24 @@
    "u": "https://content.govdelivery.com/accounts/USDHSCBP/bulletins/42d0ee3"
   },
   {
+   "d": "2026-09-24",
+   "k": 1,
+   "t": "中柬勞動部長簽署勞動與職訓合作備忘錄",
+   "s": "中國大陸人力資源和社會保障部部長與柬埔寨勞工與職訓部長在上海會面並簽署備忘錄，合作改善職業教育、發展綠色技能、推動技職訓練體系數位化，相關機構定期協調落實。",
+   "a": [
+    "China",
+    "Cambodia"
+   ],
+   "lv": "部長級",
+   "st": "已簽署",
+   "src": "官媒",
+   "u": "https://akp.gov.kh/post/detail/382185",
+   "tp": [
+    "技能與職訓",
+    "AI與數位"
+   ]
+  },
+  {
    "d": "2026-09-03",
    "k": 2,
    "t": "越南總理核定2026-2031高齡社會因應計畫",
@@ -373,6 +538,75 @@
    "tp": [
     "高齡",
     "技能與職訓"
+   ]
+  },
+  {
+   "d": "2026-08-27",
+   "k": 0,
+   "t": "日韓勞動部長曼谷會談延後退休的社會對話",
+   "s": "韓國僱用勞動部長與日本厚生勞動大臣在曼谷出席東協加三勞動部長會議期間舉行雙邊會談，討論延長退休年齡的社會對話做法。韓方發布未提及具體簽署文件。",
+   "a": [
+    "Korea",
+    "Japan"
+   ],
+   "lv": "部長級",
+   "st": "已舉行",
+   "src": "官方",
+   "u": "https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=19835",
+   "m": [
+    "https://www.mhlw.go.jp/stf/photo_report/2026/ph0827-01.html"
+   ],
+   "tp": [
+    "高齡",
+    "勞資關係"
+   ],
+   "fm": [
+    "第三地"
+   ]
+  },
+  {
+   "d": "2026-08-27",
+   "k": 0,
+   "t": "韓泰國勞工動部長會談AI就業與僱用許可制",
+   "s": "韓國僱用勞動部長赴泰國出席東協加三勞動部長會議期間，與泰國勞工部長會談，討論人工智慧相關就業與職業訓練政策，以及僱用許可制合作。",
+   "a": [
+    "Korea",
+    "Thailand"
+   ],
+   "lv": "部長級",
+   "st": "已舉行",
+   "src": "官方",
+   "u": "https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=19835",
+   "tp": [
+    "AI與數位",
+    "技能與職訓",
+    "移工"
+   ],
+   "fm": [
+    "雙邊"
+   ]
+  },
+  {
+   "d": "2026-08-27",
+   "k": 0,
+   "t": "第14屆東協加三勞動部長會議在曼谷舉行",
+   "s": "東協各國與日本、中國大陸、韓國的勞動部長會議，主題是東協人力資本的技能資格認證，就技能認證交換意見並通過共同聲明。",
+   "a": [
+    "ASEAN",
+    "China",
+    "Japan",
+    "Korea",
+    "Thailand"
+   ],
+   "lv": "部長級",
+   "st": "已舉行",
+   "src": "官方",
+   "u": "https://www.mhlw.go.jp/stf/photo_report/2026/ph0827-01.html",
+   "tp": [
+    "技能與職訓"
+   ],
+   "fm": [
+    "多邊"
    ]
   },
   {
@@ -433,6 +667,48 @@
    ]
   },
   {
+   "d": "2026-08-11",
+   "k": 1,
+   "t": "澳洲與越南簽技職教育訓練備忘錄",
+   "s": "澳洲就業及勞動關係部與越南教育培訓部簽署新的技職教育與訓練備忘錄，協助澳洲訓練機構在越南提供符合產業需求的訓練。日期是公布與文件交換日。",
+   "a": [
+    "Australia",
+    "Viet Nam"
+   ],
+   "lv": "部長級",
+   "st": "已簽署",
+   "src": "官方",
+   "u": "https://www.pm.gov.au/media/deepening-australia-and-vietnams-economic-partnership",
+   "m": [
+    "https://en.baochinhphu.vn/viet-nam-australia-exchange-three-joint-statements-seven-cooperation-documents-111260811133227587.htm"
+   ],
+   "tp": [
+    "技能與職訓"
+   ]
+  },
+  {
+   "d": "2026-08-07",
+   "k": 0,
+   "t": "馬星勞動首長會談零工保障與技能提升",
+   "s": "馬來西亞人力資源部長訪問新加坡，與人力部代理部長會談，雙方同意持續深化勞動合作，加強零工工作者福利與保障，並就人才培育、技能提升與因應人工智慧變化交換經驗。",
+   "a": [
+    "Singapore",
+    "Malaysia"
+   ],
+   "lv": "部長級",
+   "st": "已舉行",
+   "src": "媒體",
+   "u": "https://www.malaymail.com/news/malaysia/2026/08/07/malaysia-and-singapore-to-deepen-labour-cooperation-boost-protection-for-gig-workers/230559",
+   "tp": [
+    "社會保險",
+    "技能與職訓",
+    "AI與數位"
+   ],
+   "fm": [
+    "雙邊"
+   ]
+  },
+  {
    "d": "2026-08-05",
    "k": 2,
    "t": "越南頒布企業人力培訓基金相關議定",
@@ -466,6 +742,27 @@
    ]
   },
   {
+   "d": "2026-08-05",
+   "k": 0,
+   "t": "菲律賓與羅馬尼亞部長同意更新勞動合作架構",
+   "s": "菲律賓移工部長在布加勒斯特與羅馬尼亞勞動部長會談，同意更新2021年備忘錄所建的雙邊勞動架構並召開首次聯合委員會，聚焦倫理招募、工作條件與社會保障。",
+   "a": [
+    "Philippines",
+    "Romania"
+   ],
+   "lv": "部長級",
+   "st": "已舉行",
+   "src": "媒體",
+   "u": "https://tribune.net.ph/2026/08/06/phl-romania-renew-bilateral-labor-accord-protecting-ofws",
+   "tp": [
+    "移工",
+    "社會保險"
+   ],
+   "fm": [
+    "雙邊"
+   ]
+  },
+  {
    "d": "2026-08-04",
    "k": 1,
    "t": "越南內政部與加拿大薩斯喀徹溫省簽勞動流動備忘錄",
@@ -481,6 +778,44 @@
    "tp": [
     "移工",
     "技能與職訓"
+   ]
+  },
+  {
+   "d": "2026-08",
+   "k": 0,
+   "t": "日本厚勞大臣會晤菲律賓勞動就業部長",
+   "s": "日本厚生勞動大臣出席東協加三勞動部長會議期間，與菲律賓勞動就業部長舉行雙邊會談，就加強雙方合作交換意見。",
+   "a": [
+    "Philippines",
+    "Japan"
+   ],
+   "lv": "部長級",
+   "st": "已舉行",
+   "src": "官方",
+   "u": "https://www.mhlw.go.jp/stf/photo_report/2026/ph0827-01.html",
+   "fm": [
+    "雙邊"
+   ]
+  },
+  {
+   "d": "2026-07-31",
+   "k": 0,
+   "t": "菲律賓移工部長會晤馬來西亞人資部長",
+   "s": "兩國部長在吉隆坡會談雙邊與區域勞動合作，菲方提出推動倫理勞動遷移，馬方說明外籍勞工聘僱政策與社會保障涵蓋，雙方並討論阿布達比對話合作。",
+   "a": [
+    "Philippines",
+    "Malaysia"
+   ],
+   "lv": "部長級",
+   "st": "已舉行",
+   "src": "媒體",
+   "u": "https://newswav.com/article/dmw-chief-meets-with-malaysia-s-human-resources-minister-A2608_CURBsB",
+   "tp": [
+    "移工",
+    "社會保險"
+   ],
+   "fm": [
+    "雙邊"
    ]
   },
   {
@@ -566,6 +901,26 @@
    ]
   },
   {
+   "d": "2026-07-24",
+   "k": 1,
+   "t": "加厄簽署自由貿易協定，含勞動章",
+   "s": "加拿大與厄瓜多於2026年7月24日在渥太華簽署自由貿易協定，尚待兩國完成國內程序；加拿大於談判完成時表示協定含有力的勞動保護章節。",
+   "a": [
+    "Canada",
+    "Ecuador"
+   ],
+   "lv": "部長級",
+   "st": "已簽署",
+   "src": "官方",
+   "u": "https://www.canada.ca/en/global-affairs/news/2026/07/canada-and-ecuador-sign-a-free-trade-agreement.html",
+   "m": [
+    "https://www.canada.ca/en/global-affairs/news/2025/02/minister-ng-welcomes-the-successful-conclusion-of-free-trade-agreement-negotiations-between-canada-and-ecuador.html"
+   ],
+   "tp": [
+    "勞資關係"
+   ]
+  },
+  {
    "d": "2026-07-23",
    "k": 2,
    "t": "美國以未訂定並有效執行強迫勞動貨品進口禁令為由，對60個經濟體加徵關稅",
@@ -613,6 +968,30 @@
    "u": "https://consultations.ag.gov.au/crime/modern-slavery/"
   },
   {
+   "d": "2026-07-15",
+   "k": 0,
+   "t": "泰國勞工部長拜會日本厚生勞動大臣",
+   "s": "泰國勞工部長在東京拜會日本厚生勞動大臣，歡迎育成就勞制度2027年度上路。日本提到6月2日簽署的合作備忘錄並期待制度順利運作；泰國方面說明，雙方也討論日語與技能培訓、防止詐騙與權益保護。",
+   "a": [
+    "Japan",
+    "Thailand"
+   ],
+   "lv": "部長級",
+   "st": "已舉行",
+   "src": "官方",
+   "u": "https://www.mhlw.go.jp/stf/photo_report/2026/ph0715-01.html",
+   "m": [
+    "https://www.mol.go.th/en/news/labour-minister-holds-discussions-with-japanese-labour-minister-to-strengthen-cooperation-on-workforce-development-expand-employment-opportunities-and-protect-thai-workers"
+   ],
+   "tp": [
+    "移工",
+    "技能與職訓"
+   ],
+   "fm": [
+    "雙邊"
+   ]
+  },
+  {
    "d": "2026-07-08",
    "k": 0,
    "t": "澳洲與巴紐第六屆年度領袖對話談PALM勞動流動",
@@ -650,6 +1029,25 @@
    ]
   },
   {
+   "d": "2026-07-01",
+   "k": 2,
+   "t": "紐西蘭通過職業安全衛生修正法",
+   "s": "修正2015年《工作健康安全法》，要求集中處理可能致死、重傷或重病的重大風險，簡化遵循義務；施行日由2026年11月延至2027年4月1日。",
+   "a": [
+    "New Zealand"
+   ],
+   "lv": "國會",
+   "st": "已通過",
+   "src": "媒體",
+   "u": "https://www.rnz.co.nz/news/politics/651085/health-and-safety-bill-passes-third-reading-labour-promises-repeal",
+   "m": [
+    "https://www.worksafe.govt.nz/about-us/news-and-media/health-and-safety-at-work-amendment-bill-passes-parliament/"
+   ],
+   "tp": [
+    "職業安全"
+   ]
+  },
+  {
    "d": "2026-06-23",
    "k": 2,
    "t": "泰國內閣同意設委員會，訂定強迫勞動風險進口貨品標準",
@@ -663,6 +1061,26 @@
    "u": "https://prd.go.th/main/article/06d30e61-15df-4cf0-82da-338a3c565065",
    "m": [
     "https://en.thairath.co.th/news/politic/2941485"
+   ]
+  },
+  {
+   "d": "2026-06-22",
+   "k": 0,
+   "t": "馬來西亞與孟加拉領袖同意設聯合工作小組",
+   "s": "馬來西亞總理與孟加拉政府首長舉行雙邊會談，同意成立聯合工作小組，檢討現行外籍勞工招募備忘錄並籌備新備忘錄。",
+   "a": [
+    "Malaysia",
+    "Bangladesh"
+   ],
+   "lv": "元首或總理",
+   "st": "已舉行",
+   "src": "官媒",
+   "u": "https://www.bernama.com/en/news.php?id=2571688",
+   "tp": [
+    "移工"
+   ],
+   "fm": [
+    "雙邊"
    ]
   },
   {
@@ -738,6 +1156,26 @@
    ]
   },
   {
+   "d": "2026-05-22",
+   "k": 1,
+   "t": "歐墨現代化全球協定含勞動承諾",
+   "s": "墨西哥與歐盟簽署現代化全球協定及臨時貿易協定，納入以國際勞工組織公約為基礎、可經爭端解決執行的勞動承諾（童工、強迫勞動、結社自由、不歧視），尚待批准。",
+   "a": [
+    "Mexico",
+    "EU"
+   ],
+   "lv": "元首或總理",
+   "st": "已簽署",
+   "src": "官方",
+   "u": "https://www.eeas.europa.eu/delegations/mexico/eu-and-mexico-deepen-long-term-ties-historic-summit_en",
+   "m": [
+    "https://policy.trade.ec.europa.eu/eu-trade-relationships-country-and-region/countries-and-regions/mexico/eu-mexico-agreement/factsheet-eu-mexico-modernised-global-agreement-trade-and-sustainable-development_en"
+   ],
+   "tp": [
+    "勞資關係"
+   ]
+  },
+  {
    "d": "2026-04-27",
    "k": 1,
    "t": "紐西蘭與印度簽署自由貿易協定",
@@ -752,6 +1190,24 @@
    "u": "https://www.arabnews.com/node/2641455/amp",
    "tp": [
     "移工"
+   ]
+  },
+  {
+   "d": "2026-04-21",
+   "k": 2,
+   "t": "印尼通過家事勞工保護法",
+   "s": "醞釀逾20年的家事勞工保護法獲一致通過：仲介須為領照法人且不得扣薪，家事勞工納入健康與就業社會保險並須受職訓，政府應於生效後一年內訂定施行規定。",
+   "a": [
+    "Indonesia"
+   ],
+   "lv": "國會",
+   "st": "已通過",
+   "src": "官媒",
+   "u": "https://en.antaranews.com/news/413105/indonesian-parliament-passes-domestic-workers-bill",
+   "tp": [
+    "性別",
+    "社會保險",
+    "技能與職訓"
    ]
   },
   {
@@ -873,6 +1329,23 @@
    ]
   },
   {
+   "d": "2026-02-19",
+   "k": 1,
+   "t": "美印尼對等貿易協定含勞動承諾",
+   "s": "美國與印尼敲定對等貿易協定，印尼同意實施強迫勞動貨品進口禁令，並刪除勞動法中限制勞工與工會組織及團體協商能力的規定。",
+   "a": [
+    "United States",
+    "Indonesia"
+   ],
+   "lv": "元首或總理",
+   "st": "已簽署",
+   "src": "官方",
+   "u": "https://www.whitehouse.gov/fact-sheets/2026/02/fact-sheet-trump-administration-finalizes-trade-deal-with-indonesia",
+   "tp": [
+    "勞資關係"
+   ]
+  },
+  {
    "d": "2026-02-17",
    "k": 2,
    "t": "紐西蘭國會三讀通過僱傭關係修正法案",
@@ -887,6 +1360,27 @@
    "tp": [
     "就業服務",
     "勞資關係"
+   ]
+  },
+  {
+   "d": "2026-02-13",
+   "k": 1,
+   "t": "臺美簽署對等貿易協定，含勞動承諾",
+   "s": "臺灣承諾禁止強迫勞動產品輸入、修法禁止留置勞工證件、三年內落實禁止向製造業與漁撈業移工額外收取招募費，協定生效後五年內就結社權調適法規。美國時間為2月12日，須完成國內程序後生效。",
+   "a": [
+    "Chinese Taipei",
+    "United States"
+   ],
+   "lv": "政府",
+   "st": "已簽署",
+   "src": "官方",
+   "u": "https://www.mol.gov.tw/1607/1632/1633/88187/post",
+   "m": [
+    "https://ustr.gov/about/policy-offices/press-office/press-releases/2026/february/ambassador-greer-oversees-signing-us-taiwan-agreement-reciprocal-trade"
+   ],
+   "tp": [
+    "勞資關係",
+    "移工"
    ]
   },
   {
@@ -953,6 +1447,26 @@
    ]
   },
   {
+   "d": "2025-12-15",
+   "k": 0,
+   "t": "韓寮元首會談後更新僱用許可制備忘錄",
+   "s": "韓國總統與寮國國家主席於2025年12月15日舉行元首會談，會後雙方更新寮國勞工適用韓國僱用許可制的合作備忘錄，報導未載明更新條件與名額。",
+   "a": [
+    "Korea",
+    "Lao PDR"
+   ],
+   "lv": "元首或總理",
+   "st": "已舉行",
+   "src": "媒體",
+   "u": "https://www.koreatimes.co.kr/foreignaffairs/20251215/korea-laos-sign-legal-cooperation-treaties-renew-labor-mou-after-summit",
+   "tp": [
+    "移工"
+   ],
+   "fm": [
+    "雙邊"
+   ]
+  },
+  {
    "d": "2025-12-10",
    "k": 2,
    "t": "越南國會通過新職業教育法",
@@ -990,6 +1504,30 @@
    ]
   },
   {
+   "d": "2025-12-09",
+   "k": 0,
+   "t": "美墨加第三屆勞動理事會",
+   "s": "美墨加三方於2025年12月9至10日舉行勞動理事會並發表聯合聲明，依協定第23章檢視勞動專章的落實情形；與會者為政府資深代表。",
+   "a": [
+    "United States",
+    "Canada",
+    "Mexico"
+   ],
+   "lv": "政府",
+   "st": "已舉行",
+   "src": "官方",
+   "u": "https://ustr.gov/trade-agreements/free-trade-agreements/united-states-mexico-canada-agreement/labor-usmca",
+   "m": [
+    "https://www.govinfo.gov/content/pkg/FR-2025-11-07/html/2025-19818.htm"
+   ],
+   "tp": [
+    "勞資關係"
+   ],
+   "fm": [
+    "多邊"
+   ]
+  },
+  {
    "d": "2025-12-02",
    "k": 2,
    "t": "臺灣立法院三讀通過職業安全衛生法修正，納入職場霸凌防治",
@@ -1002,6 +1540,23 @@
    "src": "官方",
    "u": "https://www.mol.gov.tw/1607/1632/1640/86798/",
    "tp": [
+    "職業安全"
+   ]
+  },
+  {
+   "d": "2025-12-02",
+   "k": 2,
+   "t": "馬國下議院通過社會保險與就業保險修正案",
+   "s": "僱員社會保險修正案增設非職災意外保障（全天候保障計畫），估近千萬名受僱者受惠；就業保險系統修正案提高失業者給付並強化制度治理。",
+   "a": [
+    "Malaysia"
+   ],
+   "lv": "國會",
+   "st": "已通過",
+   "src": "媒體",
+   "u": "https://www.thestar.com.my/news/nation/2025/12/02/dewan-rakyat-passes-two-bills-related-to-employee-protection",
+   "tp": [
+    "社會保險",
     "職業安全"
    ]
   },
@@ -1025,6 +1580,23 @@
    ]
   },
   {
+   "d": "2025-11-07",
+   "k": 2,
+   "t": "泰國勞動保護法第9號修正擴大育嬰假",
+   "s": "產假由98天增至120天、雇主全薪60天；新生兒有健康狀況可再請15天（半薪），配偶陪產假15天全薪；政府承攬人員納入同等保障。2025年12月7日生效。",
+   "a": [
+    "Thailand"
+   ],
+   "lv": "政府",
+   "st": "已頒布",
+   "src": "專業機構",
+   "u": "https://www.tilleke.com/insights/thailand-expands-family-leave-rights-and-strengthens-worker-protections/5/",
+   "tp": [
+    "性別",
+    "工資與工時"
+   ]
+  },
+  {
    "d": "2025-11-06",
    "k": 0,
    "t": "臺灣勞動部長接見美國聯邦暨各州勞工官員訪團",
@@ -1044,6 +1616,26 @@
    ],
    "fm": [
     "雙邊"
+   ]
+  },
+  {
+   "d": "2025-11-06",
+   "k": 2,
+   "t": "澳洲立法要求退休金隨發薪日提撥",
+   "s": "《發薪日超級年金法》要求雇主自2026年7月1日起，每次發薪就提撥法定退休金（超級年金），原則上須在7個工作日內存入勞工帳戶，並調整欠繳的計算規則。",
+   "a": [
+    "Australia"
+   ],
+   "lv": "國會",
+   "st": "已頒布",
+   "src": "法規資料庫",
+   "u": "https://www.legislation.gov.au/C2025A00057",
+   "m": [
+    "https://www.grantthornton.com.au/insights/client-alerts/payday-super-becomes-law/"
+   ],
+   "tp": [
+    "社會保險",
+    "工資與工時"
    ]
   },
   {
@@ -1084,6 +1676,49 @@
    ]
   },
   {
+   "d": "2025-11",
+   "k": 0,
+   "t": "墨西哥與西班牙勞動部長會談",
+   "s": "西班牙勞動暨社會經濟部長訪墨，與墨西哥勞動暨社會福利部長會談，討論平台工作國際規範、公共就業服務與勞動檢查網絡合作、最低工資與育嬰等假別，以及性別平權與照顧。",
+   "a": [
+    "Mexico",
+    "Spain"
+   ],
+   "lv": "部長級",
+   "st": "已舉行",
+   "src": "媒體",
+   "u": "https://www.infobae.com/america/agencias/2025/11/29/diaz-se-compromete-en-mexico-a-liderar-los-esfuerzos-internacionales-para-evitar-la-precariedad-laboral/",
+   "tp": [
+    "就業服務",
+    "工資與工時",
+    "性別"
+   ],
+   "fm": [
+    "雙邊"
+   ]
+  },
+  {
+   "d": "2025-10-26",
+   "k": 1,
+   "t": "美國與馬來西亞簽署對等貿易協定，含勞動條款；馬方其後表示失效",
+   "s": "協定要求馬來西亞生效後兩年內禁止進口強迫勞動貨品，保護國際公認勞動權利並執行勞動法。協定沒有生效；2026年3月15日馬來西亞投資貿易及工業部長表示，美國最高法院關稅裁決後協定已無效。",
+   "a": [
+    "United States",
+    "Malaysia"
+   ],
+   "lv": "元首或總理",
+   "st": "已簽署",
+   "src": "官方",
+   "u": "https://www.whitehouse.gov/briefings-statements/2025/10/agreement-between-the-united-states-of-america-and-malaysia-on-reciprocal-trade",
+   "m": [
+    "https://www.malaymail.com/news/malaysia/2026/03/15/johari-us-malaysia-art-now-void-after-supreme-court-ruling-against-trump-tariffs/212728"
+   ],
+   "tp": [
+    "移工",
+    "勞資關係"
+   ]
+  },
+  {
    "d": "2025-10-24",
    "k": 1,
    "t": "越南與保加利亞簽署勞動與社會政策合作備忘錄",
@@ -1100,6 +1735,44 @@
     "移工",
     "就業服務",
     "社會保險"
+   ]
+  },
+  {
+   "d": "2025-10-15",
+   "k": 0,
+   "t": "俄塞勞動部長在莫斯科會談",
+   "s": "俄羅斯勞動與社會保護部長在莫斯科與塞爾維亞主管部長舉行雙邊會談。俄羅斯勞動部的年度國際合作回顧只列出會談，沒有寫成果。",
+   "a": [
+    "Russia",
+    "Serbia"
+   ],
+   "lv": "部長級",
+   "st": "已舉行",
+   "src": "官方",
+   "u": "https://mintrud.gov.ru/ministry/inter/2025",
+   "tp": [
+    "社會保險"
+   ],
+   "fm": [
+    "雙邊"
+   ]
+  },
+  {
+   "d": "2025-10-14",
+   "k": 1,
+   "t": "中國大陸與吉爾吉斯社會保險協定生效",
+   "s": "中吉社會保險協定生效，吉爾吉斯免除中國大陸派出人員等參加老年、身心障礙、遺屬保險的義務，中國大陸免除吉爾吉斯相應人員參加基本養老保險的義務。此前中國大陸已與12國簽有同類協定。",
+   "a": [
+    "China",
+    "Kyrgyz Republic"
+   ],
+   "lv": "政府",
+   "st": "已生效",
+   "src": "官方",
+   "u": "https://www.gov.cn/yaowen/liebiao/202510/content_7044275.htm",
+   "tp": [
+    "社會保險",
+    "移工"
    ]
   },
   {
@@ -1141,6 +1814,26 @@
    ]
   },
   {
+   "d": "2025-09-24",
+   "k": 1,
+   "t": "加拿大與印尼簽署全面經濟夥伴協定，含勞工條款",
+   "s": "兩國貿易部長2025年9月24日在渥太華簽署，2026年12月1日生效。協定納有勞工、環境、中小企業與婦女經濟賦權等條款。",
+   "a": [
+    "Indonesia",
+    "Canada"
+   ],
+   "lv": "部長級",
+   "st": "已生效",
+   "src": "官方",
+   "u": "https://www.canada.ca/en/global-affairs/news/2025/09/minister-sidhu-meets-with-indonesias-minister-of-trade.html",
+   "m": [
+    "https://www.canada.ca/en/global-affairs/news/2026/12/minister-sidhu-announces-entry-into-force-of-canada-indonesia-comprehensive-economic-partnership-agreement-creating-new-opportunities-for-canadian-.html"
+   ],
+   "tp": [
+    "勞資關係"
+   ]
+  },
+  {
    "d": "2025-09-23",
    "k": 1,
    "t": "歐盟與印尼完成全面經濟夥伴協定談判",
@@ -1158,6 +1851,85 @@
    ]
   },
   {
+   "d": "2025-09-18",
+   "k": 2,
+   "t": "巴紐調高全國最低工資",
+   "s": "時隔多年調整全國最低工資：時薪由3.50基那調為5.00基那，2026年1月1日起適用，之後2027年5.25基那、2028年5.50基那。",
+   "a": [
+    "Papua New Guinea"
+   ],
+   "lv": "政府",
+   "st": "已宣布",
+   "src": "國際組織",
+   "u": "https://www.ilo.org/resource/news/ilo-welcomes-new-national-minimum-wage-papua-new-guinea",
+   "m": [
+    "https://www.nbc.com.pg/post/26753/new-minimum-wage-to-take-effect-in-2026",
+    "https://www.thenational.com.pg/new-minimum-wage-gazetted-to-take-effect-in-january/"
+   ],
+   "tp": [
+    "工資與工時"
+   ]
+  },
+  {
+   "d": "2025-09-17",
+   "k": 0,
+   "t": "俄白勞動部部務聯席會議",
+   "s": "俄羅斯與白俄羅斯勞動部門在索契召開部務委員會聯席會議。俄羅斯勞動部的年度國際合作回顧只列出會議，沒有寫決議。",
+   "a": [
+    "Russia",
+    "Belarus"
+   ],
+   "lv": "部長級",
+   "st": "已舉行",
+   "src": "官方",
+   "u": "https://mintrud.gov.ru/ministry/inter/2025",
+   "tp": [
+    "社會保險"
+   ],
+   "fm": [
+    "雙邊"
+   ]
+  },
+  {
+   "d": "2025-09-16",
+   "k": 1,
+   "t": "俄伊拉克簽署勞動與社會保障合作備忘錄",
+   "s": "兩國勞動部長於俄羅斯職業安全週期間在索契會談並簽署備忘錄，約定交流經驗、合作研究，並就社會保護與勞動制度定期磋商。",
+   "a": [
+    "Russia",
+    "Iraq"
+   ],
+   "lv": "部長級",
+   "st": "已簽署",
+   "src": "官方",
+   "u": "https://mintrud.gov.ru/labour/safety/357",
+   "tp": [
+    "社會保險",
+    "職業安全"
+   ]
+  },
+  {
+   "d": "2025-09-10",
+   "k": 0,
+   "t": "卡達勞工部長會晤菲律賓移工部長",
+   "s": "雙方討論菲律賓勞工招募。卡達轉達海灣國家對菲律賓家事勞工招募新規的疑慮；菲律賓表示不設最低工資，體檢自願且由菲律賓負擔，並確認採用標準契約。",
+   "a": [
+    "Philippines",
+    "Qatar"
+   ],
+   "lv": "部長級",
+   "st": "已舉行",
+   "src": "媒體",
+   "u": "https://thepeninsulaqatar.com/article/10/09/2025/labour-minister-meets-philippine-secretary-of-migrant-workers",
+   "tp": [
+    "移工",
+    "工資與工時"
+   ],
+   "fm": [
+    "雙邊"
+   ]
+  },
+  {
    "d": "2025-08-28",
    "k": 2,
    "t": "馬來西亞下議院通過2025年零工工作者法案",
@@ -1172,6 +1944,28 @@
    "tp": [
     "就業服務",
     "AI與數位"
+   ]
+  },
+  {
+   "d": "2025-08-25",
+   "k": 0,
+   "t": "印尼移工保護部長訪日本厚生勞動省",
+   "s": "印尼移工保護部長在東京與日本厚生勞動副大臣會談，提及經濟夥伴協定下護理與照顧人員的接收；日方說明新設的育成就勞制度，並表示將確保印尼勞工安心工作。",
+   "a": [
+    "Indonesia",
+    "Japan"
+   ],
+   "lv": "副部長級",
+   "st": "已舉行",
+   "src": "官方",
+   "u": "https://www.mhlw.go.jp/stf/photo_report/2025/ph0825-01.html",
+   "tp": [
+    "移工",
+    "高齡",
+    "技能與職訓"
+   ],
+   "fm": [
+    "雙邊"
    ]
   },
   {
@@ -1221,6 +2015,45 @@
    "u": "https://subsites.chinadaily.com.cn/supremepeoplescourt/2025-08/08/c_1115474.htm",
    "tp": [
     "社會保險"
+   ]
+  },
+  {
+   "d": "2025-07-16",
+   "k": 1,
+   "t": "澳巴紐與ILO啟動勞動治理三年計畫",
+   "s": "澳洲出資、巴紐政府共同主導、ILO提供技術支援的三年計畫啟動並交換簽署文件，目標是加強勞工保護、社會對話、勞動市場行政與資料系統，含勞動力調查。",
+   "a": [
+    "Australia",
+    "Papua New Guinea",
+    "ILO"
+   ],
+   "lv": "部長級",
+   "st": "已簽署",
+   "src": "國際組織",
+   "u": "https://www.ilo.org/resource/news/new-programme-strengthen-labour-governance-papua-new-guinea-launched",
+   "tp": [
+    "勞資關係",
+    "就業服務"
+   ]
+  },
+  {
+   "d": "2025-07-04",
+   "k": 2,
+   "t": "美國H.R.1法：加班費所得扣除與短期訓練助學金",
+   "s": "Public Law 119-21是綜合預算調節法。第70202條讓合格加班費中超過正常時薪的部分可列所得扣除，每年上限12,500美元（合併申報25,000美元）；第83002條增訂短期職業訓練的Pell助學金。",
+   "a": [
+    "United States"
+   ],
+   "lv": "國會",
+   "st": "已頒布",
+   "src": "法規資料庫",
+   "u": "https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm",
+   "m": [
+    "https://www.irs.gov/newsroom/what-to-know-about-the-no-tax-on-overtime-deduction"
+   ],
+   "tp": [
+    "工資與工時",
+    "技能與職訓"
    ]
   },
   {
@@ -1274,6 +2107,24 @@
    ]
   },
   {
+   "d": "2025-06-13",
+   "k": 2,
+   "t": "日本通過年金制度改革法擴大納保",
+   "s": "日本通過年金制度改正法，讓中小企業短時間勞工加入厚生年金與健康保險，放寬在職老年年金減額，消除遺屬年金性別差異，分階段提高投保薪資上限。",
+   "a": [
+    "Japan"
+   ],
+   "lv": "國會",
+   "st": "已通過",
+   "src": "官方",
+   "u": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000147284_00017.html",
+   "tp": [
+    "社會保險",
+    "高齡",
+    "性別"
+   ]
+  },
+  {
    "d": "2025-06-10",
    "k": 1,
    "t": "泰國批准ILO職業安全衛生公約第155號等公約",
@@ -1308,6 +2159,23 @@
    ]
   },
   {
+   "d": "2025-06-04",
+   "k": 2,
+   "t": "日本立法課雇主防治顧客騷擾義務",
+   "s": "日本通過勞動施策綜合推進法修正，要求雇主就顧客騷擾採取雇用管理措施，包括訂定方針、設置申訴窗口與事後處理，禁止不利對待申訴者，2026年10月1日施行。",
+   "a": [
+    "Japan"
+   ],
+   "lv": "國會",
+   "st": "已生效",
+   "src": "專業機構",
+   "u": "https://www.businesslawyers.jp/articles/1457",
+   "tp": [
+    "職業安全",
+    "勞資關係"
+   ]
+  },
+  {
    "d": "2025-05-28",
    "k": 2,
    "t": "美國海關對一艘中國大陸籍漁船的漁獲發布暫扣令",
@@ -1339,6 +2207,22 @@
    ],
    "m": [
     "https://www.courtsofnz.govt.nz/cases/toputanga-tapuhi-kaitiaki-o-aotearoa-v-attorney-general"
+   ]
+  },
+  {
+   "d": "2025-05-14",
+   "k": 2,
+   "t": "日本修正勞安衛法，壓力檢查擴及小企業",
+   "s": "日本公布勞動安全衛生法及作業環境測定法部分修正法，取消未滿50人事業場僅負努力義務的例外，所有事業場每年須實施壓力檢查，該項定自2028年4月1日施行。",
+   "a": [
+    "Japan"
+   ],
+   "lv": "國會",
+   "st": "已頒布",
+   "src": "專業機構",
+   "u": "https://global.lockton.com/us/en/news-insights/japan-expands-mandatory-stress-checks-to-all-workplaces-from-2028",
+   "tp": [
+    "職業安全"
    ]
   },
   {
@@ -1431,6 +2315,49 @@
    ]
   },
   {
+   "d": "2025-05-11",
+   "k": 0,
+   "t": "泰國勞工部長於濟州會晤韓國僱傭勞動部代理首長",
+   "s": "APEC人力資源部長會議前，雙方討論合法勞務移動、擴大泰國勞工在餐飲、旅宿與高齡照顧的就業、技能發展與權益保護、非法居留問題，以及AI與自動化技能提升。",
+   "a": [
+    "Thailand",
+    "Korea"
+   ],
+   "lv": "部長級",
+   "st": "已舉行",
+   "src": "官方",
+   "u": "https://www.mol.go.th/en/news/labour-minister-strengthens-asean-labour-cooperation-meets-ministers-of-south-korea-and-malaysia-to-elevate-thai-workforce-to-international-standards-ahead-of-apec-2025",
+   "tp": [
+    "移工",
+    "高齡",
+    "技能與職訓"
+   ],
+   "fm": [
+    "雙邊"
+   ]
+  },
+  {
+   "d": "2025-05-11",
+   "k": 0,
+   "t": "泰國與馬來西亞勞動部長於濟州會談",
+   "s": "雙方討論在東協勞動發展上的帶頭角色，包括綠色經濟與零工工作者、以觀光創造就業的兩城一目的地構想；馬方表示規劃推出新的勞動保護立法並交流做法。",
+   "a": [
+    "Thailand",
+    "Malaysia"
+   ],
+   "lv": "部長級",
+   "st": "已舉行",
+   "src": "官方",
+   "u": "https://www.mol.go.th/en/news/labour-minister-strengthens-asean-labour-cooperation-meets-ministers-of-south-korea-and-malaysia-to-elevate-thai-workforce-to-international-standards-ahead-of-apec-2025",
+   "tp": [
+    "勞資關係",
+    "技能與職訓"
+   ],
+   "fm": [
+    "雙邊"
+   ]
+  },
+  {
    "d": "2025-04-29",
    "k": 1,
    "t": "俄羅斯與烏茲別克勞務移民工作小組簽署議定書",
@@ -1495,6 +2422,26 @@
    ]
   },
   {
+   "d": "2025-04",
+   "k": 1,
+   "t": "秘魯與中國大陸簽署促進高品質充分就業合作備忘錄",
+   "s": "中國大陸人力資源和社會保障部部長在4月25日金磚國家勞動就業部長會議前訪問秘魯，與秘魯勞動及就業促進部長簽署促進高品質充分就業合作諒解備忘錄。確切簽署日沒有載明。",
+   "a": [
+    "Peru",
+    "China"
+   ],
+   "lv": "部長級",
+   "st": "已簽署",
+   "src": "官方",
+   "u": "https://chinajob.mohrss.gov.cn/c/2025-04-27/432422.shtml",
+   "m": [
+    "https://www.revistaoriental.com/china-y-peru-en-alianza-clave/"
+   ],
+   "tp": [
+    "就業服務"
+   ]
+  },
+  {
    "d": "2025-03-26",
    "k": 2,
    "t": "智利公布第21.735號年金改革法",
@@ -1512,6 +2459,44 @@
    ]
   },
   {
+   "d": "2025-03-12",
+   "k": 2,
+   "t": "紐西蘭將雇主侵占工資入罪",
+   "s": "《雇主竊盜刑法修正法案》以63比60通過三讀，雇主故意不支付應付勞工款項構成竊盜，勞工可向警方報案。",
+   "a": [
+    "New Zealand"
+   ],
+   "lv": "國會",
+   "st": "已通過",
+   "src": "媒體",
+   "u": "https://www.rnz.co.nz/news/national/544621/theft-is-theft-bill-making-employers-theft-of-workers-wages-a-crime-passes",
+   "tp": [
+    "工資與工時",
+    "移工"
+   ]
+  },
+  {
+   "d": "2025-03-04",
+   "k": 0,
+   "t": "泰國與以色列勞動部長商定擴大泰國勞工名額",
+   "s": "以色列勞動部長訪問泰國，雙方同意把農業名額提高到1萬3千人、營造業8,500人。以色列另表示也準備接收旅宿、餐飲與護理等服務業勞工，沒有定名額，並願儘速考慮簽署勞動備忘錄。",
+   "a": [
+    "Thailand",
+    "Israel"
+   ],
+   "lv": "部長級",
+   "st": "已舉行",
+   "src": "官方",
+   "u": "https://www.mol.go.th/en/news/labour-minister-joins-hands-with-israeli-labour-minister-requesting-increased-quota-of-thai-workers-in-agriculture-construction-hotels-and-services-earning-high-income-and-good-welfare",
+   "tp": [
+    "移工",
+    "職業安全"
+   ],
+   "fm": [
+    "雙邊"
+   ]
+  },
+  {
    "d": "2025-03",
    "k": 1,
    "t": "紐西蘭與巴紐簽署2025至2029夥伴關係聲明",
@@ -1526,6 +2511,23 @@
    "u": "https://www.mfat.govt.nz/assets/Countries-and-Regions/Pacific/Papua-New-Guinea-/New-Zealand-Papua-New-Guinea-Economic-Plan-of-Action-2025-2029.pdf",
    "tp": [
     "移工"
+   ]
+  },
+  {
+   "d": "2025-02-21",
+   "k": 2,
+   "t": "墨西哥勞工住宅基金與勞動法修正",
+   "s": "修法讓勞工住宅基金機構得興建供勞工購置或社會租賃的住宅，貸款扣薪上限20%、租金扣款上限30%，並調整缺勤與病假期間的提撥與扣款；公布次日生效。",
+   "a": [
+    "Mexico"
+   ],
+   "lv": "國會",
+   "st": "已頒布",
+   "src": "專業機構",
+   "u": "https://www.hklaw.com/en/insights/publications/2025/03/reforma-al-instituto-del-fondo-nacional-de-la-vivienda",
+   "tp": [
+    "社會保險",
+    "工資與工時"
    ]
   },
   {
@@ -1595,6 +2597,23 @@
    ]
   },
   {
+   "d": "2025-01-05",
+   "k": 2,
+   "t": "美國社會安全公平法",
+   "s": "廢除政府年金抵銷與意外之財扣減兩項規定，使領有非投保工作年金者的社會安全給付不再因此減少，適用2023年12月以後的給付。",
+   "a": [
+    "United States"
+   ],
+   "lv": "國會",
+   "st": "已頒布",
+   "src": "法規資料庫",
+   "u": "https://www.govinfo.gov/content/pkg/PLAW-118publ273/html/PLAW-118publ273.htm",
+   "tp": [
+    "社會保險",
+    "高齡"
+   ]
+  },
+  {
    "d": "2025-01-01",
    "k": 2,
    "t": "新加坡平台工作者法施行",
@@ -1631,6 +2650,61 @@
    ]
   },
   {
+   "d": "2024-12-21",
+   "k": 0,
+   "t": "澳洲與東帝汶宣布勞動流動與技能夥伴",
+   "s": "兩國總理宣布勞動流動與技能夥伴關係，四年近5,000萬澳元，在帝力設招募與訓練中心、擴大英語訓練與澳洲資格認證，支持2027至28年度1萬名東帝汶勞工在澳就業目標。",
+   "a": [
+    "Australia",
+    "Timor-Leste"
+   ],
+   "lv": "元首或總理",
+   "st": "已舉行",
+   "src": "官方",
+   "u": "https://www.pm.gov.au/media/joint-statement-2",
+   "tp": [
+    "移工",
+    "技能與職訓",
+    "就業服務"
+   ],
+   "fm": [
+    "雙邊"
+   ]
+  },
+  {
+   "d": "2024-12-19",
+   "k": 2,
+   "t": "墨西哥座椅法（Ley Silla）",
+   "s": "修正聯邦勞動法，雇主須提供附靠背座椅或休息區，除安全或職務特殊原因外不得要求全班站立，工作規則須納入休息規定；公布180日後生效。",
+   "a": [
+    "Mexico"
+   ],
+   "lv": "國會",
+   "st": "已頒布",
+   "src": "專業機構",
+   "u": "https://www.hklaw.com/es/insights/publications/2024/12/reforma-a-la-ley-federal-del-trabajo-para-descanso",
+   "tp": [
+    "職業安全",
+    "工資與工時"
+   ]
+  },
+  {
+   "d": "2024-11-13",
+   "k": 2,
+   "t": "新加坡擴增陪產假並創設共享育嬰假",
+   "s": "新加坡國會通過兒童培育共同儲蓄法修正，政府給薪陪產假由2週增為4週，新設共享育嬰假，2025年起6週、2026年4月起10週，多數措施2025年4月1日生效。",
+   "a": [
+    "Singapore"
+   ],
+   "lv": "國會",
+   "st": "已通過",
+   "src": "官方",
+   "u": "https://www.msf.gov.sg/media-room/article/amendments-to-child-development-co-savings-act-enhanced-paternity-leave-and-new-shared-parental-leave-scheme-from-1-april-2025-to-strengthen-support-for-working-parents",
+   "tp": [
+    "性別"
+   ]
+  },
+  {
    "d": "2024-11-09",
    "k": 2,
    "t": "俄羅斯簽署加重組織非法移民責任之法律",
@@ -1644,6 +2718,40 @@
    "u": "https://www.interfax.ru/russia/990960",
    "tp": [
     "移工"
+   ]
+  },
+  {
+   "d": "2024-11-07",
+   "k": 2,
+   "t": "菲律賓企業本位教育訓練法（RA 12063）",
+   "s": "整合學徒制、見習與雙軌訓練為單一職能本位架構，須向技職教育主管機關TESDA登記，學徒津貼不低於最低工資75%，結訓者享優先僱用，並設租稅誘因與罰則。",
+   "a": [
+    "Philippines"
+   ],
+   "lv": "元首或總理",
+   "st": "已頒布",
+   "src": "法規資料庫",
+   "u": "https://lawphil.net/statutes/repacts/ra2024/ra_12063_2024.html",
+   "tp": [
+    "技能與職訓",
+    "青年"
+   ]
+  },
+  {
+   "d": "2024-11-06",
+   "k": 1,
+   "t": "澳洲與阿聯CEPA納入勞動內容",
+   "s": "澳洲與阿拉伯聯合大公國在坎培拉簽署全面經濟夥伴協定，2025年10月1日生效，將勞動考量納入貿易投資架構，目標是穩定、具生產力且包容的勞動力。",
+   "a": [
+    "Australia",
+    "United Arab Emirates"
+   ],
+   "lv": "部長級",
+   "st": "已生效",
+   "src": "官方",
+   "u": "https://www.moet.gov.ae/en/uae-australia-comprehensive-economic-partnership-agreement",
+   "tp": [
+    "勞資關係"
    ]
   },
   {
@@ -1718,6 +2826,25 @@
    ]
   },
   {
+   "d": "2024-09-26",
+   "k": 2,
+   "t": "韓國延長育嬰假與配偶陪產假",
+   "s": "韓國國會通過修法：父母各請育嬰假超過3個月者，以及單親、重度身心障礙兒家長，每人育嬰假由1年延為1年6個月；配偶陪產假增為20天，不孕治療假增為6天。2025年2月23日施行。",
+   "a": [
+    "Korea"
+   ],
+   "lv": "國會",
+   "st": "已通過",
+   "src": "媒體",
+   "u": "https://view.asiae.co.kr/en/article/2024092620040069998",
+   "m": [
+    "https://global.lockton.com/us/en/news-insights/south-korea-expands-family-leave-entitlements"
+   ],
+   "tp": [
+    "性別"
+   ]
+  },
+  {
    "d": "2024-09-24",
    "k": 2,
    "t": "秘魯公布年金制度現代化法第32123號",
@@ -1732,6 +2859,42 @@
    "tp": [
     "社會保險",
     "高齡"
+   ]
+  },
+  {
+   "d": "2024-09-23",
+   "k": 2,
+   "t": "菲律賓船員大憲章（RA 12021）",
+   "s": "菲律賓制定船員大憲章，規範菲籍船員的權利義務、資格、僱用條件以及教育訓練要求。",
+   "a": [
+    "Philippines"
+   ],
+   "lv": "元首或總理",
+   "st": "已頒布",
+   "src": "法規資料庫",
+   "u": "https://lawphil.net/statutes/repacts/ra2024/ra_12021_2024.html",
+   "tp": [
+    "移工",
+    "技能與職訓"
+   ]
+  },
+  {
+   "d": "2024-09-15",
+   "k": 2,
+   "t": "馬來西亞工會法與勞資關係法修正條文施行",
+   "s": "2024年工會法修正案，以及2020年勞資關係法修正案先前未施行的部分條文，2024年9月15日施行，目的是符合國際勞工標準及基本原則與權利宣言。",
+   "a": [
+    "Malaysia"
+   ],
+   "lv": "政府",
+   "st": "已生效",
+   "src": "國際組織",
+   "u": "https://www.ilo.org/resource/news/malaysia-and-ilo-strengthen-commitment-industrial-harmony-landmark",
+   "m": [
+    "https://www.malaymail.com/news/malaysia/2020/12/28/hr-minister-amendments-to-industrial-relations-act-to-come-into-effect-on-j/1935598"
+   ],
+   "tp": [
+    "勞資關係"
    ]
   },
   {
@@ -1766,6 +2929,55 @@
    "tp": [
     "就業服務",
     "AI與數位"
+   ]
+  },
+  {
+   "d": "2024-09-09",
+   "k": 0,
+   "t": "金磚勞動就業部長會議在索契舉行",
+   "s": "俄羅斯擔任主席國主辦第10屆金磚勞動就業部長會議，宣言聚焦技能發展、數位平臺勞工保護、推動社會保障與安全健康工作環境，並承諾建立金磚職安衛網絡。",
+   "a": [
+    "Russia",
+    "Brazil",
+    "India",
+    "China",
+    "South Africa",
+    "Egypt",
+    "Ethiopia",
+    "Iran",
+    "United Arab Emirates"
+   ],
+   "lv": "部長級",
+   "st": "已舉行",
+   "src": "國際組織",
+   "u": "https://www.ilo.org/resource/news/ilo-director-general-commends-brics-far-reaching-declaration-more-human",
+   "tp": [
+    "技能與職訓",
+    "社會保險",
+    "職業安全"
+   ],
+   "fm": [
+    "多邊"
+   ]
+  },
+  {
+   "d": "2024-08-28",
+   "k": 0,
+   "t": "香港勞工及福利局局長赴京拜會人社部部長",
+   "s": "香港勞工及福利局局長率團拜會中國大陸人力資源和社會保障部部長，匯報香港吸納人才措施與勞工事務進展，並就建設國際高端人才樞紐交換意見。",
+   "a": [
+    "Hong Kong, China",
+    "China"
+   ],
+   "lv": "部長級",
+   "st": "已舉行",
+   "src": "官方",
+   "u": "https://www.info.gov.hk/gia/general/202408/28/P2024082800301.htm",
+   "tp": [
+    "就業服務"
+   ],
+   "fm": [
+    "雙邊"
    ]
   },
   {
@@ -1821,6 +3033,28 @@
    ]
   },
   {
+   "d": "2024-08-14",
+   "k": 0,
+   "t": "第9屆臺菲勞工會議達成7項共識",
+   "s": "臺灣勞動部長與菲律賓移工部長在八打雁共同主持會議，同意更新直接聘僱備忘錄並納入機構看護、推動移工留才久用轉任中階技術、合作培訓照顧技能及查處非法媒介。",
+   "a": [
+    "Chinese Taipei",
+    "Philippines"
+   ],
+   "lv": "部長級",
+   "st": "已舉行",
+   "src": "官方",
+   "u": "https://www.mol.gov.tw/1607/1632/1633/73360/",
+   "tp": [
+    "移工",
+    "技能與職訓",
+    "高齡"
+   ],
+   "fm": [
+    "雙邊"
+   ]
+  },
+  {
    "d": "2024-08-01",
    "k": 2,
    "t": "智利第21.643號法（職場騷擾與暴力防治）生效",
@@ -1835,6 +3069,80 @@
    "tp": [
     "性別",
     "職業安全"
+   ]
+  },
+  {
+   "d": "2024-08",
+   "k": 0,
+   "t": "紐西蘭與萬那杜會談季節工人數",
+   "s": "總理訪問紐西蘭期間，萬那杜就紐西蘭打算把認可季節雇主計畫名額加倍表態：國內人口少，大量外流會影響國內勞動市場，須先內部討論，同時肯定匯款對家庭的助益。",
+   "a": [
+    "New Zealand",
+    "Vanuatu"
+   ],
+   "lv": "元首或總理",
+   "st": "已舉行",
+   "src": "媒體",
+   "u": "https://www.rnz.co.nz/news/pacific/524742/vanuatu-leader-talks-marijuana-seasonal-workers-and-cyclones-in-new-zealand",
+   "tp": [
+    "移工"
+   ],
+   "fm": [
+    "雙邊"
+   ]
+  },
+  {
+   "d": "2024-07-15",
+   "k": 0,
+   "t": "菲律賓移工部長赴利雅德拜會沙烏地阿拉伯部長",
+   "s": "沙烏地阿拉伯人力資源及社會發展部長在利雅德接見菲律賓移工部長，商談勞動市場領域的雙邊合作與擴大協作，並邀請菲方出席2025年1月的國際勞動市場會議。",
+   "a": [
+    "Philippines",
+    "Saudi Arabia"
+   ],
+   "lv": "部長級",
+   "st": "已舉行",
+   "src": "官方",
+   "u": "https://hrsd.gov.sa/en/media-center/news/150720247",
+   "tp": [
+    "移工"
+   ],
+   "fm": [
+    "雙邊"
+   ]
+  },
+  {
+   "d": "2024-07-12",
+   "k": 1,
+   "t": "香港積金局與廣東省社會保險基金管理局簽署養老保險豁免備忘錄",
+   "s": "在廣東受僱的香港強制性公積金成員，可用簡化程序申請免參加當地基本養老保險；只有單向適用。",
+   "a": [
+    "Hong Kong, China",
+    "China"
+   ],
+   "lv": "司局級",
+   "st": "已簽署",
+   "src": "官方",
+   "u": "https://www.mpfa.org.hk/en/mpfa/corporate-events/media-and-stakeholder-activities/240712_mou",
+   "tp": [
+    "社會保險"
+   ]
+  },
+  {
+   "d": "2024-07-01",
+   "k": 1,
+   "t": "加烏現代化自由貿易協定生效",
+   "s": "加拿大與烏克蘭現代化自由貿易協定於2024年7月1日生效，更新並增訂勞動、環境、服務貿易、投資與數位貿易等內容。",
+   "a": [
+    "Canada",
+    "Ukraine"
+   ],
+   "lv": "政府",
+   "st": "已生效",
+   "src": "官方",
+   "u": "https://www.canada.ca/en/global-affairs/news/2024/07/modernized-canada-ukraine-free-trade-agreement-enters-into-force.html",
+   "tp": [
+    "勞資關係"
    ]
   },
   {
@@ -1867,6 +3175,23 @@
    "u": "https://www.canada.ca/en/employment-social-development/news/2024/06/legislation-to-ban-the-use-of-replacement-workers-receives-royal-assent.html",
    "tp": [
     "勞資關係"
+   ]
+  },
+  {
+   "d": "2024-06-20",
+   "k": 2,
+   "t": "加拿大永續就業法",
+   "s": "C-50永續就業法獲御准，要求自2025年起提出永續就業行動計畫，設秘書處與含勞工、產業、原住民代表的夥伴委員會，協助勞工取得淨零轉型所需技能。",
+   "a": [
+    "Canada"
+   ],
+   "lv": "國會",
+   "st": "已通過",
+   "src": "官方",
+   "u": "https://www.canada.ca/en/natural-resources-canada/news/2024/06/the-canadian-sustainable-jobs-act-becomes-law.html",
+   "tp": [
+    "技能與職訓",
+    "就業服務"
    ]
   },
   {
@@ -1938,6 +3263,26 @@
    ]
   },
   {
+   "d": "2024-06-06",
+   "k": 0,
+   "t": "紐西蘭與斐濟總理會談談RSE",
+   "s": "紐西蘭總理訪斐濟，兩國總理舉行聯合記者會，斐方表示透過認可季節雇主計畫（RSE）的勞動流動持續成長，歡迎紐西蘭進一步支持。",
+   "a": [
+    "New Zealand",
+    "Fiji"
+   ],
+   "lv": "元首或總理",
+   "st": "已舉行",
+   "src": "媒體",
+   "u": "https://www.rnz.co.nz/news/politics/518806/watch-live-christopher-luxon-and-sitiveni-rabuka-hold-joint-press-conference-in-suva",
+   "tp": [
+    "移工"
+   ],
+   "fm": [
+    "雙邊"
+   ]
+  },
+  {
    "d": "2024-06-01",
    "k": 2,
    "t": "馬來西亞職業安全衛生法修正案自2024年6月1日生效",
@@ -1951,6 +3296,66 @@
    "u": "https://www.malaymail.com/news/malaysia/2024/04/04/human-resources-ministry-amended-occupational-safety-and-health-act-to-come-into-force-on-june-1/127335",
    "tp": [
     "職業安全"
+   ]
+  },
+  {
+   "d": "2024-06",
+   "k": 0,
+   "t": "紐巴總理會談談擴大RSE名額",
+   "s": "紐西蘭總理過境巴紐與巴紐總理會面，討論在新版夥伴關係中增加巴紐季節園藝工名額；紐西蘭主張RSE總量分階段由約19,000人倍增，巴紐盼勞工能取得技能資格。",
+   "a": [
+    "New Zealand",
+    "Papua New Guinea"
+   ],
+   "lv": "元首或總理",
+   "st": "已舉行",
+   "src": "媒體",
+   "u": "https://www.rnz.co.nz/news/political/519673/prime-minister-christopher-luxon-talks-to-media-from-papua-new-guinea",
+   "tp": [
+    "移工",
+    "技能與職訓"
+   ],
+   "fm": [
+    "雙邊"
+   ]
+  },
+  {
+   "d": "2024-05-24",
+   "k": 0,
+   "t": "馬來西亞人力資源部長拜會日本厚勞大臣",
+   "s": "馬來西亞人力資源部長在東京拜會日本厚生勞動大臣，就照護、醫療與勞動等高齡社會課題、人力資本培育合作，以及2028年日本主辦國際技能競賽的協力交換意見。",
+   "a": [
+    "Japan",
+    "Malaysia"
+   ],
+   "lv": "部長級",
+   "st": "已舉行",
+   "src": "官方",
+   "u": "https://www.mhlw.go.jp/stf/photo/2024/05/ph0524-01.html",
+   "tp": [
+    "高齡",
+    "技能與職訓"
+   ],
+   "fm": [
+    "雙邊"
+   ]
+  },
+  {
+   "d": "2024-05-24",
+   "k": 2,
+   "t": "日本修正育兒照護休業法擴大彈性工作",
+   "s": "日本通過育兒及照護休業法等修正，要求雇主為育有3歲以上幼兒員工提供彈性工作選項，擴大加班免除對象，男性育嬰假取得率公布義務擴及逾300人企業，多數措施2025年4月施行。",
+   "a": [
+    "Japan"
+   ],
+   "lv": "國會",
+   "st": "已通過",
+   "src": "專業機構",
+   "u": "https://global.lockton.com/us/en/news-insights/japan-introduces-flexible-work-entitlements-for-parents-with-young-children",
+   "tp": [
+    "性別",
+    "工資與工時",
+    "高齡"
    ]
   },
   {
@@ -2072,6 +3477,25 @@
    ]
   },
   {
+   "d": "2024-02-20",
+   "k": 2,
+   "t": "澳洲《強化雇主守法移民修正法》",
+   "s": "新增脅迫移工違反簽證工作條件的刑事與民事責任，違法雇主可被禁止聘僱臨時簽證持有人並公告名單，廢除處罰違規工作移工的舊條款；2024年7月1日施行。",
+   "a": [
+    "Australia"
+   ],
+   "lv": "國會",
+   "st": "已頒布",
+   "src": "法規資料庫",
+   "u": "https://www.legislation.gov.au/C2024A00001/asmade",
+   "m": [
+    "https://www.legal500.com/intelligence/australia/immigration/increased-protection-for-temporary-migrant-workers"
+   ],
+   "tp": [
+    "移工"
+   ]
+  },
+  {
    "d": "2024-02-16",
    "k": 1,
    "t": "臺灣與印度視訊簽署勞工合作備忘錄",
@@ -2086,6 +3510,47 @@
    "u": "https://www.mol.gov.tw/1607/1632/1640/66411/",
    "tp": [
     "移工"
+   ]
+  },
+  {
+   "d": "2024-02-05",
+   "k": 0,
+   "t": "印尼人力部長訪星談護理人力赴星就業",
+   "s": "印尼人力部長在新加坡與人力部長會談，感謝新加坡聘用印尼護理人員，希望持續開放醫療照護職缺，並提及餐飲、旅宿與零售人力；新加坡表示歡迎印尼護理師。",
+   "a": [
+    "Singapore",
+    "Indonesia"
+   ],
+   "lv": "部長級",
+   "st": "已舉行",
+   "src": "媒體",
+   "u": "https://nasional.kontan.co.id/news/singapura-terima-perawat-indonesia-bekerja-di-rumah-sakit-dan-fasilitas-kesehatan",
+   "tp": [
+    "移工"
+   ],
+   "fm": [
+    "雙邊"
+   ]
+  },
+  {
+   "d": "2024-01-23",
+   "k": 0,
+   "t": "德國與越南勞動部長在河內簽署勞動移民聯合意向聲明",
+   "s": "德國聯邦勞動部長隨總統訪問越南，與越南勞動部長在河內簽署勞動移民合作聯合意向聲明，建立定期會議，交換法律與諮詢資訊並處理程序問題，首次會議訂於2024年內舉行。",
+   "a": [
+    "Viet Nam",
+    "Germany"
+   ],
+   "lv": "部長級",
+   "st": "已舉行",
+   "src": "官方",
+   "u": "https://www.bmas.de/DE/Service/Presse/Meldungen/2024/asienreise-hubertus-heil.html",
+   "tp": [
+    "移工",
+    "技能與職訓"
+   ],
+   "fm": [
+    "雙邊"
    ]
   },
   {
@@ -2188,6 +3653,22 @@
    ]
   },
   {
+   "d": "2023-12-12",
+   "k": 2,
+   "t": "臺灣立法院三讀通過最低工資法",
+   "s": "最低工資法共19條，設勞資政學四方審議會每年第3季開會，以消費者物價指數年增率為應參採指標；低於最低工資者處新臺幣2萬至100萬元罰鍰，情節重大可至150萬元。",
+   "a": [
+    "Chinese Taipei"
+   ],
+   "lv": "國會",
+   "st": "已通過",
+   "src": "官方",
+   "u": "https://www.mol.gov.tw/1607/1632/1640/65500/post",
+   "tp": [
+    "工資與工時"
+   ]
+  },
+  {
    "d": "2023-12-11",
    "k": 2,
    "t": "澳洲公布移民策略與八項關鍵行動",
@@ -2239,6 +3720,45 @@
    ]
   },
   {
+   "d": "2023-10-25",
+   "k": 1,
+   "t": "奧地利與菲律賓簽署專業人才招募備忘錄",
+   "s": "雙方在馬尼拉簽署合格專業人員招募備忘錄，涵蓋技術人力招募、職業訓練合作與防止非正規移民；奧地利稱為該國第一份這類協議。",
+   "a": [
+    "Philippines",
+    "Austria"
+   ],
+   "lv": "政府",
+   "st": "已簽署",
+   "src": "官方",
+   "u": "https://www.bmwet.gv.at/Presse/Archiv/Archiv-Pressemeldungen-BMAW/BMAW-Pressemeldungen-2023/Oktober-2023/MoU-Manila.html",
+   "tp": [
+    "移工",
+    "技能與職訓"
+   ]
+  },
+  {
+   "d": "2023-10-18",
+   "k": 0,
+   "t": "澳洲與斐濟總理會談確認勞動流動合作",
+   "s": "兩國總理在坎培拉會談，肯認勞動流動對雙方有利，同意共同處理計畫帶來的經濟與社會挑戰，讓PALM符合雙方優先事項，並加強技能發展夥伴關係。",
+   "a": [
+    "Australia",
+    "Fiji"
+   ],
+   "lv": "元首或總理",
+   "st": "已舉行",
+   "src": "官方",
+   "u": "https://www.pm.gov.au/media/visit-australia-prime-minister-republic-fiji",
+   "tp": [
+    "移工",
+    "技能與職訓"
+   ],
+   "fm": [
+    "雙邊"
+   ]
+  },
+  {
    "d": "2023-09-27",
    "k": 2,
    "t": "菲律賓頒布第11962號法，建立國家就業總體計畫",
@@ -2278,6 +3798,60 @@
    ]
   },
   {
+   "d": "2023-07-31",
+   "k": 0,
+   "t": "印尼人力部長在香港會晤勞工及福利局局長",
+   "s": "印尼人力部長與香港勞工及福利局局長會談，要求考慮調高印尼移工最低工資、訂定家庭傭工工時與休息規範、簡化簽證，並開放護理與旅宿等技術職類。",
+   "a": [
+    "Hong Kong, China",
+    "Indonesia"
+   ],
+   "lv": "部長級",
+   "st": "已舉行",
+   "src": "官媒",
+   "u": "https://en.antaranews.com/news/289938/ministry-urges-hong-kong-to-increase-migrant-workers-minimum-wage",
+   "tp": [
+    "移工",
+    "工資與工時"
+   ],
+   "fm": [
+    "雙邊"
+   ]
+  },
+  {
+   "d": "2023-07-31",
+   "k": 2,
+   "t": "臺灣修正並更名性別平等工作法",
+   "s": "立法院三讀通過性別工作平等法修正並更名，增訂權勢性騷擾、外部申訴管道與懲罰性賠償，要求10人以上未達30人雇主設申訴管道，部分條文2024年3月8日施行。",
+   "a": [
+    "Chinese Taipei"
+   ],
+   "lv": "國會",
+   "st": "已通過",
+   "src": "官方",
+   "u": "https://www.mol.gov.tw/1607/1632/1640/61913/post",
+   "tp": [
+    "性別"
+   ]
+  },
+  {
+   "d": "2023-07-21",
+   "k": 1,
+   "t": "韓國與沙烏地阿拉伯簽署勞動合作備忘錄",
+   "s": "韓國僱用勞動部長與沙烏地阿拉伯人力資源暨社會發展部長在印度印多爾出席G20勞動就業部長會議期間，簽署勞動領域合作備忘錄，促進勞動與就業議題合作。",
+   "a": [
+    "Korea",
+    "Saudi Arabia"
+   ],
+   "lv": "部長級",
+   "st": "已簽署",
+   "src": "官方",
+   "u": "https://hrsd.gov.sa/en/media-center/news/271258963",
+   "tp": [
+    "就業服務"
+   ]
+  },
+  {
    "d": "2023-07-15",
    "k": 2,
    "t": "汶萊實施國家退休計畫SPK",
@@ -2311,6 +3885,69 @@
    "u": "https://www.thestar.com.my/aseanplus/aseanplus-news/2025/02/19/brunei039s-second-phase-of-minimum-wage-policy-covers-more-industries-from-april-2025",
    "tp": [
     "工資與工時"
+   ]
+  },
+  {
+   "d": "2023-06-30",
+   "k": 2,
+   "t": "澳洲《保護勞工權益修正法》",
+   "s": "明定移工即使違反移民法仍受公平工作法工資與僱用保障；彈性無薪育嬰假由30日增至100日（2023年7月1日起）；超級年金提撥列為法定僱用標準（2024年起）。",
+   "a": [
+    "Australia"
+   ],
+   "lv": "國會",
+   "st": "已頒布",
+   "src": "法規資料庫",
+   "u": "https://www.legislation.gov.au/C2023A00043/asmade/versions",
+   "m": [
+    "https://www.claytonutz.com/insights/2023/july/ir-reforms-2-0-new-protections-and-entitlements-in-protecting-worker-entitlements-bill-passed-by-federal-parliament"
+   ],
+   "tp": [
+    "移工",
+    "性別",
+    "社會保險"
+   ]
+  },
+  {
+   "d": "2023-06-28",
+   "k": 0,
+   "t": "美墨加第二屆勞動理事會（墨西哥城）",
+   "s": "三方在墨西哥城召開第二屆勞動理事會（官員層級），討論職場暴力與歧視政策、合作及技術援助計畫、強迫勞動貨品進口規定的落實，並舉行公開場次與發表聯合聲明。",
+   "a": [
+    "United States",
+    "Canada",
+    "Mexico"
+   ],
+   "lv": "政府",
+   "st": "已舉行",
+   "src": "官方",
+   "u": "https://ustr.gov/about-us/policy-offices/press-office/press-releases/2023/june/united-states-mexico-and-canada-hold-second-meeting-labor-council-under-united-states-mexico-canada",
+   "tp": [
+    "勞資關係",
+    "性別"
+   ],
+   "fm": [
+    "多邊"
+   ]
+  },
+  {
+   "d": "2023-06-23",
+   "k": 0,
+   "t": "越韓勞動部長在河內續簽僱用許可備忘錄",
+   "s": "越南勞動部長與韓國僱用勞動部長在河內簽署文件，延長僱用許可制勞工派遣備忘錄，效期自簽署起2年，續約磋商期間繼續有效。越方2023年目標派出1萬人。",
+   "a": [
+    "Viet Nam",
+    "Korea"
+   ],
+   "lv": "部長級",
+   "st": "已舉行",
+   "src": "官方",
+   "u": "https://en.baochinhphu.vn/more-vietnamese-migrant-workers-facilitated-to-work-in-south-korea-11123062411045789.htm",
+   "tp": [
+    "移工"
+   ],
+   "fm": [
+    "雙邊"
    ]
   },
   {
@@ -2454,6 +4091,48 @@
    ]
   },
   {
+   "d": "2023-05-05",
+   "k": 0,
+   "t": "越日勞動部長在河內舉行工作會談",
+   "s": "越南勞動部長與日本厚生勞動大臣在河內會談，越方要求改善外籍勞工所得與保險保障、給予經濟夥伴協定護理與照護人員更多誘因；日方表示正修正實習生制度。",
+   "a": [
+    "Viet Nam",
+    "Japan"
+   ],
+   "lv": "部長級",
+   "st": "已舉行",
+   "src": "官媒",
+   "u": "https://en.vietnamplus.vn/vietnam-japan-cooperate-in-addressing-human-resources-issues/252580.vnp",
+   "tp": [
+    "移工",
+    "社會保險",
+    "技能與職訓"
+   ],
+   "fm": [
+    "雙邊"
+   ]
+  },
+  {
+   "d": "2023-05",
+   "k": 0,
+   "t": "加拿大勞工部長訪墨談勞動改革",
+   "s": "加拿大勞工部長訪問墨西哥城三天，與墨西哥勞動暨社會福利部長討論聯邦調解暨勞動登記中心與勞動法院在新勞動司法制度的角色，並會見工會與團體，關注強迫勞動與童工。",
+   "a": [
+    "Canada",
+    "Mexico"
+   ],
+   "lv": "部長級",
+   "st": "已舉行",
+   "src": "官方",
+   "u": "https://www.canada.ca/en/employment-social-development/news/2023/05/minister-oregan-in-mexico-city-to-discuss-labour-reforms.html",
+   "tp": [
+    "勞資關係"
+   ],
+   "fm": [
+    "雙邊"
+   ]
+  },
+  {
    "d": "2023-04-28",
    "k": 2,
    "t": "日本通過自由工作者交易適正化法",
@@ -2486,6 +4165,71 @@
    ]
   },
   {
+   "d": "2023-04-22",
+   "k": 0,
+   "t": "日本主辦G7倉敷勞動僱用部長會議",
+   "s": "日本在倉敷舉行G7勞動僱用部長會議，主題為投資於人，討論勞動市場韌性、包容性勞動市場、工作投入與尊嚴勞動，4月23日通過部長宣言。",
+   "a": [
+    "Japan",
+    "Canada",
+    "United States",
+    "G7"
+   ],
+   "lv": "部長級",
+   "st": "已舉行",
+   "src": "官方",
+   "u": "https://www.mhlw.go.jp/stf/g7labour2023.html",
+   "tp": [
+    "技能與職訓",
+    "就業服務",
+    "性別"
+   ],
+   "fm": [
+    "多邊"
+   ]
+  },
+  {
+   "d": "2023-03-30",
+   "k": 0,
+   "t": "美國貿易代表會晤韓國雇用勞動部長",
+   "s": "美國貿易代表在首爾會見韓國雇用勞動部長，討論雙邊貿易關係中的勞動議題、印太經濟架構的勞動專章與韓美自由貿易協定勞動事務理事會，並討論勞動部門直接參與貿易政策與談判的價值。",
+   "a": [
+    "United States",
+    "Korea"
+   ],
+   "lv": "部長級",
+   "st": "已舉行",
+   "src": "官方",
+   "u": "https://ustr.gov/about-us/policy-offices/press-office/press-releases/2023/march/readout-ambassador-katherine-tais-meeting-koreas-minister-employment-and-labor-lee-jung-sik",
+   "tp": [
+    "勞資關係"
+   ],
+   "fm": [
+    "雙邊"
+   ]
+  },
+  {
+   "d": "2023-03-22",
+   "k": 0,
+   "t": "澳洲與薩摩亞總理同意訂PALM備忘錄",
+   "s": "兩國總理在坎培拉會談，討論讓PALM計畫互利並嘉惠薩摩亞人，澳方說明增加技能發展機會的作法，雙方同意把相關進展寫入備忘錄，作為PALM夥伴關係指引。",
+   "a": [
+    "Australia",
+    "Samoa"
+   ],
+   "lv": "元首或總理",
+   "st": "已舉行",
+   "src": "官方",
+   "u": "https://www.pm.gov.au/media/joint-statement-0",
+   "tp": [
+    "移工",
+    "技能與職訓"
+   ],
+   "fm": [
+    "雙邊"
+   ]
+  },
+  {
    "d": "2023-03-21",
    "k": 2,
    "t": "印尼國會通過就業創造法規替代法律為正式法律",
@@ -2515,6 +4259,27 @@
    "u": "https://dof.gob.mx/nota_detalle.php?codigo=5679955&fecha=17/02/2023",
    "m": [
     "https://idconline.mx/comercio-exterior/2023/05/19/mercancias-de-importacion-producidas-con-trabajo-forzoso-u-obligatorio"
+   ]
+  },
+  {
+   "d": "2023-02-15",
+   "k": 0,
+   "t": "澳洲與萬那杜會談太平洋勞動流動計畫與技能",
+   "s": "兩國總理在坎培拉首次雙邊會談，討論太平洋澳洲勞動流動計畫（PALM）。澳方重申照顧勞工福祉，雙方同意研究開拓新行業並擴大技能訓練。",
+   "a": [
+    "Australia",
+    "Vanuatu"
+   ],
+   "lv": "元首或總理",
+   "st": "已舉行",
+   "src": "官方",
+   "u": "https://www.pm.gov.au/media/joint-statement",
+   "tp": [
+    "移工",
+    "技能與職訓"
+   ],
+   "fm": [
+    "雙邊"
    ]
   },
   {
@@ -2575,6 +4340,67 @@
    ]
   },
   {
+   "d": "2023-01-10",
+   "k": 0,
+   "t": "北美領袖峰會宣言納入勞動承諾",
+   "s": "美加墨元首在墨西哥城發表北美宣言，承諾推動正規管道的勞動力流動，落實美墨加協定勞動義務與國際勞工公約，合作根除供應鏈中的強迫勞動與童工，並加強技術教育。",
+   "a": [
+    "United States",
+    "Canada",
+    "Mexico"
+   ],
+   "lv": "元首或總理",
+   "st": "已舉行",
+   "src": "官方",
+   "u": "https://bidenwhitehouse.archives.gov/briefing-room/statements-releases/2023/01/10/declaration-of-north-america-dna/",
+   "tp": [
+    "移工",
+    "技能與職訓"
+   ],
+   "fm": [
+    "多邊"
+   ]
+  },
+  {
+   "d": "2023-01-09",
+   "k": 0,
+   "t": "香港勞工及福利局局長訪菲會晤移工部長",
+   "s": "香港勞工及福利局局長在馬尼拉會晤菲律賓移工部長，就保障在港外籍家庭傭工及加強合作交換意見，翌日另會晤勞工與就業部長，並考察照顧員培訓中心。",
+   "a": [
+    "Hong Kong, China",
+    "Philippines"
+   ],
+   "lv": "部長級",
+   "st": "已舉行",
+   "src": "官方",
+   "u": "https://www.info.gov.hk/gia/general/202301/10/P2023011000214.htm",
+   "tp": [
+    "移工",
+    "技能與職訓",
+    "高齡"
+   ],
+   "fm": [
+    "雙邊"
+   ]
+  },
+  {
+   "d": "2023-01-06",
+   "k": 1,
+   "t": "美日設供應鏈人權與勞動標準工作小組",
+   "s": "美國貿易代表與日本經濟產業大臣簽署合作備忘錄，設立供應鏈人權與國際勞動標準工作小組，交換法規與指引、與企業及勞工團體對話，推廣盡職調查並防止強迫勞動。",
+   "a": [
+    "United States",
+    "Japan"
+   ],
+   "lv": "部長級",
+   "st": "已簽署",
+   "src": "官方",
+   "u": "https://ustr.gov/about-us/policy-offices/press-office/press-releases/2023/january/united-states-and-japan-launch-task-force-promote-human-rights-and-international-labor-standards",
+   "tp": [
+    "勞資關係"
+   ]
+  },
+  {
    "d": "2023-01-01",
    "k": 2,
    "t": "馬來西亞1955年僱傭法修正案自2023年1月1日施行",
@@ -2586,6 +4412,22 @@
    "st": "已生效",
    "src": "官媒",
    "u": "https://www.bernama.com/en/general/news.php?id=2150027"
+  },
+  {
+   "d": "2022-12-29",
+   "k": 2,
+   "t": "美國懷孕勞工公平法",
+   "s": "要求15人以上雇主等對懷孕、生產及相關醫療狀況的已知限制提供合理調整，除非造成不當困難；不得強迫休假或因要求調整而報復，由平等就業機會委員會執行。",
+   "a": [
+    "United States"
+   ],
+   "lv": "國會",
+   "st": "已頒布",
+   "src": "官方",
+   "u": "https://www.eeoc.gov/history/pregnant-workers-fairness-act",
+   "tp": [
+    "性別"
+   ]
   },
   {
    "d": "2022-12-27",
@@ -2636,6 +4478,23 @@
    ]
   },
   {
+   "d": "2022-12-01",
+   "k": 2,
+   "t": "加拿大聯邦管轄勞工10日有薪病假",
+   "s": "加拿大勞動法修正使聯邦管轄民營職場勞工每年最多有10日有薪病假，涵蓋近百萬人；無薪醫療假上限另由17週延長至27週。",
+   "a": [
+    "Canada"
+   ],
+   "lv": "政府",
+   "st": "已生效",
+   "src": "官方",
+   "u": "https://www.canada.ca/en/employment-social-development/news/2022/12/10-days-of-paid-sick-leave-now-in-force-for-nearly-1million-federally-regulated-workers-across-canada.html",
+   "tp": [
+    "工資與工時",
+    "職業安全"
+   ]
+  },
+  {
    "d": "2022-11-29",
    "k": 1,
    "t": "越南與寮國簽署人力資源發展合作協議",
@@ -2651,6 +4510,77 @@
    "tp": [
     "技能與職訓",
     "移工"
+   ]
+  },
+  {
+   "d": "2022-11-29",
+   "k": 1,
+   "t": "秘魯與智利簽署勞動合作備忘錄與就業服務協議",
+   "s": "第四屆雙邊內閣會議在聖地牙哥舉行期間，兩國勞動部簽署諒解備忘錄；秘魯國家就業服務總局另與智利培訓就業署簽署機構合作協議。",
+   "a": [
+    "Peru",
+    "Chile"
+   ],
+   "lv": "部長級",
+   "st": "已簽署",
+   "src": "官媒",
+   "u": "https://andina.pe/agencia/noticia-peru-y-chile-firman-importantes-acuerdos-iv-gabinete-binacional-919781.aspx",
+   "tp": [
+    "就業服務",
+    "技能與職訓"
+   ]
+  },
+  {
+   "d": "2022-11-28",
+   "k": 2,
+   "t": "澳洲通過Respect@Work法案",
+   "s": "雇主負有積極義務，採合理相稱措施消除性別歧視、性騷擾與報復；人權委員會取得評估與執行權；明文禁止基於性別的敵意工作環境。",
+   "a": [
+    "Australia"
+   ],
+   "lv": "國會",
+   "st": "已通過",
+   "src": "官方",
+   "u": "https://www.pm.gov.au/media/respectwork-passes-parliament",
+   "tp": [
+    "性別",
+    "職業安全"
+   ]
+  },
+  {
+   "d": "2022-11-16",
+   "k": 2,
+   "t": "墨西哥家事勞工納入強制社會保險",
+   "s": "修正社會保險法，雇主須自僱用起為家事勞工加保並繳納雇主與勞工保費；偶爾或零星從事者不適用強制加保，可選擇以自營作業者身分加保。2022年11月17日生效。",
+   "a": [
+    "Mexico"
+   ],
+   "lv": "國會",
+   "st": "已頒布",
+   "src": "媒體",
+   "u": "https://idconline.mx/seguridad-social/2022/11/17/oficializan-la-afiliacion-obligatoria-de-las-trabajadoras-domesticas",
+   "m": [
+    "https://sidof.segob.gob.mx/notas/docFuente/5671665"
+   ],
+   "tp": [
+    "社會保險",
+    "性別"
+   ]
+  },
+  {
+   "d": "2022-10-30",
+   "k": 2,
+   "t": "中國大陸修訂婦女權益保障法，強化就業平等",
+   "s": "中國大陸全國人大常委會通過婦女權益保障法修訂，界定就業性別歧視並納入勞動保障監察，禁止因婚育哺乳限制晉升，完善性騷擾防治機制，自2023年1月1日施行。",
+   "a": [
+    "China"
+   ],
+   "lv": "國會",
+   "st": "已通過",
+   "src": "官媒",
+   "u": "https://en.people.cn/n3/2022/1031/c90000-10165583.html",
+   "tp": [
+    "性別"
    ]
   },
   {
@@ -2700,6 +4630,29 @@
    "u": "https://busquedas.elperuano.pe/normaslegales/ley-del-teletrabajo-ley-n-31572-2104305-1/",
    "tp": [
     "AI與數位"
+   ]
+  },
+  {
+   "d": "2022-09-05",
+   "k": 0,
+   "t": "越南勞動部長拜會日本厚生勞動大臣",
+   "s": "越南勞動、榮軍暨社會部長在東京會晤日本厚生勞動大臣，建議考慮免除越南實習生的住民稅與所得稅，並擴大接收越南勞工的領域；日本說明對違規的受入企業會撤銷許可。",
+   "a": [
+    "Japan",
+    "Viet Nam"
+   ],
+   "lv": "部長級",
+   "st": "已舉行",
+   "src": "官媒",
+   "u": "https://en.vietnamplus.vn/vietnam-hopes-for-exemption-of-residence-income-taxes-for-interns-in-japan-post236796.vnp",
+   "m": [
+    "https://www.mhlw.go.jp/stf/photo/2022/09/ph0905-01.html"
+   ],
+   "tp": [
+    "移工"
+   ],
+   "fm": [
+    "雙邊"
    ]
   },
   {
@@ -2772,6 +4725,22 @@
    ]
   },
   {
+   "d": "2022-07-14",
+   "k": 2,
+   "t": "俄羅斯第236-FZ號法合併社會基金",
+   "s": "俄羅斯立法將退休基金與社會保險基金合併為「退休與社會保險基金」，法律原則上自公布日施行，部分條文2023年1月1日生效。",
+   "a": [
+    "Russia"
+   ],
+   "lv": "政府",
+   "st": "已頒布",
+   "src": "專業機構",
+   "u": "https://astral.ru/aj/elem/putin-podpisal-zakon-ob-obedinenii-pfr-i-fss/",
+   "tp": [
+    "社會保險"
+   ]
+  },
+  {
    "d": "2022-07-06",
    "k": 1,
    "t": "墨西哥批准ILO第190號暴力與騷擾公約",
@@ -2823,6 +4792,23 @@
     "勞資關係",
     "性別",
     "職業安全"
+   ]
+  },
+  {
+   "d": "2022-05-16",
+   "k": 1,
+   "t": "智利厄瓜多貿易整合協定生效含勞動章",
+   "s": "兩國貿易整合協定（ACE 75）2020年8月13日簽署、2022年5月16日生效。第16章「貿易與勞動事務」約定勞動合作與保護，並不得為促進貿易或投資而廢止勞動法規。",
+   "a": [
+    "Chile",
+    "Ecuador"
+   ],
+   "lv": "政府",
+   "st": "已生效",
+   "src": "官方",
+   "u": "https://www.subrei.gob.cl/acuerdos-comerciales/acuerdos-comerciales-vigentes/ecuador",
+   "tp": [
+    "勞資關係"
    ]
   },
   {
@@ -2909,6 +4895,26 @@
    "u": "https://www.ilo.org/resource/news/australia-ratifies-protocol-forced-labour-convention"
   },
   {
+   "d": "2022-03-28",
+   "k": 1,
+   "t": "泰國與沙烏地簽署一般及家事勞工兩協定",
+   "s": "兩國勞動部長在利雅德出席簽署一般勞工與家事勞工聘僱兩項協定，建立招募法律架構、保障勞雇權益、規範契約關係並設追蹤與聯合執行機制。",
+   "a": [
+    "Thailand",
+    "Saudi Arabia"
+   ],
+   "lv": "部長級",
+   "st": "已簽署",
+   "src": "媒體",
+   "u": "https://www.zawya.com/en/economy/global/saudi-arabia-thailand-sign-two-deals-in-employing-general-workforce-domestic-workers-kpak5qj3",
+   "m": [
+    "https://www.pattayamail.com/thailandnews/thailand-saudi-arabia-sign-labor-mou-to-regulate-fair-payments-and-welfare-393817"
+   ],
+   "tp": [
+    "移工"
+   ]
+  },
+  {
    "d": "2022-03-21",
    "k": 1,
    "t": "馬來西亞批准ILO強迫勞動公約2014年議定書",
@@ -2921,6 +4927,27 @@
    "st": "已生效",
    "src": "國際組織",
    "u": "https://www.ilo.org/resource/news/malaysia-ratifies-protocol-2014-forced-labour-convention"
+  },
+  {
+   "d": "2022-03-13",
+   "k": 0,
+   "t": "智利與西班牙勞動部長在智利會談",
+   "s": "智利勞動與社會保障部長與西班牙副總理兼勞動部長會談近兩小時，討論尊嚴勞動、社會對話與週工時40小時改革，雙方同意由工作團隊展開經驗交流。",
+   "a": [
+    "Chile",
+    "Spain"
+   ],
+   "lv": "部長級",
+   "st": "已舉行",
+   "src": "官方",
+   "u": "https://www.mintrab.gob.cl/ministra-jara-y-su-par-espanola-intercambiaron-experiencias-para-mejorar-la-calidad-de-vida-de-trabajadoras-y-trabajadores/",
+   "tp": [
+    "工資與工時",
+    "勞資關係"
+   ],
+   "fm": [
+    "雙邊"
+   ]
   },
   {
    "d": "2022-03-11",
@@ -2944,6 +4971,45 @@
    ]
   },
   {
+   "d": "2022-03-03",
+   "k": 2,
+   "t": "美國性騷擾案件排除強制仲裁法",
+   "s": "性侵害與性騷擾爭議的當事人可選擇向法院起訴，事前約定的仲裁條款與放棄共同訴訟條款不得強制執行；是否適用由法院判定。",
+   "a": [
+    "United States"
+   ],
+   "lv": "國會",
+   "st": "已頒布",
+   "src": "法規資料庫",
+   "u": "https://www.govinfo.gov/content/pkg/PLAW-117publ90/html/PLAW-117publ90.htm",
+   "tp": [
+    "性別",
+    "勞資關係"
+   ]
+  },
+  {
+   "d": "2022-02-28",
+   "k": 1,
+   "t": "紐英自由貿易協定含貿易與勞動專章",
+   "s": "紐西蘭與英國在倫敦簽署自由貿易協定，第23章規定不得削弱勞動標準以吸引貿易投資、有效執行勞動法，並涵蓋職場性別平等與現代奴役；2023年5月31日生效。",
+   "a": [
+    "New Zealand",
+    "United Kingdom"
+   ],
+   "lv": "部長級",
+   "st": "已生效",
+   "src": "官方",
+   "u": "https://www.gov.uk/government/news/uk-and-new-zealand-sign-comprehensive-trade-deal",
+   "m": [
+    "https://www.gov.uk/government/publications/uk-new-zealand-fta-chapter-23-trade-and-labour",
+    "https://mfat.govt.nz/en/trade/free-trade-agreements/free-trade-agreements-in-force/new-zealand-united-kingdom-free-trade-agreement/frequently-asked-questions"
+   ],
+   "tp": [
+    "勞資關係",
+    "性別"
+   ]
+  },
+  {
    "d": "2022-01-27",
    "k": 2,
    "t": "韓國重大災害處罰法施行",
@@ -2957,6 +5023,47 @@
    "u": "https://www.moel.go.kr/english/news/moelNewsDetail.do?idx=3065",
    "tp": [
     "職業安全"
+   ]
+  },
+  {
+   "d": "2022-01-25",
+   "k": 1,
+   "t": "智利巴西自由貿易協定生效含勞動章",
+   "s": "協定透過ACE 35第64號附加議定書納入，2022年1月25日生效，共24章，其中第16章為「貿易與勞動事務」。",
+   "a": [
+    "Chile",
+    "Brazil"
+   ],
+   "lv": "政府",
+   "st": "已生效",
+   "src": "官方",
+   "u": "https://www.subrei.gob.cl/acuerdos-comerciales/acuerdos-comerciales-vigentes/brasil",
+   "m": [
+    "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2022/decreto/D10949.htm"
+   ],
+   "tp": [
+    "勞資關係"
+   ]
+  },
+  {
+   "d": "2022-01-25",
+   "k": 0,
+   "t": "泰沙勞動部長於利雅德商定重啟勞務合作",
+   "s": "泰國勞工部長隨總理訪問沙烏地阿拉伯，與該國人力資源及社會發展部長就加速勞務合作取得共識，涵蓋服務、旅宿、醫療與營造人力需求及勞工保護機制，當次沒有簽署協定。",
+   "a": [
+    "Thailand",
+    "Saudi Arabia"
+   ],
+   "lv": "部長級",
+   "st": "已舉行",
+   "src": "官方",
+   "u": "https://www.mol.go.th/en/news/labour-minister-joins-pm-delegation-to-meet-with-saudi-arabia-and-discuss-high-demands-for-skilled-workers",
+   "tp": [
+    "移工",
+    "技能與職訓"
+   ],
+   "fm": [
+    "雙邊"
    ]
   },
   {
@@ -2992,6 +5099,22 @@
    ]
   },
   {
+   "d": "2021-12-24",
+   "k": 2,
+   "t": "中國大陸修正工會法，回應新就業型態",
+   "s": "中國大陸全國人大常委會通過工會法修正，要求工會適應企業組織形式與就業型態的發展變化，一般認為為外送員、網約車司機等平台工作者入會提供依據，自2022年1月1日施行。",
+   "a": [
+    "China"
+   ],
+   "lv": "國會",
+   "st": "已通過",
+   "src": "專業機構",
+   "u": "https://www.chinajusticeobserver.com/a/china-revises-trade-union-law-to-protect-gig-workers",
+   "tp": [
+    "勞資關係"
+   ]
+  },
+  {
    "d": "2021-12-23",
    "k": 2,
    "t": "美國頒布《維吾爾強迫勞動預防法》",
@@ -3022,6 +5145,27 @@
    "u": "https://www.malaymail.com/news/malaysia/2021/12/19/minister-malaysia-bangladesh-sign-five-year-mou-on-worker-recruitment/2029631",
    "tp": [
     "移工"
+   ]
+  },
+  {
+   "d": "2021-12-16",
+   "k": 0,
+   "t": "加美勞工部長視訊會談",
+   "s": "加拿大勞工部長與美國勞工部長視訊會談，討論加美夥伴關係路徑圖的落實、包容性復甦與好工作、勞工因應淨零轉型的機會；加方並對美國擬議的電動車稅額抵減表達嚴重關切。",
+   "a": [
+    "Canada",
+    "United States"
+   ],
+   "lv": "部長級",
+   "st": "已舉行",
+   "src": "官方",
+   "u": "https://www.canada.ca/en/employment-social-development/news/2021/12/washington-trip.html",
+   "tp": [
+    "就業服務",
+    "技能與職訓"
+   ],
+   "fm": [
+    "視訊"
    ]
   },
   {
@@ -3059,6 +5203,23 @@
    ]
   },
   {
+   "d": "2021-11-01",
+   "k": 1,
+   "t": "EFTA與印尼全面經濟夥伴協定生效",
+   "s": "協定2018年12月16日於雅加達簽署，2021年11月1日生效；貿易與永續發展章納入締約方關於勞工基本權利的義務。",
+   "a": [
+    "Indonesia",
+    "EFTA"
+   ],
+   "lv": "政府",
+   "st": "已生效",
+   "src": "國際組織",
+   "u": "https://www.efta.int/media-resources/news/efta-indonesia-comprehensive-economic-partnership-agreement-enters-force",
+   "tp": [
+    "勞資關係"
+   ]
+  },
+  {
    "d": "2021-10-27",
    "k": 1,
    "t": "烏茲別克就業部與兩國工商會在莫斯科簽署有組織招募勞工合作協議",
@@ -3077,6 +5238,23 @@
    ]
   },
   {
+   "d": "2021-08-31",
+   "k": 2,
+   "t": "加拿大薪資平等法生效",
+   "s": "聯邦薪資平等法2021年8月31日生效，10人以上的聯邦管轄雇主須在三年內擬訂並執行主動薪資平等計畫，確保同值工作同等報酬。",
+   "a": [
+    "Canada"
+   ],
+   "lv": "政府",
+   "st": "已生效",
+   "src": "官方",
+   "u": "https://www.canada.ca/en/employment-social-development/news/2021/07/government-of-canada-announces-that-the-pay-equity-act-will-come-into-force-on-august-31-2021.html",
+   "tp": [
+    "性別",
+    "工資與工時"
+   ]
+  },
+  {
    "d": "2021-07-16",
    "k": 2,
    "t": "香港公布僱傭(修訂)條例，法定假日增至17天",
@@ -3090,6 +5268,63 @@
    "u": "https://www.info.gov.hk/gia/general/202107/16/P2021071400502p.htm",
    "tp": [
     "工資與工時"
+   ]
+  },
+  {
+   "d": "2021-07-14",
+   "k": 0,
+   "t": "紐巴總理視訊會談談勞動力輸出",
+   "s": "紐西蘭與巴布亞紐幾內亞總理以視訊會晤並簽署夥伴關係聲明，議程包括巴紐向紐西蘭輸出勞動力；報導未載具體人數或條件。",
+   "a": [
+    "New Zealand",
+    "Papua New Guinea"
+   ],
+   "lv": "元首或總理",
+   "st": "已舉行",
+   "src": "媒體",
+   "u": "https://www.rnz.co.nz/international/pacific-news/446944/economic-bubble-idea-floated-as-png-and-nz-sign-partnership",
+   "tp": [
+    "移工"
+   ],
+   "fm": [
+    "視訊"
+   ]
+  },
+  {
+   "d": "2021-07-02",
+   "k": 2,
+   "t": "俄羅斯第311-FZ號法改革職安規定",
+   "s": "修正勞動法典職業安全衛生規定，2022年3月1日生效：危險等級工作場所須停工改善，須記錄輕微傷害，雇主可用影音遠距監看安全並採電子文件。",
+   "a": [
+    "Russia"
+   ],
+   "lv": "政府",
+   "st": "已頒布",
+   "src": "專業機構",
+   "u": "https://www.lidings.com/media/legalupdates/izmeneniya-v-okhrane-truda-v-2022-godu/",
+   "tp": [
+    "職業安全"
+   ]
+  },
+  {
+   "d": "2021-06-29",
+   "k": 0,
+   "t": "美墨加協定首屆勞動理事會",
+   "s": "三方勞動與貿易部門資深官員（非部長）以視訊召開首屆勞動理事會，檢視第23章勞動專章的落實，下午舉行公開場次。",
+   "a": [
+    "United States",
+    "Canada",
+    "Mexico"
+   ],
+   "lv": "政府",
+   "st": "已舉行",
+   "src": "官方",
+   "u": "https://www.canada.ca/en/employment-social-development/news/2021/06/joint-statement-of-the-labour-council-canada-united-states-mexico-agreement.html",
+   "tp": [
+    "勞資關係"
+   ],
+   "fm": [
+    "視訊"
    ]
   },
   {
@@ -3110,6 +5345,22 @@
    ]
   },
   {
+   "d": "2021-06-10",
+   "k": 2,
+   "t": "中國大陸修正安全生產法，納入平台經濟",
+   "s": "中國大陸全國人大常委會通過安全生產法修正，加重事業單位及負責人違法罰則，增訂平台經濟等新興行業的安全生產義務，2021年9月1日施行。",
+   "a": [
+    "China"
+   ],
+   "lv": "國會",
+   "st": "已通過",
+   "src": "官媒",
+   "u": "https://www.chinadaily.com.cn/a/202106/10/WS60c1fd8ca31024ad0bac4f80.html",
+   "tp": [
+    "職業安全"
+   ]
+  },
+  {
    "d": "2021-05-31",
    "k": 1,
    "t": "印尼與韓國簽署漁船船員勞務合作備忘錄",
@@ -3127,6 +5378,43 @@
    ],
    "tp": [
     "移工"
+   ]
+  },
+  {
+   "d": "2021-05-19",
+   "k": 2,
+   "t": "紐西蘭法定病假由5天增至10天",
+   "s": "《假日（增加病假）修正法案》三讀通過，雇主給薪病假由每年5天增為10天。",
+   "a": [
+    "New Zealand"
+   ],
+   "lv": "國會",
+   "st": "已通過",
+   "src": "媒體",
+   "u": "https://www.rnz.co.nz/news/politics/442938/bill-to-increase-sick-leave-from-five-days-to-10-days-passes",
+   "m": [
+    "https://www.parliament.nz/mi/pb/daily-progress-in-the-house/daily-progress-for-wednesday-19-may-2021/"
+   ],
+   "tp": [
+    "工資與工時",
+    "職業安全"
+   ]
+  },
+  {
+   "d": "2021-05-02",
+   "k": 2,
+   "t": "秘魯第31188號公部門團體協商法",
+   "s": "秘魯公布國家部門團體協商法（第31188號法），建立公部門勞動者團體協商的法律框架，2021年5月2日刊登政府公報。",
+   "a": [
+    "Peru"
+   ],
+   "lv": "政府",
+   "st": "已頒布",
+   "src": "官方",
+   "u": "https://busquedas.elperuano.pe/dispositivo/NL/1949247-8/",
+   "tp": [
+    "勞資關係",
+    "工資與工時"
    ]
   },
   {
@@ -3180,6 +5468,22 @@
    ]
   },
   {
+   "d": "2021-04-20",
+   "k": 2,
+   "t": "智利第21.325號移民與外僑法",
+   "s": "智利全面訂定移民與外僑法，規範外國人入境、停留、居留與出境及其權利義務，明定國家保護外國人人權不因移民身分而異，影響外籍勞工管理。",
+   "a": [
+    "Chile"
+   ],
+   "lv": "政府",
+   "st": "已頒布",
+   "src": "法規資料庫",
+   "u": "https://vlex.cl/vid/ley-num-21325-publicada-864658509",
+   "tp": [
+    "移工"
+   ]
+  },
+  {
    "d": "2021-04-06",
    "k": 2,
    "t": "印尼頒布政府規章第59號，落實移工保護法",
@@ -3210,6 +5514,27 @@
    "tp": [
     "高齡",
     "就業服務"
+   ]
+  },
+  {
+   "d": "2021-02-11",
+   "k": 1,
+   "t": "英國與新加坡FTA生效，含勞動專章",
+   "s": "英國與新加坡自由貿易協定於2021年2月11日生效，其貿易與永續發展章處理勞動權利，2026年委員會討論職場公平、高齡勞動參與、平台工作者保護及ILO公約。",
+   "a": [
+    "Singapore",
+    "United Kingdom"
+   ],
+   "lv": "政府",
+   "st": "已生效",
+   "src": "官方",
+   "u": "https://www.enterprisesg.gov.sg/grow-your-business/go-global/international-agreements/free-trade-agreements/find-an-fta/uksfta",
+   "m": [
+    "https://www.gov.uk/government/publications/uk-singapore-trade-agreement-documents/uk-singapore-engagements-2026-joint-statements"
+   ],
+   "tp": [
+    "勞資關係",
+    "高齡"
    ]
   },
   {
@@ -3247,6 +5572,63 @@
    ]
   },
   {
+   "d": "2021-01-11",
+   "k": 2,
+   "t": "墨西哥遠距工作修法",
+   "s": "聯邦勞動法增訂遠距工作專章：居家工時逾四成即適用，須書面約定且出於自願，雇主提供設備、分擔電費與通訊費並尊重離線權；公布次日生效。",
+   "a": [
+    "Mexico"
+   ],
+   "lv": "國會",
+   "st": "已頒布",
+   "src": "法規資料庫",
+   "u": "https://dof.gob.mx/nota_detalle.php?codigo=5609683&fecha=11/01/2021",
+   "tp": [
+    "工資與工時",
+    "AI與數位",
+    "職業安全"
+   ]
+  },
+  {
+   "d": "2021-01-01",
+   "k": 2,
+   "t": "俄羅斯遠距工作新規定生效",
+   "s": "勞動法典遠距工作章節修正：團體協約亦可訂定遠距條件，雇主僅得於工時內要求回應，須提供設備與資安系統，勞工使用自有設備者應予補償。",
+   "a": [
+    "Russia"
+   ],
+   "lv": "政府",
+   "st": "已生效",
+   "src": "國際組織",
+   "u": "https://www.ilo.org/resource/news/russian-federation-trade-unions-obtain-new-teleworking-legislation",
+   "tp": [
+    "工資與工時",
+    "勞資關係",
+    "AI與數位"
+   ]
+  },
+  {
+   "d": "2021-01-01",
+   "k": 1,
+   "t": "英日全面經濟夥伴協定生效，含勞動專章",
+   "s": "英國與日本全面經濟夥伴協定於2021年1月1日生效，第16章貿易與永續發展納入勞動與環境規定，並另設女性經濟賦權專章與工作小組。",
+   "a": [
+    "Japan",
+    "United Kingdom"
+   ],
+   "lv": "政府",
+   "st": "已生效",
+   "src": "專業機構",
+   "u": "https://www.dlapiper.com/en/insights/publications/2020/12/uk-japan-cepa",
+   "m": [
+    "https://gov.uk/government/publications/ukjapan-agreement-for-a-comprehensive-economic-partnership-cs-japan-no12020/ukjapan-agreement-for-a-comprehensive-economic-partnership-summary-of-chapters"
+   ],
+   "tp": [
+    "性別",
+    "勞資關係"
+   ]
+  },
+  {
    "d": "2020-12-31",
    "k": 2,
    "t": "秘魯公布第31110號法，訂定農業勞動制度",
@@ -3260,6 +5642,46 @@
    "u": "https://busquedas.elperuano.pe/normaslegales/ley-del-regimen-laboral-agrario-y-de-incentivos-para-el-sect-ley-n-31110-1916568-7/",
    "tp": [
     "工資與工時"
+   ]
+  },
+  {
+   "d": "2020-12-29",
+   "k": 1,
+   "t": "英越自由貿易協定簽署，承接勞動專章",
+   "s": "英國與越南在倫敦簽署自由貿易協定，承接歐越協定內容，貿易與永續發展章節全文沿用，含勞動承諾；簽署人為雙方大使。",
+   "a": [
+    "Viet Nam",
+    "United Kingdom"
+   ],
+   "lv": "政府",
+   "st": "已簽署",
+   "src": "官媒",
+   "u": "https://en.vietnamplus.vn/vietnam-uk-sign-fta-post193989.vnp",
+   "m": [
+    "https://www.gov.uk/government/publications/continuing-the-uks-trade-relationship-with-vietnam-parliamentary-report/continuing-the-uks-trade-relationship-with-the-socialist-republic-of-vietnam-web-version"
+   ],
+   "tp": [
+    "勞資關係"
+   ]
+  },
+  {
+   "d": "2020-12-16",
+   "k": 2,
+   "t": "墨西哥年金制度改革",
+   "s": "修正社會保險法與退休儲蓄制度法：雇主提撥自2023年起逐步提高；請領年金所需週數2021年為750週，每年增25週，2031年為1,000週；年金基金管理費設上限。",
+   "a": [
+    "Mexico"
+   ],
+   "lv": "國會",
+   "st": "已頒布",
+   "src": "媒體",
+   "u": "https://idconline.mx/seguridad-social/2021/01/12/reforma-pensionaria-de-la-4t",
+   "m": [
+    "https://idconline.mx/seguridad-social/2021/09/20/consar-difunde-las-siete-claves-de-la-reforma-pensionaria"
+   ],
+   "tp": [
+    "社會保險",
+    "高齡"
    ]
   },
   {
@@ -3279,6 +5701,24 @@
    ]
   },
   {
+   "d": "2020-12-09",
+   "k": 2,
+   "t": "韓國通過ILO相關工會法與勞基法修正",
+   "s": "韓國國會通過工會及勞動關係調整法修正，放寬離職者的企業工會會籍，團體協約期限上限改為3年；另延長彈性工時結算期間，特殊型態工作者可納入僱用保險。工會法2021年7月6日施行。",
+   "a": [
+    "Korea"
+   ],
+   "lv": "國會",
+   "st": "已通過",
+   "src": "專業機構",
+   "u": "https://www.transatlanticlaw.com/content/new-amendments-koreas-major-employment-and-labor-relations-laws/",
+   "tp": [
+    "勞資關係",
+    "工資與工時",
+    "社會保險"
+   ]
+  },
+  {
    "d": "2020-11-13",
    "k": 2,
    "t": "越南國會通過海外契約勞工法",
@@ -3292,6 +5732,23 @@
    "u": "https://english.luatvietnam.vn/law-no-69-2020-qh14-dated-november-13-2020-of-the-national-assembly-on-vietnamese-guest-workers-195185-doc1.html",
    "tp": [
     "移工"
+   ]
+  },
+  {
+   "d": "2020-10-05",
+   "k": 2,
+   "t": "印尼國會通過就業創造綜合法",
+   "s": "國會與政府通過就業創造綜合法案，修改勞動法制。工會批評它擴大外包、讓工時更彈性、改變工資計算並放寬外籍非技術勞工。",
+   "a": [
+    "Indonesia"
+   ],
+   "lv": "國會",
+   "st": "已通過",
+   "src": "官媒",
+   "u": "https://en.antaranews.com/news/158253/omnibus-bill-passed-into-law-amid-mounting-criticism",
+   "tp": [
+    "工資與工時",
+    "勞資關係"
    ]
   },
   {
@@ -3309,6 +5766,43 @@
    "tp": [
     "工資與工時",
     "勞資關係"
+   ]
+  },
+  {
+   "d": "2020-07-23",
+   "k": 2,
+   "t": "紐西蘭通過同工同酬修正法",
+   "s": "女性為主行業的勞工可比照類似的男性為主行業協商提高薪資，先協商、訴訟為最後手段。國會一致通過，同年11月施行。",
+   "a": [
+    "New Zealand"
+   ],
+   "lv": "國會",
+   "st": "已通過",
+   "src": "媒體",
+   "u": "https://www.rnz.co.nz/news/national/421971/politicians-businesses-back-equal-pay-law-change",
+   "m": [
+    "https://www.rnz.co.nz/news/national/430084/government-accused-of-bull-in-a-china-shop-approach-to-pay-equity"
+   ],
+   "tp": [
+    "性別",
+    "工資與工時"
+   ]
+  },
+  {
+   "d": "2020-07-13",
+   "k": 1,
+   "t": "泰國與以色列簽署農業勞工招募新協定",
+   "s": "兩國政府在耶路撒冷簽署新雙邊協定，接續2010年協定，涵蓋2萬5千名泰國農業勞工，目的在使招募合法透明並抑制私人仲介高額收費。",
+   "a": [
+    "Thailand",
+    "Israel"
+   ],
+   "lv": "政府",
+   "st": "已簽署",
+   "src": "媒體",
+   "u": "https://www.nationthailand.com/business/30391209",
+   "tp": [
+    "移工"
    ]
   },
   {
@@ -3371,6 +5865,23 @@
    ]
   },
   {
+   "d": "2020-04-06",
+   "k": 2,
+   "t": "智利疫情停工期間可請領失業給付（第21.227號法）",
+   "s": "疫情期間因主管機關措施停工、勞雇協議暫停契約或減少工時時，勞工得依失業保險請領給付，藉以維持僱傭關係。2020年4月6日生效。",
+   "a": [
+    "Chile"
+   ],
+   "lv": "政府",
+   "st": "已生效",
+   "src": "法規資料庫",
+   "u": "https://international.vlex.com/vid/ley-proteccion-empleo-seguros-845413525",
+   "tp": [
+    "社會保險",
+    "工資與工時"
+   ]
+  },
+  {
    "d": "2020-03-27",
    "k": 2,
    "t": "美國總統簽署CARES法案",
@@ -3382,6 +5893,41 @@
    "st": "已頒布",
    "src": "官方",
    "u": "https://trumpwhitehouse.archives.gov/briefings-statements/bill-announcement-93"
+  },
+  {
+   "d": "2020-03-26",
+   "k": 2,
+   "t": "智利遠距與電傳工作法（第21.220號）公布",
+   "s": "智利修正勞動法典，規範遠距工作與電傳工作，2020年3月26日刊登政府公報、4月1日生效。",
+   "a": [
+    "Chile"
+   ],
+   "lv": "政府",
+   "st": "已頒布",
+   "src": "官方",
+   "u": "https://www.dt.gob.cl/portal/1626/w3-propertyvalue-179028.html",
+   "tp": [
+    "工資與工時",
+    "勞資關係",
+    "AI與數位"
+   ]
+  },
+  {
+   "d": "2020-03-18",
+   "k": 2,
+   "t": "美國家庭優先新冠因應法（有薪假）",
+   "s": "法律要求未滿500人的民營雇主（及部分公部門雇主）提供緊急有薪病假（全職80小時），以及因停課停托照顧子女的緊急家庭假，訂有每日與總額上限，措施施行至2020年底。",
+   "a": [
+    "United States"
+   ],
+   "lv": "國會",
+   "st": "已頒布",
+   "src": "法規資料庫",
+   "u": "https://www.govinfo.gov/content/pkg/PLAW-116publ127/html/PLAW-116publ127.htm",
+   "tp": [
+    "工資與工時",
+    "職業安全"
+   ]
   },
   {
    "d": "2020-03-13",
@@ -3400,6 +5946,26 @@
    ]
   },
   {
+   "d": "2020-02-11",
+   "k": 1,
+   "t": "秘魯澳洲自由貿易協定生效含勞動章",
+   "s": "協定2018年2月12日於坎培拉簽署、2020年2月11日生效。第18章勞動專章涵蓋基本勞動權利、勞動法執行、程序保障、聯絡點與勞動合作。",
+   "a": [
+    "Peru",
+    "Australia"
+   ],
+   "lv": "政府",
+   "st": "已生效",
+   "src": "官方",
+   "u": "https://www.acuerdoscomerciales.gob.pe/en_vigencia/Australia/inicio.html",
+   "m": [
+    "https://edit.wti.org/document/show/94acca3e-7272-452f-a0cf-0463a4a8ada6"
+   ],
+   "tp": [
+    "勞資關係"
+   ]
+  },
+  {
    "d": "2020-02-04",
    "k": 1,
    "t": "日本與泰國簽署特定技能合作備忘錄",
@@ -3414,6 +5980,28 @@
    "u": "https://www.mofa.go.jp/press/release/press4e_002770.html",
    "tp": [
     "移工"
+   ]
+  },
+  {
+   "d": "2020-02",
+   "k": 0,
+   "t": "巴紐總理訪紐關注RSE勞工",
+   "s": "巴紐總理赴紐西蘭進行四天國是訪問，走訪僱用巴紐RSE勞工的果園，承諾協助更多青年赴紐澳季節工作，要求勞工部與身分證機關加快程序，並盼培訓技術人力。",
+   "a": [
+    "New Zealand",
+    "Papua New Guinea"
+   ],
+   "lv": "元首或總理",
+   "st": "已舉行",
+   "src": "媒體",
+   "u": "https://www.rnz.co.nz/international/pacific-news/410208/marape-seeks-more-png-numbers-in-nz-seasonal-work-scheme",
+   "tp": [
+    "移工",
+    "技能與職訓",
+    "青年"
+   ],
+   "fm": [
+    "雙邊"
    ]
   },
   {
@@ -3447,6 +6035,63 @@
    ]
   },
   {
+   "d": "2019-12-03",
+   "k": 1,
+   "t": "俄蒙簽署社會與勞動合作備忘錄",
+   "s": "蒙古總理訪俄期間簽署社會勞動合作備忘錄，涵蓋勞動與社會立法、就業政策、職業訓練、工資、社會夥伴關係、職災保險、職業安全與年金改革等交流。",
+   "a": [
+    "Russia",
+    "Mongolia"
+   ],
+   "lv": "部長級",
+   "st": "已簽署",
+   "src": "官方",
+   "u": "https://mintrud.gov.ru/social/190",
+   "tp": [
+    "社會保險",
+    "技能與職訓",
+    "職業安全"
+   ]
+  },
+  {
+   "d": "2019-11-25",
+   "k": 1,
+   "t": "韓菲簽署重新議定的社會安全協定",
+   "s": "兩國外長在釜山簽署社會安全協定：在韓國工作的菲律賓勞工仍納入韓國國民年金，離開韓國時可依與韓國人相同條件請領退還已繳保費。2024年4月1日生效。",
+   "a": [
+    "Philippines",
+    "Korea"
+   ],
+   "lv": "部長級",
+   "st": "已生效",
+   "src": "官方",
+   "u": "https://www.philembassy-seoul.com/news/signing-of-renegotiated-phil-rok-social-security-agreement",
+   "m": [
+    "https://www.nps.or.kr/eng/soclsecuagre/overview/getOHAI0023M0.do"
+   ],
+   "tp": [
+    "社會保險",
+    "移工"
+   ]
+  },
+  {
+   "d": "2019-11-21",
+   "k": 1,
+   "t": "歐盟與新加坡FTA生效，含勞動承諾專章",
+   "s": "歐盟與新加坡自由貿易協定於2019年11月21日生效，第12章貿易與永續發展載明雙方依國際勞工組織公約等促進勞動權利，並設國內諮詢小組監督執行。",
+   "a": [
+    "Singapore",
+    "EU"
+   ],
+   "lv": "政府",
+   "st": "已生效",
+   "src": "官方",
+   "u": "https://www.eesc.europa.eu/en/sections-other-bodies/other/eu-singapore-domestic-advisory-group",
+   "tp": [
+    "勞資關係"
+   ]
+  },
+  {
    "d": "2019-11-20",
    "k": 2,
    "t": "越南國會通過2019年勞動法典",
@@ -3460,6 +6105,41 @@
    "u": "https://www.allens.com.au/insights-news/insights/2020/02/how-is-vietnams-labour-law-changing/",
    "tp": [
     "勞資關係"
+   ]
+  },
+  {
+   "d": "2019-11-15",
+   "k": 2,
+   "t": "臺灣通過中高齡者及高齡者就業促進法",
+   "s": "立法院三讀通過專法，禁止年齡歧視，透過職務再設計、職業訓練與創業輔導協助中高齡者續留職場，放寬以定期契約僱用65歲以上者，並設銀髮人才服務據點。",
+   "a": [
+    "Chinese Taipei"
+   ],
+   "lv": "國會",
+   "st": "已通過",
+   "src": "官方",
+   "u": "https://www.mol.gov.tw/1607/1632/1640/44715/post",
+   "tp": [
+    "高齡",
+    "就業服務",
+    "技能與職訓"
+   ]
+  },
+  {
+   "d": "2019-09-03",
+   "k": 2,
+   "t": "新加坡通過新版工傷賠償法",
+   "s": "新加坡國會通過工傷賠償法案，約增30萬名受僱者納入雇主強制保險，調整賠償上限、加速理賠，由指定保險人處理投保案件，2020年9月1日施行。",
+   "a": [
+    "Singapore"
+   ],
+   "lv": "國會",
+   "st": "已通過",
+   "src": "官方",
+   "u": "https://www.mom.gov.sg/newsroom/press-releases/2019/0803-new-work-injury-compensation-act-2019",
+   "tp": [
+    "職業安全",
+    "社會保險"
    ]
   },
   {
@@ -3484,6 +6164,44 @@
    ]
   },
   {
+   "d": "2019-09-01",
+   "k": 1,
+   "t": "中日社會保障協定生效",
+   "s": "中日兩國2018年5月簽署的社會保障協定於2019年9月1日生效，處理雙方派駐人員重複繳納年金保險費的問題，符合條件的派遣人員可免除在對方國家參加基本年金。",
+   "a": [
+    "China",
+    "Japan"
+   ],
+   "lv": "政府",
+   "st": "已生效",
+   "src": "官方",
+   "u": "https://www.mhlw.go.jp/stf/houdou_kouhou/kouhou_shuppan/magazine/201908_00005.html",
+   "tp": [
+    "社會保險",
+    "移工"
+   ]
+  },
+  {
+   "d": "2019-08-01",
+   "k": 0,
+   "t": "加墨勞動部長會談並設雙邊勞動工作小組",
+   "s": "加拿大勞動主管部長與墨西哥勞動暨社會福利部長在墨西哥城會面，宣布成立加墨雙邊勞動工作小組，分享加拿大經驗，協助墨西哥落實新版北美貿易協定的勞動保障與標準。",
+   "a": [
+    "Canada",
+    "Mexico"
+   ],
+   "lv": "部長級",
+   "st": "已舉行",
+   "src": "官方",
+   "u": "https://www.canada.ca/en/global-affairs/news/2019/08/canada-and-mexico-launch-first-ever-labour-working-group-to-implement-new-nafta.html",
+   "tp": [
+    "勞資關係"
+   ],
+   "fm": [
+    "雙邊"
+   ]
+  },
+  {
    "d": "2019-08",
    "k": 1,
    "t": "越南與韓國簽署勞動就業合作備忘錄",
@@ -3503,6 +6221,26 @@
    ]
   },
   {
+   "d": "2019-06-30",
+   "k": 1,
+   "t": "歐盟越南自由貿易協定簽署，含勞動專章",
+   "s": "歐盟與越南簽署自由貿易協定，第13章貿易與永續發展要求雙方促進勞動權利，依國際勞工組織公約等國際文書辦理；協定於2020年8月1日生效。",
+   "a": [
+    "Viet Nam",
+    "EU"
+   ],
+   "lv": "政府",
+   "st": "已生效",
+   "src": "官方",
+   "u": "https://policy.trade.ec.europa.eu/eu-trade-relationships-country-and-region/countries-and-regions/viet-nam/eu-viet-nam-agreements_en",
+   "m": [
+    "https://www.eesc.europa.eu/en/sections-other-bodies/other/eu-viet-nam-domestic-advisory-group"
+   ],
+   "tp": [
+    "勞資關係"
+   ]
+  },
+  {
    "d": "2019-06-25",
    "k": 1,
    "t": "日本與印尼簽署特定技能合作備忘錄",
@@ -3517,6 +6255,23 @@
    "u": "https://www.mofa.go.jp/press/release/press4e_002489.html",
    "tp": [
     "移工"
+   ]
+  },
+  {
+   "d": "2019-06-21",
+   "k": 2,
+   "t": "加拿大無障礙法（含就業領域）",
+   "s": "加拿大無障礙法獲御准，7月11日生效。就業列為七大優先領域之一，受規範組織須與身心障礙者諮商擬訂無障礙計畫，每三年更新。",
+   "a": [
+    "Canada"
+   ],
+   "lv": "國會",
+   "st": "已通過",
+   "src": "官方",
+   "u": "https://www.canada.ca/en/employment-social-development/programs/accessible-canada/act-summary.html",
+   "tp": [
+    "身障",
+    "就業服務"
    ]
   },
   {
@@ -3592,6 +6347,24 @@
    ]
   },
   {
+   "d": "2019-05-29",
+   "k": 2,
+   "t": "日本立法要求雇主防治職場權勢騷擾",
+   "s": "日本國會通過修法，首次界定職場權勢騷擾，要求企業採取防治措施，禁止對申訴員工解僱或不利對待；大企業自2020年起實施，中小企業另有緩衝期，未設罰則。",
+   "a": [
+    "Japan"
+   ],
+   "lv": "國會",
+   "st": "已通過",
+   "src": "媒體",
+   "u": "https://technews.tw/2019/06/01/legislation-to-prevent-power-harassment-enacted-in-japan/",
+   "tp": [
+    "勞資關係",
+    "性別",
+    "職業安全"
+   ]
+  },
+  {
    "d": "2019-05-20",
    "k": 1,
    "t": "越南與日本簽署特定技能合作備忘錄",
@@ -3622,6 +6395,40 @@
    "u": "https://sidof.segob.gob.mx/notas/5559130",
    "tp": [
     "勞資關係"
+   ]
+  },
+  {
+   "d": "2019-05-01",
+   "k": 1,
+   "t": "智利阿根廷自由貿易協定生效含勞動章",
+   "s": "協定2017年11月2日簽署、2019年5月1日生效。勞動章要求雙方尊重國際勞工組織原則，包括禁止歧視、消除強迫勞動與童工、保障組織工會權，並不得為吸引貿易或投資而削弱勞動法。",
+   "a": [
+    "Chile",
+    "Argentina"
+   ],
+   "lv": "政府",
+   "st": "已生效",
+   "src": "官方",
+   "u": "https://www.argentina.gob.ar/node/163084",
+   "tp": [
+    "勞資關係"
+   ]
+  },
+  {
+   "d": "2019-04-04",
+   "k": 2,
+   "t": "泰國勞動保護法第7號修正",
+   "s": "年資20年以上者資遣費提高至400天工資，產假98天（其中45天有薪），每年至少3天事假，雇主遷移營業處所與轉換雇主規定加嚴；2019年5月5日生效。",
+   "a": [
+    "Thailand"
+   ],
+   "lv": "政府",
+   "st": "已頒布",
+   "src": "專業機構",
+   "u": "https://www.forvismazars.com/th/en/insights/doing-business-in-thailand/legal/amendment-to-the-lpa-effective-may-2019",
+   "tp": [
+    "工資與工時",
+    "性別"
    ]
   },
   {
@@ -3697,6 +6504,23 @@
    ]
   },
   {
+   "d": "2019-02-20",
+   "k": 2,
+   "t": "菲律賓105天有薪產假法（RA 11210）",
+   "s": "公私部門及非正式經濟女性勞工享105天有薪產假，可再請30天無薪假，單親加15天，流產60天，可將最多7天分給孩子父親或照顧者，違反者處罰。",
+   "a": [
+    "Philippines"
+   ],
+   "lv": "元首或總理",
+   "st": "已頒布",
+   "src": "法規資料庫",
+   "u": "https://lawphil.net/statutes/repacts/ra2019/ra_11210_2019.html",
+   "tp": [
+    "性別",
+    "社會保險"
+   ]
+  },
+  {
    "d": "2019-02-07",
    "k": 2,
    "t": "菲律賓總統簽署2018年社會安全法（RA 11199）",
@@ -3727,6 +6551,23 @@
    "u": "https://www.sii.cl/destacados/boletas_honorarios/aumenta_retencion.html",
    "tp": [
     "社會保險"
+   ]
+  },
+  {
+   "d": "2019-02-01",
+   "k": 1,
+   "t": "日本與歐盟EPA生效，含貿易與永續專章",
+   "s": "日本與歐盟經濟夥伴協定於2019年2月1日生效，第16章貿易與永續發展規定雙方以國際勞工組織公約等國際標準促進勞動權利，並涵蓋企業社會責任。",
+   "a": [
+    "Japan",
+    "EU"
+   ],
+   "lv": "政府",
+   "st": "已生效",
+   "src": "官方",
+   "u": "https://www.eesc.europa.eu/en/sections-other-bodies/other/eu-japan-domestic-advisory-group",
+   "tp": [
+    "勞資關係"
    ]
   },
   {
@@ -3764,6 +6605,42 @@
    ]
   },
   {
+   "d": "2019-01-21",
+   "k": 0,
+   "t": "香港勞工及福利局局長在雅加達會晤印尼人力部長",
+   "s": "香港勞工及福利局局長訪問雅加達，與印尼人力部長討論家庭傭工招募與仲介規管，說明實務守則禁止仲介未經明確同意涉入家傭財務或保管護照，並說明擬引入遭剝削個案的初步篩查機制，以及提供印尼語傳譯的熱線。",
+   "a": [
+    "Hong Kong, China",
+    "Indonesia"
+   ],
+   "lv": "部長級",
+   "st": "已舉行",
+   "src": "官方",
+   "u": "https://www.info.gov.hk/gia/general/201901/21/P2019012100801.htm",
+   "tp": [
+    "移工"
+   ],
+   "fm": [
+    "雙邊"
+   ]
+  },
+  {
+   "d": "2019-01-18",
+   "k": 2,
+   "t": "香港侍產假由3天增至5天",
+   "s": "香港僱傭條例修訂生效，子女於2019年1月18日或之後出生的男性僱員，符合法定條件並依規定通知雇主後，每次分娩可享5天侍產假，原為3天。",
+   "a": [
+    "Hong Kong, China"
+   ],
+   "lv": "國會",
+   "st": "已生效",
+   "src": "官方",
+   "u": "https://labour.gov.hk/eng/news/EA(3)O2018.htm",
+   "tp": [
+    "性別"
+   ]
+  },
+  {
    "d": "2019-01-17",
    "k": 1,
    "t": "俄羅斯批准ILO強迫勞動公約2014年議定書",
@@ -3783,7 +6660,7 @@
   {
    "d": "2018-12-30",
    "k": 1,
-   "t": "CPTPP 首批六方生效，含勞動專章",
+   "t": "CPTPP 自2018年12月30日起陸續生效，含勞動專章",
    "s": "CPTPP於2018年12月30日先對澳洲、加拿大、日本、墨西哥、紐西蘭、新加坡生效，其餘原簽署方陸續生效，2023年7月12日起11方全數適用；英國後來加入，2026年9月1日起與各原成員均適用。第19章要求維護結社自由、消除強迫勞動，並規範最低工資、工時與職安。",
    "a": [
     "Australia",
@@ -3810,6 +6687,40 @@
    ]
   },
   {
+   "d": "2018-12-27",
+   "k": 2,
+   "t": "韓國修法禁止職場霸凌並納入職災",
+   "s": "韓國國會通過勤勞基準法與產業災害補償保險法修正，首次明定禁止職場霸凌，雇主須調查處理並保護被害人、不得報復，因職場霸凌造成的精神壓力疾病納入職業病。",
+   "a": [
+    "Korea"
+   ],
+   "lv": "國會",
+   "st": "已通過",
+   "src": "專業機構",
+   "u": "https://www.proskauer.com/blog/korean-national-assembly-addresses-workplace-bullying-and-harassment-through-two-new-measures",
+   "tp": [
+    "職業安全",
+    "勞資關係"
+   ]
+  },
+  {
+   "d": "2018-12-20",
+   "k": 2,
+   "t": "菲律賓遠距工作法（RA 11165）",
+   "s": "將遠距工作制度化為民營部門的替代工作安排，雇主可自願提供，條件不得低於勞動基準，遠距員工享有與到班員工相同待遇與集體權利。",
+   "a": [
+    "Philippines"
+   ],
+   "lv": "元首或總理",
+   "st": "已頒布",
+   "src": "法規資料庫",
+   "u": "https://lawphil.net/statutes/repacts/ra2018/ra_11165_2018.html",
+   "tp": [
+    "工資與工時",
+    "AI與數位"
+   ]
+  },
+  {
    "d": "2018-12-14",
    "k": 1,
    "t": "臺灣與印尼重新簽署移工備忘錄",
@@ -3828,6 +6739,44 @@
    ]
   },
   {
+   "d": "2018-12-14",
+   "k": 0,
+   "t": "第9屆臺印勞工會議在臺北舉行",
+   "s": "臺灣勞動部長與印尼勞工部長出席。印尼提議調高家事類移工薪資並同意提出調幅與理由，雙方研議改善移工行蹤不明、查處仲介超收費用，印尼同意不任意修改工資費用切結書。備忘錄在會議開幕時重新簽署，另列一筆。",
+   "a": [
+    "Chinese Taipei",
+    "Indonesia"
+   ],
+   "lv": "部長級",
+   "st": "已舉行",
+   "src": "官方",
+   "u": "https://www.mol.gov.tw/1607/1632/1640/44271/",
+   "tp": [
+    "移工",
+    "工資與工時"
+   ],
+   "fm": [
+    "雙邊"
+   ]
+  },
+  {
+   "d": "2018-12-13",
+   "k": 1,
+   "t": "智利烏拉圭自由貿易協定生效含勞動章",
+   "s": "智利與烏拉圭於2016年10月4日在蒙特維多簽署自由貿易協定（ACE 73），2018年12月13日生效，協定第11章為勞動專章。",
+   "a": [
+    "Chile",
+    "Uruguay"
+   ],
+   "lv": "政府",
+   "st": "已生效",
+   "src": "官方",
+   "u": "https://www.gub.uy/ministerio-economia-finanzas/convenios/ace-73-uruguay-chile",
+   "tp": [
+    "勞資關係"
+   ]
+  },
+  {
    "d": "2018-12-10",
    "k": 2,
    "t": "澳洲頒布《2018年現代奴役法》",
@@ -3842,6 +6791,26 @@
    "m": [
     "https://www.ag.gov.au/crime/people-smuggling-and-human-trafficking/modern-slavery",
     "https://legislation.gov.au/F2018N00189/asmade/2018-12-14/text/original/epub/OEBPS/document_1/document_1.html"
+   ]
+  },
+  {
+   "d": "2018-12-05",
+   "k": 2,
+   "t": "紐西蘭國會通過僱傭關係修正法",
+   "s": "2018年12月5日三讀通過。加強集體協商與工會進入職場的權利，恢復法定休息與用餐時間，90天試用期只限未滿20人的雇主使用；雇主有合理理由可退出多雇主協商。",
+   "a": [
+    "New Zealand"
+   ],
+   "lv": "國會",
+   "st": "已通過",
+   "src": "官方",
+   "u": "https://www.parliament.nz/en/pb/daily-progress-in-the-house/daily-progress-for-wednesday-5-december-2018/",
+   "m": [
+    "https://www.rnz.co.nz/news/political/376962/coalition-compromise-gets-workplace-bill-over-the-line"
+   ],
+   "tp": [
+    "勞資關係",
+    "工資與工時"
    ]
   },
   {
@@ -3876,6 +6845,39 @@
    ]
   },
   {
+   "d": "2018-11-09",
+   "k": 2,
+   "t": "臺灣立法院三讀通過勞動事件法",
+   "s": "勞動事件法全文53條，要求法院設勞動專業法庭或專股，由法官與勞資專家組成調解委員會，擴大勞動事件範圍，減輕勞工的費用與舉證負擔。",
+   "a": [
+    "Chinese Taipei"
+   ],
+   "lv": "國會",
+   "st": "已通過",
+   "src": "官方",
+   "u": "https://www.judicial.gov.tw/tw/cp-1459-57006-2b3c8-1.html",
+   "tp": [
+    "勞資關係"
+   ]
+  },
+  {
+   "d": "2018-11",
+   "k": 2,
+   "t": "新加坡修正僱用法涵蓋所有受僱者",
+   "s": "新加坡國會通過僱用法修正案，經理與主管不論薪資都納入核心保障；非勞力工作者適用工時等額外保護的薪資門檻提高至2,600新加坡元。僱傭爭議統一由僱傭索償法庭處理，2019年4月1日生效。",
+   "a": [
+    "Singapore"
+   ],
+   "lv": "國會",
+   "st": "已通過",
+   "src": "專業機構",
+   "u": "https://www.pinsentmasons.com/out-law/analysis/reforms-should-prompt-review-of-singapore-employment-contracts",
+   "tp": [
+    "工資與工時",
+    "勞資關係"
+   ]
+  },
+  {
    "d": "2018-10-29",
    "k": 1,
    "t": "俄羅斯批准ILO第167號營造業安全衛生公約",
@@ -3890,6 +6892,59 @@
    "u": "https://normlex.ilo.org/dyn/nrmlx_en/f?p=NORMLEXPUB:11200:0::NO::P11200_COUNTRY_ID:102884",
    "tp": [
     "職業安全"
+   ]
+  },
+  {
+   "d": "2018-10-25",
+   "k": 2,
+   "t": "加拿大C-65職場騷擾暴力防治法",
+   "s": "C-65法案獲御准，適用聯邦管轄民營部門、聯邦公務機關與國會職場，要求雇主預防、有效回應騷擾與暴力事件並支持受影響員工。",
+   "a": [
+    "Canada"
+   ],
+   "lv": "國會",
+   "st": "已通過",
+   "src": "官方",
+   "u": "https://www.canada.ca/en/employment-social-development/news/2018/10/federal-anti-harassment-and-violence-legislation-receives-royal-assent.html",
+   "tp": [
+    "職業安全",
+    "性別"
+   ]
+  },
+  {
+   "d": "2018-10-19",
+   "k": 2,
+   "t": "香港僱傭條例修訂強化復職命令",
+   "s": "香港僱傭（修訂）條例生效，勞資審裁處對不合理且不合法解僱可在雇主不同意下命令復職或再聘用；雇主不遵從須另付款項，上限72,500港元，故意不付屬犯罪。",
+   "a": [
+    "Hong Kong, China"
+   ],
+   "lv": "國會",
+   "st": "已生效",
+   "src": "官方",
+   "u": "https://labour.gov.hk/eng/news/EA(2)O2018.htm",
+   "tp": [
+    "勞資關係"
+   ]
+  },
+  {
+   "d": "2018-10-11",
+   "k": 1,
+   "t": "印尼與沙烏地阿拉伯簽署家事勞工單一管道試辦合作",
+   "s": "兩國勞動部長在雅加達簽署限量試辦的單一管道安置合作，採電子招募系統並保障契約權利。印尼對中東的派遣暫停令當時仍維持。",
+   "a": [
+    "Indonesia",
+    "Saudi Arabia"
+   ],
+   "lv": "部長級",
+   "st": "已簽署",
+   "src": "官媒",
+   "u": "https://en.antaranews.com/news/119623/homepage-v2.html",
+   "m": [
+    "https://www.arabnews.com/node/1386861"
+   ],
+   "tp": [
+    "移工"
    ]
   },
   {
@@ -3910,6 +6965,24 @@
    ]
   },
   {
+   "d": "2018-09-03",
+   "k": 1,
+   "t": "菲律賓與以色列簽署照顧工聘僱協議",
+   "s": "菲律賓勞動部長於耶路撒冷簽署居家照顧工臨時聘僱協議，目的在降低仲介向照顧工收取的高額安置費用。",
+   "a": [
+    "Philippines",
+    "Israel"
+   ],
+   "lv": "部長級",
+   "st": "已簽署",
+   "src": "媒體",
+   "u": "https://www.gmanetwork.com/news/topstories/nation/666431/phl-israel-sign-deals-on-labor-science-investment/story/",
+   "tp": [
+    "移工",
+    "高齡"
+   ]
+  },
+  {
    "d": "2018-08-17",
    "k": 2,
    "t": "菲律賓職業安全衛生標準法（RA 11058）公布",
@@ -3923,6 +6996,66 @@
    "u": "https://lawphil.net/statutes/repacts/ra2018/ra_11058_2018.html",
    "tp": [
     "職業安全"
+   ]
+  },
+  {
+   "d": "2018-08-01",
+   "k": 1,
+   "t": "日本與菲律賓社會安全協定生效",
+   "s": "日本與菲律賓社會安全協定自2018年8月1日生效，處理兩國勞工的年金制度適用問題，避免跨國派遣人員重複加保。",
+   "a": [
+    "Philippines",
+    "Japan"
+   ],
+   "lv": "政府",
+   "st": "已生效",
+   "src": "專業機構",
+   "u": "https://taxnews.ey.com/news/2018-1503-social-security-agreement-between-japan-and-the-philippines-comes-into-effect",
+   "m": [
+    "https://www.nenkin.go.jp/international/english/agreement/status.html"
+   ],
+   "tp": [
+    "社會保險",
+    "移工"
+   ]
+  },
+  {
+   "d": "2018-08",
+   "k": 1,
+   "t": "金磚五國簽署社會與勞動合作備忘錄",
+   "s": "金磚國家勞動與就業部長會議在南非德班舉行，五國簽署社會與勞動領域諒解備忘錄，合作範圍含勞動法、勞動統計、就業政策、職業訓練、社會保障與職業安全。確切簽署日沒有載明。",
+   "a": [
+    "Russia",
+    "Brazil",
+    "India",
+    "China",
+    "South Africa"
+   ],
+   "lv": "部長級",
+   "st": "已簽署",
+   "src": "官方",
+   "u": "https://mintrud.gov.ru/social/cooperation/214",
+   "tp": [
+    "社會保險",
+    "技能與職訓",
+    "職業安全"
+   ]
+  },
+  {
+   "d": "2018-07-05",
+   "k": 2,
+   "t": "秘魯第30807號法延長陪產假",
+   "s": "修正第29409號法，陪產假為連續10日曆日；早產及多胞胎20日；子女患末期先天疾病或重度身心障礙，或母親有嚴重併發症時30日。",
+   "a": [
+    "Peru"
+   ],
+   "lv": "政府",
+   "st": "已頒布",
+   "src": "官方",
+   "u": "https://busquedas.elperuano.pe/dispositivo/NL/1666491-2",
+   "tp": [
+    "性別",
+    "工資與工時"
    ]
   },
   {
@@ -3942,6 +7075,27 @@
    ]
   },
   {
+   "d": "2018-06-05",
+   "k": 0,
+   "t": "印汶部長日內瓦會談同意更新移工備忘錄",
+   "s": "印尼人力部長與汶萊內政部長在日內瓦國際勞工大會期間會談，同意更新印尼移工赴汶工作的備忘錄。汶方說明雇主未替移工投保社會保險者，不予核發移民許可。",
+   "a": [
+    "Brunei Darussalam",
+    "Indonesia"
+   ],
+   "lv": "部長級",
+   "st": "已舉行",
+   "src": "官媒",
+   "u": "https://www.antaranews.com/berita/716229/indonesia-brunei-kerja-sama-penempatan-pekerja-migran",
+   "tp": [
+    "移工",
+    "社會保險"
+   ],
+   "fm": [
+    "第三地"
+   ]
+  },
+  {
    "d": "2018-06-04",
    "k": 1,
    "t": "泰國批准國際勞工組織強迫勞動公約2014年議定書",
@@ -3954,6 +7108,42 @@
    "st": "已生效",
    "src": "國際組織",
    "u": "https://www.ilo.org/resource/news/ilc/107/thailand-joins-global-movement-combat-forced-labour"
+  },
+  {
+   "d": "2018-06-01",
+   "k": 1,
+   "t": "德國與菲律賓社會安全協定生效",
+   "s": "德國與菲律賓社會安全協定2014年9月19日於柏林簽署，雙方2018年3月23日在馬尼拉互換批准書，同年6月1日生效。",
+   "a": [
+    "Philippines",
+    "Germany"
+   ],
+   "lv": "政府",
+   "st": "已生效",
+   "src": "官媒",
+   "u": "https://ptvnews.ph/?p=38827",
+   "tp": [
+    "社會保險",
+    "移工"
+   ]
+  },
+  {
+   "d": "2018-05-28",
+   "k": 1,
+   "t": "加以自由貿易協定現代化，新增勞動章",
+   "s": "加拿大與以色列在蒙特婁簽署現代化自由貿易協定，新增專門的勞動章，並納入環境、貿易與性別、中小企業等章節。",
+   "a": [
+    "Canada",
+    "Israel"
+   ],
+   "lv": "部長級",
+   "st": "已簽署",
+   "src": "官方",
+   "u": "https://www.canada.ca/en/global-affairs/news/2018/05/minister-champagne-welcomes-modernized-canada-israel-free-trade-agreement.html",
+   "tp": [
+    "勞資關係",
+    "性別"
+   ]
   },
   {
    "d": "2018-05-11",
@@ -3970,6 +7160,66 @@
    "u": "https://newsinfo.inquirer.net/989669/ph-kuwait-sign-moa-to-protect-ofws",
    "tp": [
     "移工"
+   ]
+  },
+  {
+   "d": "2018-05",
+   "k": 0,
+   "t": "日美勞動部長會談並交換合作備忘錄",
+   "s": "日本厚生勞動大臣訪美期間與美國勞工部長會談，就日本主辦的G20勞動就業部長會議及因應技術進步交換意見，並交換日美勞動領域合作備忘錄。",
+   "a": [
+    "Japan",
+    "United States"
+   ],
+   "lv": "部長級",
+   "st": "已舉行",
+   "src": "官方",
+   "u": "https://www.mhlw.go.jp/photo/2018/05/ph0503-01.html",
+   "tp": [
+    "技能與職訓"
+   ],
+   "fm": [
+    "雙邊"
+   ]
+  },
+  {
+   "d": "2018-05",
+   "k": 1,
+   "t": "日美勞動領域合作備忘錄",
+   "s": "日本厚生勞動省與美國勞工部簽署勞動合作備忘錄，合作範圍包括以學徒制等縮小技能落差、提升女性勞動參與、強化勞動檢查與高齡者就業研究；即日生效，期限五年，可再延最多五年。",
+   "a": [
+    "Japan",
+    "United States"
+   ],
+   "lv": "部長級",
+   "st": "已簽署",
+   "src": "媒體",
+   "u": "https://www.rodo.co.jp/news/46280/",
+   "m": [
+    "https://www.mhlw.go.jp/photo/2018/05/ph0503-01.html",
+    "https://www.mhlw.go.jp/stf/newpage_09880.html"
+   ],
+   "tp": [
+    "技能與職訓",
+    "性別",
+    "高齡"
+   ]
+  },
+  {
+   "d": "2018-03",
+   "k": 2,
+   "t": "泰國發布外籍人士工作管理緊急敕令",
+   "s": "2018年3月發布，放寬部分工作許可豁免，改採開始與終止僱用15日內通報，調整非法工作與從事禁止職業的罰鍰，部分罰則緩至2018年7月1日施行。",
+   "a": [
+    "Thailand"
+   ],
+   "lv": "政府",
+   "st": "已頒布",
+   "src": "專業機構",
+   "u": "https://www.bal.com/immigration-news/significant-changes-forthcoming-under-emergency-decree/",
+   "tp": [
+    "移工",
+    "就業服務"
    ]
   },
   {
@@ -4091,6 +7341,125 @@
    ]
   },
   {
+   "d": "2017-10",
+   "k": 2,
+   "t": "印尼通過移工保護法（2017年第18號）",
+   "s": "印尼國會於2017年10月通過第18號法律《印尼移工保護法》，加強對海外工作國民（其中多為女性與弱勢部門勞工）的保護。",
+   "a": [
+    "Indonesia"
+   ],
+   "lv": "國會",
+   "st": "已通過",
+   "src": "研究機構",
+   "u": "https://indonesiaatmelbourne.unimelb.edu.au/?p=3412",
+   "tp": [
+    "移工",
+    "性別"
+   ]
+  },
+  {
+   "d": "2017-09-21",
+   "k": 1,
+   "t": "加歐CETA暫時適用，含貿易與勞動章",
+   "s": "加拿大與歐盟全面經濟暨貿易協定自2017年9月21日暫時適用，第22至24章（永續發展、貿易與勞動、貿易與環境）依歐盟適用範圍一併暫時適用。",
+   "a": [
+    "Canada",
+    "EU"
+   ],
+   "lv": "政府",
+   "st": "已生效",
+   "src": "法規資料庫",
+   "u": "https://gazette.gc.ca/rp-pr/p2/2017/2017-09-07-x1/html/si-tr47-eng.html",
+   "tp": [
+    "勞資關係"
+   ]
+  },
+  {
+   "d": "2017-09-14",
+   "k": 2,
+   "t": "澳洲《保護弱勢勞工修正法》",
+   "s": "修正《公平工作法》回應加盟體系低薪剝削案件，對嚴重違法大幅提高罰則，並讓對加盟店有重大影響力的加盟總部及控股公司就低付薪資負責。",
+   "a": [
+    "Australia"
+   ],
+   "lv": "國會",
+   "st": "已頒布",
+   "src": "法規資料庫",
+   "u": "https://www.legislation.gov.au/C2017A00101/latest/text",
+   "m": [
+    "https://www.corrs.com.au/insights/parliament-passes-the-vulnerable-workers-bill"
+   ],
+   "tp": [
+    "工資與工時",
+    "勞資關係"
+   ]
+  },
+  {
+   "d": "2017-09-05",
+   "k": 0,
+   "t": "第7屆臺菲勞工會議在馬尼拉舉行",
+   "s": "臺灣勞動部長與菲律賓勞工部長共同主持會議，菲方同意尋求處理移工積欠醫療費的財源、研議勞動契約與工資切結書不一致問題，雙方加強毒品防制並續商漁工到臺灣費用。",
+   "a": [
+    "Chinese Taipei",
+    "Philippines"
+   ],
+   "lv": "部長級",
+   "st": "已舉行",
+   "src": "官方",
+   "u": "https://www.mol.gov.tw/1607/1632/1640/20043/post",
+   "tp": [
+    "移工"
+   ],
+   "fm": [
+    "雙邊"
+   ]
+  },
+  {
+   "d": "2017-07-27",
+   "k": 0,
+   "t": "第3屆金磚國家勞動就業部長會議在重慶舉行",
+   "s": "金磚五國勞動與就業部長在重慶開會，討論勞動與就業政策、社會保障合作與勞動研究機構網絡；最終宣言供9月廈門領導人會晤參考。國際勞工組織幹事長出席開幕致詞。",
+   "a": [
+    "China",
+    "Brazil",
+    "Russia",
+    "India",
+    "South Africa"
+   ],
+   "lv": "部長級",
+   "st": "已舉行",
+   "src": "國際組織",
+   "u": "https://www.ilo.org/resource/news/ilo-director-general-brics-countries-play-key-role-tackling-global-world",
+   "tp": [
+    "社會保險",
+    "就業服務"
+   ],
+   "fm": [
+    "多邊"
+   ]
+  },
+  {
+   "d": "2017-07-07",
+   "k": 0,
+   "t": "智秘首屆雙邊內閣會議勞動部長會晤",
+   "s": "智利與秘魯勞動部長於首屆雙邊內閣會議多次會談，簽署技能評鑑認證合作承諾，交流方法與良好做法以利就業力與勞工流動，並重申合作消除童工。",
+   "a": [
+    "Chile",
+    "Peru"
+   ],
+   "lv": "部長級",
+   "st": "已舉行",
+   "src": "官方",
+   "u": "https://www.mintrab.gob.cl/ministra-krauss-participa-en-gabinete-binacional-chile-peru/",
+   "tp": [
+    "技能與職訓",
+    "就業服務"
+   ],
+   "fm": [
+    "雙邊"
+   ]
+  },
+  {
    "d": "2017-06-22",
    "k": 2,
    "t": "泰國公布外籍移工僱用管理皇家敕令",
@@ -4137,6 +7506,35 @@
    "u": "https://www.ilo.org/resource/news/canada-ratifies-collective-bargaining-convention",
    "tp": [
     "勞資關係"
+   ]
+  },
+  {
+   "d": "2017-06-14",
+   "k": 1,
+   "t": "太平洋更緊密經濟關係協定（PACER Plus）簽署，另附勞動流動安排",
+   "s": "澳洲、紐西蘭與太平洋島國在努瓜婁發簽署《太平洋更緊密經濟關係協定＋》，另附勞動流動安排；萬那杜較晚簽署。協定2020年12月13日先對已批准的8方生效，巴布亞紐幾內亞沒有加入。",
+   "a": [
+    "Australia",
+    "New Zealand",
+    "Tonga",
+    "Niue",
+    "Nauru",
+    "Samoa",
+    "Solomon Islands",
+    "Kiribati",
+    "Tuvalu",
+    "Cook Islands",
+    "Vanuatu"
+   ],
+   "lv": "部長級",
+   "st": "已生效",
+   "src": "媒體",
+   "u": "https://www.rnz.co.nz/international/pacific-news/333024/pacer-plus-trade-deal-signed-in-tonga",
+   "m": [
+    "https://www.rnz.co.nz/news/pacific/428719/positive-reaction-for-pacer-plus-ratification-in-australia-and-nz"
+   ],
+   "tp": [
+    "移工"
    ]
   },
   {
@@ -4208,6 +7606,23 @@
    ]
   },
   {
+   "d": "2017-04-23",
+   "k": 1,
+   "t": "中國大陸與以色列簽署建築工人勞務協定",
+   "s": "中國大陸商務部副部長與以色列住房部長在耶路撒冷簽署政府間協定，引進首批6,000名中國大陸建築工人；工作地點由雙方議定，工人不赴西岸屯墾區與東耶路撒冷工作。",
+   "a": [
+    "China",
+    "Israel"
+   ],
+   "lv": "政府",
+   "st": "已簽署",
+   "src": "媒體",
+   "u": "https://www.jta.org/2017/04/24/israel/israel-signs-deal-for-6000-chinese-workers-but-they-cant-work-in-settlements",
+   "tp": [
+    "移工"
+   ]
+  },
+  {
    "d": "2017-03-22",
    "k": 1,
    "t": "越南與柬埔寨簽署勞動合作備忘錄",
@@ -4227,6 +7642,23 @@
    ]
   },
   {
+   "d": "2017-01-01",
+   "k": 1,
+   "t": "加中社會保險協定生效",
+   "s": "加拿大與中國大陸社會保險協定自2017年1月1日生效，屬有限範圍協定：雙方企業派駐對方的員工可續繳本國年金保費，免就同一工作重複繳納。",
+   "a": [
+    "Canada",
+    "China"
+   ],
+   "lv": "政府",
+   "st": "已生效",
+   "src": "官方",
+   "u": "https://www.canada.ca/en/employment-social-development/news/2016/12/agreement-social-security-between-canada-china-comes-into-force-january-1-2017.html",
+   "tp": [
+    "社會保險"
+   ]
+  },
+  {
    "d": "2016-12-06",
    "k": 2,
    "t": "臺灣立法院三讀通過勞動基準法修正，週休二日入法",
@@ -4240,6 +7672,27 @@
    "u": "https://www.mol.gov.tw/1607/1632/1640/19763/",
    "tp": [
     "工資與工時"
+   ]
+  },
+  {
+   "d": "2016-09-25",
+   "k": 0,
+   "t": "香港勞工及福利局局長與菲律賓勞工部長會面",
+   "s": "香港勞工及福利局局長與菲律賓勞工及就業部長的工作晚宴，談到外籍家庭傭工最低工資檢討，菲律賓方面肯定香港對菲律賓籍家傭的待遇；局長另向媒體回應抹窗安全問題。",
+   "a": [
+    "Hong Kong, China",
+    "Philippines"
+   ],
+   "lv": "部長級",
+   "st": "已舉行",
+   "src": "官方",
+   "u": "https://www.info.gov.hk/gia/general/201609/25/P2016092500868.htm",
+   "tp": [
+    "移工",
+    "工資與工時"
+   ],
+   "fm": [
+    "雙邊"
    ]
   },
   {
@@ -4274,6 +7727,26 @@
    "u": "https://www.ilo.org/resource/news/ilo-china-strategic-partnership-consolidated-mou-renewal",
    "tp": [
     "就業服務"
+   ]
+  },
+  {
+   "d": "2016-06-13",
+   "k": 0,
+   "t": "中德勞動部門在北京會談並簽意向聲明",
+   "s": "德國聯邦勞動部國會政務次長與中國大陸人力資源和社會保障部部長在北京會面，雙方部會在兩國政府首長見證下簽署意向聲明，加強勞動世界未來議題合作，補充2012年起的既有安排。",
+   "a": [
+    "China",
+    "Germany"
+   ],
+   "lv": "部長級",
+   "st": "已舉行",
+   "src": "官方",
+   "u": "https://www.bmas.de/EN/Services/Press/recent-publications/2016/dialogue-with-chinas-ministry-of-human-resources-and-social-security.html",
+   "tp": [
+    "就業服務"
+   ],
+   "fm": [
+    "雙邊"
    ]
   },
   {
@@ -4416,6 +7889,24 @@
    ]
   },
   {
+   "d": "2016-03-10",
+   "k": 2,
+   "t": "紐西蘭通過禁止零工時合約法案",
+   "s": "國會一致通過僱傭標準修正，雇主未約定保證工時不得要求勞工隨時待命；帶薪育嬰假延至18週，加重違反僱傭標準罰則並擴大勞動檢查員權限。",
+   "a": [
+    "New Zealand"
+   ],
+   "lv": "國會",
+   "st": "已通過",
+   "src": "媒體",
+   "u": "https://www.rnz.co.nz/news/political/298628/zero-hour-contracts-ban-passes-final-hurdle",
+   "tp": [
+    "工資與工時",
+    "性別",
+    "勞資關係"
+   ]
+  },
+  {
    "d": "2016-03-09",
    "k": 1,
    "t": "紐西蘭批准ILO海事勞工公約",
@@ -4431,26 +7922,26 @@
   }
  ],
  "gaps": {
-  "Korea": "部長級雙邊會談只查到 2025 年 5 月與香港的一筆；僱用許可制備忘錄另見下方。",
-  "Japan": "部長級會談收得不全；勞務備忘錄另見下方「政府間勞務備忘錄」。",
-  "China": "本站未能取得人社部與全國人大網站資料；雙邊勞務協議與部長級會談收得很少。",
-  "Indonesia": "本站未能取得多數法規官網資料；2020 年就業創造法原法、2017 年移工保護法未收。",
-  "Philippines": "本站未能取得參議院網站資料，移工部網站只取得一部分；2016、2020、2025 年沒有查到資料。",
-  "Malaysia": "本站未能取得人力資源部網站資料；2016～2020 年只查到批准第131號公約，以及東協移工共識與 CPTPP 兩筆多邊文件。",
-  "Thailand": "國內修法只收到 2 筆；與柬埔寨、寮國、緬甸的備忘錄另見下方。",
-  "Singapore": "2016～2020 年只查到批准第155號公約，以及東協移工共識與 CPTPP 兩筆多邊文件；雙邊部長協議只查到與菲律賓的醫療人力備忘錄。",
-  "Brunei Darussalam": "官方公開的資料少；2016～2021 年只查到東協移工共識與 CPTPP 兩筆多邊文件。",
-  "Australia": "外交貿易部、公平工作署網站的資料，本站只取得一部分；2022～2025 年修法收得不全。",
-  "New Zealand": "本站未能取得法規網站資料，修法收得不全。",
-  "Papua New Guinea": "本站未能取得政府與勞工部網站資料；國際公約批准取自國際勞工組織，國內勞動立法未查到。",
-  "United States": "沒有查到勞工部長雙邊會談的紀錄；自由貿易協定勞動專章未逐一收。海關暫扣令只收 2025 年起、涉及 APEC 經濟體的公告，已在 2026-12-27 與海關執法公告頁核對。",
-  "Canada": "沒有查到部長級會談的官方頁；雙邊勞務協議另見下方。",
-  "Mexico": "2016～2017 年的資料與部長級會談未查到。",
-  "Chile": "部長級會談未查到；修法收得不全。",
-  "Peru": "本站未能取得國會網站資料，部長級會談未查到；法規以官方公報找得到的為主，筆數不多。",
-  "Russia": "本站未能取得勞動部與勞動監察局網站資料，勞動法修正收得不全。",
-  "Hong Kong, China": "2018～2023 年的部長級會談與協議未查到。",
-  "Chinese Taipei": "2024 年以前的部長級會談未查到；勞務協議另見下方。",
-  "Viet Nam": "2025 年 10 月以前的部長級與副部長級會談紀錄未查到；自由貿易協定勞動專章除 CPTPP 外未收。"
+  "Korea": "2016～2022 年的部長級雙邊會談沒有逐年查；與英國、中美洲、以色列等自由貿易協定的勞動條款沒有收。僱用許可制備忘錄另見下方。",
+  "Japan": "2016～2021 年的部長級雙邊會談沒有逐年查；身心障礙者僱用促進法 2019、2022 年修正沒有收。勞務備忘錄另見下方「政府間勞務備忘錄」。",
+  "China": "2018～2025 年的部長級雙邊勞動會談幾乎查不到公開紀錄；與法國、西班牙、塞爾維亞等國的社會保險協定，以及約旦、模里西斯等國的勞務協定沒有收。",
+  "Indonesia": "2016～2024 年與日本、韓國、德國等國的部長級會談，沒有查到打得開的原頁；2016 年身心障礙者法與 2024 年母嬰福利法沒有收。",
+  "Philippines": "2016～2022 年的部長級會談只查到與臺灣、香港的場次；與瑞典、盧森堡的社會保險協定，以及 2016 年反年齡歧視法、2019 年企業訓練法（RA 11230）沒有收。",
+  "Malaysia": "人力資源部網站在本站查證時打不開；2016～2023 年的部長級雙邊會談沒有查到打得開的原頁，2017 年就業保險法與 2022 年反性騷擾法沒有收成事件。",
+  "Thailand": "2016～2021 年與緬甸、柬埔寨、寮國的部長級會談沒有逐年查；2017 年第 5、6 號與 2023 年第 8 號勞動保護法修正沒有收。",
+  "Singapore": "2016～2023 年的部長級雙邊會談沒有查到打得開的頁面；沒有查到任何社會保險協定；2021 年退休及再僱用法修正沒有收。",
+  "Brunei Darussalam": "官方公開的資料少；僱傭令 2017、2020、2024 年的修正令只查到編號，內容讀不到，沒有收。與印尼的移工備忘錄查不到首簽日與現況。",
+  "Australia": "勞動或技能部長級的雙邊會談沒有查到，收到的多是總理會談；外交貿易部網站在本站查證時打不開，帶薪家暴假等修法沒有收。",
+  "New Zealand": "法規網站在本站查證時打不開，修法以國會紀錄與媒體報導為主；勞動部長級的雙邊會談沒有查到。",
+  "Papua New Guinea": "勞工部長級的雙邊會談沒有查到；法規網站在本站查證時連不上，僱傭法與勞工賠償法仍在檢討，沒有查到通過新法。",
+  "United States": "勞工部網站在本站查證時打不開；2016～2017、2019 年與 2024 年以後的勞工部長雙邊會談沒有查到。自由貿易協定勞動專章沒有逐一收。海關暫扣令只收 2025 年起、涉及 APEC 經濟體的公告，2026-12-27 與海關執法公告頁核對過。",
+  "Canada": "2016～2018 年的部長級雙邊會談沒有查到；2018 年勞動基準現代化修法（C-86）沒有收。雙邊勞務協議另見下方。",
+  "Mexico": "2016～2018 年與 2024 年的部長級會談沒有查到；與美國勞工部長的雙邊會談，沒有查到打得開的官方頁。",
+  "Chile": "2023 年以後的部長級雙邊勞動會談沒有查到；社會保險協定只收與加拿大、韓國、美國的，主管機關的清單上還有其他國家。",
+  "Peru": "部長級會談只查到與智利的場次；職業安全衛生法與青年職訓相關修正沒有收。",
+  "Russia": "勞動部網站的年度回顧有些年份打不開；2025 年與中國大陸、馬來西亞的部長會談，以及電子勞動手冊等修法沒有收。",
+  "Hong Kong, China": "2018 年與 2020～2022 年的部長級會談沒有查到；沒有查到與菲律賓、印尼就外籍家庭傭工簽的政府間書面協議。",
+  "Chinese Taipei": "與越南、泰國的部長級會談沒有查到；2016 年後就業服務法、勞動基準法的其他修正沒有逐一收。勞務協定另見下方。",
+  "Viet Nam": "2016～2021 年的部長級勞動會談沒有查到；法規收得比其他經濟體細，含部分施行細則。"
  }
 }

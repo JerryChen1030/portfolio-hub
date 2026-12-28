@@ -93,7 +93,7 @@ class Tree(HTMLParser):
 
 
 COUNTED = {"現行", "運作中", "已簽、尚未生效", "現況未載明", "已簽署", "已批准", "已生效", "已展延"}
-ORGS = {"ASEAN", "APEC", "ILO", "EU", "EFTA", "G20", "OECD", "IOM", "BRICS"}
+ORGS = {"ASEAN", "APEC", "ILO", "EU", "EFTA", "G20", "OECD", "IOM", "BRICS", "G7", "EAEU"}
 
 
 def recount_ties():

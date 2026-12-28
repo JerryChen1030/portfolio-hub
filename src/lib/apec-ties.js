@@ -3,12 +3,12 @@
 // 用 .js 是讓測試可以直接用 node 執行；資料由呼叫端傳入。
 
 /** 國際組織與集團。兩方的（例如某國與 ILO 簽備忘錄）照列；三方裡有它就是多邊場合，不拆 */
-export const ORGS = new Set(['ASEAN', 'APEC', 'ILO', 'EU', 'EFTA', 'G20', 'OECD', 'IOM', 'BRICS']);
+export const ORGS = new Set(['ASEAN', 'APEC', 'ILO', 'EU', 'EFTA', 'G20', 'OECD', 'IOM', 'BRICS', 'G7', 'EAEU']);
 
 // 現況分五種：s 有效或已簽、o 現況未載明（這兩種計數）；x 已失效、t 洽商中、n 只有公告（這三種照列，不計數）
 const PACT = { 現行: 's', 運作中: 's', '已簽、尚未生效': 's', 現況未載明: 'o', 已失效: 'x', 洽商中: 't', '已屆滿、洽簽新約': 't' };
 const DEAL = { 已簽署: 's', 已批准: 's', 已生效: 's', 已展延: 's', 已宣布: 'n' };
-const THEME = { 勞工派遣與接收: '移工', 移工權益保護: '移工', 家事勞工: '移工', 技能與職業訓練: '技能與職訓', 社會保險互免: '社會保險' };
+const THEME = { 勞工派遣與接收: '移工', 移工權益保護: '移工', 家事勞工: '移工', 技能與職業訓練: '技能與職訓', 社會保險協定: '社會保險' };
 const NOT_LATEST = ['終止', '洽商']; // 備忘錄的這兩種紀錄不當作「最近一次往來」
 const full = (d) => d.length === 10;
 const host = (u) => new URL(u).hostname.replace(/^www\./, '');
