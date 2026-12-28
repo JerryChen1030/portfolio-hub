@@ -305,7 +305,7 @@ class ApecEconomyPages(unittest.TestCase):
             for v, n in zip(rows, items):
                 with self.subTest(economy=ZH[e], topic=LAWS["topics"][v["p"]]):
                     self.assertIn(v["s"], n.text)
-                    self.assertEqual(self.https(n), [u for u in (v.get("u"), v.get("au") if v.get("a") else None) if u])
+                    self.assertEqual(self.https(n), [u for u in (v.get("u"), v.get("au") if v.get("a") else None, v.get("ou")) if u])
                     if "u" in v:
                         if "y" in v:
                             self.assertIn(f"制定 {v['y'].replace('-', '/')}", n.text)
