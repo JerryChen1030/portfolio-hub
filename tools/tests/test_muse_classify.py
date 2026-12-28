@@ -157,6 +157,16 @@ class Build(unittest.TestCase):
             self.assertIsNone(reason, title)
             self.assertEqual((c["region"], c["tags"], c["doc_type"]), want)
 
+    def test_titles_that_were_left_out_on_20261228(self):
+        import muse_classify as mc
+        kr = "https://moel.go.kr/x"
+        for title, theme, url, want in (
+                ("韓國性別平等委員會首提政策建議，涵蓋AI人事偏誤與勞動安全性別差異", "AI與勞動", kr, ("gov", "韓國", ["婦女就業", "職業安全衛生"])),
+                ("韓國預告修正產業安全保健法施行令，高風險業種安全經理專任門檻降至200人", "", kr, ("gov", "韓國", ["職業安全衛生"]))):
+            c, reason = mc.classify(dict(item(title, url), theme=theme))
+            self.assertIsNone(reason, title)
+            self.assertEqual((c["line"], c["region"], c["tags"]), want)
+
     def test_every_rule_result_is_in_the_site_taxonomy(self):
         import muse_classify as mc
         tags = {t for t, _ in mc.TAGS + mc.EXTRA_TAGS + mc.AI_TAGS} | set(mc.THEME_TAG.values())
