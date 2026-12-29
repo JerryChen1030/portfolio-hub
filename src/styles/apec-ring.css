@@ -1,0 +1,25 @@
+/* 議題共同案件圖（src/components/ApecRing.astro）。外框、選單、表格沿用 apec-flow.css */
+.ring{--own:#4a5673;--rib:#6f7d99}
+:root[data-theme="light"] .ring{--own:#c3cad7;--rib:#9aa5b8}
+.ring .mixed-key .o{background:var(--own)}
+.ring .rib{fill:var(--rib);fill-opacity:.32;stroke:transparent;stroke-width:7;cursor:pointer}
+.ring .rib.top{fill:var(--mark);fill-opacity:.72}
+.ring .rib:hover{fill:var(--mark);fill-opacity:.85}
+.ring .with{fill:var(--mark)}.ring .own{fill:var(--own)}
+.ring .seg[role="button"]{cursor:pointer}.ring .seg:focus{outline:none}
+.ring .seg:is(:focus-visible,[aria-pressed="true"]) .with{stroke:var(--fg-strong);stroke-width:3}
+.ring .mixed-box .seg text{text-anchor:inherit}.ring .who{font-weight:700}.ring .sum{fill:var(--fg);font-size:.93em}
+.ring .mixed-box .many{font-weight:700;paint-order:stroke;stroke:var(--raise);stroke-width:5px;pointer-events:none}
+.ring.picked .rib{fill-opacity:.06}.ring.picked .rib.on{fill:var(--mark);fill-opacity:.72}.ring.picked .many{visibility:hidden}
+.ring.picked .seg{opacity:.45}.ring.picked .seg.on{opacity:1}
+.mixed .ring-say{font-weight:700;color:var(--fg-strong)}
+.ring-docs:empty{display:none}
+.ring-docs ul{list-style:none;margin:0;padding:0}
+.ring-docs li{display:grid;grid-template-columns:3.4rem minmax(0,1fr) auto;gap:2px 14px;border-top:1px solid var(--line);padding:10px 0;line-height:1.6}
+.ring-docs li>b{color:var(--fg-strong);font-variant-numeric:tabular-nums}
+.ring-docs a{display:inline-block;color:var(--fg-strong);font-weight:700;text-decoration:underline;text-decoration-color:var(--link);text-underline-offset:3px}
+.ring-docs li>div{overflow-wrap:anywhere}
+.ring-docs summary{cursor:pointer;min-height:44px;line-height:1.6;padding-block:10px;border-top:1px solid var(--rule);font-weight:700;color:var(--fg-strong)}
+.ring-docs summary:focus-visible{outline:3px solid var(--mark);outline-offset:2px}
+.ring-docs .st{white-space:nowrap}
+@media(max-width:820px){.ring .mixed-box{order:0}.ring-docs li{grid-template-columns:3.4rem minmax(0,1fr)}.ring-docs .st{grid-column:2}}

@@ -1,4 +1,4 @@
-// APEC 各頁共用的圖：議題與論壇圖、圓環圖、直條圖（W-0460-14）。經濟體往來圖在 apec-matrix.js；勞工派遣協議圖、議題共同案件圖在 apec-flow.js。
+// APEC 各頁共用的圖：議題與論壇圖、圓環圖、直條圖（W-0460-14）。經濟體往來圖在 apec-matrix.js；勞工派遣協議圖在 apec-flow.js，議題共同案件圖在 apec-ring.js。
 // 議題與論壇圖、圓環圖放在頁面下方、預設收合：清單與按鈕一開始就備好，圖等展開、量得到寬度才畫。
 // 不用套件、不連外；資料由各頁傳入，文字一律用 textContent，連結只接受 https。樣式在 src/styles/apec-charts.css。
 import { byTouch, tuck } from './apec-more.js';

@@ -1,13 +1,10 @@
-// 兩張混合圖（圓打包、力導向、流向帶）的資料與版面：勞工派遣與接收協議圖（/apec/bilateral/）、議題與論壇圖（/apec/）。
+// 勞工派遣與接收協議圖（/apec/bilateral/）的資料與版面：圓打包、力導向、流向帶。
 // 建置時算好、直接印成 SVG，不用套件；同一份資料每次畫出來都一樣。用 .js 是讓測試可以直接用 node 執行。
 // 互動只有篩選，在 src/scripts/apec-flow.js：圖形與表格列的 data-k 是用「|」隔開的代碼，地區代碼前面加「@」。
-import { inPeriod } from './apec-counts.js';
 
 export const FLOW_CLASS = '勞工派遣與接收';
 /** 不在效期內或還沒簽的，不畫 */
 export const NOT_DRAWN = ['已失效', '洽商中', '已屆滿、洽簽新約'];
-/** 議題圖：兩個議題共同的案件至少這麼多才畫線，全部列在表格裡 */
-export const MIN_SHARED = 5;
 const REGIONS = {
   東南亞: ['Brunei Darussalam', 'Cambodia', 'Indonesia', 'Lao PDR', 'Malaysia', 'Myanmar', 'Philippines', 'Singapore', 'Thailand', 'Timor-Leste', 'Viet Nam'],
   東北亞: ['China', 'Chinese Taipei', 'Hong Kong, China', 'Japan', 'Korea', 'Mongolia'],
@@ -51,15 +48,15 @@ function pack(g) {
 }
 
 /** 力導向：各組被自己的起點與連線拉著，互相推開。擠不下就把畫布加高再排一次 */
-function settle(groups, links, W, H, home, columns) {
+function settle(groups, links, W, H, home) {
   for (let tries = 0; tries < 20; tries++, H += 60) {
     groups.forEach((g) => { [g.x, g.y] = home(g, H); });
     for (let t = 0; t < 900; t++) {
       const cool = 1 - t / 900;
       for (const g of groups) { const [x, y] = home(g, H); g.vx = (x - g.x) * 0.05; g.vy = (y - g.y) * 0.004; }
       for (const [a, b, w] of links) {
-        const dy = (b.y - a.y) * 0.0012 * w * cool, dx = columns ? 0 : (b.x - a.x) * 0.0006 * w * cool;
-        a.vy += dy; b.vy -= dy; a.vx += dx; b.vx -= dx;
+        const dy = (b.y - a.y) * 0.0012 * w * cool;
+        a.vy += dy; b.vy -= dy;
       }
       for (const g of groups) { g.x += g.vx; g.y += g.vy; }
       for (let q = 0; q < 6; q++) {
@@ -115,7 +112,7 @@ export function agreementFlow(pacts, names) {
   for (const g of [...G].sort((a, b) => b.R - a.R || byId(a, b))) column[g.side].push(g);
   const W = 1084;
   const home = (g, H) => { const c = column[g.side], i = c.indexOf(g); return [g.side === 's' ? (i % 2 ? 300 : 120) : (i % 2 ? W - 300 : W - 120), (H * (i + 0.7)) / (c.length + 0.4)]; };
-  const size = settle(G, [...between.values()], W, 1000, home, true);
+  const size = settle(G, [...between.values()], W, 1000, home);
   // 流向帶：每個圓上照對方的高低疊放，像桑基圖那樣不互相交叉
   const U = 1.6;
   for (const n of nodes) {
@@ -141,36 +138,5 @@ export function agreementFlow(pacts, names) {
     regions: Object.keys(REGIONS).filter((k) => nodes.some((n) => n.region === k)),
     places: nodes.sort((a, b) => zh(a.id, b.id)).map((n) => ({ key: n.id, name: n.name, label: n.label })),
     counts: { all: all.length, off: off.length, mutual: mutual.length, drawn: use.length, pairs: edges.length, places: nodes.length },
-  };
-}
-
-/** 議題（大圓）、論壇（小圓）與同時屬於兩個議題的案件（連線）。年份口徑和 /apec/ 的議題表一樣，2022 年起 */
-export function issueForum(rows, forums, issues) {
-  const q = inPeriod(rows).filter((r) => r[8].length), id = (i) => String(i + 1);
-  const G = issues.map((name, i) => {
-    const own = q.filter((r) => r[8].includes(i + 1)), count = new Map();
-    for (const r of own) count.set(r[1], (count.get(r[1]) || 0) + 1);
-    const g = { id: id(i), key: id(i), i, name, total: own.length, title: `${name}　${own.length} 件` };
-    g.nodes = [...count].map(([k, n]) => ({ id: `${g.id}-${k}`, k, n, r: 5.6 * Math.sqrt(n), side: k ? 's' : 'r', name: forums[k][0], full: forums[k][1] }));
-    pack(g);
-    return g;
-  });
-  const shared = [];
-  for (const a of G) for (const b of G) if (a.i < b.i) { const n = q.filter((r) => r[8].includes(a.i + 1) && r[8].includes(b.i + 1)).length; if (n) shared.push([a, b, n]); }
-  const order = [...G].sort((a, b) => b.total - a.total || a.i - b.i), W = 1084;
-  const home = (g, H) => { const i = order.indexOf(g), t = i * 2.4; return i ? [W / 2 + Math.cos(t) * 370, H / 2 + Math.sin(t) * 290] : [W / 2, H / 2]; };
-  const size = settle(G, shared, W, 860, home, false);
-  const ties = shared.filter((x) => x[2] >= MIN_SHARED).sort((x, y) => x[2] - y[2]).map(([a, b, n]) => {
-    const d = Math.hypot(b.x - a.x, b.y - a.y), ux = (b.x - a.x) / d, uy = (b.y - a.y) / d;
-    return { ends: `${a.key}|${b.key}`, key: `${a.key}|${b.key}`, w: f1(n * 0.9), title: `${a.name}、${b.name}：${n} 件同時屬於兩類`, d: `M${f1(a.x + ux * a.R)} ${f1(a.y + uy * a.R)}L${f1(b.x - ux * b.R)} ${f1(b.y - uy * b.R)}` };
-  });
-  return {
-    ...size, groups: shapes(G), ties,
-    rows: G.map((g) => ({
-      key: g.key, i: g.i, name: g.name, total: g.total,
-      forums: [...g.nodes].sort((a, b) => b.n - a.n || a.k - b.k).map((n) => ({ name: n.name, full: n.full, n: n.n })),
-      shared: shared.filter(([a, b]) => a === g || b === g).map(([a, b, n]) => [a === g ? b.name : a.name, n]).sort((x, y) => y[1] - x[1]),
-    })),
-    counts: { cases: inPeriod(rows).length, tagged: q.length, multi: q.filter((r) => r[8].length > 1).length, ties: shared.length, shown: ties.length },
   };
 }

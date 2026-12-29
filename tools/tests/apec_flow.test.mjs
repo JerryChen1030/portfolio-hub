@@ -1,7 +1,7 @@
-// 混合圖的資料規則與篩選行為。執行：node --test tools/tests/apec_flow.test.mjs。不用任何套件。
+// 勞工派遣協議圖的資料規則與篩選行為。執行：node --test tools/tests/apec_flow.test.mjs。不用任何套件。
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { agreementFlow, issueForum } from '../../src/lib/apec-flow.js';
+import { agreementFlow } from '../../src/lib/apec-flow.js';
 
 const pact = (s, r, more = {}) => ({ p: '移工引進', c: ['勞工派遣與接收'], st: '現行', s, r, e: [['2020-01-01', '簽署', 'https://a.example/1', '官方']], ...more });
 const names = { Japan: '日本', 'Viet Nam': '越南', Philippines: '菲律賓', Angola: '安哥拉' };
@@ -19,13 +19,6 @@ test('派遣圖：已失效、洽商中、已屆滿、互惠與其他類別不�
 test('沒有地區或沒有中文名稱的國家，要讓建置失敗', () => {
   assert.throws(() => agreementFlow([pact('Atlantis', 'Japan')], names), /REGIONS 缺少「Atlantis」/);
   assert.throws(() => agreementFlow([pact('Nepal', 'Japan')], names), /沒有中文名稱/);
-});
-
-test('議題圖：只算 2022 年起，共同案件不到 5 件的不畫線但留在表格', () => {
-  const row = (y, f, i) => { const r = Array(16).fill(''); r[0] = y; r[1] = f; r[8] = i; return r; };
-  const f = issueForum([...Array.from({ length: 5 }, () => row(2023, 0, [1, 2])), row(2024, 1, [1, 3]), row(2020, 0, [1, 2]), row(2023, 1, [])], [['HRDWG', '人力'], ['PPWE', '婦女']], ['甲', '乙', '丙']);
-  assert.deepEqual(f.counts, { cases: 7, tagged: 6, multi: 6, ties: 2, shown: 1 });
-  assert.deepEqual(f.rows.map((r) => [r.total, r.shared]), [[6, [['乙', 5], ['丙', 1]]], [5, [['甲', 5]]], [1, [['甲', 1]]]]);
 });
 
 /* 最小的假 DOM */
@@ -60,6 +53,12 @@ test('篩選：選單、地區按鈕、點圖三種都讓線和表格一起變�
   item[0].on.click();
   assert.deepEqual(state(), [[false, false], '', [false, false], '全部：3 份', false]);
   assert.deepEqual([root.cls.has('picked'), chip[0].attrs['aria-pressed']], [false, 'true']);
+  // 窄螢幕直接點圖：不展開表格
+  globalThis.matchMedia = () => ({ matches: true });
+  item[0].on.click();
+  assert.deepEqual([state()[1], fold.open], ['VJA', false]);
+  item[0].on.click(); delete globalThis.matchMedia;
+  assert.deepEqual([item[0].attrs.role, item[0].attrs.tabindex], ['button', '0']);
   fold.open = true;
   item[1].on.keydown({ key: 'Enter', preventDefault() {} }); item[1].on.keydown({ key: ' ', preventDefault() {} });
   assert.equal(fold.open, true);

@@ -1,0 +1,37 @@
+---
+// 議題共同案件圖：選單、環狀圖、點選後的案件清單、表格。圖在建置時印好；清單的資料點了才下載（src/scripts/apec-ring.js）。
+import '../styles/apec-flow.css';
+import '../styles/apec-ring.css';
+import { FONT, STRONG } from '../lib/apec-ring.js';
+import { topicPage } from '../lib/apec-topics.js';
+interface Arc { id: number; name: string; total: number; label: string; d: string; own: string; x: number; y: number; anchor: string }
+interface Ribbon { a: number; b: number; n: number; strong: boolean; title: string; d: string; x: number; y: number }
+interface Props { ring: { width: number; viewBox: string; arcs: Arc[]; ribbons: Ribbon[]; rows: { id: number; i: number; name: string; total: number; alone: number; shared: [string, number][] }[]; counts: { pairs: number } } }
+const { ring } = Astro.props;
+---
+<div class="mixed ring" id="ring">
+  <p class="sub mixed-key"><span><i class="r"></i>外圈藍色：也屬於其他議題</span><span><i class="o"></i>外圈灰色：只屬於這個議題</span><span>藍色帶子：{STRONG} 件以上</span></p>
+  <div class="mixed-ctl need-js"><label>選一個議題<select id="ring-pick"><option value="">全部</option>{ring.rows.filter((r) => r.total).map((r) => <option value={r.id}>{r.name}</option>)}</select></label></div>
+  <a class="mixed-skip" href="#ring-rows">跳過圖，看表格</a>
+  <div class="mixed-box" tabindex="0" role="region" aria-label="議題共同案件圖，可左右捲動">
+    <svg viewBox={ring.viewBox} font-size={FONT} style={`width:${ring.width / 16}rem`} role="group" aria-label="議題共同案件圖，同樣內容在表格裡">
+      {ring.ribbons.map((r) => <path class:list={['rib', r.strong && 'top']} data-a={r.a} data-b={r.b} data-n={r.n} d={r.d}><title>{r.title}</title></path>)}
+      {ring.ribbons.filter((r) => r.strong).map((r) => <text class="many" x={r.x} y={r.y}>{r.n} 件</text>)}
+      {ring.arcs.map((a) => (
+        <g class="seg" data-i={a.id} data-name={a.name} role="img" aria-label={a.label} text-anchor={a.anchor}>
+          <path class="with" d={a.d} />{a.own && <path class="own" d={a.own} />}
+          <text x={a.x} y={a.y}><tspan class="who">{a.name}</tspan><tspan class="sum" x={a.x} dy="19">{a.total} 件</tspan></text>
+        </g>
+      ))}
+    </svg>
+  </div>
+  <p class="ring-say need-js" aria-live="polite">點帶子，下面列出同時屬於兩個議題的案件；點議題，列出它和每個議題交叉的案件。</p>
+  <div class="ring-docs"></div>
+  <details class="mixed-rows" id="ring-rows"><summary>用表格看十個議題、{ring.counts.pairs} 種組合</summary>
+    <table>
+      <thead><tr><th scope="col">議題</th><th scope="col">件數</th><th scope="col">只屬於這個議題</th><th scope="col">也屬於這些議題</th></tr></thead>
+      <tbody>{ring.rows.map((r) => <tr data-row={r.total} data-k={r.id}><th scope="row"><a href={topicPage(r.i)}>{r.name}</a></th><td data-l="件數">{r.total}</td><td data-l="只屬於這個議題">{r.alone}</td><td data-l="也屬於這些議題">{r.shared.map(([n, k]) => `${n} ${k}`).join('、') || '沒有'}</td></tr>)}</tbody>
+    </table>
+  </details>
+</div>
+<script>import '../scripts/apec-ring.js';</script>

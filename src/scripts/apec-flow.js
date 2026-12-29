@@ -1,4 +1,4 @@
-// 混合圖的篩選（src/components/ApecFlow.astro）：選國家或議題、按地區、點圖，圖和表格一起只留相關的。資料都已印在頁面上。
+// 混合圖的篩選（src/components/ApecFlow.astro）：選國家、按地區、點圖，圖和表格一起只留相關的。資料都已印在頁面上。
 const keys = (n) => n.dataset.k.split('|');
 export function mixed(root) {
   const all = (q) => [...root.querySelectorAll(q)], one = (q) => root.querySelector(q);
