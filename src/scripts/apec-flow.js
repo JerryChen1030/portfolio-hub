@@ -23,8 +23,8 @@ export function mixed(root) {
   // 從選單選的：窄螢幕上把圖滑到那一個的位置
   select.addEventListener('change', () => {
     show(select.value);
-    const c = items.find((n) => n.dataset.n === now)?.querySelector('circle');
-    if (c) box.scrollLeft = Number(c.getAttribute('cx')) - box.clientWidth / 2;
+    const r = items.find((n) => n.dataset.n === now)?.querySelector('circle').getBoundingClientRect(), b = box.getBoundingClientRect();
+    if (r) box.scrollLeft += r.left + r.width / 2 - b.left - b.width / 2;
   });
   chips.forEach((c) => c.addEventListener('click', () => show(c.dataset.region)));
   items.forEach((n) => {

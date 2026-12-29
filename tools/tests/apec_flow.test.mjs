@@ -33,7 +33,7 @@ class El {
   constructor(dataset = {}, more = {}) { this.dataset = dataset; this.on = {}; this.attrs = {}; this.cls = new Set(); this.hidden = false; this.classList = { toggle: (c, v) => (v ? this.cls.add(c) : this.cls.delete(c)) }; Object.assign(this, more); }
   addEventListener(t, f) { this.on[t] = f; }
   setAttribute(k, v) { this.attrs[k] = v; }
-  getAttribute() { return '500'; }
+  getBoundingClientRect() { return this.rect || { left: 480, width: 40 }; }
   querySelector() { return this; }
 }
 test('篩選：選單、地區按鈕、點圖三種都讓線和表格一起變；再點一次取消；自己打開的表格才收起', async () => {
@@ -45,13 +45,13 @@ test('篩選：選單、地區按鈕、點圖三種都讓線和表格一起變�
   const chip = ['', '@非洲'].map((region) => new El({ region }));
   const label = { V: '越南：派出 3 份', J: '日本：接收 2 份', A: '安哥拉', M: '其他' };
   const select = Object.defineProperty(new El({}, { value: '' }), 'selectedOptions', { get() { return [{ dataset: { label: label[this.value] } }]; } });
-  const say = new El(), fold = new El({}, { open: false }), box = new El({}, { clientWidth: 300, scrollLeft: 0 });
+  const say = new El(), fold = new El({}, { open: false }), box = new El({}, { rect: { left: 10, width: 300 }, scrollLeft: 0 });
   const root = new El({ all: '全部：3 份' }, { querySelectorAll: (q) => ({ '.line': line, '.item': item, '[data-row]': row, '[data-region]': chip })[q], querySelector: (q) => ({ select, '.mixed-n': say, details: fold, '.mixed-box': box })[q] });
   mixed(root);
   const state = () => [line.map((l) => l.cls.has('on')), item.filter((n) => n.cls.has('on')).map((n) => n.dataset.n).join(''), row.map((r) => r.hidden), say.textContent, fold.open];
   select.value = 'J'; select.on.change();
   assert.deepEqual(state(), [[true, false], 'VJ', [false, true], '日本：接收 2 份', true]);
-  assert.equal(box.scrollLeft, 350);
+  assert.equal(box.scrollLeft, 340);
   chip[1].on.click();
   assert.deepEqual(state(), [[false, true], 'VAM', [true, false], '非洲：派出或接收共 1 份、1 組', true]);
   assert.deepEqual([select.value, ...chip.map((c) => c.attrs['aria-pressed'])], ['', 'false', 'true']);

@@ -21,7 +21,8 @@ const REGIONS = {
 };
 const regionOf = new Map(Object.entries(REGIONS).flatMap(([k, v]) => v.map((n) => [n, k])));
 
-const FONT = 14;
+/** 圖裡的字級（圖自己的單位）。整張圖的寬度用 rem，瀏覽器字級放大時圖和字一起放大 */
+export const FONT = 14;
 const f1 = (x) => +x.toFixed(1);
 const sum = (list, get) => list.reduce((t, x) => t + get(x), 0);
 const byId = (a, b) => (a.id < b.id ? -1 : 1);
