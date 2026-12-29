@@ -143,11 +143,10 @@ Object.assign(globalThis, {
 const items = (id) => [...ids[id].walk()].filter((n) => /(^| )ac-item( |$)/.test(n.className || '')).length;
 const drawn = (id) => ids[id].children.length;
 
-test('三張圖收合時不畫，旁邊的清單與按鈕照樣完整；展開才畫', async () => {
-  const { economy, flow, relation, shape } = await import('../../src/scripts/apec-charts.js');
+test('兩張圖收合時不畫，旁邊的清單與按鈕照樣完整；展開才畫', async () => {
+  const { economy, flow, shape } = await import('../../src/scripts/apec-charts.js');
   const { signed } = await import('../../src/lib/apec-counts.js');
-  const eco = cases.e.map((n, i) => [n, cases.en[i]]), docs = tieDocs({ events: feed.events, pacts: mou.pacts }), picked = [];
-  relation('nations', { eco, names: { ...feed.names, ...mou.names }, themes: feed.themes, docs });
+  const eco = cases.e.map((n, i) => [n, cases.en[i]]), picked = [];
   const redraw = economy({ eco, names: {}, pick: (i) => picked.push(i), meet: async () => shape.events(feed.events), cosponsor: shape.cosponsor(signed(cases.c, 2006).map((r) => ({ y: r[0], p: r[5], c: r[6], s: r[7], self: r[13] }))) });
   flow({ eco: cases.e, forums: cases.f, issues: Array.from({ length: 10 }, (_, i) => `議題${i + 1}`), cases: shape.cases(cases.c) });
   redraw(-1, 2022, -1);
@@ -156,33 +155,21 @@ test('三張圖收合時不畫，旁邊的清單與按鈕照樣完整；展開�
   redraw(busiest, 2022, -1);
   assert.deepEqual([ids['net-body'].hidden, ids['net-none'].hidden], [false, true]);
 
-  assert.deepEqual(['nations-box', 'net-box', 'flow-box'].map(drawn), [0, 0, 0]);
-  assert.match(ids['nations-n'].textContent, /目前 \d+ 個經濟體、國家或組織，\d+ 組關係。/);
-  // 不做跨經濟體排行（收錄深度不同）：列出全部對象、固定順序、不寫筆數
-  const names = [...ids['nations-side'].walk()].filter((n) => n.tag === 'button').map((n) => n.textContent);
-  assert.equal(items('nations-side'), 0);
-  assert.equal(names.length, +/目前 (\d+) 個/.exec(ids['nations-n'].textContent)[1]);
-  const present = cases.e.filter((n) => names.includes(n)); // APEC 經濟體照 APEC 順序排在最前面
-  assert.ok(present.length > 0);
-  assert.deepEqual(names.slice(0, present.length), present);
-  assert.doesNotMatch(ids['nations-side'].textContent, /最多/);
-  assert.equal(ids['nations-year'].children.length, 3);
+  assert.deepEqual(['net-box', 'flow-box'].map(drawn), [0, 0]);
   assert.equal(items('flow-side'), 10);
   assert.ok(items('net-side') > 0);
   assert.equal(ids['net-m'].children.length, 2);
   // 收合時清單照樣能點
-  [...ids['nations-side'].walk()].find((n) => n.onclick).onclick();
-  assert.match(ids['nations-side'].textContent, /：\d+ 個對象/);
   [...ids['flow-side'].walk()].find((n) => n.onclick).onclick();
   assert.match(ids['flow-side'].textContent, /看全部/);
   await ids['net-m'].children[1].onclick();
   assert.match(ids['net-side'].textContent, /的會談與協議對象/);
-  assert.deepEqual(['nations-box', 'net-box', 'flow-box'].map(drawn), [0, 0, 0]);
+  assert.deepEqual(['net-box', 'flow-box'].map(drawn), [0, 0]);
 
   show(false, 900); // 有的瀏覽器收著也量得到寬度，仍然不畫
-  assert.deepEqual(['nations-box', 'net-box', 'flow-box'].map(drawn), [0, 0, 0]);
+  assert.deepEqual(['net-box', 'flow-box'].map(drawn), [0, 0]);
   show(true, 900);
-  assert.deepEqual(['nations-box', 'net-box', 'flow-box'].map(drawn), [1, 1, 1]);
+  assert.deepEqual(['net-box', 'flow-box'].map(drawn), [1, 1]);
   assert.match(ids['net-box'].children[0].attrs.viewBox, /^0 0 884 \d+$/);
-  assert.ok(items('nations-side') + items('flow-side') + items('net-side') > 0);
+  assert.ok(items('flow-side') + items('net-side') > 0);
 });

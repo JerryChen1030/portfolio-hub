@@ -1,7 +1,6 @@
-// APEC 各頁共用的圖：議題與論壇圖、圓環圖、直條圖、經濟體／國家／組織關係圖（W-0460-14）。經濟體往來圖在 apec-matrix.js。
-// 議題與論壇圖、圓環圖、關係圖放在頁面下方、預設收合：清單與按鈕一開始就備好，圖等展開、量得到寬度才畫。
+// APEC 各頁共用的圖：議題與論壇圖、圓環圖、直條圖（W-0460-14）。經濟體往來圖在 apec-matrix.js；勞工派遣協議圖在 apec-flow.js，議題共同案件圖在 apec-ring.js。
+// 議題與論壇圖、圓環圖放在頁面下方、預設收合：清單與按鈕一開始就備好，圖等展開、量得到寬度才畫。
 // 不用套件、不連外；資料由各頁傳入，文字一律用 textContent，連結只接受 https。樣式在 src/styles/apec-charts.css。
-import { byPair, why } from '../lib/apec-ties.js';
 import { byTouch, tuck } from './apec-more.js';
 
 const $ = (i) => document.getElementById(i);
@@ -10,7 +9,6 @@ const add = (p, ...k) => (p.append(...k), p);
 const s = (t, a, ...k) => { const n = document.createElementNS('http://www.w3.org/2000/svg', t); for (const x in a) n.setAttribute(x, a[x]); n.append(...k); return n; };
 const link = (t, u) => { const a = el('a', '', t); if (u.startsWith('https://')) a.href = u; return a; };
 const press = (box, items, now, fn) => box.replaceChildren(...items.map(([t, v]) => { const b = el('button', '', t); b.type = 'button'; b.setAttribute('aria-pressed', v === now); b.onclick = () => fn(v); return b; }));
-const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 // 圖在收合區裡時，收著不畫（量到的寬度是 0 或不可靠），展開那一刻才畫；之後寬度變了才重畫
 const watch = (box, fn) => { let w = 0, t = 0; const fold = box.closest?.('details'); const go = () => { if (fold && !fold.open) return; const n = Math.round(box.clientWidth) - (innerWidth > 820 ? 16 : 8); if (n > 0 && n !== w) { w = n; fn(n); } }; go(); const sizes = new ResizeObserver(() => { clearTimeout(t); t = setTimeout(go, 150); }); sizes.observe(box); fold?.addEventListener('toggle', go); };
 
@@ -148,66 +146,4 @@ export function economy({ eco, names, cosponsor: C, meet, pick }) {
   }
   watch($('net-box'), (w) => { W = w; ring(); });
   return (i, y, v) => { sel = i; vs = v; from = y; ring(); bars(); };
-}
-
-/** 經濟體、國家與組織的關係圖：力導向，線越粗筆數越多。docs 是 apec-ties.js 的 tieDocs()，配對規則不寫在這裡 */
-export function relation(id, { eco, names, themes, docs: ties }) {
-  const isEco = new Map(eco.map((e, i) => [e[1], i])), zn = (n) => (isEco.has(n) ? eco[isEco.get(n)][0] : names[n] || n), year = +new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Taipei' }).slice(0, 4);
-  const D = ties.map((x) => ({ a: x.a, d: x.d, y: x.y, t: x.t, u: x.ev.at(-1)[2], tp: x.th, mu: x.mu, k: [x.kind, x.st, x.kind === '備忘錄' && `最近一次 ${x.dl}`, why(x) && '往來圖不計數'].filter(Boolean).join('・') }));
-  let chip = '', from = 0, pick = null, line = null, prev = null, N = [], L = [], S, W = 0, H = 0, raf = 0, heat = 0, drag = null;
-  const box = $(id + '-box'), side = $(id + '-side');
-  function build() {
-    const m = byPair(D.filter((d) => (!chip || d.tp.includes(chip)) && d.y.some((y) => y >= from))), deg = new Map(), old = new Map(N.map((x) => [x.id, x]));
-    for (const k of m.keys()) k.split('|').forEach((x) => deg.set(x, (deg.get(x) || 0) + 1));
-    N = [...deg].sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1)).map(([n, g], i) => { const o = old.get(n), t = i * 2.4, r = 26 * Math.sqrt(i); return { id: n, deg: g, r: 5 + Math.sqrt(g) * 2.6, x: o ? o.x : W / 2 + r * Math.cos(t), y: o ? o.y : H / 2 + r * Math.sin(t) * .8, vx: 0, vy: 0, nb: new Set() }; });
-    const at = new Map(N.map((x) => [x.id, x])); L = [...m].map(([k, q]) => { const [a, b] = k.split('|').map((x) => at.get(x)); a.nb.add(b.id); b.nb.add(a.id); return { a, b, q }; });
-    if (pick && !at.has(pick)) pick = null; line = prev = null;
-  }
-  function step(h) {
-    const far = Math.min(W, H) / 5.2;
-    for (let i = 0; i < N.length; i++) for (let j = i + 1; j < N.length; j++) { const a = N[i], b = N[j]; let dx = a.x - b.x, dy = a.y - b.y; const q = dx * dx + dy * dy || 1, d = Math.sqrt(q), gap = a.r + b.r + 16, f = Math.min(far * far * 1.1 / q, 6) * h + (d < gap ? (gap - d) * .4 : 0); dx *= f / d; dy *= f / d; a.vx += dx; a.vy += dy; b.vx -= dx; b.vy -= dy; }
-    L.forEach(({ a, b }) => { const dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy) || 1, f = (d - far) / d * .5 * h / Math.sqrt(Math.min(a.deg, b.deg)); a.vx += dx * f; a.vy += dy * f; b.vx -= dx * f; b.vy -= dy * f; });
-    N.forEach((n) => { n.vx += (W / 2 - n.x) * .035 * h; n.vy += (H / 2 - n.y) * .05 * h; if (n !== drag) { n.x += n.vx; n.y += n.vy; } n.vx *= .55; n.vy *= .55; n.x = Math.max(n.r + 26, Math.min(W - n.r - 26, n.x)); n.y = Math.max(n.r + 6, Math.min(H - n.r - 20, n.y)); });
-  }
-  function place() {
-    L.forEach((l) => { const d = `M${l.a.x} ${l.a.y}L${l.b.x} ${l.b.y}`; l.e.setAttribute('d', d); l.hit.setAttribute('d', d); });
-    N.forEach((n) => n.g.setAttribute('transform', `translate(${n.x.toFixed(1)} ${n.y.toFixed(1)})`));
-  }
-  function run(h) { heat = Math.max(heat, h); if (raf) return; const f = () => { raf = 0; step(heat); place(); heat *= .965; if (heat > .02 || drag) raf = requestAnimationFrame(f); }; raf = requestAnimationFrame(f); }
-  function draw() {
-    cancelAnimationFrame(raf); raf = 0; const gl = s('g', {}), gn = s('g', {}), top = W < 560 ? 9 : 26;
-    L.forEach((l) => { l.e = s('path', { class: 'gl', 'stroke-width': Math.min(1 + l.q.length * 1.1, 8) }); l.hit = s('path', { class: 'gh', 'data-tip': `${zn(l.a.id)}與${zn(l.b.id)}：${l.q.length} 筆` }); l.hit.onclick = () => { line = l; prev = pick; pick = null; show(); }; gl.append(l.e, l.hit); });
-    N.forEach((n, i) => {
-      n.g = s('g', { class: 'gn' + (isEco.has(n.id) ? ' eco' : '') + (i < top ? ' top' : ''), 'data-tip': `${zn(n.id)}：和 ${n.deg} 個對象有往來` });
-      const t = s('text', { y: n.r + 13, 'text-anchor': 'middle', class: 'halo' }); t.textContent = zn(n.id);
-      n.g.append(s('circle', { r: Math.max(n.r, 14), class: 'pad' }), s('circle', { r: n.r }), t); gn.prepend(n.g);
-      n.g.onpointerdown = (e) => { let moved = false; const x0 = e.clientX, y0 = e.clientY; if (e.pointerType !== 'mouse') return; e.preventDefault(); n.g.setPointerCapture(e.pointerId); n.g.onpointermove = (p) => { if (!moved && Math.hypot(p.clientX - x0, p.clientY - y0) < 4) return; moved = true; drag = n; const b = S.getBoundingClientRect(); n.x = (p.clientX - b.left) * W / b.width; n.y = (p.clientY - b.top) * H / b.height; run(.35); }; n.g.onpointerup = n.g.onpointercancel = () => { n.g.onpointermove = n.g.onpointerup = n.g.onpointercancel = null; drag = null; n.moved = moved; }; };
-      n.go = n.g.onclick = () => { if (n.moved) { n.moved = false; return; } line = null; pick = pick === n.id ? null : n.id; show(); };
-    });
-    S = s('svg', { viewBox: `0 0 ${W} ${H}`, height: H, role: 'img', 'aria-label': `${N.length} 個經濟體、國家或組織，${L.length} 組關係，旁邊清單有同樣的內容` }, gl, gn); box.replaceChildren(S);
-    nearTap(S, W, H, N);
-    heat = 0; for (let i = 0; i < (calm ? 320 : 220); i++) step(Math.max(.03, 1 - i / 320)); place(); if (!calm) run(.3);
-  }
-  function show() {
-    const f = pick && N.find((n) => n.id === pick); S?.classList.toggle('focus', !!(f || line)); box.classList.toggle('focus', !!(f || line));
-    if (S) { N.forEach((n) => { n.g.classList.toggle('on', f ? n === f || f.nb.has(n.id) : !!line && (line.a === n || line.b === n)); n.g.classList.toggle('me', n === f); }); L.forEach((l) => l.e.classList.toggle('on', f ? l.a === f || l.b === f : l === line)); }
-    side.setAttribute('aria-live', 'polite');
-    if (line) { const q = [...line.q].sort((x, y) => (x.d < y.d ? 1 : -1)); side.replaceChildren(el('h3', '', `${zn(line.a.id)}與${zn(line.b.id)}：${q.length} 筆`), docs(q, (d) => add(el('li'), el('p', 'sub n', d.d.replaceAll('-', '/')), add(el('p'), link(d.t, d.u)), el('p', 'sub', (d.mu ? '' : `${zn(d.a[0])} → ${zn(d.a[1])}・`) + d.k))), back('返回', () => { pick = prev; line = prev = null; show(); })); return; }
-    if (f) { const q = L.filter((l) => l.a === f || l.b === f).sort((x, y) => y.q.length - x.q.length); side.replaceChildren(el('h3', '', `${zn(f.id)}：${q.length} 個對象`), el('p', 'sub', q.length ? '數字是筆數，點一列看文件。' : '這個條件下沒有收錄。'), rows(q.map((l) => [zn((l.a === f ? l.b : l.a).id), l.q.length, () => { prev = f.id; line = l; pick = null; show(); }])), back('看全部', () => { pick = null; show(); })); return; }
-    // 不做「對象最多的」排行：各地收錄深度不同，不能比。名單固定順序：APEC 經濟體照 APEC 順序，其餘照英文名
-    const at = (n) => (isEco.has(n.id) ? isEco.get(n.id) : eco.length);
-    const list = [...N].sort((a, b) => at(a) - at(b) || (a.id < b.id ? -1 : 1)).map((n) => { const b = el('button', 'ac-btn', zn(n.id)); b.type = 'button'; b.onclick = () => { pick = n.id; show(); }; return add(el('li'), b); });
-    side.setAttribute('aria-live', 'off');// 名單很長，讀屏不必整串重唸
-    side.replaceChildren(el('h3', '', '選一個看往來對象'), el('p', 'sub', '點名稱，或點圖上的圓點。APEC 經濟體在前，照 APEC 順序。'), add(el('ul', 'ac-pick'), ...list));
-  }
-  function all() {
-    build(); const kinds = themes.filter((t) => D.some((d) => d.tp.includes(t)));
-    press($(id + '-chips'), [['全部主題', ''], ...kinds.map((t) => [t, t])], chip, (v) => { chip = v === chip ? '' : v; all(); });
-    press($(id + '-year'), [['全部年份', 0], ['近十年', year - 9], ['近五年', year - 4]], from, (v) => { from = v; all(); });
-    const h = $(id + '-h'); // 呼叫端沒放標題元素時略過
-    if (h) h.textContent = !chip && !from && L.length ? `經濟體、國家與組織的關係圖：${N.length} 個對象、${L.length} 組關係` : '經濟體、國家與組織的關係圖';
-    $(id + '-n').textContent = `目前 ${N.length} 個經濟體、國家或組織，${L.length} 組關係。`; if (W) draw(); show();
-  }
-  all();
-  watch(box, (w) => { W = w; H = w < 560 ? Math.round(w * 1.25) : Math.round(Math.min(w * .82, 620)); N = []; all(); });
 }

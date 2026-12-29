@@ -11,9 +11,9 @@ export const TOPIC_SLUGS = [
 export const topicPage = (i) => `/apec/topics/${TOPIC_SLUGS[i]}/`;
 export const TOPIC_CASE_LIMIT = 20;
 const NETS = [['CBN', '能力建構分組'], ['LSPN', '勞動與社會保障分組'], ['EDNET', '教育分組'], ['跨分組', '同時屬於兩個以上分組']];
-const STATES = ['未獲原則核定', '已獲原則核定', '執行中', '已完成', '已撤案', '核定後撤銷', '狀態未載明'];
+export const STATES = ['未獲原則核定', '已獲原則核定', '執行中', '已完成', '已撤案', '核定後撤銷', '狀態未載明'];
 const byYear = (a, b) => b[0] - a[0] || (a[1] !== 0) - (b[1] !== 0);
-const caseUrl = (id) => `https://pdb.apec.org/Lists/${id[0] === 'p' ? 'Proposals' : 'Concept%20Notes'}/DispForm.aspx?ID=${Number(id.slice(1))}`;
+export const caseUrl = (id) => `https://pdb.apec.org/Lists/${id[0] === 'p' ? 'Proposals' : 'Concept%20Notes'}/DispForm.aspx?ID=${Number(id.slice(1))}`;
 
 /** 對應檔指到的政策指引。找不到那一筆、或依據的字句不在原文裡，就讓建置失敗 */
 export function topicTasks(tasks, rules) {

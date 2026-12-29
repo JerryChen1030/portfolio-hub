@@ -11,8 +11,12 @@ import { topicPage } from '../../lib/apec-topics.js';
 import KeyFindings from '../../components/KeyFindings.astro';
 import ApecBridge from '../../components/ApecBridge.astro';
 import { homeFindings, crossTitle } from '../../lib/apec-findings.js';
+import ApecRing from '../../components/ApecRing.astro';
+import { issueRing } from '../../lib/apec-ring.js';
+import '../../styles/apec-charts.css';
 
 const issueNames = ISSUES.map(([n]) => n);
+const ring = issueRing(cases.c, issueNames);
 
 // 每一列都要有公開網址，缺了就讓建置失敗。
 const need = [...d.next, ...d.chain, ...d.rules, ...d.nets, ...d.nets.flatMap((n) => n.out), ...d.tasks, ...d.meets, ...d.docs, d.fotc];
@@ -92,6 +96,13 @@ const held = (m: { y: string; w: string }) => {
           </table>
         </div>
         <p class="sub">完整對照表和 {hrdwg + crossCount} 件案件在<a href="/apec/projects/">議題與案件</a>，含其他 {otherForums} 個論壇。議題與分組是本站依案名判斷，案頁有寫分組的以官方頁為準。</p>
+      </section>
+
+      <section id="issues">
+        <h2>哪些議題常出現在同一件提案</h2>
+        <p class="sub">外圈是議題，長度代表 2022 年以來的案件數；帶子連到同時出現的議題，越寬件數越多。</p>
+        <ApecRing ring={ring} />
+        <p class="sub">2022 年以來的 {ring.counts.cases} 件裡，{ring.counts.tagged} 件歸在這十個議題，其中 {ring.counts.multi} 件同時屬於兩個以上，所以各議題的件數相加會超過總數。議題是本站依案名判斷。</p>
       </section>
 
       <section id="bridge">

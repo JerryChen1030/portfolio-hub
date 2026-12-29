@@ -156,8 +156,8 @@ class MatrixPage(unittest.TestCase):
         self.assertNotIn("這兩張關係圖", self.page.text)
         self.assertNotIn("台灣", self.web.text)
 
-    def test_three_charts_are_folded_at_the_bottom(self):
-        for path, name, ids in (("bilateral", "nations", ("chips", "year", "box", "side")), ("economies", "net", ("m", "box", "side", "none", "body")), ("projects", "flow", ("box", "side"))):
+    def test_two_charts_are_folded_at_the_bottom(self):
+        for path, name, ids in (("economies", "net", ("m", "box", "side", "none", "body")), ("projects", "flow", ("box", "side"))):
             with self.subTest(page=path):
                 root = Tree((ROOT / f"dist/apec/{path}/index.html").read_text(encoding="utf-8")).root
                 sections = [n for n in root.find(lambda n: n.tag == "section")]

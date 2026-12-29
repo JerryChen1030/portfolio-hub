@@ -1,0 +1,39 @@
+---
+// 混合圖的外框：選單、地區按鈕、可左右滑的圖、表格。圖在建置時印好，關掉 JavaScript 也看得到；篩選在 src/scripts/apec-flow.js。
+import '../styles/apec-flow.css';
+import { FONT } from '../lib/apec-flow.js';
+interface Shape { key: string; title: string; x: number; y: number; r: number; ty: number; nodes: { key: string; side: string; name: string; label: string; x: number; y: number; r: number; inside: boolean; ty: number }[] }
+interface Line { ends: string; key: string; title: string; w: number; d: string; x1?: number; y1?: number; x2?: number; y2?: number }
+interface Props { id: string; label: string; pick: string; all: string; options: { key: string; name: string; label: string }[]; regions?: string[]; chart: { width: number; height: number; viewBox: string; groups: Shape[] }; lines: Line[]; summary: string }
+const { id, label, pick, all, options, regions = [], chart, lines, summary } = Astro.props;
+// 按鈕角色由程式啟動時才加上，沒有 JavaScript 時不會被讀成可以按
+const button = (key: string, name: string) => ({ 'data-n': key, role: 'img', 'aria-label': name });
+---
+<div class="mixed" id={id} data-all={all}>
+  <div class="mixed-ctl need-js">
+    <label>{pick}<select id={`${id}-pick`}><option value="">全部</option>{options.map((o) => <option value={o.key} data-label={o.label}>{o.name}</option>)}</select></label>
+    {regions.length > 0 && <div class="ac-chips" role="group" aria-label="只看一個地區"><button type="button" data-region="" aria-pressed="true">全部</button>{regions.map((r) => <button type="button" data-region={`@${r}`} aria-pressed="false">{r}</button>)}</div>}
+  </div>
+  <p class="mixed-n" aria-live="polite">{all}</p>
+  <a class="mixed-skip" href={`#${id}-rows`}>跳過圖，看表格</a>
+  <p class="mixed-swipe">左右滑動看整張圖</p>
+  <div class="mixed-box" tabindex="0" role="region" aria-label={`${label}，可左右捲動`}>
+    <svg viewBox={chart.viewBox} font-size={FONT} style={`width:${chart.width / 16}rem`} role="group" aria-label={`${label}，同樣內容在表格裡`}>
+      <defs>{lines.map((l, i) => l.x1 !== undefined && <linearGradient id={`${id}-g${i}`} gradientUnits="userSpaceOnUse" x1={l.x1} y1={l.y1} x2={l.x2} y2={l.y2}><stop offset="0" class="from" /><stop offset="1" class="to" /></linearGradient>)}</defs>
+      {chart.groups.map((g) => <circle class="big" cx={g.x} cy={g.y} r={g.r} />)}
+      {lines.map((l, i) => <path class="line" data-k={l.key} data-ends={l.ends} d={l.d} stroke-width={l.w} stroke={l.x1 === undefined ? undefined : `url(#${id}-g${i})`}><title>{l.title}</title></path>)}
+      {chart.groups.map((g) => (
+        <g>
+          {g.nodes.map((n) => (
+            <g class:list={['dot', n.side, 'item']} {...button(n.key, n.label)} data-g={g.key}>
+              <circle cx={n.x} cy={n.y} r={n.r} /><text x={n.x} y={n.ty} class={n.inside ? 'in' : 'out'}>{n.name}</text>
+            </g>
+          ))}
+          <text class="name" x={g.x} y={g.ty}>{g.title}</text>
+        </g>
+      ))}
+    </svg>
+  </div>
+  <details class="mixed-rows" id={`${id}-rows`}><summary>{summary}</summary><slot /></details>
+</div>
+<script>import '../scripts/apec-flow.js';</script>

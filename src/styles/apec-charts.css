@@ -16,7 +16,7 @@
 .ac .ac-key{display:flex;flex-wrap:wrap;gap:4px 20px;font-size:var(--fs-n);color:var(--sub)}.ac .ac-key b{font-weight:700;color:var(--ink)}
 .ac .ac-key i{display:inline-block;width:18px;height:8px;border-radius:2px;margin-right:7px;vertical-align:2px}
 /* 圖裡的字跟著瀏覽器字級放大到 16px 為止，再大會互相蓋住；旁邊的清單有同樣的內容 */
-.ac svg text{font-family:var(--sans);font-size:clamp(13px,.875rem,16px);fill:var(--ink)}.ac .halo{paint-order:stroke;stroke:var(--card);stroke-width:3.5px}
+.ac svg text{font-family:var(--sans);font-size:clamp(13px,.875rem,16px);fill:var(--ink)}
 .ac .ac-list{margin-top:6px}
 .ac .ac-item{all:unset;box-sizing:border-box;width:100%;display:grid;grid-template-columns:min(9.2em,45%) minmax(0,1fr) auto;gap:10px;align-items:center;font-size:var(--fs-n);line-height:1.35;min-height:44px}
 .ac button.ac-item{cursor:pointer}.ac button.ac-item:hover>span:first-child{text-decoration:underline}.ac button.ac-item:focus-visible{outline:3px solid var(--mark);outline-offset:-3px}
@@ -24,8 +24,6 @@
 .ac .ac-bar{height:9px;background:var(--track);border-radius:0 4px 4px 0;display:block}.ac .ac-bar i{display:block;height:100%;background:var(--mark);border-radius:0 4px 4px 0}
 .ac .ac-docs li{border-top:1px solid var(--line);padding-block:10px;line-height:1.55}.ac .ac-docs li:first-child{border-top:0}
 .ac .ac-btn{border:1px solid var(--rule);background:none;color:var(--ink);font:inherit;font-size:var(--fs-n);border-radius:6px;padding:6px 16px;min-height:44px;margin:10px 8px 0 0;cursor:pointer}
-/* 國與國關係圖旁的名單 */
-.ac.ac .ac-pick{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.ac .ac-pick .ac-btn{margin:0;padding:4px 12px}
 /* 放在頁面下方、預設收合的圖 */
 .ac.ac .ac-fold{margin:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .ac.ac .ac-fold>summary{display:flex;flex-wrap:wrap;align-items:center;gap:2px 12px;min-height:56px;padding:8px 0;cursor:pointer;list-style:none}
@@ -35,22 +33,6 @@
 .ac.ac .ac-fold>p{padding-bottom:14px}.ac .ac-in{display:grid;gap:14px;padding-bottom:18px}.ac .ac-in[hidden]{display:none}.ac .ac-in>*{min-width:0}
 /* 沒有 JavaScript 時：收合的圖畫不出來，整塊不顯示；做不到的操作提示（.need-js）也不顯示 */
 @media (scripting:none){.ac.ac:has(>.ac-fold),.need-js{display:none!important}}
-/* 國與國關係圖 */
-.ac .gl{stroke:var(--sub);stroke-opacity:.36;fill:none}
-.ac .gh{stroke:transparent;stroke-width:14;fill:none;cursor:pointer}
-.ac .gn{cursor:pointer}
-.ac .gn circle{fill:var(--sub);stroke:var(--card);stroke-width:2}
-.ac .gn.eco circle{fill:var(--mark)}
-.ac .gn circle.pad{fill:transparent;stroke:none}
-.ac .gn text{visibility:hidden;pointer-events:none}
-.ac .gn.top text,.gn:hover text{visibility:visible}
-.ac .focus .gn{opacity:.22}
-.ac .focus .gl{stroke-opacity:.07}
-.ac .focus .gn.on{opacity:1}
-.ac .focus .gn.on text{visibility:visible}
-.ac .focus .gl.on{stroke:var(--mark);stroke-opacity:.9}
-.ac .gn.me circle:not(.pad){stroke:var(--ink)}
-.ac .gn.me text{font-weight:700}
 /* 議題與論壇 */
 .ac .fl{fill:none;stroke-opacity:.42;cursor:pointer}
 .ac .fl:hover{stroke-opacity:.95}

@@ -1,4 +1,4 @@
-"""21 個經濟體專頁：筆數從資料檔獨立重算、往來對象和關係圖逐一比對、建置出來的 HTML 逐頁檢查。
+"""21 個經濟體專頁：筆數從資料檔獨立重算、往來對象由測試自己配對後比對、建置出來的 HTML 逐頁檢查。
 
 前兩組只要有 node 就能跑。HTML 那一組讀 dist/，要先 npm run build；沒有 dist/ 時略過。
 """
@@ -173,33 +173,11 @@ class ApecEconomyContent(unittest.TestCase):
                         top = sorted((k for k in range(21) if k != e and num(k)), key=lambda k: -num(k))[:5]
                         self.assertEqual(box["rows"], [[ZH[k], f"{num(k)}／{den(k)} 案"] for k in top])
 
-    def test_partners_equal_the_relation_chart(self):
-        """關係圖算得出的每一組，專頁都要有，筆數和連結一樣；反過來也一樣。"""
-        chart = {}
-        for pair in self.seen["pairs"]:
-            names, count = pair["head"].rsplit("：", 1)
-            a, b = names.split("與")
-            self.assertEqual(int(count.split()[0]), len(pair["urls"]), pair["head"])
-            chart[frozenset((a, b))] = sorted(pair["urls"])
-        self.assertGreater(len(chart), 100)
-        differences = []
-        for e, page in enumerate(self.seen["pages"]):
-            want = {next(iter(k - {ZH[e]})): v for k, v in chart.items() if ZH[e] in k}
-            got = {p["zh"]: sorted(p["urls"]) for p in page["partners"]}
-            differences += [(ZH[e], n) for n in set(want) | set(got) if want.get(n) != got.get(n)]
-        self.assertEqual(differences, [])
-
-    def test_partners_and_relation_chart_match_an_independent_recount(self):
-        """上一條兩邊都用 apec-ties.js；這裡由測試自己從資料檔重算，含非 APEC 國家與國際組織。"""
-        names = {**FEED["names"], **MOU["names"]}
-        zh = lambda n: ZH[EN.index(n)] if n in EN else names.get(n, n)
+    def test_partners_match_an_independent_recount(self):
+        """往來對象由測試自己從資料檔重算，含非 APEC 國家與國際組織：每一組、筆數和連結都要一樣。"""
         pairs = recount_pairs()
+        self.assertGreater(len(pairs), 100)
         self.assertTrue(any(not k <= set(EN) for k in pairs))
-        chart = {}
-        for pair in self.seen["pairs"]:
-            a, b = pair["head"].rsplit("：", 1)[0].split("與")
-            chart[frozenset((a, b))] = sorted(pair["urls"])
-        self.assertEqual(chart, {frozenset(map(zh, k)): sorted(d[5] for d in q) for k, q in pairs.items()})
         for e, page in enumerate(self.seen["pages"]):
             with self.subTest(economy=ZH[e]):
                 want = {next(iter(k - {EN[e]})): sorted(d[5] for d in q) for k, q in pairs.items() if EN[e] in k}

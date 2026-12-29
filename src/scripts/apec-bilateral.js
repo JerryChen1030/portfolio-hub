@@ -1,8 +1,7 @@
-// /apec/bilateral/ 的互動：經濟體往來圖、會談、協議、法規與勞務備忘錄、經濟體／國家／組織關係圖。資料隨程式打包，不連外；連結只接受 https。
+// /apec/bilateral/ 的互動：經濟體往來圖、會談、協議、法規與勞務備忘錄。資料隨程式打包，不連外；連結只接受 https。
 import events_ from "../data/feed-events.json";
 import pacts_ from "../data/apec-mou.json";
 import { mou, mouNames } from "./apec-mou.js";
-import { relation } from "./apec-charts.js";
 import { tieMatrix } from "./apec-matrix.js";
 import { tieDocs } from "../lib/apec-ties.js";
 import { overlaps, rangeText, sortItems } from "../lib/daterange.js";
@@ -52,4 +51,4 @@ const pickEco=()=>{wide=S.value==="";sel=wide?-1:+S.value;events();drawMou(true)
 events();drawMou(true);own();
 // 清單是程式畫出來的，畫完再捲到連結指的那一段
 if((asked.get("th")||cat)&&location.hash)document.getElementById(location.hash.slice(1))?.scrollIntoView();
-{const docs=tieDocs({events:EV,pacts:pacts_.pacts});tieMatrix({zh,en,docs});relation("nations",{eco:D.e,names:{...D.ev.names,...mouNames},themes:TP,docs})}
+{const docs=tieDocs({events:EV,pacts:pacts_.pacts});tieMatrix({zh,en,docs})}

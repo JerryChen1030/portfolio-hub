@@ -27,10 +27,9 @@ const csv = { cells: cols.map((c) => cell(sample[0][c])), back: parseCsv(toCsv(c
 /* 會談頁讀網址參數：橋接連結帶的主題、層級、備忘錄類別 */
 const hooks = `
 import { readFile } from 'node:fs/promises';
-const STUB = { charts: 'export const relation=()=>{};', matrix: 'export const tieMatrix=()=>{};' };
+const STUB = { matrix: 'export const tieMatrix=()=>{};' };
 export async function resolve(spec, ctx, next) {
   if (ctx.parentURL && ctx.parentURL.includes('apec-bilateral.js')) {
-    if (spec.endsWith('/apec-charts.js')) return { url: 'stub:charts', shortCircuit: true };
     if (spec.endsWith('/apec-matrix.js')) return { url: 'stub:matrix', shortCircuit: true };
   }
   return next(spec, ctx);

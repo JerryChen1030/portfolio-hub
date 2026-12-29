@@ -1,4 +1,4 @@
-// 收合的圖：網址或頁內連結指到它（例如 #nations、#net、#flow）時自動展開並捲過去。
+// 收合的圖：網址或頁內連結指到它（例如 #net、#flow）時自動展開並捲過去。
 // 要排在各頁自己的程式之前載入：有的頁面一開始就會改寫網址，之後就讀不到 # 後面的字。
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
