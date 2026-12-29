@@ -1,4 +1,6 @@
 """Rules of the weekly report import and of the shared text rules, with the cases that went wrong once."""
+import collections
+import hashlib
 import json
 import sys
 import unittest
@@ -101,6 +103,18 @@ class WeeklyDataTest(unittest.TestCase):
         summary = self.one("thenewslens.com/article/271865")["summary"]
         for fact in ("30日法定空窗期", "培訓補助", "行政程序", "長照替代人力", "6,752人"):
             self.assertIn(fact, summary)
+
+    def test_every_item_has_one_link(self):
+        for e in self.rows:
+            self.assertRegex(e["url"], r"^https?://\S+$")
+            self.assertNotRegex(e["url"], r"[;；|]\s*https?://", e["id"])
+
+    def test_two_links_in_one_cell_keep_the_first_and_the_old_id(self):
+        row = {"網址": "https://a.example/1; https://b.example/2", "標題": "臺灣公布最低工資", "日期": "2026-10-08", "摘要": "", "主題領域": "",
+               "地區／組織": "臺灣", "文件類型": "新聞", "來源機構": "中央社"}
+        got = weekly.to_entry("news", collections.defaultdict(str, row))[0]
+        self.assertEqual(got["url"], "https://a.example/1")
+        self.assertEqual(got["id"], "wk-" + hashlib.sha1(row["網址"].encode()).hexdigest()[:12])
 
     def test_the_ai_line_has_ai_wording(self):
         for e in self.rows:

@@ -171,6 +171,8 @@ def split(v):
 def to_entry(kind, r):
     url = str(r["網址"]).strip()
     url = REPLACE_URLS.get(url, url)
+    key = url                                      # 編號照原欄位算，拆網址不會讓舊條目換編號
+    url = re.split(r"[;；|\s]+(?=https?://)", url)[0]   # 同一欄放了兩個網址時取第一個，否則連結打不開
     title = str(r["標題"] or "").strip()
     date = str(r["日期"] or "")[:10]
     if not url.startswith(("http://", "https://")) or not title or not DATE.match(date):
@@ -194,7 +196,7 @@ def to_entry(kind, r):
     tags = tags_for(title, topics)
     doc_type = DOC.get(str(r["文件類型"] or "").strip(), "新聞" if kind == "news" else "研究報告")
     e = {
-        "id": "wk-" + hashlib.sha1(url.encode("utf-8")).hexdigest()[:12],
+        "id": "wk-" + hashlib.sha1(key.encode("utf-8")).hexdigest()[:12],
         "kind": "paper" if doc_type == "論文" else kind,
         "line": line,
         "tags": tags,
