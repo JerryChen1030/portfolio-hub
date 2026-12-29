@@ -11,8 +11,12 @@ import { topicPage } from '../../lib/apec-topics.js';
 import KeyFindings from '../../components/KeyFindings.astro';
 import ApecBridge from '../../components/ApecBridge.astro';
 import { homeFindings, crossTitle } from '../../lib/apec-findings.js';
+import ApecFlow from '../../components/ApecFlow.astro';
+import { issueForum, MIN_SHARED } from '../../lib/apec-flow.js';
+import '../../styles/apec-charts.css';
 
 const issueNames = ISSUES.map(([n]) => n);
+const mix = issueForum(cases.c, cases.f, issueNames);
 
 // 每一列都要有公開網址，缺了就讓建置失敗。
 const need = [...d.next, ...d.chain, ...d.rules, ...d.nets, ...d.nets.flatMap((n) => n.out), ...d.tasks, ...d.meets, ...d.docs, d.fotc];
@@ -92,6 +96,19 @@ const held = (m: { y: string; w: string }) => {
           </table>
         </div>
         <p class="sub">完整對照表和 {hrdwg + crossCount} 件案件在<a href="/apec/projects/">議題與案件</a>，含其他 {otherForums} 個論壇。議題與分組是本站依案名判斷，案頁有寫分組的以官方頁為準。</p>
+      </section>
+
+      <section id="issues">
+        <h2>哪些議題常出現在同一件提案</h2>
+        <p class="sub">大圓是議題，裡面的小圓是論壇，面積代表 2022 年以來的案件數；連線是同時屬於兩個議題的案件，{MIN_SHARED} 件以上才畫。</p>
+        <p class="sub mixed-key"><span><i class="r"></i>HRDWG</span><span><i class="s"></i>其他論壇</span></p>
+        <ApecFlow id="flow-issues" label="議題與論壇圖" pick="選一個議題" all={`全部：${mix.counts.tagged} 件有議題的案件`} options={mix.rows.map((r) => ({ key: r.key, name: r.name, label: `${r.name}：${r.total} 件` }))} chart={mix} lines={mix.ties} summary="用表格看各議題的論壇與共同案件" whole>
+          <table>
+            <thead><tr><th scope="col">議題</th><th scope="col">件數</th><th scope="col">論壇</th><th scope="col">也屬於這些議題</th></tr></thead>
+            <tbody>{mix.rows.map((r) => <tr data-row={r.total} data-k={r.key}><th scope="row"><a href={topicPage(r.i)}>{r.name}</a></th><td data-l="件數">{r.total}</td><td data-l="論壇">{r.forums.map((f, k) => <>{k > 0 && '、'}<span title={f.full}>{f.name} {f.n}</span></>)}</td><td data-l="也屬於這些議題">{r.shared.map(([n, c]) => `${n} ${c}`).join('、') || '－'}</td></tr>)}</tbody>
+          </table>
+        </ApecFlow>
+        <p class="sub">2022 年以來的 {mix.counts.cases} 件裡，{mix.counts.tagged} 件歸在這十個議題，其中 {mix.counts.multi} 件同時屬於兩個以上，所以各議題的件數相加會超過總數。議題是本站依案名判斷。</p>
       </section>
 
       <section id="bridge">

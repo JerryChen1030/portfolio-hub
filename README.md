@@ -17,7 +17,7 @@
 | `/apec/` | APEC 人力資源發展工作小組：三個分組、政策指引、合作論壇。資料在 `src/data/apec-hrdwg.json`，人工查證，每列必附公開網址，缺了建置會失敗 |
 | `/apec/projects/` | 議題 × 論壇對照表、可搜尋的案件總表，議題與論壇圖在頁面下方（預設收合），資料在 `src/data/apec-cases.json`（APEC 專案資料庫） |
 | `/apec/economies/` | 21 個經濟體的提案與聯署，含直條圖；圓環圖在頁面下方（預設收合） |
-| `/apec/bilateral/` | 會談、協議、法規與勞務備忘錄，含經濟體往來圖（對照矩陣加清單：`src/components/ApecMatrix.astro`、`src/lib/apec-matrix.js`）；國與國關係圖在頁面下方（預設收合）。雙邊往來的配對規則只寫在 `src/lib/apec-ties.js`，其他圖共用 `src/scripts/apec-charts.js` |
+| `/apec/bilateral/` | 會談、協議、法規與勞務備忘錄，含經濟體往來圖（對照矩陣加清單：`src/components/ApecMatrix.astro`、`src/lib/apec-matrix.js`）；勞工派遣協議圖在頁面下方（`src/components/ApecFlow.astro`、`src/lib/apec-flow.js`）。雙邊往來的配對規則只寫在 `src/lib/apec-ties.js`，其他圖共用 `src/scripts/apec-charts.js` |
 | `/about/` | 網站說明、內容來源、作品 |
 | `/rss.xml` | RSS 訂閱 |
 

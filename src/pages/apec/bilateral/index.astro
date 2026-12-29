@@ -12,10 +12,13 @@ import { checkEvents, checkPacts } from '../../../lib/apec';
 import KeyFindings from '../../../components/KeyFindings.astro';
 import ApecBridge from '../../../components/ApecBridge.astro';
 import { bilateralFindings, memoTitle } from '../../../lib/apec-findings.js';
+import ApecFlow from '../../../components/ApecFlow.astro';
+import { agreementFlow } from '../../../lib/apec-flow.js';
 
 const economies = cases.en;
 checkEvents(events, economies);
 checkPacts(mou, [...economies, ...Object.keys(events.names)]);
+const flow = agreementFlow(mou.pacts, { ...events.names, ...mou.names, ...Object.fromEntries(economies.map((n, i) => [n, cases.e[i]])) });
 const two = mou.pacts.filter((p) => 'mu' in p && p.mu).length;
 ---
 <BaseLayout title="APEC 經濟體之間的勞動會談、協議與勞務備忘錄" description={`APEC 21 個經濟體在勞動與技能領域的會談、協議與重大法規，以及 ${mou.pacts.length} 份政府間勞務備忘錄，每筆都附原始連結。`} hasSample={false}>
@@ -31,7 +34,7 @@ const two = mou.pacts.filter((p) => 'mu' in p && p.mu).length;
 <ApecMatrix />
 <section>
  <div class="eco need-js"><label>選一個經濟體<select id="eco" data-names={JSON.stringify([cases.e, cases.en])}></select></label><a id="eco-page" href="/apec/economies/" hidden>看完整專頁</a></div>
- <TimeRange anchor={events.checked} text="時間段：全部（會談與協議從 2016 年起）" note="套用到下面的會談、協議、法規清單和下方的勞務備忘錄清單；上方的經濟體往來圖、時間軸、對照表與頁面下方的經濟體、國家與組織的關係圖不跟這裡的時間段。備忘錄只要有一個時間點（簽署、續約、到期等）落在時間段內就列入，依最近一個時間點排序；只有「一年半內到期」固定依到期日由近到遠排。" />
+ <TimeRange anchor={events.checked} text="時間段：全部（會談與協議從 2016 年起）" note="套用到下面的會談、協議、法規清單和下方的勞務備忘錄清單；上方的經濟體往來圖、時間軸、對照表與頁面下方的勞工派遣協議圖不跟這裡的時間段。備忘錄只要有一個時間點（簽署、續約、到期等）落在時間段內就列入，依最近一個時間點排序；只有「一年半內到期」固定依到期日由近到遠排。" />
  <div id="evsec"></div>
 </section>
 <section id="mou">
@@ -44,15 +47,18 @@ const two = mou.pacts.filter((p) => 'mu' in p && p.mu).length;
  <details><summary>已知資料缺口與覆蓋範圍</summary><ul id="mou-gap"></ul><p class="sub">每一份都用同一套規則判斷。標「現行」要先確定已生效，再符合下面任一項：在條文或官方頁載明的期限內；條文寫明由一方通知才終止，或會自動延長，而且沒有查到終止。標「運作中（依官方頁）」的，是官方單位的網頁仍把這份協議或這項合作列為運作中，只代表合作還在進行，不代表已證實文件仍在效期內。其餘標「現況未載明」，包括已簽署但查不到生效日的。「依條文推算」指官方沒有公布到期日，由生效日加期限算出；查不到生效日、改從簽署日算的，卡片會寫明。會自動延長的，寫的是這一期的到期日，不列入「一年半內到期」。</p></details>
 </section>
 <section class="ac" id="nations">
- <details class="ac-fold">
- <summary><h2 id="nations-h">經濟體、國家與組織的關係圖</h2><span class="sub">含非 APEC 國家與國際組織，點開看圖與清單</span></summary>
- <div class="ac-in">
- <div class="ac-row"><div><p class="sub">連非 APEC 國家與國際組織都在內。藍點是 APEC 經濟體，線越粗文件越多，用滑鼠可以拖動，不分層級。年份用這張圖自己的按鈕選，不跟清單的時間段。<span id="nations-n"></span></p></div><div class="ac-seg" id="nations-year" role="group" aria-label="年份"></div></div>
- <div class="ac-chips" id="nations-chips" role="group" aria-label="主題"></div>
- <div class="ac-two"><div class="ac-box" id="nations-box"></div><div class="ac-side" id="nations-side" aria-live="polite"></div></div>
- <p class="sub">沒有連線不代表沒有往來，可能是還沒查到。多邊場合與四方以上的會議不畫成兩兩關係。這張圖連已失效、洽商中與個案公告都列，所以同一對的筆數可能比上方的經濟體往來圖多。</p>
+ <div>
+  <h2 id="nations-h">勞工派遣協議圖：{flow.counts.places} 個國家或地區、{flow.counts.pairs} 組派出與接收</h2>
+  <p class="sub">左邊以派出為主，右邊以接收為主；線越粗、圓越大，協議份數越多。份數不是移工人數，也不代表關係好壞；各地公開程度不同，不能用來比高低。</p>
+  <p class="sub mixed-key"><span><i class="s"></i>以派出為主</span><span><i class="r"></i>以接收為主</span><span>大圓是地區，位置不是地理方位</span></p>
  </div>
- </details>
+ <ApecFlow id="flow-pacts" label="勞工派遣協議圖" pick="選一個國家或地區" all={`全部：${flow.counts.drawn} 份協議`} options={flow.places} regions={flow.regions} chart={flow} lines={flow.bands} summary={`用表格看 ${flow.counts.pairs} 組與原始連結`}>
+  <table>
+   <thead><tr><th scope="col">派出 → 接收</th><th scope="col">協議、現況與最近一次紀錄</th></tr></thead>
+   <tbody>{flow.rows.map((r) => <tr data-row={r.pacts.length} data-k={r.key}><th scope="row">{r.from} → {r.to}</th><td><ul>{r.pacts.map((p) => <li><a href={p.url}>{p.name}</a>（{p.state}；{p.date} {p.act}；{p.source}）</li>)}</ul></td></tr>)}</tbody>
+  </table>
+ </ApecFlow>
+ <p class="sub">本站收錄 {flow.counts.all} 份「勞工派遣與接收」協議，圖上是 {flow.counts.drawn} 份：不畫已失效、洽商中與已屆滿的 {flow.counts.off} 份，以及雙方互惠、分不出派出與接收的 {flow.counts.mutual} 份。沒有連線不代表沒有往來，可能是還沒查到。這張圖不跟上方的時間段。</p>
 </section>
 <section class="method">
  <h2>方法論與資料說明</h2>
@@ -61,7 +67,6 @@ const two = mou.pacts.filter((p) => 'mu' in p && p.mu).length;
     </div>
   </div>
   <script>
-    import '../../../scripts/apec-fold.js';
     import '../../../scripts/apec-bilateral.js';
     import { scrollHint } from '../../../scripts/scroll-hint.js';
     scrollHint(document.querySelector('#mou .scroll'));

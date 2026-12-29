@@ -1,14 +1,13 @@
 // 給 test_apec_slim.py 用：用最小的假 DOM 實際跑 /apec/bilateral/ 的頁面程式與議題與論壇圖，把畫面上有什麼印成 JSON。
-// 往來矩陣和國與國關係圖換成空殼（另有自己的測試）。不用任何套件，不需要先安裝或建置。
+// 往來矩陣換成空殼（另有自己的測試）。不用任何套件，不需要先安裝或建置。
 import { readFileSync } from 'node:fs';
 import { register } from 'node:module';
 
 const hooks = `
 import { readFile } from 'node:fs/promises';
-const STUB = { charts: 'export const relation=()=>{};', matrix: 'export const tieMatrix=()=>{};' };
+const STUB = { matrix: 'export const tieMatrix=()=>{};' };
 export async function resolve(spec, ctx, next) {
   if (ctx.parentURL && ctx.parentURL.includes('apec-bilateral.js')) {
-    if (spec.endsWith('/apec-charts.js')) return { url: 'stub:charts', shortCircuit: true };
     if (spec.endsWith('/apec-matrix.js')) return { url: 'stub:matrix', shortCircuit: true };
   }
   return next(spec, ctx);

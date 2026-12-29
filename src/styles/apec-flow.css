@@ -1,0 +1,43 @@
+/* 混合圖（src/components/ApecFlow.astro）。藍、橘沿用 apec-charts.css 驗過對比與色盲可辨的兩色，另有左右位置與文字標示。 */
+.mixed{--mark:#338ced;--alt:#e76624;--disc:var(--raise2);display:grid;gap:12px;font-size:var(--fs-n);line-height:1.6}
+:root[data-theme="light"] .mixed{--mark:#257de0;--alt:#f47230}
+.mixed>*{min-width:0}
+.mixed.mixed p{margin:0;color:var(--fg)}
+.mixed-ctl{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center}
+.mixed-ctl label{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-weight:700;color:var(--fg-strong)}
+.mixed-ctl select{font:inherit;font-weight:400;min-height:44px;max-width:100%;border:1px solid var(--rule);border-radius:6px;background:var(--raise);color:var(--fg-strong);padding:.3rem .6rem}
+.mixed-key{display:flex;flex-wrap:wrap;gap:2px 20px}
+.mixed-key i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:7px;vertical-align:-1px}.mixed-key .r{background:#338ced}.mixed-key .s{background:#e76624}
+/* 圖不縮小：字維持讀得到的大小，放不下時在框裡左右滑 */
+.mixed-box{background:var(--raise);border-radius:8px;overflow-x:auto;padding:8px 0}
+.mixed-box:focus-visible{outline:3px solid var(--mark);outline-offset:2px}
+.mixed-box svg{display:block;flex:none;margin:auto;max-width:none}
+.mixed .mixed-box text{font-family:var(--sans);font-size:14px;fill:var(--fg-strong);text-anchor:middle}
+.mixed .mixed-box .out{paint-order:stroke;stroke:var(--disc);stroke-width:3px}
+.mixed .mixed-box .in{fill:#0b0f1a;font-weight:700}
+.mixed .mixed-box .name{font-weight:700;paint-order:stroke;stroke:var(--raise);stroke-width:5px}
+.mixed .big{fill:var(--disc)}
+.mixed .s circle{fill:var(--alt)}.mixed .r circle{fill:var(--mark)}.mixed .dot circle{stroke:var(--disc);stroke-width:1.5}
+.mixed .from{stop-color:var(--alt)}.mixed .to{stop-color:var(--mark)}
+.mixed .line{fill:none;stroke-opacity:.45}.mixed .line:not([stroke]){stroke:var(--muted)}
+.mixed .item{cursor:pointer}.mixed .item:focus{outline:none}.mixed .item:focus-visible>circle{stroke:var(--fg-strong);stroke-width:3}
+.mixed.picked .line{visibility:hidden}.mixed.picked .line.on{visibility:visible;stroke-opacity:.85}
+.mixed.picked .item{opacity:.28}.mixed.picked .item.on{opacity:1}
+.mixed-rows{border-block:1px solid var(--line)}
+.mixed-rows>summary{cursor:pointer;min-height:44px;line-height:44px;font-weight:700;color:var(--fg-strong)}
+.mixed-rows>summary:focus-visible{outline:3px solid var(--mark);outline-offset:2px}
+.mixed-rows table{border-collapse:collapse;width:100%}
+.mixed-rows :is(th,td){text-align:left;vertical-align:top;padding:8px 14px 8px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}
+.mixed-rows tbody th{white-space:nowrap;color:var(--fg-strong)}
+.mixed-rows a{color:inherit;text-decoration:underline;text-decoration-color:var(--link);text-underline-offset:3px}
+.mixed-rows ul{list-style:none;margin:0;padding:0}
+@media(max-width:820px){
+  /* 手機先看清單：表格排到圖的前面 */
+  .mixed-box{order:2}
+  .mixed-rows thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .mixed-rows :is(table,tbody,tr:not([hidden]),th,td){display:block}
+  .mixed-rows tr{border-top:1px solid var(--line);padding:8px 0}
+  .mixed-rows :is(tbody th,td){border:0;padding:2px 0;white-space:normal}
+  .mixed-rows td[data-l]::before{content:attr(data-l) "："}
+  .mixed-rows td a{display:inline-block;padding-block:8px}
+}

@@ -29,6 +29,7 @@ src/
 ├── lib/lists.ts            # 每份清單的條目與分批檔（首頁、各分頁、每個議題、每個月份）
 ├── lib/entries.ts          # 讀取與建置時檢查 entries.json；日期格式、連結規則
 ├── lib/ilo.ts              # ILO 清單頁與文書頁共用的狀態／類型對照與網址規則
+├── lib/apec-flow.js        # /apec/ 的議題與論壇圖、/apec/bilateral/ 的勞工派遣協議圖：建置時算版面、印成 SVG（src/components/ApecFlow.astro）；新國家要在這裡補地區，缺了建置會失敗
 ├── lib/daterange.js        # 時間段比對與排序的純函式（三種日期精度、網址參數 from、to、sort）
 ├── scripts/time-range.js   # 時間段與排序控制項的行為，各清單頁共用
 ├── content/
@@ -54,7 +55,7 @@ src/
     ├── topics/index.astro  # 28 個議題總覽
     ├── topics/[slug].astro # 單一議題頁
     ├── standards/[code].astro # ILO 文書全文頁（408 頁；C001 為缺文頁）
-    ├── apec/economies/[slug].astro # 21 個經濟體專頁（建置時寫死內容）；網址代碼在 src/lib/apec-slugs.js，內容在 src/lib/apec-economy.js，雙邊往來的配對規則在 src/lib/apec-ties.js（和經濟體往來圖、國與國關係圖共用），備忘錄卡片直接執行 apec-mou.js 的 mou()
+    ├── apec/economies/[slug].astro # 21 個經濟體專頁（建置時寫死內容）；網址代碼在 src/lib/apec-slugs.js，內容在 src/lib/apec-economy.js，雙邊往來的配對規則在 src/lib/apec-ties.js（和經濟體往來圖共用），備忘錄卡片直接執行 apec-mou.js 的 mou()
     ├── apec/insights/index.astro # 案件與承諾分析：純 HTML 與 CSS，沒有用 JavaScript；雙邊文件（兩方的協議與備忘錄，不含會談）與互相聯署的組數每次建置由 src/lib/apec-pairs.js 重算
     ├── apec/index.astro    # APEC HRDWG 互動：聯署、會談、協議、法規；互動在 src/scripts/apec.js，樣式在 src/styles/apec.css
     ├── about.astro         # 網站說明、內容來源、配圖原則、作品
