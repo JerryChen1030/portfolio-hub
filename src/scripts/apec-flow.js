@@ -5,7 +5,8 @@ export function mixed(root) {
   const lines = all('.line'), items = all('.item'), rows = all('[data-row]'), chips = all('[data-region]');
   const select = one('select'), say = one('.mixed-n'), fold = one('details'), box = one('.mixed-box');
   let now = '', opened = false;
-  function show(key) {
+  const narrow = () => !!globalThis.matchMedia?.('(max-width:820px)').matches; // 窄螢幕上表格排在圖的上面
+  function show(key, open = true) {
     now = key;
     const region = key.startsWith('@'), on = new Set([key]);
     root.classList.toggle('picked', !!key);
@@ -17,9 +18,10 @@ export function mixed(root) {
     const left = rows.filter((r) => !r.hidden);
     say.textContent = !key ? root.dataset.all : region ? `${key.slice(1)}：派出或接收共 ${left.reduce((n, r) => n + Number(r.dataset.row), 0)} 份、${left.length} 組` : select.selectedOptions[0].dataset.label;
     // 選了就把表格打開；取消選取時，只收起自己打開的
-    if (key && !fold.open) { fold.open = true; opened = true; } else if (!key && opened) { fold.open = false; opened = false; }
+    if (key && !fold.open && open) { fold.open = true; opened = true; } else if (!key && opened) { fold.open = false; opened = false; }
   }
-  const toggle = (key) => show(key === now ? '' : key);
+  // 直接點圖時，窄螢幕不展開表格，免得正在看的圖被往下推
+  const toggle = (key) => show(key === now ? '' : key, !narrow());
   // 從選單選的：窄螢幕上把圖滑到那一個的位置
   select.addEventListener('change', () => {
     show(select.value);
@@ -28,6 +30,7 @@ export function mixed(root) {
   });
   chips.forEach((c) => c.addEventListener('click', () => show(c.dataset.region)));
   items.forEach((n) => {
+    n.setAttribute('role', 'button'); n.setAttribute('tabindex', '0'); n.setAttribute('aria-pressed', 'false');
     n.addEventListener('click', () => toggle(n.dataset.n));
     n.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(n.dataset.n); } });
   });

@@ -9,7 +9,6 @@ const add = (p, ...k) => (p.append(...k), p);
 const s = (t, a, ...k) => { const n = document.createElementNS('http://www.w3.org/2000/svg', t); for (const x in a) n.setAttribute(x, a[x]); n.append(...k); return n; };
 const link = (t, u) => { const a = el('a', '', t); if (u.startsWith('https://')) a.href = u; return a; };
 const press = (box, items, now, fn) => box.replaceChildren(...items.map(([t, v]) => { const b = el('button', '', t); b.type = 'button'; b.setAttribute('aria-pressed', v === now); b.onclick = () => fn(v); return b; }));
-const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 // 圖在收合區裡時，收著不畫（量到的寬度是 0 或不可靠），展開那一刻才畫；之後寬度變了才重畫
 const watch = (box, fn) => { let w = 0, t = 0; const fold = box.closest?.('details'); const go = () => { if (fold && !fold.open) return; const n = Math.round(box.clientWidth) - (innerWidth > 820 ? 16 : 8); if (n > 0 && n !== w) { w = n; fn(n); } }; go(); const sizes = new ResizeObserver(() => { clearTimeout(t); t = setTimeout(go, 150); }); sizes.observe(box); fold?.addEventListener('toggle', go); };
 

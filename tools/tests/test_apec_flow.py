@@ -54,6 +54,16 @@ class ApecFlow(unittest.TestCase):
             self.assertTrue(all(u.startswith("https://") for u in urls))
             got[keys[0], keys[1]] = sorted(urls)
         self.assertEqual(got, {k: sorted(v) for k, v in want.items()})
+        # 讀者看到的字：列首與線的方向、每份的現況、日期與來源類型
+        zh = {**MOU.get("names", {}), **{attr(t, "data-n"): attr(t, "aria-label").split("：")[0] for t in re.findall(r"<g[^>]*data-n[^>]*>", self.pacts)}}
+        shown = Counter(re.sub(r"<[^>]+>", "", unescape(x)) for x in re.findall(r"<li[^>]*>.*?</li>", self.pacts, re.S))
+        self.assertEqual(shown, Counter(f'{p["p"]}（{p["st"]}；{p["e"][-1][0]} {p["e"][-1][1]}；{p["e"][-1][3]}）' for p in live if not p.get("mu")))
+        for row in re.findall(r"<tr data-row.*?</tr>", self.pacts, re.S):
+            s, r = attr(row, "data-k").split("|")[:2]
+            self.assertIn(f"{zh[s]} → {zh[r]}</th>", unescape(row))
+        for tag, title in re.findall(r"(<path[^>]*>)<title>(.*?)</title>", self.pacts, re.S):
+            s, r = attr(tag, "data-ends").split("|")
+            self.assertEqual(unescape(title), f"{zh[s]} → {zh[r]}：{len(want[s, r])} 份")
         out, into = Counter(), Counter()
         for (s, r), v in want.items():
             out[s] += len(v)
@@ -62,6 +72,13 @@ class ApecFlow(unittest.TestCase):
         self.assertEqual(set(labels), set(out) | set(into))
         for n, label in labels.items():
             self.assertTrue(label.endswith(f"：派出 {out[n]} 份、接收 {into[n]} 份"), label)
+        # 地區標題是全區合計，不是只算圓內的國家
+        region = defaultdict(Counter)
+        for t in re.findall(r"<g[^>]*data-n[^>]*>", self.pacts):
+            region[attr(t, "data-g")[1:]].update(派出=out[attr(t, "data-n")], 接收=into[attr(t, "data-n")])
+        heads = re.findall(r'<text class="name"[^>]*>(\S+?)　(派出|接收) (\d+) 份</text>', self.pacts)
+        self.assertGreater(len(heads), 10)
+        self.assertEqual([h for h in heads if region[h[0]][h[1]] != int(h[2])], [])
         page = (ROOT / "dist/apec/bilateral/index.html").read_text(encoding="utf-8")
         mutual = sum(bool(p.get("mu")) for p in live)
         self.assertIn(f"{len(labels)} 個國家或地區、{len(want)} 組派出與接收", page)

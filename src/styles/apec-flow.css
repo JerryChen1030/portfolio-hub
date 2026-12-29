@@ -1,13 +1,13 @@
 /* 混合圖（src/components/ApecFlow.astro）。藍、橘沿用 apec-charts.css 驗過對比與色盲可辨的兩色，另有左右位置與文字標示。 */
 .mixed{--mark:#338ced;--alt:#e76624;--disc:var(--raise2);display:grid;gap:12px;font-size:var(--fs-n);line-height:1.6}
-:root[data-theme="light"] .mixed{--mark:#257de0;--alt:#f47230}
+:root[data-theme="light"] .mixed{--mark:#257de0;--alt:#d9591a}
 .mixed>*{min-width:0}
 .mixed.mixed p{margin:0;color:var(--fg)}
 .mixed-ctl{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center}
 .mixed-ctl label{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-weight:700;color:var(--fg-strong)}
 .mixed-ctl select{font:inherit;font-weight:400;min-height:44px;max-width:100%;border:1px solid var(--rule);border-radius:6px;background:var(--raise);color:var(--fg-strong);padding:.3rem .6rem}
 .mixed-key{display:flex;flex-wrap:wrap;gap:2px 20px}
-.mixed-key i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:7px;vertical-align:-1px}.mixed-key .r{background:#338ced}.mixed-key .s{background:#e76624}
+.mixed-key i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:7px;vertical-align:-1px}.mixed-key .r{background:#338ced}.mixed-key .s{background:#e76624}:root[data-theme="light"] .mixed-key .s{background:#d9591a}
 /* 圖不縮小：字維持讀得到的大小，放不下時在框裡左右滑；字級寫在 svg 上，跟著圖一起放大 */
 .mixed-box{background:var(--raise);border-radius:8px;overflow-x:auto;padding:8px 0}
 .mixed-box:focus-visible{outline:3px solid var(--mark);outline-offset:2px}
@@ -22,7 +22,9 @@
 .mixed .line{fill:none;stroke-opacity:.45}.mixed .line:not([stroke]){stroke:var(--muted)}
 .mixed .item{cursor:pointer}.mixed .item:focus{outline:none}.mixed .item:focus-visible>circle{stroke:var(--fg-strong);stroke-width:3}
 .mixed.picked .line{visibility:hidden}.mixed.picked .line.on{visibility:visible;stroke-opacity:.85}
-.mixed.picked .item{opacity:.28}.mixed.picked .item.on{opacity:1}
+.mixed.picked .item{opacity:.45}.mixed.picked .item.on{opacity:1}
+.mixed .item[aria-pressed="true"]>circle{stroke:var(--fg-strong);stroke-width:3}
+.mixed-skip{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.mixed-skip:focus{position:static;width:auto;height:auto;clip-path:none;padding:10px 0;color:var(--fg-strong)}
 .mixed-rows{border-block:1px solid var(--line)}
 .mixed-rows>summary{cursor:pointer;min-height:44px;line-height:44px;font-weight:700;color:var(--fg-strong)}
 .mixed-rows>summary:focus-visible{outline:3px solid var(--mark);outline-offset:2px}

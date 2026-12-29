@@ -106,7 +106,9 @@ export function agreementFlow(pacts, names) {
     n.g = groups.get(id); n.g.nodes.push(n);
   }
   const G = [...groups.values()].sort(byId);
-  for (const g of G) { g.title = `${g.key.slice(1)}　${g.side === 's' ? `派出 ${sum(g.nodes, (n) => n.out)}` : `接收 ${sum(g.nodes, (n) => n.in)}`} 份`; pack(g); }
+  // 標題是全區合計，不只圓內的國家：泰國排在派出那邊，它接收的份數也算進東南亞的接收
+  const total = (g, k) => sum(nodes.filter((n) => `@${n.region}` === g.key), (n) => n[k]);
+  for (const g of G) { g.title = `${g.key.slice(1)}　${g.side === 's' ? `派出 ${total(g, 'out')}` : `接收 ${total(g, 'in')}`} 份`; pack(g); }
   const between = new Map();
   for (const e of edges) { const a = N.get(e.s).g, b = N.get(e.r).g, k = `${a.id}|${b.id}`; if (a !== b) between.set(k, [a, b, (between.get(k)?.[2] || 0) + e.pacts.length]); }
   const column = { s: [], r: [] };

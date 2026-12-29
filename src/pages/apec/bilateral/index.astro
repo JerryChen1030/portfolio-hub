@@ -49,8 +49,8 @@ const two = mou.pacts.filter((p) => 'mu' in p && p.mu).length;
 <section class="ac" id="nations">
  <div>
   <h2 id="nations-h">勞工派遣協議圖：{flow.counts.places} 個國家或地區、{flow.counts.pairs} 組派出與接收</h2>
-  <p class="sub">左邊以派出為主，右邊以接收為主；線越粗、圓越大，協議份數越多。份數不是移工人數，也不代表關係好壞；各地公開程度不同，不能用來比高低。</p>
-  <p class="sub mixed-key"><span><i class="s"></i>以派出為主</span><span><i class="r"></i>以接收為主</span><span>大圓是地區，位置不是地理方位</span></p>
+  <p class="sub">左邊以派出為主，右邊以接收為主；線越粗、國家的圓越大，協議份數越多。地區旁的份數是全區合計。份數不是移工人數，也不代表關係好壞；各地公開程度不同，不能用來比高低。</p>
+  <p class="sub mixed-key"><span><i class="s"></i>以派出為主</span><span><i class="r"></i>以接收為主</span><span>線的橘色端派出、藍色端接收</span><span>灰色大圓只把同一區圈在一起，大小和位置沒有意義</span></p>
  </div>
  <ApecFlow id="flow-pacts" label="勞工派遣協議圖" pick="選一個國家或地區" all={`全部：${flow.counts.drawn} 份協議`} options={flow.places} regions={flow.regions} chart={flow} lines={flow.bands} summary={`用表格看 ${flow.counts.pairs} 組與原始連結`}>
   <table>
