@@ -16,10 +16,12 @@ test('只算 2022 年起；件數、只屬於一個議題的件數、共同件�
   assert.ok(!JSON.stringify(g).includes('NaN'));
   assert.deepEqual(issueRing(data.c, ['甲', '乙', '丙', '丁']), g);
   assert.doesNotThrow(() => issueRing([], ['甲']));
+  assert.throws(() => issueRing([row(2023, [1, 2, 3])], ['甲', '乙', '丙']), /超過兩個議題/);
 });
 
 class El {
   constructor(tag, dataset = {}) { Object.assign(this, { tag, dataset, on: {}, attrs: {}, kids: [], cls: new Set(), textContent: '', value: '' }); this.classList = { toggle: (c, v) => (v ? this.cls.add(c) : this.cls.delete(c)) }; }
+  getBoundingClientRect() { return { left: 0, width: 0 }; }
   addEventListener(t, f) { this.on[t] = f; }
   setAttribute(k, v) { this.attrs[k] = v; }
   append(...k) { this.kids.push(...k); }
@@ -27,11 +29,11 @@ class El {
   find(tag) { return this.kids.flatMap((k) => [...(k.tag === tag ? [k] : []), ...k.find(tag)]); }
 }
 const page = (issues, ties, load) => {
-  globalThis.document = { createElement: (t) => new El(t) }; globalThis.addEventListener = () => {};
+  globalThis.document = { createElement: (t) => new El(t) }; const win = {}; globalThis.addEventListener = (t, f) => { win[t] = f; };
   const segs = issues.map(([i, name]) => new El('g', { i: String(i), name })), ribs = ties.map(([a, b]) => new El('path', { a: String(a), b: String(b) }));
   const select = new El('select'), say = new El('p'), docs = new El('div'), root = new El('div'); say.textContent = '提示';
-  root.querySelectorAll = (q) => ({ '.seg': segs, '.rib': ribs })[q]; root.querySelector = (q) => ({ select, '.ring-say': say, '.ring-docs': docs })[q];
-  return { segs, ribs, select, say, docs, root, show: start(root, load) };
+  root.querySelectorAll = (q) => ({ '.seg': segs, '.rib': ribs, '[data-a]': ribs })[q]; root.querySelector = (q) => ({ select, '.mixed-box': new El('div'), '.ring-say': say, '.ring-docs': docs })[q];
+  return { segs, ribs, select, say, docs, root, win, show: start(root, load) };
 };
 const settled = () => new Promise((r) => setTimeout(r));
 
@@ -56,17 +58,29 @@ test('點帶子列出兩個議題共同的案件；點議題依交叉的議題�
 test('資料下載失敗要說出來，再點一次會重試；等資料時改點別的，以後點的為準', async () => {
   let bad = true;
   const p = page([[1, '甲'], [2, '乙'], [3, '丙']], [[1, 2]], async () => { if (bad) throw new Error('offline'); return data; });
-  await p.show('1');
+  p.segs[0].on.click(); await settled();
   assert.match(p.say.textContent, /沒有載入成功/);
+  assert.deepEqual([p.segs[0].attrs['aria-pressed'], p.select.value], ['false', '']);
   bad = false;
-  await Promise.all([p.show('1-2'), p.show('3')]);
-  assert.match(p.say.textContent, /^丙：共 1 件/);
+  p.segs[0].on.click(); await settled();
+  assert.match(p.say.textContent, /^甲：共 7 件/);
+  let give;
+  const w = page([[1, '甲'], [3, '丙']], [], () => new Promise((r) => { give = r; }));
+  w.segs[0].on.click(); w.segs[0].on.click(); give(data); await settled(); // 資料還沒到就取消
+  assert.deepEqual([w.say.textContent, w.docs.kids.length], ['提示', 0]);
+  w.select.value = '3'; w.win.pageshow(); await settled(); // 上一頁回來，瀏覽器還原了選單
+  assert.match(w.say.textContent, /^丙：共 1 件/);
 });
 
 test('正式資料：每種組合與每個議題點開後的件數，都等於圖上的數字', async () => {
   const real = JSON.parse(readFileSync(new URL('../../src/data/apec-cases.json', import.meta.url), 'utf-8')), names = Array.from({ length: 10 }, (_, i) => `議題${i + 1}`), g = issueRing(real.c, names);
   const p = page(g.arcs.map((a) => [a.id, a.name]), g.ribbons.map((r) => [r.a, r.b]), async () => real);
   assert.ok(g.ribbons.length > 20);
+  // 弧長、帶子兩端的寬度都和件數成比例
+  const turn = (d, k) => { const [x1, y1, x2, y2] = d.match(new RegExp(`^M(\\S+) (\\S+)A${k} ${k} 0 \\d 1 ([^\\sL Q]+) ([^\\sLQ]+)`)).slice(1).map(Number); return (Math.atan2(y2, x2) - Math.atan2(y1, x1) + 4 * Math.PI) % (2 * Math.PI); };
+  const one = g.arcs.reduce((t, a) => t + turn(a.d, 252), 0) / g.arcs.reduce((t, a) => t + a.total, 0);
+  for (const a of g.arcs) assert.ok(Math.abs(turn(a.d, 252) / one - a.total) < 0.2, a.name);
+  for (const r of g.ribbons) { const [, end] = r.d.match(/Q0 0 (.*?)Q0 0/); for (const d of [r.d, `M${end}L`]) assert.ok(Math.abs(turn(d, 233) / one - r.n) < 0.2, r.title); }
   for (const r of g.ribbons) { await p.show(`${r.a}-${r.b}`); assert.equal(p.docs.find('li').length, r.n, r.title); }
   for (const a of g.arcs) { await p.show(String(a.id)); assert.ok(p.say.textContent.includes(`共 ${a.total} 件`)); assert.equal(new Set(p.docs.find('a').map((x) => x.href)).size, a.total, a.name); }
 });

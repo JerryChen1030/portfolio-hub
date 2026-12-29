@@ -46,7 +46,7 @@ test('篩選：選單、地區按鈕、點圖三種都讓線和表格一起變�
   assert.deepEqual(state(), [[true, false], 'VJ', [false, true], '日本：接收 2 份', true]);
   assert.equal(box.scrollLeft, 340);
   chip[1].on.click();
-  assert.deepEqual(state(), [[false, true], 'VAM', [true, false], '非洲：派出或接收共 1 份、1 組', true]);
+  assert.deepEqual(state(), [[false, true], 'VAM', [true, false], '非洲：派出或接收共 1 份、1 組，區內往來只算一次', true]);
   assert.deepEqual([select.value, ...chip.map((c) => c.attrs['aria-pressed'])], ['', 'false', 'true']);
   item[0].on.click();
   assert.deepEqual([select.value, state()[1], row.some((r) => r.hidden)], ['V', 'VJA', false]);

@@ -10,13 +10,14 @@ interface Props { ring: { width: number; viewBox: string; arcs: Arc[]; ribbons: 
 const { ring } = Astro.props;
 ---
 <div class="mixed ring" id="ring">
-  <p class="sub mixed-key"><span><i class="r"></i>外圈藍色：也屬於其他議題</span><span><i class="o"></i>外圈灰色：只屬於這個議題</span><span>藍色帶子：{STRONG} 件以上</span></p>
+  <p class="sub mixed-key"><span><i class="r"></i>外圈藍色：也屬於其他議題</span><span><i class="o"></i>外圈灰色：只屬於這個議題</span><span>沒有點選時，藍色帶子是 {STRONG} 件以上</span></p>
   <div class="mixed-ctl need-js"><label>選一個議題<select id="ring-pick"><option value="">全部</option>{ring.rows.filter((r) => r.total).map((r) => <option value={r.id}>{r.name}</option>)}</select></label></div>
   <a class="mixed-skip" href="#ring-rows">跳過圖，看表格</a>
+  <p class="mixed-swipe">左右滑動看整張圖</p>
   <div class="mixed-box" tabindex="0" role="region" aria-label="議題共同案件圖，可左右捲動">
     <svg viewBox={ring.viewBox} font-size={FONT} style={`width:${ring.width / 16}rem`} role="group" aria-label="議題共同案件圖，同樣內容在表格裡">
       {ring.ribbons.map((r) => <path class:list={['rib', r.strong && 'top']} data-a={r.a} data-b={r.b} data-n={r.n} d={r.d}><title>{r.title}</title></path>)}
-      {ring.ribbons.filter((r) => r.strong).map((r) => <text class="many" x={r.x} y={r.y}>{r.n} 件</text>)}
+      {ring.ribbons.filter((r) => r.strong).map((r) => <text class="many" data-a={r.a} data-b={r.b} x={r.x} y={r.y}>{r.n} 件</text>)}
       {ring.arcs.map((a) => (
         <g class="seg" data-i={a.id} data-name={a.name} role="img" aria-label={a.label} text-anchor={a.anchor}>
           <path class="with" d={a.d} />{a.own && <path class="own" d={a.own} />}

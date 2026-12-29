@@ -81,7 +81,7 @@ class ApecFlow(unittest.TestCase):
         self.assertEqual([h for h in heads if region[h[0]][h[1]] != int(h[2])], [])
         page = (ROOT / "dist/apec/bilateral/index.html").read_text(encoding="utf-8")
         mutual = sum(bool(p.get("mu")) for p in live)
-        self.assertIn(f"{len(labels)} 個國家或地區、{len(want)} 組派出與接收", page)
+        self.assertIn(f"{len(labels)} 個國家、地區或國家群、{len(want)} 組派出與接收", page)
         self.assertRegex(page, f"收錄 {len(all_)} 份.*圖上是 {sum(out.values())} 份.*的 {len(all_) - len(live)} 份.*的 {mutual} 份")
 
     def test_issue_ring_matches_a_recount(self):

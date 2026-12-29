@@ -42,6 +42,7 @@ function arrange(ids, ties) {
 /** @param rows apec-cases.json 的 c；issues 議題名稱。年份口徑和 /apec/ 的議題表一樣，2022 年起 */
 export function issueRing(rows, issues) {
   const q = inPeriod(rows).filter((r) => r[8].length);
+  if (q.some((r) => r[8].length > 2)) throw new Error('議題共同案件圖：有案件超過兩個議題，外圈長度會重複計算，要先改版面算法');
   const nodes = issues.map((name, i) => {
     const own = q.filter((r) => r[8].includes(i + 1));
     return { id: i + 1, i, name, total: own.length, alone: own.filter((r) => r[8].length === 1).length };

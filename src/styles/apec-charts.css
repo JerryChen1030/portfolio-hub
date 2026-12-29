@@ -16,7 +16,7 @@
 .ac .ac-key{display:flex;flex-wrap:wrap;gap:4px 20px;font-size:var(--fs-n);color:var(--sub)}.ac .ac-key b{font-weight:700;color:var(--ink)}
 .ac .ac-key i{display:inline-block;width:18px;height:8px;border-radius:2px;margin-right:7px;vertical-align:2px}
 /* 圖裡的字跟著瀏覽器字級放大到 16px 為止，再大會互相蓋住；旁邊的清單有同樣的內容 */
-.ac svg text{font-family:var(--sans);font-size:clamp(13px,.875rem,16px);fill:var(--ink)}.ac .halo{paint-order:stroke;stroke:var(--card);stroke-width:3.5px}
+.ac svg text{font-family:var(--sans);font-size:clamp(13px,.875rem,16px);fill:var(--ink)}
 .ac .ac-list{margin-top:6px}
 .ac .ac-item{all:unset;box-sizing:border-box;width:100%;display:grid;grid-template-columns:min(9.2em,45%) minmax(0,1fr) auto;gap:10px;align-items:center;font-size:var(--fs-n);line-height:1.35;min-height:44px}
 .ac button.ac-item{cursor:pointer}.ac button.ac-item:hover>span:first-child{text-decoration:underline}.ac button.ac-item:focus-visible{outline:3px solid var(--mark);outline-offset:-3px}

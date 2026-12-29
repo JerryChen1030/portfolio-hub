@@ -16,7 +16,7 @@ export function mixed(root) {
     for (const c of chips) c.setAttribute('aria-pressed', String(c.dataset.region === (region ? key : '') && (region || !key)));
     select.value = region ? '' : key;
     const left = rows.filter((r) => !r.hidden);
-    say.textContent = !key ? root.dataset.all : region ? `${key.slice(1)}：派出或接收共 ${left.reduce((n, r) => n + Number(r.dataset.row), 0)} 份、${left.length} 組` : select.selectedOptions[0].dataset.label;
+    say.textContent = !key ? root.dataset.all : region ? `${key.slice(1)}：派出或接收共 ${left.reduce((n, r) => n + Number(r.dataset.row), 0)} 份、${left.length} 組，區內往來只算一次` : select.selectedOptions[0].dataset.label;
     // 選了就把表格打開；取消選取時，只收起自己打開的
     if (key && !fold.open && open) { fold.open = true; opened = true; } else if (!key && opened) { fold.open = false; opened = false; }
   }

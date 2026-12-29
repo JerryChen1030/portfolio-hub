@@ -12,8 +12,8 @@ export const between = (rows, a, b) => rows.filter((r) => r[8].includes(a) && r[
 
 const el = (tag, text, cls) => { const n = document.createElement(tag); if (text != null) n.textContent = text; if (cls) n.className = cls; return n; };
 export function start(root, load) {
-  const all = (q) => [...root.querySelectorAll(q)], one = (q) => root.querySelector(q);
-  const segs = all('.seg'), ribs = all('.rib'), select = one('select'), say = one('.ring-say'), docs = one('.ring-docs'), hint = say.textContent;
+  const all = (q) => [...root.querySelectorAll(q)], one = (q) => root.querySelector(q), narrow = () => !!globalThis.matchMedia?.('(max-width:820px)').matches;
+  const segs = all('.seg'), ribs = all('.rib'), select = one('select'), say = one('.ring-say'), docs = one('.ring-docs'), box = one('.mixed-box'), hint = say.textContent;
   const name = new Map(segs.map((s) => [Number(s.dataset.i), s.dataset.name]));
   let now = '', data;
   const rows = async () => { data ??= await load(); return inPeriod(data.c).filter((r) => r[8].length).sort((a, b) => b[0] - a[0] || (a[2] < b[2] ? -1 : 1)); };
@@ -37,15 +37,16 @@ export function start(root, load) {
     if (!key) { say.textContent = hint; return; }
     say.textContent = '讀取案件中…';
     let q;
-    try { q = await rows(); } catch { if (now === key) say.textContent = '案件清單沒有載入成功，請再點一次。同樣的件數在下面的表格裡。'; return; }
+    try { q = await rows(); } catch { if (now === key) { show(''); say.textContent = '案件清單沒有載入成功，請再點一次；還是不行就重新整理頁面。同樣的件數在下面的表格裡。'; } return; }
     if (now !== key) return; // 等資料時又點了別的
     if (b) { const c = between(q, a, b); say.textContent = `同時屬於「${name.get(a)}」和「${name.get(b)}」：${c.length} 件`; docs.replaceChildren(list(c)); return; }
     const { own, groups } = groupsOf(q, a);
     say.textContent = `${name.get(a)}：共 ${own.length} 件，其中 ${own.filter((r) => r[8].length > 1).length} 件也屬於其他議題`;
-    docs.replaceChildren(...groups.map(([k, c], i) => { const d = el('details'); d.open = i === 0; d.append(el('summary', `${k ? `同時屬於「${name.get(k)}」` : '只屬於這個議題'}：${c.length} 件`), list(c)); return d; }));
+    docs.replaceChildren(...groups.map(([k, c], i) => { const d = el('details'); d.open = i === 0 && !narrow(); d.append(el('summary', `${k ? `同時屬於「${name.get(k)}」` : '只屬於這個議題'}：${c.length} 件`), list(c)); return d; }));
   }
   const toggle = (key) => show(key === now ? '' : key);
-  ribs.forEach((r) => r.addEventListener('click', () => toggle(`${r.dataset.a}-${r.dataset.b}`)));
+  // 件數的字蓋在帶子上，點字等於點那條帶子
+  all('[data-a]').forEach((r) => r.addEventListener('click', () => toggle(`${r.dataset.a}-${r.dataset.b}`)));
   segs.forEach((s) => {
     s.setAttribute('role', 'button'); s.setAttribute('tabindex', '0'); s.setAttribute('aria-pressed', 'false');
     s.addEventListener('click', () => toggle(s.dataset.i));
@@ -53,8 +54,11 @@ export function start(root, load) {
   });
   select.addEventListener('change', async () => {
     await show(select.value);
-    if (now && globalThis.matchMedia?.('(max-width:820px)').matches) say.scrollIntoView({ block: 'start' }); // 手機上圖很高，選了直接到清單
+    const r = segs.find((s) => s.dataset.i === now)?.getBoundingClientRect(), b = box.getBoundingClientRect();
+    if (r) box.scrollLeft += r.left + r.width / 2 - b.left - b.width / 2;
+    if (now && narrow()) say.scrollIntoView({ block: 'start' }); // 手機上圖很高，選了直接到清單
   });
+  box.scrollLeft = (box.scrollWidth - box.clientWidth) / 2; // 放不下時先看到圖的中間
   addEventListener('pageshow', () => { if (select.value && select.value !== now) show(select.value); }); // 上一頁回來時，瀏覽器會還原選單
   return show;
 }

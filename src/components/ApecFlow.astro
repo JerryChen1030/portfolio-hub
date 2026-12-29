@@ -16,6 +16,7 @@ const button = (key: string, name: string) => ({ 'data-n': key, role: 'img', 'ar
   </div>
   <p class="mixed-n" aria-live="polite">{all}</p>
   <a class="mixed-skip" href={`#${id}-rows`}>跳過圖，看表格</a>
+  <p class="mixed-swipe">左右滑動看整張圖</p>
   <div class="mixed-box" tabindex="0" role="region" aria-label={`${label}，可左右捲動`}>
     <svg viewBox={chart.viewBox} font-size={FONT} style={`width:${chart.width / 16}rem`} role="group" aria-label={`${label}，同樣內容在表格裡`}>
       <defs>{lines.map((l, i) => l.x1 !== undefined && <linearGradient id={`${id}-g${i}`} gradientUnits="userSpaceOnUse" x1={l.x1} y1={l.y1} x2={l.x2} y2={l.y2}><stop offset="0" class="from" /><stop offset="1" class="to" /></linearGradient>)}</defs>
