@@ -11473,20 +11473,6 @@
     "url": "https://www.ilo.org/resource/news/international-conference-baghdad-highlights-how-decent-work-strengthens"
   },
   {
-    "id": "wk-2a3e35445db5",
-    "kind": "news",
-    "line": "tw",
-    "tags": [
-      "社會保障"
-    ],
-    "doc_type": "新聞",
-    "date": "2026-11-12",
-    "source": "卡優新聞網",
-    "title": "臺灣：勞工保險費率明年升至13%，勞工每月平均多繳新臺幣37元",
-    "summary": "",
-    "url": "https://www.cardu.com.tw/news/detail.php"
-  },
-  {
     "id": "wk-ffb2830f4ecb",
     "kind": "news",
     "line": "gov",
@@ -11710,6 +11696,20 @@
     "summary": "11月11日，印尼，Ujang Trisno（Data Cyber Indonesia）發布再技能政策報告。報告引世界經濟論壇2025年預估，每100名勞工有59人需再訓練。報告稱行政、文書與基層客服曝險最高，相關職訓近用卻最少。",
     "url": "https://doi.org/10.5281/zenodo.24138531",
     "region": "東南亞"
+  },
+  {
+    "id": "wk-2a3e35445db5",
+    "kind": "news",
+    "line": "tw",
+    "tags": [
+      "社會保障"
+    ],
+    "doc_type": "新聞",
+    "date": "2026-11-11",
+    "source": "卡優新聞網",
+    "title": "臺灣：勞工保險費率明年升至13%，勞工每月平均多繳新臺幣37元",
+    "summary": "",
+    "url": "https://www.cardu.com.tw/news/detail.php?66562"
   },
   {
     "id": "wk-f585bd8f903f",
@@ -14175,6 +14175,20 @@
     "region": "其他"
   },
   {
+    "id": "wk-185f2ae97ac3",
+    "kind": "news",
+    "line": "intl",
+    "tags": [
+      "職務與技能需求"
+    ],
+    "doc_type": "新聞",
+    "date": "2026-10-24",
+    "source": "南方網英文版",
+    "title": "深圳優化APEC會議週支付與訪客服務",
+    "summary": "中國日報報導，深圳將於重點飯店設支付服務點，提供外幣兌換、境外卡綁定、數位人民幣與退稅等服務。機場口岸已設八處訪客綜合服務中心，地鐵全線支援主要境外銀行卡拍卡，配套11月18至19日領袖會議。",
+    "url": "https://www.newsgd.com/node_5c070fdd03/0f6272ad38.shtml"
+  },
+  {
     "id": "wk-e51a462c8df7",
     "kind": "news",
     "line": "tw",
@@ -14371,20 +14385,6 @@
     "summary": "韓國國會氣候能源環境勞動委員會10月23日對身障者雇用公團進行國政監查，議員要求將身障者AI訓練連結至實際就業，並因應AI取代單純重複性工作的風險。公團理事長表示將依今年調查結果研擬明年因應計畫。",
     "url": "https://www.ablenews.co.kr/news/articleView.html?idxno=234141",
     "region": "韓國"
-  },
-  {
-    "id": "wk-185f2ae97ac3",
-    "kind": "news",
-    "line": "intl",
-    "tags": [
-      "職務與技能需求"
-    ],
-    "doc_type": "新聞",
-    "date": "2026-10-23",
-    "source": "中國日報香港版",
-    "title": "深圳優化APEC會議週支付與訪客服務",
-    "summary": "中國日報香港版10/23報導，深圳人行分支將於重點飯店設支付服務點，提供外幣兌換、境外卡綁定、數位人民幣與退稅等服務。機場口岸已設八處訪客綜合服務中心，地鐵全線支援主要境外銀行卡拍卡，配套11月18至19日領袖會議。",
-    "url": "https://www.chinadailyhk.com/hk/article/641620"
   },
   {
     "id": "wk-f5e8bd60c5ac",
@@ -17519,6 +17519,21 @@
     "region": "歐盟成員國"
   },
   {
+    "id": "wk-6f44bf258b7c",
+    "kind": "news",
+    "line": "gov",
+    "tags": [
+      "職業安全衛生"
+    ],
+    "doc_type": "新聞",
+    "date": "2026-10-05",
+    "source": "Construction News",
+    "title": "英國：北愛HSENI：傾卸車翻覆致死，兩公司合計罰14.5萬英鎊",
+    "summary": "2022年1月Carrickfergus工地一名受僱者駕駛9噸前傾式傾卸車駛入渠道翻覆身亡。10/2法院判雇主I.J Lynn and Sons罰4.5萬英鎊、主承攬商John Graham Construction罰10萬英鎊；HSENI指工作方法不適當造成現場作業混淆。",
+    "url": "https://www.constructionnews.co.uk/health-and-safety/firms-fined-145k-after-worker-killed-when-dumper-truck-overturned-05-10-2026/",
+    "region": "歐盟成員國"
+  },
+  {
     "id": "wk-601463e102b0",
     "kind": "report",
     "line": "aiwork",
@@ -17748,21 +17763,6 @@
     "title": "Engaging informal economy actors in trade and labour policy in Africa",
     "summary": "本簡報分析非洲非正式經濟工作者參與貿易及勞動政策對話所面臨的代表性與組織障礙。內容指出合作社、勞資團體及含勞動條款的貿易協定可提供參與途徑，但相關機制仍有運作限制。",
     "url": "https://www.ilo.org/publications/engaging-informal-economy-actors-trade-and-labour-policy-africa"
-  },
-  {
-    "id": "wk-6f44bf258b7c",
-    "kind": "news",
-    "line": "gov",
-    "tags": [
-      "職業安全衛生"
-    ],
-    "doc_type": "新聞",
-    "date": "2026-10-02",
-    "source": "北愛爾蘭HSENI",
-    "title": "英國：北愛HSENI：傾卸車翻覆致死，兩公司合計罰14.5萬英鎊",
-    "summary": "2022年1月Carrickfergus工地一名受僱者駕駛9噸前傾式傾卸車駛入渠道翻覆身亡。10/2法院判雇主I.J Lynn and Sons罰4.5萬英鎊、主承攬商John Graham Construction罰10萬英鎊；HSENI指工作方法不適當造成現場作業混淆。",
-    "url": "https://www.hseni.gov.uk/news/groundwork-and-construction-companies-fined-ps145000-following-death-worker",
-    "region": "歐盟成員國"
   },
   {
     "id": "wk-6bb298f2b565",
