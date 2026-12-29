@@ -84,6 +84,7 @@
  "https://bernama.com/en/news.php?id=2621437": {"date": "2026-10-16", "via": "weekly", "for": ["馬來西亞月最低工資2027年6月起調升至RM2,000"]},
  "https://bizok.incheon.go.kr/open_content/support.do?act=detail&policyno=6733": {"kind": "captured", "via": "none", "for": ["仁川中小企業身障就業計畫申請至12月31日"]},
  "https://blog.104.com.tw?p=268101&post_type=post": {"date": "2026-11-26", "via": "page", "for": ["主計總處統計醫療社福業就業較2019年增11萬人"]},
+ "https://bls.gov/news.release/empsit.nr0.htm": {"date": "2026-10-02", "via": "page", "for": ["美國：Employment Situation (September 2026)"]},
  "https://brightskyimmigration.com/immigration-news/job-bank-sanctions-start-dec-9-tfw-wage-reviews-due-jan-1": {"date": "2026-12-07", "via": "jsonld", "for": ["加拿大Job Bank制裁12月9日起上路，外勞薪資檢視1月1日到期"]},
  "https://brookings.edu/events/preparing-young-people-for-an-ai-driven-future-lessons-from-california": {"date": "2026-11-30", "via": "read", "for": ["讓青年為AI驅動的未來做好準備：加州經驗"], "note": "the report came out on 2026-11-30; the event page went up on 2026-11-16 for a talk on 2026-12-01"},
  "https://businessdisabilityforum.org.uk/disabled-young-people-work-confidence-research": {"date": "2026-10-21", "via": "weekly", "for": ["英國Business Disability Forum調查：84%身障青年認為障礙將不利求職"]},

@@ -17639,7 +17639,7 @@
     "source": "泰德學院（TGI）",
     "title": "泰國TGI與Mitsubishi Electric Factory Automation (Thailand)簽署MOU",
     "summary": "",
-    "url": "https://www.tgi.or.th/newstotal/6",
+    "url": "https://www.tgi.or.th/news-detail/576",
     "region": "東南亞"
   },
   {
@@ -17671,6 +17671,21 @@
     "summary": "W G Carter Limited在格洛斯特郡住宅翻修時，一名59歲木工自不安全之一樓樓板墜落身亡，HSE與警方調查認定高處作業未妥善規劃、監督與防護。公司9/24承認違反2005年高處作業規則第4(1)條，罰12萬英鎊並付訴訟費5,247英鎊。",
     "url": "https://press.hse.gov.uk/2026/10/02/construction-company-fined-120000-after-worker-dies-in-fall-from-height/",
     "region": "歐盟成員國"
+  },
+  {
+    "id": "wk-da44825cae53",
+    "kind": "news",
+    "line": "gov",
+    "tags": [
+      "就業服務"
+    ],
+    "doc_type": "政策計畫",
+    "date": "2026-10-02",
+    "source": "BLS",
+    "title": "美國：Employment Situation (September 2026)",
+    "summary": "",
+    "url": "https://www.bls.gov/news.release/archives/empsit_10022026.htm",
+    "region": "其他"
   },
   {
     "id": "wk-d193a55e2f6b",
@@ -17995,21 +18010,6 @@
     "title": "APEC出版品：Empowering Inclusive APEC Resilient City and Community for Sustainable Development",
     "summary": "APEC 2026年10月出版品，主題為包容性韌性城市與社區之永續發展。",
     "url": "https://www.apec.org/publications/2026/10/empowering-inclusive-apec-resilient-city-and-community-for-sustainable-development"
-  },
-  {
-    "id": "wk-da44825cae53",
-    "kind": "news",
-    "line": "gov",
-    "tags": [
-      "就業服務"
-    ],
-    "doc_type": "政策計畫",
-    "date": "2026-10",
-    "source": "BLS",
-    "title": "美國：Employment Situation (September 2026)",
-    "summary": "",
-    "url": "https://www.bls.gov/news.release/empsit.nr0.htm",
-    "region": "其他"
   },
   {
     "id": "wk-cdc979c6a227",
