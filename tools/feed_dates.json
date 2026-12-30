@@ -642,5 +642,9 @@
  "https://yomiuri.co.jp/national/20261010-GYT1T00407": {"date": "2026-10-11", "via": "jsonld", "for": ["日本障礙者雇用代行業務：約50名障礙者到職約9個月即遭集體終止雇用"]},
  "https://youcandonews.com/news/articleView.html?idxno=22477": {"date": "2026-12-01", "via": "jsonld", "for": ["韓國勞動部與身障者雇用公團首辦身障就業穩定節"]},
  "https://zagdim.com/en/real-estate-economic-news/south-korea-e9-foreign-worker-quota-cut-2026": {"date": "2026-12-04", "via": "jsonld", "for": ["韓國2026年外勞配額砍約38%至8萬人"]},
- "https://jobsandskills.gov.au/data/internet-vacancy-index": {"date": "2026-12-16", "via": "read", "for": ["澳洲2026年11月網路職缺升至202,900個，物流自動化先補人而非取代人"]}
+ "https://jobsandskills.gov.au/data/internet-vacancy-index": {"date": "2026-12-16", "via": "read", "for": ["澳洲2026年11月網路職缺升至202,900個，物流自動化先補人而非取代人"]},
+ "https://nea.gov.cn/20260913/b1e1ed913c5b410ca95aeae080ab9bf1/c.html": {"date": "2026-09-13", "via": "label", "for": ["北京能源會議週：EWG72今開議、能源部長會9/10–11"]},
+ "https://zeroproject.org/news/article/building-bridges-in-singapore": {"date": "2026-11-16", "via": "label", "for": ["Zero Project 代表團赴新加坡交流身障包容"]},
+ "https://osha.europa.eu/en/publications/summary-hospital-and-clinical-healthcare-assistants-overview-occupational-safety-and-health": {"date": "2026-12-11", "via": "label", "for": ["歐盟職安署出版醫院與臨床醫療助理職安衛概覽摘要"]},
+ "https://op.europa.eu/en/publication-detail/-/publication/22c67084-f224-11f0-8d3c-01aa75ed71a1/language-en": {"date": "2026-01-13", "via": "label", "for": ["Socio-economic impacts of developing offshore renewable energy: Study report on assessment of potential employment, skills, and social implications of offshore renewable energy development in the EU"]}
 }
