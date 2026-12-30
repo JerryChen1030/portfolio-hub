@@ -641,5 +641,6 @@
  "https://yicaiglobal.com/opinion/wang-lingyi/opinion-three-signs-of-realignment-in-asia-pacific-region-at-apec-mrt-meeting-in-suzhou": {"date": "2026-05-26", "via": "page"},
  "https://yomiuri.co.jp/national/20261010-GYT1T00407": {"date": "2026-10-11", "via": "jsonld", "for": ["日本障礙者雇用代行業務：約50名障礙者到職約9個月即遭集體終止雇用"]},
  "https://youcandonews.com/news/articleView.html?idxno=22477": {"date": "2026-12-01", "via": "jsonld", "for": ["韓國勞動部與身障者雇用公團首辦身障就業穩定節"]},
- "https://zagdim.com/en/real-estate-economic-news/south-korea-e9-foreign-worker-quota-cut-2026": {"date": "2026-12-04", "via": "jsonld", "for": ["韓國2026年外勞配額砍約38%至8萬人"]}
+ "https://zagdim.com/en/real-estate-economic-news/south-korea-e9-foreign-worker-quota-cut-2026": {"date": "2026-12-04", "via": "jsonld", "for": ["韓國2026年外勞配額砍約38%至8萬人"]},
+ "https://jobsandskills.gov.au/data/internet-vacancy-index": {"date": "2026-12-16", "via": "read", "for": ["澳洲2026年11月網路職缺升至202,900個，物流自動化先補人而非取代人"]}
 }

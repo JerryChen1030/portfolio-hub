@@ -157,6 +157,12 @@ class Build(unittest.TestCase):
             self.assertIsNone(reason, title)
             self.assertEqual((c["region"], c["tags"], c["doc_type"]), want)
 
+    def test_a_vacancy_count_is_labour_market_statistics(self):
+        import muse_classify as mc
+        c, reason = mc.classify(item("澳洲2026年11月網路職缺升至202,900個，物流自動化先補人而非取代人", "https://www.jobsandskills.gov.au/data/internet-vacancy-index"))
+        self.assertIsNone(reason)
+        self.assertEqual((c["line"], c["region"], c["tags"]), ("gov", "澳紐", ["勞動市場統計"]))
+
     def test_titles_that_were_left_out_on_20261228(self):
         import muse_classify as mc
         kr = "https://moel.go.kr/x"
