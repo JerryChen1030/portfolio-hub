@@ -1,5 +1,165 @@
 [
  {
+  "id": "m474",
+  "kind": "news",
+  "line": "gov",
+  "tags": [
+   "職業安全衛生"
+  ],
+  "doc_type": "新聞",
+  "date": "2026-12-29",
+  "source": "菲律賓勞動就業部（DOLE）",
+  "title": "菲律賓DOLE檢查近300家煙火業，一般勞動標準合規率56.46%",
+  "summary": "菲律賓勞動就業部2026年12月29日發布新聞稿，指出新年前已徹底檢查並密切監測全國近300家煙火爆竹業場所。初步合規率為一般勞動標準56.46%、職業安全衛生標準91.50%，違規場所已開始針對性改正，DOLE將評估驗證。各地區辦公室持續檢查，其中第9區檢查Zamboanga del Norte的13家煙火業者，接觸33名勞工並說明職業安全衛生要求；檢查亦與地方政府、警察、消防及貿易工業部門協調許可與消防要求。",
+  "region": "東南亞",
+  "url": "https://dole.gov.ph/news/dole-tightens-inspection-of-firecracker-pyrotechnics-establishments-to-ensure-public-safety-amid-new-year-celebrations/",
+  "dateKind": "captured"
+ },
+ {
+  "id": "m475",
+  "kind": "news",
+  "line": "gov",
+  "tags": [
+   "勞資關係"
+  ],
+  "doc_type": "新聞",
+  "date": "2026-12-29",
+  "source": "菲律賓勞動就業部（DOLE）",
+  "title": "菲律賓DOLE接管AirAsia勞資爭議，暫停235名員工終止僱傭",
+  "summary": "菲律賓勞動就業部2026年12月29日發布新聞稿，部長Tolentino發布接管管轄命令，暫停Philippine AirAsia裁員計畫下工會成員與勞工的預定終止僱傭，其中包括96名飛行員。公司1,370名員工中原有235人將於2027年1月1日終止僱傭，工會2026年12月28日提交罷工投票結果，94名投票者中92人贊成罷工。命令要求雙方持續調解，並於2027年1月7日出席首次會議；預定罷工或停工亦受限制，維持原狀。",
+  "region": "東南亞",
+  "url": "https://dole.gov.ph/news/airasia-union-members-workers-keep-jobs-as-tolentino-assumes-jurisdiction-over-labor-dispute/",
+  "dateKind": "captured"
+ },
+ {
+  "id": "m476",
+  "kind": "news",
+  "line": "intl",
+  "tags": [
+   "勞動條件與工時"
+  ],
+  "doc_type": "新聞",
+  "date": "2026-12-29",
+  "source": "ILO",
+  "title": "ILO推動衣索比亞園藝業數位薪資，目標觸及1萬名勞工",
+  "summary": "國際勞工組織2026年12月29日報導，衣索比亞園藝業數位薪資倡議可惠及多達10,000名勞工，至少半數為女性。ILO透過數位薪資全球中心與衣索比亞園藝生產出口商協會合作，支援選定農場導入或改善負責任的數位薪資支付，並於2026年12月10日在阿迪斯阿貝巴召開諮詢工作坊。原文指出，衣索比亞行動支付帳戶由2020年1,220萬增至2025年1億3,950萬，但園藝業仍常見現金發薪，銀行服務、連線、交易成本與數位素養仍是障礙；倡議預計觸及5,000至10,000名低收入勞工。",
+  "url": "https://www.ilo.org/resource/news/ilo-backs-digital-wage-transition-empower-ethiopia%E2%80%99s-horticulture-workers",
+  "dateKind": "captured"
+ },
+ {
+  "id": "m489",
+  "kind": "news",
+  "line": "gov",
+  "tags": [
+   "職業訓練與技能"
+  ],
+  "doc_type": "新聞",
+  "date": "2026-12-29",
+  "source": "韓國政策簡報（정책브리핑）",
+  "title": "韓國NCS新增6職務改善57職務，機器人系統整合與低程式碼AI代理開發入列",
+  "summary": "韓國雇傭勞動部2026年12月29日發布新聞稿，確定2026年新開發6個國家職務能力標準職務、改善補充57個職務，並調整分類體系。新職務為低程式碼AI代理開發、裝置端AI系統開發、裝置端AIoT開發、機器人系統整合、產業技術保護與災害管理。改編後共有24個大分類、82個中分類、272個小分類、1,102個細分類與13,353個能力單位。",
+  "region": "韓國",
+  "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156795705",
+  "dateKind": "captured"
+ },
+ {
+  "id": "m481",
+  "kind": "news",
+  "line": "gov",
+  "tags": [
+   "青年就業"
+  ],
+  "doc_type": "新聞",
+  "date": "2026-12-28",
+  "source": "韓國雇用勞動部（MOEL）",
+  "title": "韓國國民就業支援制度優良案例集12月28日上線，594件選出45件",
+  "summary": "韓國雇傭勞動部與韓國雇傭勞動教育院發布2026年國民就業支援制度優良案例集，12月28日起可查閱下載，紙本置於地方雇傭勞動官署與民間委託機構。本集自594件徵集中選出45件，含個人38件、團體7件，對象涵蓋危機青年、自立準備青年、結婚移民者、身心障礙者與歇業中高齡者，內容含AI職涯設計、面試準備與就業後適應支援。",
+  "region": "韓國",
+  "url": "https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=20478",
+  "dateKind": "captured"
+ },
+ {
+  "id": "m484",
+  "kind": "news",
+  "line": "gov",
+  "tags": [
+   "職業訓練與技能",
+   "就業服務",
+   "青年就業"
+  ],
+  "doc_type": "新聞",
+  "date": "2026-12-28",
+  "source": "韓國雇用勞動部（MOEL）",
+  "title": "韓國政府否認青年對策只擴大公共職缺，民間訓練與就業機會逾79萬人",
+  "summary": "韓國雇傭勞動部等機關2026年12月28日發布說明資料，回應青年對策只擴大短期公共職缺的批評。政府表示國民就業專案除公共職缺外，將為青年提供79萬人以上的民間部門訓練與就業機會，教育訓練23萬人、首段工作經歷6.4萬人、求職與媒合24.7萬人、入職與留任16萬人。公共機構預計2027年1月上調青年招募目標。",
+  "region": "韓國",
+  "url": "https://moel.go.kr/common/downloadFile.do?file_seq=20261203025&bbs_seq=20484&bbs_id=12&file_ext=pdf",
+  "dateKind": "captured"
+ },
+ {
+  "id": "m486",
+  "kind": "news",
+  "line": "gov",
+  "tags": [
+   "勞動條件與工時"
+  ],
+  "doc_type": "新聞",
+  "date": "2026-12-28",
+  "source": "sportschosun.com",
+  "title": "韓國勞動彈性39.30分居9國末位，臺灣58.11分",
+  "summary": "韓國產業聯合論壇2026年12月28日公布勞動彈性國際比較評估，以2026年8月至12月對9國的調查，評量外部、內部、功能與工資彈性。總分美國97.93分居首，臺灣58.11分，韓國39.30分居末位，9國平均64.58分。韓國在外部、內部與工資彈性均居末位，功能彈性與臺灣並列第2。",
+  "region": "韓國",
+  "url": "https://www.sportschosun.com/life/2026-12-28/202612280000000000012032",
+  "dateKind": "captured"
+ },
+ {
+  "id": "m487",
+  "kind": "news",
+  "line": "gov",
+  "tags": [
+   "勞動條件與工時"
+  ],
+  "doc_type": "新聞",
+  "date": "2026-12-28",
+  "source": "韓國雇用勞動部（MOEL）",
+  "title": "韓國2027年公共部門非正規職待遇改善，適正工資定為最低工資118%",
+  "summary": "韓國雇傭勞動部2026年12月28日發布2027年公共部門非正規職待遇改善卡片，對象是公共部門直接僱用的期間制勞工。適正工資定為最低工資的118%，低於此水準者提高到適正工資，2027年以209小時計約每月264萬韓元。公平津貼補償契約未滿1年的僱用不安定，依契約期間按基準金額8.5%至10%於契約屆滿時發給。",
+  "region": "韓國",
+  "url": "https://www.moel.go.kr/news/cardinfo/view.do?bbs_seq=20261201372",
+  "dateKind": "captured"
+ },
+ {
+  "id": "m488",
+  "kind": "news",
+  "line": "gov",
+  "tags": [
+   "跨國勞動力與移工"
+  ],
+  "doc_type": "新聞",
+  "date": "2026-12-28",
+  "source": "韓國雇用勞動部（MOEL）",
+  "title": "韓國徵求地方政府參與2027年移工宿舍改善，總經費8億韓元支援40處",
+  "summary": "韓國雇傭勞動部2026年12月28日公告2027年外國勞工居住環境改善支援參與地方自治團體徵案，申請至2027年2月19日，2月26日公布選定結果。對象限農畜產業僱用E-9外國勞工且宿舍老舊脆弱的雇主。總事業費8億韓元支援40處，中央與地方各出3.2億韓元，雇主自付1.6億韓元，補助廁所、盥洗沐浴、採光通風、冷暖房與消防等設施。",
+  "region": "韓國",
+  "url": "https://moel.go.kr/common/downloadFile.do?file_seq=20261202942&bbs_seq=20261201333&bbs_id=9&file_ext=pdf",
+  "dateKind": "captured"
+ },
+ {
+  "id": "m490",
+  "kind": "news",
+  "line": "intl",
+  "tags": [
+   "勞資關係"
+  ],
+  "doc_type": "新聞",
+  "date": "2026-12-28",
+  "source": "ILO",
+  "title": "蒙古工會聯合會推出手機會員應用程式，規劃AI法律顧問",
+  "summary": "國際勞工組織2026年12月28日報導，蒙古工會聯合會在非正式經濟正規化計畫支援下，經技術評估後推出手機會員應用程式，強化跨產業與各省會員的數位觸及與服務。該會2026年9月14日舉辦啟用活動，將工會服務、法律諮詢及申訴與爭議解決數位化；平台提供會員檔案與通知、申訴提交與問卷調查、新聞與討論留言，並規劃推廣會員權利義務、啟用折扣與獎勵及推出AI法律顧問，目標觸及逾22萬名會員並建立完整資料庫。ILO與該會另於2026年10月28日至30日辦理三天種子師資培訓，15名參與者含12名女性，將協助產業與省級工會會員上線註冊。",
+  "url": "https://www.ilo.org/resource/news/cmtu-launches-membership-application-ilo-support",
+  "dateKind": "captured"
+ },
+ {
   "id": "m438",
   "kind": "news",
   "line": "gov",
@@ -59,6 +219,22 @@
   "summary": "日本厚生勞動省於2026年12月25日公布，依同日發布的2025年「介護サービス施設・事業所調査」結果，彙總各項照護服務的職員人數後，2025年10月1日時點的照護職員約215.2萬人，較前一年增加2.6萬人。厚生勞動省同時列出政府的照護人才確保對策，包括改善照護職員待遇、支援職員參加職涯發展研修、運用ICT等科技提升生產力以減輕現場負擔並改善職場環境、提升照護職的吸引力，以及整備外國照護人才的接收環境。",
   "region": "日本",
   "url": "https://www.mhlw.go.jp/stf/newpage_78204.html"
+ },
+ {
+  "id": "m478",
+  "kind": "news",
+  "line": "gov",
+  "tags": [
+   "社會保障"
+  ],
+  "doc_type": "新聞",
+  "date": "2026-12-25",
+  "source": "日本厚生勞動省",
+  "title": "日本勞動政策審議會建議修改再就職津貼公式，促進提早就業",
+  "summary": "日本厚生勞動省勞動政策審議會雇用保險部會2026年12月25日提出報告，建議修改再就職津貼公式：剩餘給付日數三分之二以上者，改為（所定給付日數的80%－已支給日數）×基本津貼日額；三分之一以上者，改為（所定給付日數的73.3%－已支給日數）×基本津貼日額。就業促進定著津貼的上限則由剩餘給付日數的20%相當額，改為所定給付日數的10%相當額。工資日額建議改以扣除最終月後的最後3個月計算，基本津貼給付率與所定給付日數維持不變。",
+  "region": "日本",
+  "url": "https://www.mhlw.go.jp/content/11601000/001786066.pdf",
+  "dateKind": "captured"
  },
  {
   "id": "m428",
@@ -392,6 +568,22 @@
   "summary": "韓國雇傭勞動部性別平等委員會2026年12月23日審議通過「AI轉型」與「勞動安全」兩項政策建議，這是該委員會首次向勞動部提出政策建議；兩個小組委員會自2026年7月設置，由現場專家、勞資雙方、學界與勞動部承辦單位共同分析。AI轉型部分指出AI人事管理可能產生性別偏誤與歧視，建議訂定導入倫理原則、企業支援方案，並產製更細緻的性別統計；男女在AI使用水準與所感受到的支援上存在差距。勞動安全部分指出災害發生、死亡與職災核定存在男女差異，供餐、照顧與清潔等女性多數職種的風險因素須納入預防政策。勞動部表示將依建議制定並執行政策，2027年內向委員會報告執行情形。",
   "region": "韓國",
   "url": "https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=20468"
+ },
+ {
+  "id": "m479",
+  "kind": "news",
+  "line": "gov",
+  "tags": [
+   "社會保障"
+  ],
+  "doc_type": "新聞",
+  "date": "2026-12-23",
+  "source": "韓國雇用勞動部（MOEL）",
+  "title": "韓國擬15年來首度全盤修訂退職給付法，外部提存義務擬自2028年起分段上路",
+  "summary": "韓國雇傭勞動部與國會議員2026年12月23日共同舉辦勞工退職給付保障法全部修訂案立法討論會。該案於12月16日由國會議員提出，尚待國會審議，是2011年以來首度重整制度框架，條文擬由10章68條改為8章106條。草案將退職金與退職年金一元化為退職年金，導入基金型並要求外部提存，100人以上事業單位擬自2028年、10至99人自2029年、未滿10人自2030年起義務化。",
+  "region": "韓國",
+  "url": "https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=20462",
+  "dateKind": "captured"
  },
  {
   "id": "m402",
@@ -1334,6 +1526,22 @@
   "url": "https://www.ilo.org/resource/news/indonesia%E2%80%99s-ministry-manpower-and-ilo-call-disability-inclusion-beyond"
  },
  {
+  "id": "m482",
+  "kind": "news",
+  "line": "gov",
+  "tags": [
+   "青年就業"
+  ],
+  "doc_type": "新聞",
+  "date": "2026-12-16",
+  "source": "韓國雇用勞動部（MOEL）",
+  "title": "韓國社會價值型青年工作體驗首年，507人結訓逾40人轉正職",
+  "summary": "韓國雇傭勞動部與韓國社會企業振興院2026年12月16日公布2026年社會價值型青年工作體驗支援事業首年成果。共有1,372名青年與376家企業申請，285家社會企業參與，507名青年完成工作體驗，其中逾40人獲參與企業聘為正職員工。官方選出青年4件、企業4件共8件優良案例，下一步強化與就業、創業及財政支援銜接。",
+  "region": "韓國",
+  "url": "https://moel.go.kr/common/downloadFile.do?file_seq=20261201750&bbs_seq=20424&bbs_id=12&file_ext=pdf",
+  "dateKind": "captured"
+ },
+ {
   "id": "m372",
   "kind": "news",
   "line": "intl",
@@ -1543,6 +1751,40 @@
   "summary": "韓國雇傭勞動部2026年12月14日公布求職支援事業「青年Playground」營運機構徵選，申請至2027年1月18日17時，預計選出實體據點約5處、線上據點約1處，2027年1月內完成書面與面試審查。對象為完成K-新政學院、青年躍升訓練營、未來明日工作經驗或K-數位訓練後仍在求職的青年，其他求職青年也可使用據點空間、講座型導師輔導與社群。具招募實務經驗者從企業與職務角度診斷青年落選關卡，只補需要強化的部分；每處據點另定主力職群，與夥伴企業辦理實務課題、媒合日及招募銜接協議。",
   "region": "韓國",
   "url": "https://moel.go.kr/news/enews/report/enewsView.do?news_seq=20402"
+ },
+ {
+  "id": "m477",
+  "kind": "news",
+  "line": "gov",
+  "tags": [
+   "職業訓練與技能",
+   "身心障礙就業",
+   "青年就業"
+  ],
+  "doc_type": "新聞",
+  "date": "2026-12-14",
+  "source": "澳洲就業與職場關係部（DEWR）",
+  "title": "澳洲南澳2027年起五年提供近35,000個Free TAFE名額，青年與身障者列優先對象",
+  "summary": "澳洲聯邦與南澳部長2026年12月14日簽署新的Free TAFE協議，自2027年起五年提供近35,000個免學費訓練名額，重點包括幼兒教育、營造、數位與科技能力及必要照護服務。名額優先原住民族、17至24歲青年、身心障礙者及偏遠地區居民。南澳自2023年以來逾34,000人次報名，學員合計省下8,500萬澳元，協議另投入3,700萬澳元完成支援。",
+  "region": "澳紐",
+  "url": "https://ministers.dewr.gov.au/rishworth/free-tafe-here-stay-sa",
+  "dateKind": "captured"
+ },
+ {
+  "id": "m480",
+  "kind": "news",
+  "line": "aiwork",
+  "tags": [
+   "再訓練與轉職",
+   "職務與技能需求"
+  ],
+  "doc_type": "新聞",
+  "date": "2026-12-14",
+  "source": "加拿大政府",
+  "title": "加拿大免費AI素養課程上線，勞工另走就業訓練入口",
+  "summary": "加拿大人工智慧與數位創新部長2026年12月14日宣布全國推出免費雙語線上AI素養課程，共六章，不需技術背景，完成者取得數位徽章。國家AI素養倡議獲聯邦政府1,300萬加元經費支持，另為多達100萬名大專學生與逾5萬名教育工作者提供基礎學習，並透過就業及社會發展部與Job Bank訓練搜尋工具，為勞工與求職者提供AI技能發展。",
+  "url": "https://www.canada.ca/en/innovation-science-economic-development/news/2026/12/government-of-canada-launches-free-course-to-help-canadians-understand-and-use-ai-with-confidence.html",
+  "dateKind": "captured"
  },
  {
   "id": "m212",
@@ -1924,6 +2166,20 @@
   "title": "社民黨團與左翼籲延後優質就業法案提案",
   "summary": "歐洲議會社民黨團與左翼籲延後優質就業法案提案。加西亞12月8日致函馮德萊恩，直言現行草案不可接受，轉述歐洲工會總會憂慮，認為草案對侵入性AI監控與勞工健康保障仍不足。此為AI勞動保障議題。",
   "url": "https://agenceurope.eu/en/bulletin/article/14001/26/european-parliaments-sd-and-the-left-call-to-postpone-proposal-on-quality-jobs-directive-to-make-it-more-ambitious"
+ },
+ {
+  "id": "m483",
+  "kind": "news",
+  "line": "intl",
+  "tags": [
+   "跨國勞動力與移工"
+  ],
+  "doc_type": "新聞",
+  "date": "2026-12-09",
+  "source": "ILO",
+  "title": "ILO為印度照護工作者鋪設海外體面工作路徑",
+  "summary": "國際勞工組織2026年12月9日發布印度照護移工專案結案報導，相關建議在當日新德里全國三方對話提出，主軸是強化勞動與社會保護、擴大公平招募，並建立更結構化的海外遷移路徑。建議包括專屬體面工作與社會保護架構、照護助理結構化遷移路徑、改善公平招募與行前支援。印度與德國走廊優先事項為技能對齊、資格認可與透明職缺媒合。",
+  "url": "https://www.ilo.org/resource/news/paving-way-decent-work-overseas-indian-care-workers"
  },
  {
   "id": "m225",
@@ -3328,6 +3584,21 @@
   "summary": "Barrier Free Japan12月1日轉載TV Asahi經Yahoo! Japan發布的11月30日報導，日本，厚生勞動省11月30日在小組委員會提出方針，要訂定身心障礙就業品質指引，並把未持有手冊的難治性疾病患者計入法定雇用率；民間企業現行法定雇用率為2.7%。背景是身障雇用業者替企業承接其雇用的身障勞工，到業者農場與設施工作，協助企業達成雇用率，被指違背宗旨。品質指引不只看人數，也看能力運用與評價是否適當。業者須向國家或相關機關登記或申報，支援環境不適當時，將受包括撤銷登記在內的行政處分。對象面，現行涵蓋身體、智能、精神手冊持有者，預計納入申請手冊遭駁回的慢性病患者，例如潰瘍性結腸炎與貝塞特氏症患者。厚勞省將討論依工作困難程度認證資格與業者規範框架，目標下一個會計年度修法。",
   "region": "日本",
   "url": "https://barrierfreejapan.com/2026/12/01/registration-and-notification-to-become-mandatory-for-disability-employment-businesses-chronic-illnesses-to-be-included-in-quotas/"
+ },
+ {
+  "id": "m485",
+  "kind": "news",
+  "line": "intl",
+  "tags": [
+   "職業訓練與技能"
+  ],
+  "doc_type": "新聞",
+  "date": "2026-12-01",
+  "source": "OECD",
+  "title": "OECD Skills Outlook 2027聚焦產業別技能政策，製造與營造先行檢驗",
+  "summary": "OECD技能中心2026年12月發布Skills Outlook 2027專案概覽，新報告預定2027年11月出版，初步發現2027年5月公布。報告共四章，跨產業比較技能需求與落差，再檢視製造業與營造業技能政策，最後整理政策教訓。證據包括2023年成人技能調查、勞動力統計、線上職缺、教育訓練統計與各國政府問卷，OECD並邀請各方提供產業別技能政策的證據與案例。",
+  "url": "https://www.oecd.org/content/dam/oecd/en/about/directorates/skc/OECD-Skills-Outlook%20-2027%20-%20Web%20overview%20-%20Dec%202026.pdf",
+  "dateKind": "captured"
  },
  {
   "id": "m003",
@@ -5946,7 +6217,7 @@
   "dateKind": "captured"
  },
  {
-  "id": "m473",
+  "id": "m491",
   "kind": "news",
   "line": "gov",
   "tags": [
