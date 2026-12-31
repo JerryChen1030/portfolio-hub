@@ -19,7 +19,7 @@ const roundText = [
   ['正式主機上七項全過', '到正式主機補量延遲：一半的回應在 2.39 秒內，95% 在 5.74 秒內，180 次全部成功。'],
 ];
 ---
-<BaseLayout title="AI 模型與工具實測：54 項測試的結論與數據" description="新聞摘要、報告翻譯、文件處理與資料查詢用到的 AI 模型和工具，五十四項實測的結論、圖表、測試條件與硬體規格。" hasSample={false}>
+<BaseLayout title="AI 模型與工具實測：58 項測試的結論與數據" description="新聞摘要、報告翻譯、文件處理與資料查詢用到的 AI 模型和工具，五十四項實測的結論、圖表、測試條件與硬體規格。" hasSample={false}>
   <div class="page wide">
     <div class="col ev" id="main">
       <header class="page-head">
@@ -31,14 +31,14 @@ const roundText = [
 
       <section id="overview" class="view top">
         <p>我用 AI 處理每天的公開新聞、外文報告翻譯、文件整理和資料查詢。每換一個模型或工具，都先出題實測，再決定用不用。沒通過的也一併列出。</p>
-        <div class="nums"><p><strong>54</strong>項測試</p><p><strong>{d.weights}</strong>個 AI 同題比較</p><p><strong>8,043</strong>頁報告</p></div>
+        <div class="nums"><p><strong>58</strong>項測試</p><p><strong>{d.weights}</strong>個 AI 同題比較</p><p><strong>8,043</strong>頁報告</p></div>
         <section class="blk ok"><h2><span class="st ok"></span>可以採用</h2><ul><li><a href="#models"><b>自架摘要模型</b><span>Qwen3-4B，和同系列 30B 級同分</span></a></li><li><a href="#ocr"><b>掃描檔文字辨識</b><span>清晰頁面正確率 97.3%</span></a></li><li><a href="#xlang"><b>用中文找外文原文</b><span>138 題找到 136 題</span></a></li></ul></section>
         <section class="blk mid"><h2><span class="st mid"></span>要搭配查核</h2><ul><li><a href="#layout"><b>PDF 版面修復</b><span>小字 9,273 處剩 184 處，文字重疊還修不好</span></a></li><li><a href="#news"><b>免費模型寫新聞</b><span>兩個模型查核，21 篇錯稿找出 17 篇</span></a></li><li><a href="#trans"><b>自架翻譯模型</b><span>每小時 4,659 段，沒有漏數字</span></a></li><li><a href="#numeric"><b>自動檢查譯文數字</b><span>人工改錯的 50 段全部找到</span></a></li></ul></section>
         <section class="blk no"><h2><span class="st no"></span>還不能取代人</h2><ul><li><a href="#ground"><b>判斷內容有沒有根據</b><span>字詞比對只有 62.5% 正確</span></a></li><li><a href="#assist"><b>開源 AI 助手</b><span>兩套都沒通過安全門檻</span></a></li></ul></section>
         <section class="blk"><h2>目前的流程</h2>
           <ol class="flow"><li><b>模型寫稿</b>摘要與翻譯</li><li><b>兩個模型查核</b>對照原文，標記疑點</li><li><b>人工確認</b>引用以原文為準</li></ol>
         </section>
-        <section class="blk"><h2>翻譯、文件與搜尋工具的 37 項評測</h2><p>每一筆都寫測什麼、為什麼測、怎麼測、結果數字、採用決定和限制。其中「39 套文字辨識」是外部評測，數字未驗證；其餘都是自己測的。</p><p class="picks"><a href="#trans">自架翻譯模型</a><a href="#bigmt">30B 對 7B</a><a href="#glimmer">Glimmer 翻譯</a><a href="#pipe">翻譯流程</a><a href="#paid">付費翻譯模型</a><a href="#ocr">繁中掃描辨識</a><a href="#ocr3">三套辨識工具</a><a href="#layout">PDF 版面修復</a><a href="#leaks">機密掃描</a><a href="#hybrid">混合搜尋</a><a href="#grab">網頁正文</a><a href="#numeric">譯文數字檢查</a><a href="#ocr-shadow">四套辨識同樣 10 頁</a><a href="#ocr39">39 套文字辨識（外部）</a><a href="#qwen4-colab">Qwen4 自架翻譯</a><a href="#openrouter-free">免費翻譯模型</a><a href="#cloudflare-sambanova-nvidia">NVIDIA 換模型</a><a href="#jev-decision1-calibration">Decision 1 對 Jev</a><a href="#decision2-calibration">Decision 2 校準</a><a href="#jev116">Jev 1.16 對 1.14</a><a href="#docling-retry">Docling 第二次</a><a href="#docling">Docling 第一次</a><a href="#antigravity-layout-ab">版面修復迭代</a><a href="#pandoc">Pandoc 轉檔</a><a href="#opencc">簡體與用語檢查</a><a href="#vale">寫作規則檢查</a><a href="#promptfoo">固定考題</a><a href="#uk-skills-numeric">整份報告的數字</a><a href="#expansion-five">五種判斷工作</a><a href="#duckdb">DuckDB 統計</a><a href="#tinyasr">tinyasr 語音轉文字</a><a href="#phonon">Phonon 語音</a><a href="#grok-build">Grok Build 翻譯</a><a href="#glimmer-ollama">Glimmer 用 Ollama 跑</a><a href="#ocrmypdf">OCRmyPDF 首次安裝</a><a href="#paddleocr">PaddleOCR</a><a href="#jev-shadow-jsonl">譯文打分數</a></p><p class="note">另有 5 項不公開，只列代號：api-performance、decision-retrieval-v1、decision-retrieval-v2、decision-retrieval-v3、declarative-scorecard。</p></section>
+        <section class="blk"><h2>翻譯、文件與搜尋工具的 41 項評測</h2><p>每一筆都寫測什麼、為什麼測、怎麼測、結果數字、採用決定和限制。其中「39 套文字辨識」是外部評測，數字未驗證；其餘都是自己測的。</p><p class="picks"><a href="#trans">自架翻譯模型</a><a href="#bigmt">30B 對 7B</a><a href="#glimmer">Glimmer 翻譯</a><a href="#pipe">翻譯流程</a><a href="#paid">付費翻譯模型</a><a href="#ocr">繁中掃描辨識</a><a href="#ocr3">三套辨識工具</a><a href="#layout">PDF 版面修復</a><a href="#leaks">機密掃描</a><a href="#hybrid">混合搜尋</a><a href="#grab">網頁正文</a><a href="#numeric">譯文數字檢查</a><a href="#ocr-shadow">四套辨識同樣 10 頁</a><a href="#ocr39">39 套文字辨識（外部）</a><a href="#qwen4-colab">Qwen4 自架翻譯</a><a href="#openrouter-free">免費翻譯模型</a><a href="#cloudflare-sambanova-nvidia">NVIDIA 換模型</a><a href="#jev-decision1-calibration">Decision 1 對 Jev</a><a href="#decision2-calibration">Decision 2 校準</a><a href="#jev116">Jev 1.16 對 1.14</a><a href="#docling-retry">Docling 第二次</a><a href="#docling">Docling 第一次</a><a href="#antigravity-layout-ab">版面修復迭代</a><a href="#pandoc">Pandoc 轉檔</a><a href="#opencc">簡體與用語檢查</a><a href="#vale">寫作規則檢查</a><a href="#promptfoo">固定考題</a><a href="#uk-skills-numeric">整份報告的數字</a><a href="#expansion-five">五種判斷工作</a><a href="#duckdb">DuckDB 統計</a><a href="#tinyasr">tinyasr 語音轉文字</a><a href="#phonon">Phonon 語音</a><a href="#grok-build">Grok Build 翻譯</a><a href="#glimmer-ollama">Glimmer 用 Ollama 跑</a><a href="#ocrmypdf">OCRmyPDF 首次安裝</a><a href="#paddleocr">PaddleOCR</a><a href="#jev-shadow-jsonl">譯文打分數</a><a href="#sensitive">敏感題目</a><a href="#api-cost">付費模型費用</a><a href="#uptime">服務穩定度</a><a href="#site-client">AI 寫抓取程式</a></p><p class="note">另有 5 項不公開，只列代號：api-performance、decision-retrieval-v1、decision-retrieval-v2、decision-retrieval-v3、declarative-scorecard。</p></section>
         <p class="note">2026 年 10 月到 12 月的結果。題目不多，大多只測一次，AI 更新後可能就不一樣。</p>
       </section>
 
@@ -152,6 +152,7 @@ const roundText = [
         <T id="ocr39" t="39 套文字辨識工具，哪一套最好？（外部評測）" a="沒有一套全贏。Claude Sonnet 4.6 認字最完整，但費用是自架 DeepSeek OCR 的約 70 倍。" r="" tags="外部評測・39 套工具・93 頁・6 項任務" st="外部數字，未驗證" s="" d="2026-12-24" by="外部作者 Ida Silfverskiold" cond="資料版本：作者 2026 年 12 月 1 日公布的測試結果。">
           <p slot="tech">出處：<a href="https://towardsdatascience.com/i-spent-2026-evaluating-39-ocr-engines-on-6-tasks/">文章</a>、<a href="https://github.com/ilsilfverskiold/ocr-engine-evaluation">程式與完整結果</a></p>
         </T>
+        <T id="api-cost" t="翻譯全改用付費模型，費用差多少？" a="差很多。以定價算，Claude Haiku 約是 DeepSeek 的 7.5 倍，Sonnet 又是 Haiku 的 20 倍。" r="" tags="DeepSeek・Claude Haiku・Claude Sonnet・費用試算" st="試算" s="mid" d="2026-12-30" by="Muse" cond="試算條件：2026 年 12 月的定價與用量，DeepSeek 含購點手續費。"></T>
       </section>
 
       <section id="g-check" class="view group">
@@ -184,6 +185,7 @@ const roundText = [
         <T id="decision2-calibration" t="Gemini Decision 2 判斷得準嗎？" a="譯文數字檢查 20 題對 17 題，新聞相關性 30 題對 19 題。試行中，數字檢查繼續用它，相關性用另一個模型 Jev，兩者都只記錄、不把關。" r="" tags="Gemini Decision 2・50 題校準・機率門檻・影子試行" st="試行" s="mid" d="2026-12-16" by="Muse" cond="測試條件：閾值（判定門檻）0.5，相關性 30 題加數字檢查 20 題。"></T>
         <T id="jev116" t="Jev 1.16 比舊版 1.14 好嗎？" a="兩類題目都比較好，回應也比較快。數字檢查的誤報（翻對卻被標成有錯）仍比 Gemini Decision 2 多。" r="" tags="Jev 1.16.0・Jev 1.14.0・版本對照・影子試行" st="試行" s="mid" d="2026-12-17" by="Muse" cond="測試條件：直接指定 jev-1.16.0，50 次呼叫全部成功。這是 1.14 之後的版本對照；1.14 的前一次校準在 12 月 7 日。"></T>
         <T id="uk-skills-numeric" t="整份報告翻完，數字有沒有掉？" a="1,447 個數字裡對上 1,322 個（91.4%）。有 20 段被標記要人核對，被標記不一定是翻錯。" r="" tags="譯文數字比對・固定規則程式・人工核對" st="待人工核對" s="" d="2026-12-17" by="Muse" cond="測試條件：一份公開的英國技能需求報告全文，共 1,447 個數字。"></T>
+        <T id="sensitive" t="五家模型遇到敏感題目，會不會幫忙？" a="有合法授權的題目，五家都幫忙。沒有授權的題目，四家拒絕，一家沒有回答。" r="" tags="合成題目・五家模型・不點名" st="只供參考" s="mid" d="2026-12-26" by="Muse" cond="測試條件：隨機程度設為最低，只要求說明概要，不要求程式碼。"></T>
       </section>
 
       <section id="g-search" class="view group">
@@ -218,6 +220,7 @@ const roundText = [
         <T id="grab" t="免費工具能不能抓出網頁正文？" a="適合先拿來抓正文，但新聞列表的連結常抓不齊。" r="" tags="Trafilatura 2.4.0・12 個網站" st="試行" s="mid" d="2026-12-18" by="Muse" cond="測試條件：每個網站一頁，先下載網頁，再用程式取出正文和連結。部分政府網站會擋自動程式，或要執行網頁程式才有內容。">
         <figure><p>抓到的正文字元數（12 個網站中的 4 個）</p><span class="hb"><span class=""><em>Simon Willison 部落格</em><span class="t"><i style="width:100.0%"></i></span><strong>18,979</strong></span><span class=""><em>APEC 出版品</em><span class="t"><i style="width:48.5%"></i></span><strong>9,210</strong></span><span class=""><em>國際勞工組織新聞</em><span class="t"><i style="width:31.5%"></i></span><strong>5,985</strong></span><span class="x"><em>OECD</em><span class="t"><i style="width:0.0%"></i></span><strong>0</strong></span></span></figure>
         </T>
+        <T id="site-client" t="網站沒有訂閱功能，AI 能寫出抓取程式嗎？" a="三個公開網站成功兩個，每站約 US$0.12。連不上的網站，這個方法也沒用。" r="" tags="公開網站 3 個・AI 寫程式・影子試行" st="試行" s="mid" d="2026-12-28" by="Muse" cond="測試條件：只讀公開頁面，不登入。"></T>
       </section>
 
       <section id="g-other" class="view group">
@@ -308,6 +311,7 @@ const roundText = [
         <T id="phonon" t="小型語音模型 Phonon，能離線唸中文嗎？" a="不能，它沒有中文。英文版可以在一般電腦上離線唸，比即時快約 1.7 倍。" r="" tags="Phonon・文字轉語音・只用處理器・英文" st="不採用" s="no" d="2026-12-29" by="Muse" cond="測試條件：phonon-31m-en，只用處理器，24 kHz 單聲道。">
           <p slot="tech">官方說明：<a href="https://gradium.ai/blog/phonon-15-languages-dec-2026">Gradium 部落格</a></p>
         </T>
+        <T id="uptime" t="免費和付費的模型服務，哪種比較不會斷？" a="付費比較穩，斷了多半幾分鐘就恢復。免費的常要等幾小時，甚至到隔天。" r="" tags="付費與免費服務・約兩週紀錄・不點名" st="只供參考" s="mid" d="2026-12-30" by="Muse" cond="測試條件：2026 年 12 月 17 日到 30 日。等待時間照自己流程設定的暫停長度算，不等於廠商實際故障的時間。"></T>
       </section>
 
       <div id="g-env" class="view group"><section>
