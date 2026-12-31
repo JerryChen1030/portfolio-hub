@@ -13827,20 +13827,6 @@
     "region": "其他"
   },
   {
-    "id": "wk-1296109c14ca",
-    "kind": "report",
-    "line": "intl",
-    "tags": [
-      "再訓練與轉職"
-    ],
-    "doc_type": "研究報告",
-    "date": "2026-10-28",
-    "source": "APEC",
-    "title": "APEC經濟體連結地方發展與氣候變遷災害風險減緩合作機制研討會",
-    "summary": "報告整理在智利聖地牙哥舉行的兩天研討會，主題是把災害風險減緩與氣候調適納入地方發展規劃。主要建議是多層級治理、利害關係人參與，以及跨部門協調。",
-    "url": "https://www.apec.org/publications/2026/10/workshop-on-collaboration-mechanism-among-apec-economies-to-link-local-development-with-disaster-risk-reduction-measures-intensified-by-climate-change"
-  },
-  {
     "id": "wk-080189482ccb",
     "kind": "report",
     "line": "gov",
@@ -18083,6 +18069,20 @@
     "region": "其他"
   },
   {
+    "id": "wk-1296109c14ca",
+    "kind": "report",
+    "line": "intl",
+    "tags": [
+      "再訓練與轉職"
+    ],
+    "doc_type": "研究報告",
+    "date": "2026-10",
+    "source": "APEC",
+    "title": "APEC經濟體連結地方發展與氣候變遷災害風險減緩合作機制研討會",
+    "summary": "報告整理在智利聖地牙哥舉行的兩天研討會，主題是把災害風險減緩與氣候調適納入地方發展規劃。主要建議是多層級治理、利害關係人參與，以及跨部門協調。",
+    "url": "https://www.apec.org/publications/2026/10/workshop-on-collaboration-mechanism-among-apec-economies-to-link-local-development-with-disaster-risk-reduction-measures-intensified-by-climate-change"
+  },
+  {
     "id": "wk-084d695489ca",
     "kind": "report",
     "line": "intl",
@@ -18377,7 +18377,7 @@
     "date": "2026-09-29",
     "source": "美國第十巡迴上訴法院",
     "title": "美國第十巡迴法院：多雇主年金「完全退出」條款不得擴張解釋",
-    "summary": "第十巡迴法院判決Phillips v. Boilermaker-Blacksmith National Pension Trust，認定「完全退出」僅排除列明之集體協商職類工作，不得僅因退休者轉任其他繳費雇主即停發提早退休金。未依法告知兩年起訴期限者不得主張時效；66名原告受託義務時效部分發回，三年時效自實際知悉起算。",
+    "summary": "第十巡迴法院判決Phillips v. Boilermaker-Blacksmith National Pension Trust，認定「完全退出」僅排除列明之集體協商職類工作及其直接監督職務，不得僅因退休者轉任其他繳費雇主即停發提早退休金。未依法告知兩年起訴期限者不得主張時效；66名原告受託義務時效部分發回，三年時效自實際知悉起算。",
     "url": "https://www.ca10.uscourts.gov/sites/ca10/files/opinions/010111516857.pdf",
     "region": "其他"
   },
@@ -18835,7 +18835,7 @@
     "date": "2026-09-23",
     "source": "Human Resources Online",
     "title": "馬來西亞PERKESO Op Kesan 2.0執法擴及gig勞工",
-    "summary": "PERKESO依Gig Workers Act 2025與Self-Employed Social Security Act 2017，要求平台業者確保e-hailing、p-hailing等gig勞工登記並繳納LINDUNG Kendiri，平台部門執法自2026-10-01起算。報導稱已登記約117萬名gig勞工，2020年至2026年9月累計開出25,011張罰單、起訴21,177件。",
+    "summary": "PERKESO依Gig Workers Act 2025與Self-Employed Social Security Act 2017，要求平台業者確保gig勞工登記並繳納LINDUNG Kendiri，平台部門執法自2026-10-01起算。報導稱已登記約117萬名gig勞工，Op Kesan行動2020年至2026年9月累計對未登記企業及員工的雇主開出25,011張罰單，同期起訴21,177件。",
     "url": "https://www.humanresourcesonline.net/perkeso-expands-op-kesan-2-0-to-cover-gig-workers-hawkers-and-self-employed-malaysians",
     "region": "東南亞"
   },
@@ -19170,7 +19170,7 @@
     "date": "2026-09-17",
     "source": "U.S. Department of Labor - Office of Foreign Labor Certification",
     "title": "美國：OFLC Publishes New Records Management Page on the Foreign Labor Certification Website",
-    "summary": "2026年9月17日，OFLC在外國勞工認證網站上線新「紀錄管理」頁面，說明FLAG資料留存與銷毀政策，並提供案件檢索與取回指引，聯絡郵箱為。",
+    "summary": "2026年9月17日，OFLC在外國勞工認證網站上線新「紀錄管理」頁面，說明FLAG資料留存與銷毀政策，並提供案件檢索與取回指引。",
     "url": "https://www.dol.gov/agencies/eta/foreign-labor/news",
     "region": "其他"
   },
@@ -19263,7 +19263,7 @@
     "date": "2026-09-15",
     "source": "日本商工會議所",
     "title": "日本商工會議所調查：中小企業約六成未達障害者法定雇用率2.7%",
-    "summary": "日本商工會議所與東京商工會議所於2026年9月15日公布「多樣人才活躍等調查」，負有雇用義務（員工37.5人以上）之1,045家中小企業中，達成2026年7月起調升之法定雇用率2.7%者僅42.7%；員工37.5至50人企業有46.0%表示既未雇用亦未進行招募。企業所述困難以「依障礙特性切分業務不易」（51.7%）及「缺乏支援就業與教育之人力」（50.9%）居多，新增雇用時最多考慮利用補助金與助成金。每日新聞於10月20日據此報導。",
+    "summary": "日本商工會議所與東京商工會議所於2026年9月15日公布「多樣人才活躍等調查」，負有雇用義務（員工37.5人以上）之1,045家中小企業中，達成2026年7月起調升之法定雇用率2.7%者僅42.7%；員工37.5至50人企業有46.0%表示既未雇用亦未進行招募。未朝達成法定雇用率採取行動的265家企業，所述困難以「依障礙特性切分業務不易」（51.7%）及「缺乏支援就業與教育之人力」（50.9%）居多，新增雇用時最多考慮利用補助金與助成金。",
     "url": "https://www.jcci.or.jp/news/research/2026/0915140001.html",
     "region": "日本"
   },
@@ -19550,7 +19550,7 @@
     "date": "2026-09-10",
     "source": "Viet Nam Government News／Báo Điện tử Chính phủ",
     "title": "Họp báo công bố Lệnh của Chủ tịch nước về 15 luật: Nhiều thủ tục được cắt giảm",
-    "summary": "政府公布15項法律，其中包括海外契約勞工法的修正，該修法預定2027年3月1日施行。海外勞動部分優先支持受過訓練及具技術資格的勞工赴外工作，並加強返國後依技能與經驗媒合國內職缺的機制。",
+    "summary": "越南國家主席辦公室舉行記者會公布15項法律，其中包括海外契約勞工法的修正，該修法預定2027年3月1日施行。海外勞動部分優先支持受過訓練及具技術資格的勞工赴外工作，並加強返國後依技能與經驗媒合國內職缺的機制。",
     "url": "https://baochinhphu.vn/hop-bao-cong-bo-lenh-cua-chu-tich-nuoc-ve-15-luat-nhieu-thu-tuc-duoc-cat-giam-102260910115144395.htm",
     "region": "東南亞"
   },
@@ -19580,8 +19580,8 @@
     "doc_type": "新聞",
     "date": "2026-09-09",
     "source": "中國國家能源局",
-    "title": "EWG72：國家能源局官方專頁（相對媒體轉述升格）",
-    "summary": "國家能源局官網確認 EWG72 於2026-09-08在北京召開並成功舉辦；副局長汪劍波致辭；會上通報各國能源政策、聽取下設機構報告、審議部長會成果文件草案；約200名代表參會。相對9/9晨表僅媒體據NEA轉述，補上官方專頁。",
+    "title": "EWG72：亞太經濟合作（APEC）能源工作小組第72次會議在北京舉辦",
+    "summary": "國家能源局官網確認 EWG72 於2026-09-08在北京召開並成功舉辦；副局長汪劍波致辭；會上通報各國能源政策、聽取下設機構報告、審議部長會成果文件草案；約200名代表參會。",
     "url": "https://www.nea.gov.cn/20260909/7c30888544ee458bb86d358640bbb498/c.html"
   },
   {
@@ -19611,7 +19611,7 @@
     "date": "2026-09-07",
     "source": "www.arburg.com",
     "title": "ARBURG（Thailand）與泰國泰德學院（TGI）簽署合作備忘錄",
-    "summary": "ARBURG（Thailand）官網載2026-09-07與泰德學院（TGI）簽署MOU，於TGI Smart Manufacturing & Robotics Summit 2026場合強化智慧製造、技能與產業能力合作。",
+    "summary": "ARBURG（Thailand）官網2026年9月7日發布，該公司與泰德學院（TGI）簽署MOU，於TGI Smart Manufacturing & Robotics Summit 2026場合強化智慧製造、技能與產業能力合作。",
     "url": "https://www.arburg.com/en/th/company/news-press-releases/detail/arburg-thailand-signs-mou-with-thai-german-institute/",
     "region": "東南亞"
   },
@@ -20050,7 +20050,7 @@
     "date": "2026-08-28",
     "source": "美國化學安全委員會（CSB）",
     "title": "美國化學安全委員會更新調查：Nippon Dynawave儲槽破裂致11死",
-    "summary": "承包商早於2025-07已判定槽體不適繼續使用",
+    "summary": "承包商早於2025-07已判定槽體除非修復，否則不適合繼續使用",
     "url": "https://www.csb.gov/us-chemical-safety-board-issues-update-on-investigation-into-the-fatal-catastrophic-tank-failure-at-the-nippon-dynawave-packaging-facility-in-longview-washington/"
   },
   {
@@ -20232,7 +20232,7 @@
     "date": "2026-08-21",
     "source": "美國聯邦公報",
     "title": "美國：美Rehabilitation Act §503施行規則修正",
-    "summary": "Federal Register調整聯邦承包商身心障礙積極措施相關要求",
+    "summary": "美國勞工部發布最終規則，調整聯邦承包商身心障礙積極措施相關要求",
     "url": "https://www.federalregister.gov/documents/2026/08/21/2026-17115/modifications-to-the-regulations-implementing-section-503-of-the-rehabilitation-act-of-1973-as",
     "region": "其他"
   },
@@ -20246,8 +20246,8 @@
     "doc_type": "新聞",
     "date": "2026-08-20",
     "source": "content.govdelivery.com",
-    "title": "美OSHA對NaturPak／IPMF鍋爐事故開罰",
-    "summary": "美國勞工部／OSHA於2026-08-20宣布，對威斯康辛食品製造商IPMF LLC（NaturPak）因兩起工業鍋爐事故開罰：2026-02-12與2026-03-18鍋蓋在壓力下開啟釋放蒸汽／熱液，造成3名勞工死亡、另有人重傷。兩案罰則分別約115,850與248,250美元（合計約364,100美元）；雇主收受後有15個工作日可遵從或抗辯。",
+    "title": "美OSHA對NaturPak／IPMF工業蒸煮鍋事故開罰",
+    "summary": "美國勞工部／OSHA於2026-08-20宣布，對威斯康辛食品製造商IPMF LLC（NaturPak）因兩起工業蒸煮鍋事故開罰：2026-02-12與2026-03-18鍋蓋在壓力下開啟釋放蒸汽／熱液，造成3名勞工死亡、另有人重傷。兩案罰則分別約115,850與248,250美元（合計約364,100美元）；雇主收受後有15個工作日可遵從或抗辯。",
     "url": "https://content.govdelivery.com/accounts/USDOL/bulletins/425f7f4",
     "region": "其他"
   },
