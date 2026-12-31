@@ -338,6 +338,7 @@
  "https://japanvisaguide.com/posts/ikusei-shuro-skills-tests-public-comment-december-2026": {"date": "2026-11-22", "via": "label", "for": ["日本育成就勞兩職種技能檢定公開徵求意見，12月16日截止"]},
  "https://jcci.or.jp/news/research/2026/0915140001.html": {"date": "2026-09-15", "via": "page", "for": ["日本商工會議所調查：中小企業約六成未達障害者法定雇用率2.7%", "日本：商工會議所調查顯示中小企業約六成未達障害者法定雇用率2.7%"]},
  "https://jeed.go.jp/disability/topics/20261222_setsumeisho.html": {"date": "2026-12-22", "via": "page"},
+ "https://jobsandskills.gov.au/data/internet-vacancy-index": {"date": "2026-12-16", "via": "read", "for": ["澳洲2026年11月網路職缺升至202,900個，物流自動化先補人而非取代人"]},
  "https://jobsandskills.gov.au/news/occupation-shortages-continue-ease-while-new-analysis-reveals-whats-driving-persistent-gaps": {"date": "2026-10-21", "via": "meta", "for": ["澳洲2026缺工職業降至279個", "澳洲就業與技能局：2026年職業短缺清單，短缺職業比率續降至27%"]},
  "https://jobsandskills.gov.au/news/skill-shortages-persist-youth-unemployment-rises": {"date": "2026-11-30", "via": "meta", "for": ["技能短缺持續，青年失業上升"]},
  "https://jobsandskills.gov.au/publications/adult-learner-cohorts-unpacking-adult-learning-participation-and-demand": {"kind": "captured", "via": "none", "for": ["成人學習者群體報告（Adult Learner Cohorts，澳洲）"]},
@@ -478,6 +479,7 @@
  "https://nber.org/papers/w36100": {"date": "2026-12-07", "via": "page", "for": ["Social Security Math and"]},
  "https://nber.org/papers/w36136": {"date": "2026-12-14", "via": "page"},
  "https://nber.org/papers/w36137": {"date": "2026-12-14", "via": "page"},
+ "https://nea.gov.cn/20260913/b1e1ed913c5b410ca95aeae080ab9bf1/c.html": {"date": "2026-09-13", "via": "label", "for": ["北京能源會議週：EWG72今開議、能源部長會9/10–11"]},
  "https://newerakorea.com/en/news/2026/12/bill-law-292753": {"date": "2026-12-22", "via": "jsonld", "for": ["韓國技術士、技能長應試經歷各減1年，2027年起適用"]},
  "https://newerakorea.com/en/news/2026/12/moel-8b95cf7604ac7fb6": {"date": "2026-12-05", "via": "jsonld", "for": ["韓國大學就業中心整併，約100校開放申請"]},
  "https://newerakorea.com/en/news/2026/12/moel-fa31d74953285662": {"date": "2026-12-06", "via": "jsonld", "for": ["韓國青年就業計畫新增8家企業，總數達148家"]},
@@ -522,8 +524,10 @@
  "https://oecd.org/en/publications/the-eu-automotive-industry-at-a-crossroads_ec5c111d-en.html": {"date": "2026-09-30", "via": "read", "for": ["OECD：The EU automotive industry at a crossroads（就業與技能影響）", "OECD：十字路口上的歐盟汽車產業—結構轉型對就業與技能之影響"]},
  "https://ohchr.org/en/stories/2026/12/disability-rights-20-recognition-was-only-beginning": {"kind": "captured", "via": "none", "for": ["CRPD 20週年：金美妍指參與須能影響優先順序、資源與決策"]},
  "https://oitcinterfor.org/es/noticia/oitcinterfor-y-efvet-acuerdan-fortalecer-la-cooperacion-internacional-en-formacion-profesional": {"date": "2026-12-23", "via": "page"},
+ "https://op.europa.eu/en/publication-detail/-/publication/22c67084-f224-11f0-8d3c-01aa75ed71a1/language-en": {"date": "2026-01-13", "via": "label", "for": ["Socio-economic impacts of developing offshore renewable energy: Study report on assessment of potential employment, skills, and social implications of offshore renewable energy development in the EU"]},
  "https://openai.com/index/enterprise-ai-in-2027": {"date": "2026-12-15", "via": "page", "for": ["OpenAI 企業數據：AI 使用加速，前沿與典型企業差距擴大至8.1倍"]},
  "https://osha.europa.eu/en/oshnews/new-oshwiki-behind-scenes-psychosocial-risks-audiovisual-sector": {"date": "2026-11-12", "via": "page", "for": ["OSHwiki 新增視聽產業心理社會風險專題"]},
+ "https://osha.europa.eu/en/publications/summary-hospital-and-clinical-healthcare-assistants-overview-occupational-safety-and-health": {"date": "2026-12-11", "via": "label", "for": ["歐盟職安署出版醫院與臨床醫療助理職安衛概覽摘要"]},
  "https://pda.org.au/2026/12/04/premier-wilson-shuts-the-door-on-work-access-for-people-with-disability": {"date": "2026-12-04", "via": "jsonld", "for": ["維州放棄每週兩天遠距工作立法"]},
  "https://peopledaily.digital/news/germany-explains-how-kenyans-can-move-abroad-for-jobs-without-securing-employment-first": {"date": "2026-12-09", "via": "jsonld", "for": ["德國機會卡讓肯亞人無工作邀約也能先赴德求職"]},
  "https://peopo.org/news/865671": {"date": "2026-11-29", "via": "page", "for": ["方舟庇護商店就業轉銜 協助身障者進入一般就業職場"]},
@@ -642,5 +646,7 @@
  "https://yomiuri.co.jp/national/20261010-GYT1T00407": {"date": "2026-10-11", "via": "jsonld", "for": ["日本障礙者雇用代行業務：約50名障礙者到職約9個月即遭集體終止雇用"]},
  "https://youcandonews.com/news/articleView.html?idxno=22477": {"date": "2026-12-01", "via": "jsonld", "for": ["韓國勞動部與身障者雇用公團首辦身障就業穩定節"]},
  "https://zagdim.com/en/real-estate-economic-news/south-korea-e9-foreign-worker-quota-cut-2026": {"date": "2026-12-04", "via": "jsonld", "for": ["韓國2026年外勞配額砍約38%至8萬人"]},
- "https://jobsandskills.gov.au/data/internet-vacancy-index": {"date": "2026-12-16", "via": "read", "for": ["澳洲2026年11月網路職缺升至202,900個，物流自動化先補人而非取代人"]}
+ "https://zeroproject.org/news/article/building-bridges-in-singapore": {"date": "2026-11-16", "via": "label", "for": ["Zero Project 代表團赴新加坡交流身障包容"]},
+ "https://bibb.de/de": {"date": "2026-12-09", "via": "page", "for": ["德國2026年新雙元培訓合約降至統一以來最低"]},
+ "https://bibb.de/de/pressemitteilung_231959.php": {"date": "2026-12-09", "via": "page", "for": ["德國2026年新雙元培訓合約降至統一以來最低"]}
 }

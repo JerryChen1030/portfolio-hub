@@ -6675,7 +6675,7 @@
   "source": "arXiv cs.CL",
   "title": "企業RAG代理需多輪次評估",
   "original_title": "Agentic Systems Need Multi-Run Evaluation: A Study of Retrieval and Response Variability in a Deployed Enterprise RAG System",
-  "summary": "研究在已部署的企業產品文件RAG代理上，每題重跑十次，分析執行軌跡首次分歧的位置。檢索命中率在至少一次成功時為69.4%，要求十次皆成功時只剩50.9%，顯示單次評估高估了系統穩定性。回答語意雖相近但措辭差異不小，檢索階段的非決定性是主要變異來源。",
+  "summary": "研究在已部署的企業產品文件RAG代理上，每題重跑十次，分析執行軌跡首次分歧的位置。檢索命中率在至少一次成功時為69.4%，要求十次皆成功時只剩50.9%，作者指出單次評估可能掩蓋可靠性與一致性問題。回答語意雖相近但措辭差異不小，檢索階段的非決定性是主要變異來源。",
   "note": "Karan Gupta、Sumit Bhatia、Yunyao Li",
   "url": "https://arxiv.org/abs/2611.31266"
  },
@@ -19653,7 +19653,7 @@
   "source": "arXiv cs.CL",
   "title": "Tether：依賴鏈錨定的工具型 Agent 記憶失效機制",
   "original_title": "Memories That Outlive Their Reasons: Dependency-Tethered Memory for Tool-Using LLM Agents",
-  "summary": "當 Agent 記憶中的事實所依賴的前提或環境條件失效時，傳統基於原子事實的記憶往往因缺乏關聯檢索而導致 Agent 依據過期判斷採取錯誤行動。Tether 提出在寫入記憶時嚴格記錄結論所依據的確切版本與依賴鏈，並在讀取時自動撤回任何上游依賴已失效的記憶條目。在版本變更與模擬歷史基準測試中，Tether 將無效物件發布率降至 0.3%，同時減少了 37% 的重複驗證呼叫。",
+  "summary": "當 Agent 記憶中的事實所依賴的前提或環境條件失效時，傳統基於原子事實的記憶往往因缺乏關聯檢索而導致 Agent 依據過期判斷採取錯誤行動。Tether 提出在寫入記憶時嚴格記錄結論所依據的確切版本與依賴鏈，並在讀取時自動撤回任何上游依賴已失效的記憶條目。在版本變更與模擬歷史基準測試中，依賴關係與結論一併寫明時，Tether 只發布 0.3% 的上游已失效物件，驗證呼叫比全部都查少 37%；若兩者出現在不同對話段，下游不安全發布率升至 9.4% 至 22.1%。",
   "note": "Yiqi Wang、Jinqian Ju、Jiaqi Zhang 等",
   "url": "https://arxiv.org/abs/2610.25123"
  },
