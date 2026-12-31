@@ -16809,38 +16809,6 @@
     "url": "https://www.ilo.org/resource/conference-paper/gb/gb358/high-level-evaluations-strategies-and-decent-work-country-programmes"
   },
   {
-    "id": "wk-488aaa02e513",
-    "kind": "report",
-    "line": "intl",
-    "tags": [
-      "勞動條件與工時",
-      "社會保障",
-      "中高齡就業"
-    ],
-    "doc_type": "研究報告",
-    "date": "2026-10-07",
-    "source": "hdl.handle.net",
-    "title": "World Bank：Global Working Hours",
-    "summary": "世界銀行政策研究工作論文第11473號（Gethin、Saez，2026年9月），以160國勞動力調查建立涵蓋全球97%人口之工時微觀資料庫，其中86國有逾20年時間序列。研究發現每名成人工時隨人均GDP略降但整體相關性弱，15–19歲及60歲以上工時隨發展下降，主因就學率與公共年金涵蓋提高；20–59歲工時穩定，但男性每人工時下降恰為女性勞參上升所抵銷。勞動所得稅與工時呈強烈負相關，惟控制社會支出及工時法規後相關性消失，社會支出與工時法規均與較低工時相關。",
-    "url": "https://hdl.handle.net/10986/45668"
-  },
-  {
-    "id": "wk-3250b5a1ec75",
-    "kind": "report",
-    "line": "intl",
-    "tags": [
-      "社會保障",
-      "勞動條件與工時",
-      "中高齡就業"
-    ],
-    "doc_type": "研究報告",
-    "date": "2026-10-07",
-    "source": "世界銀行",
-    "title": "World Bank：Financing Pensions from Consumption Taxes",
-    "summary": "世界銀行報告（文件日期2026年9月30日、10月6日公開）指出，中低所得國家依賴薪資扣繳之公共年金涵蓋不足，人口老化速度將超過涵蓋擴張。報告主張以一般稅收財源之整合式社會年金減少老年貧窮，並利用稅務行政技術使個人化VAT繳納成為可能，將所得平滑功能由薪資提撥轉向消費財源年金（CFP），以自動擴大涵蓋並降低對勞動稅之依賴。",
-    "url": "http://documents.worldbank.org/curated/en/099031310062685635"
-  },
-  {
     "id": "wk-1d443abd774c",
     "kind": "news",
     "line": "gov",
@@ -16854,34 +16822,6 @@
     "summary": "挪威勞動及融合部宣布，2027年預算擬編列4,900萬挪威克朗增設約300個VTA名額，對象為領取失能給付且需密集追蹤與特別協助之人員。預計2027年VTA名額達約15,000個。",
     "url": "https://www.regjeringen.no/no/aktuelt/300-nye-plassar-til-varig-tilrettelagt-arbeid/id3175529/",
     "region": "歐盟成員國"
-  },
-  {
-    "id": "wk-0c1df336275f",
-    "kind": "report",
-    "line": "intl",
-    "tags": [
-      "勞動條件與工時"
-    ],
-    "doc_type": "研究報告",
-    "date": "2026-10-07",
-    "source": "世界銀行",
-    "title": "World Bank：Mauritius Country Growth and Jobs Report 背景註記：Review of Labor Regulations and Reform Options",
-    "summary": "世界銀行背景說明（2026年9月30日）指出，模里西斯勞動法規架構完整，採世界發展報告「法規過鬆損及勞工保障、過嚴抑制企業活力」之取捨架構。說明檢視《2019年勞工權利法》（規範契約、工作條件、終止及反歧視騷擾）及依產業、職業、年資訂定之《報酬命令》最低工資，並與國際勞動基準及同儕國家比較，辨識過嚴或保障不足之處。",
-    "url": "http://documents.worldbank.org/curated/en/099093026022018320"
-  },
-  {
-    "id": "wk-0915c0c77619",
-    "kind": "report",
-    "line": "intl",
-    "tags": [
-      "勞動條件與工時"
-    ],
-    "doc_type": "研究報告",
-    "date": "2026-10-07",
-    "source": "hdl.handle.net",
-    "title": "World Bank：Balancing Workers' Rights and Firm Efficiency: Business Ready's Labor Topic",
-    "summary": "世界銀行政策指標簡報第53號（2026年10月），說明B-READY報告勞動主題如何從勞工與企業雙方觀點評估就業法規及公共服務，以支柱、類別、子類別架構呈現勞工保護與企業彈性之取捨與綜效。簡報以2025年版B-READY資料指出，經濟體可同時達成強勞工保護與友善企業法規，並比較不同平衡途徑，尤其強調高非正式就業經濟體之政策校準。",
-    "url": "https://hdl.handle.net/10986/45680"
   },
   {
     "id": "wk-ed7eeda5eb3e",
@@ -17192,6 +17132,22 @@
     "summary": "Fitzpatrick Fabrications Ltd 員工獨力搬移 133 公斤不鏽鋼料斗時滑落壓傷手部、失去部分右手拇指；HSE 調查發現未做風險評估、無安全作業程序，且數日前已有幾近相同事故。公司違反 1992 年人工搬運作業規則第4(1)條，10/6 遭 Warrington 治安法院判罰 4.8 萬鎊及訴訟費 10,089 鎊。",
     "url": "https://press.hse.gov.uk/2026/10/07/sheet-metal-fabrication-company-fined-48000-after-employee-suffers-life-changing-injury/",
     "region": "歐盟成員國"
+  },
+  {
+    "id": "wk-3250b5a1ec75",
+    "kind": "report",
+    "line": "intl",
+    "tags": [
+      "社會保障",
+      "勞動條件與工時",
+      "中高齡就業"
+    ],
+    "doc_type": "研究報告",
+    "date": "2026-10-06",
+    "source": "世界銀行",
+    "title": "World Bank：Financing Pensions from Consumption Taxes",
+    "summary": "世界銀行報告（文件日期2026年9月30日、10月6日公開）指出，中低所得國家依賴薪資扣繳之公共年金涵蓋不足，許多國家的人口老化速度將超過涵蓋擴張。報告主張以一般稅收財源之整合式社會年金減少老年貧窮，並利用稅務行政技術使個人化VAT繳納成為可能，將所得平滑功能由薪資提撥轉向消費財源年金（CFP），以自動擴大涵蓋並降低對勞動稅之依賴。",
+    "url": "http://documents.worldbank.org/curated/en/099031310062685635"
   },
   {
     "id": "wk-2fa50b08fd2a",
@@ -17907,6 +17863,20 @@
     "region": "其他"
   },
   {
+    "id": "wk-0915c0c77619",
+    "kind": "report",
+    "line": "intl",
+    "tags": [
+      "勞動條件與工時"
+    ],
+    "doc_type": "研究報告",
+    "date": "2026-10-01",
+    "source": "hdl.handle.net",
+    "title": "World Bank：Balancing Workers' Rights and Firm Efficiency: Business Ready's Labor Topic",
+    "summary": "世界銀行政策指標簡報第53號（2026年10月），說明B-READY報告勞動主題如何從勞工與企業雙方觀點評估就業法規及公共服務，以支柱、類別、子類別架構呈現勞工保護與企業彈性之取捨與綜效。簡報以2025年版B-READY資料指出，經濟體可同時達成強勞工保護與友善企業法規，並比較不同平衡途徑，尤其強調高非正式就業經濟體之政策校準。",
+    "url": "https://hdl.handle.net/10986/45680"
+  },
+  {
     "id": "wk-02567b937c3f",
     "kind": "news",
     "line": "intl",
@@ -18277,6 +18247,20 @@
     "url": "https://www.oecd.org/en/publications/the-eu-automotive-industry-at-a-crossroads_ec5c111d-en.html"
   },
   {
+    "id": "wk-0c1df336275f",
+    "kind": "report",
+    "line": "intl",
+    "tags": [
+      "勞動條件與工時"
+    ],
+    "doc_type": "研究報告",
+    "date": "2026-09-30",
+    "source": "世界銀行",
+    "title": "World Bank：Mauritius Country Growth and Jobs Report 背景註記：Review of Labor Regulations and Reform Options",
+    "summary": "世界銀行背景說明（2026年9月30日）指出，模里西斯勞動法規架構完整，採世界發展報告「法規過鬆損及勞工保障、過嚴抑制企業活力」之取捨架構。說明檢視《2019年勞工權利法》（規範契約、工作條件、終止及反歧視騷擾）及依產業、職業、年資訂定之《報酬命令》最低工資，並與國際勞動基準及同儕國家比較，辨識過嚴或保障不足之處。",
+    "url": "http://documents.worldbank.org/curated/en/099093026022018320"
+  },
+  {
     "id": "wk-f00082317128",
     "kind": "report",
     "line": "gov",
@@ -18600,6 +18584,22 @@
     "summary": "秘魯以最高法令DS Nº 015-2026-TR公布最低工資分兩段調升：自2026-10-01起由S/1,130增至S/1,230；第二段再增S/70至S/1,300，須另以最高法令於2027年上半年發布後生效。",
     "url": "https://elperuano.pe/noticia/305663-gobierno-oficializa-incremento-de-la-remuneracion-minima-vital-a-s-1300-en-dos-tramos",
     "region": "其他"
+  },
+  {
+    "id": "wk-488aaa02e513",
+    "kind": "report",
+    "line": "intl",
+    "tags": [
+      "勞動條件與工時",
+      "社會保障",
+      "中高齡就業"
+    ],
+    "doc_type": "研究報告",
+    "date": "2026-09-28",
+    "source": "hdl.handle.net",
+    "title": "World Bank：Global Working Hours",
+    "summary": "世界銀行政策研究工作論文第11473號（Gethin、Saez，2026年9月），以160國勞動力調查建立涵蓋全球97%人口之工時微觀資料庫，其中86國有逾20年時間序列。研究發現每名成人工時隨人均GDP略降但整體相關性弱，15–19歲及60歲以上工時隨發展下降，主因就學率與公共年金涵蓋提高；20–59歲工時穩定，但在許多國家，男性每人工時下降恰為女性勞參上升所抵銷。勞動所得稅與工時呈強烈負相關，惟控制社會支出及工時法規後相關性消失，社會支出與工時法規均與較低工時相關。",
+    "url": "https://hdl.handle.net/10986/45668"
   },
   {
     "id": "wk-0daaad092e3b",
