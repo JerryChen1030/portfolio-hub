@@ -648,5 +648,17 @@
  "https://zagdim.com/en/real-estate-economic-news/south-korea-e9-foreign-worker-quota-cut-2026": {"date": "2026-12-04", "via": "jsonld", "for": ["韓國2026年外勞配額砍約38%至8萬人"]},
  "https://zeroproject.org/news/article/building-bridges-in-singapore": {"date": "2026-11-16", "via": "label", "for": ["Zero Project 代表團赴新加坡交流身障包容"]},
  "https://bibb.de/de": {"date": "2026-12-09", "via": "page", "for": ["德國2026年新雙元培訓合約降至統一以來最低"]},
- "https://bibb.de/de/pressemitteilung_231959.php": {"date": "2026-12-09", "via": "page", "for": ["德國2026年新雙元培訓合約降至統一以來最低"]}
+ "https://bibb.de/de/pressemitteilung_231959.php": {"date": "2026-12-09", "via": "page", "for": ["德國2026年新雙元培訓合約降至統一以來最低"]},
+ "https://iza.org/publications/dp/18934/at-risk-or-responsive-targeting-in-unemployment-policy": {"date": "2026-09", "via": "page", "for": ["高風險或高回應？失業政策之對象鎖定"]},
+ "https://issa.int/news/updated-country-profiles-social-security-americas": {"date": "2026-09-28", "via": "page", "for": ["Updated country profiles on social security in the Americas"]},
+ "https://hdl.handle.net/10986/45752": {"date": "2026-10-21", "via": "page", "for": ["沒有單一階梯適用所有人：全球就業與貧窮轉換"]},
+ "https://employment-social-affairs.ec.europa.eu/news/nepsi-agreement-turns-20-protecting-workers-europe-exposure-crystalline-silica-through-social-2026-10-16_en": {"date": "2026-10-16", "via": "page", "for": ["歐盟結晶矽社會夥伴協議 NEPSI 20週年，執委會檢討職業暴露限值"]},
+ "https://tgi.or.th/news-detail/581": {"date": "2026-10-16", "via": "page", "for": ["泰國泰德學院（TGI）完成工業5.0產業能力提升計畫"]},
+ "https://doi.org/10.15126/902345": {"date": "2026-10-05", "via": "page", "for": ["Surrey未就學未就業青年技能培育：在地草根試辦"]},
+ "https://gov.uk/government/publications/workwell-pilots-evaluation-early-implementation-findings": {"date": "2026-05-21", "via": "page", "for": ["WorkWell Pilots Evaluation Early Implementation Findings（英國工作及年金部）"]},
+ "https://doi.org/10.31234/osf.io/dg6at_v4": {"date": "2026-10-27", "via": "page", "for": ["「我們熱愛工作！」以系統思考與參與式行動研究探討神經多樣性者之技術性就業（預印本）"]},
+ "https://gov.uk/government/publications/pathways-to-work-innovation-fund": {"date": "2026-08-27", "via": "page", "for": ["英國工作及年金部宣布 Pathways to Work 創新基金"]},
+ "https://gov.uk/government/publications/independent-disability-advisory-panel-terms-of-reference": {"date": "2026-10-15", "via": "page", "for": ["英國工作與年金部公布「獨立身障諮詢小組」職權範圍"]},
+ "https://iza.org/publications/dp/18930": {"date": "2026-09", "via": "page", "for": ["IZA DP 18930：Strictness in the Evaluation of Job Search Effort and Employment Outcomes"]},
+ "https://leforem.be/a-propos/communiques-presse/werkweek2026.html": {"date": "2026-10-08", "via": "page", "for": ["比利時Le Forem與VDAB合辦2026年Werkweek跨區就業週"]}
 }
