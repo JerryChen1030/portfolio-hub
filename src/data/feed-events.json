@@ -107,6 +107,24 @@
  ],
  "events": [
   {
+   "d": "2026-12-29",
+   "k": 2,
+   "t": "墨西哥更新數位平臺勞工淨收入計算規定",
+   "s": "墨西哥勞動與社會福利部宣布更新數位平臺外送與移動勞工淨收入計算的排除係數，以確保勞工持續享有社會安全保障。",
+   "a": [
+    "Mexico"
+   ],
+   "lv": "政府",
+   "st": "已宣布",
+   "src": "官方",
+   "u": "https://www.gob.mx/stps/prensa/stps-actualiza-las-disposiciones-para-calcular-el-ingreso-neto-de-las-personas-trabajadoras-de-plataformas-digitales?idiom=es",
+   "auto": 1,
+   "tp": [
+    "社會保險",
+    "AI與數位"
+   ]
+  },
+  {
    "d": "2026-12-21",
    "k": 2,
    "t": "美國強迫勞動貨品清單新增臺灣自行車、電子產品與紡織品",
