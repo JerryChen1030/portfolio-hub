@@ -690,5 +690,6 @@
  "https://globalreporting.org/standards/standards-development/sector-standard-for-mining": {"date": "2026-01", "via": "page", "for": ["GRI 14: Mining Sector 2024 V1.1"]},
  "https://globalreporting.org/standards/standards-development/sector-standard-for-oil-and-gas-gri-11": {"date": "2026-01", "via": "page", "for": ["GRI 11: Oil and Gas Sector 2021 V1.1"]},
  "https://globalreporting.org/standards/standards-development/sector-standard-for-agriculture-aquaculture-and-fishing-gri-13": {"date": "2026-01", "via": "page", "for": ["GRI 13: Agriculture, Aquaculture and Fishing Sectors 2022 V1.1"]},
- "https://d.repec.org/n?u=RePEc:zbw:faulre:344102": {"date": "2026", "via": "page", "for": ["限制性工時協議與企業退出團體協商後的工時調整", "限制性工時協議的迷思：企業退出團體協商後的工時調整"]}
+ "https://d.repec.org/n?u=RePEc:zbw:faulre:344102": {"date": "2026", "via": "page", "for": ["限制性工時協議與企業退出團體協商後的工時調整", "限制性工時協議的迷思：企業退出團體協商後的工時調整"]},
+ "https://documents.worldbank.org/curated/en/099656210212622853": {"date": "2026-10-21", "via": "page", "for": ["全球工作與貧窮概況：20年證據"]}
 }
