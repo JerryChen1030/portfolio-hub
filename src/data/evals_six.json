@@ -390,7 +390,7 @@
    "現用的 Tesseract（OCRmyPDF 的辨識核心）、備援的 RapidOCR，和 DeepSeek-OCR、LightOnOCR-3-0.8B 兩套新模型比，哪一套適合處理掃描檔。",
    "外部評測說新模型分數較高，要用自己的文件確認。",
    "同樣 10 頁：8 頁公開報告、2 頁自製的繁體中文掃描頁。前兩套在主機上跑，後兩套用 Google Colab 的 T4 顯示卡跑。",
-   "10 頁合計，Tesseract 143.42 秒、8,828 字元；RapidOCR 108.65 秒、7,994 字元；DeepSeek-OCR 168.01 秒、7,433 字元。LightOnOCR 第一頁就花 473.79 秒，其餘 9 頁沒測。自製中文頁 Tesseract 和原文完全一致，RapidOCR 出現簡體字和漏字。",
+   "10 頁合計，Tesseract 143.42 秒、8,828 字元；RapidOCR 108.65 秒、7,994 字元；DeepSeek-OCR 168.01 秒、7,433 字元。LightOnOCR 第一頁認出 2,283 字元，比 Tesseract 同一頁的 2,025 多，但花了 473.79 秒，其餘 9 頁沒測。自製中文頁 Tesseract 和原文完全一致，RapidOCR 出現簡體字和漏字。",
    "維持 OCRmyPDF 為主、RapidOCR 備援，兩套雲端模型都不接。",
    "8 頁沒有標準答案，字元多不等於正確。兩邊的機器和影像解析度不同，秒數只能粗略比較。圖表頁裡的數據，測過圖表頁的三套都沒抓到。"
   ]
