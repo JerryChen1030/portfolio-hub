@@ -646,5 +646,7 @@
  "https://yomiuri.co.jp/national/20261010-GYT1T00407": {"date": "2026-10-11", "via": "jsonld", "for": ["日本障礙者雇用代行業務：約50名障礙者到職約9個月即遭集體終止雇用"]},
  "https://youcandonews.com/news/articleView.html?idxno=22477": {"date": "2026-12-01", "via": "jsonld", "for": ["韓國勞動部與身障者雇用公團首辦身障就業穩定節"]},
  "https://zagdim.com/en/real-estate-economic-news/south-korea-e9-foreign-worker-quota-cut-2026": {"date": "2026-12-04", "via": "jsonld", "for": ["韓國2026年外勞配額砍約38%至8萬人"]},
- "https://zeroproject.org/news/article/building-bridges-in-singapore": {"date": "2026-11-16", "via": "label", "for": ["Zero Project 代表團赴新加坡交流身障包容"]}
+ "https://zeroproject.org/news/article/building-bridges-in-singapore": {"date": "2026-11-16", "via": "label", "for": ["Zero Project 代表團赴新加坡交流身障包容"]},
+ "https://bibb.de/de": {"date": "2026-12-09", "via": "page", "for": ["德國2026年新雙元培訓合約降至統一以來最低"]},
+ "https://bibb.de/de/pressemitteilung_231959.php": {"date": "2026-12-09", "via": "page", "for": ["德國2026年新雙元培訓合約降至統一以來最低"]}
 }
