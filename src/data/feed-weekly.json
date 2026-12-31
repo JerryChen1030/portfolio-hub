@@ -16589,7 +16589,7 @@
     "date": "2026-10-08",
     "source": "Scottish Union of Supported Employment（SUSE）",
     "title": "蘇格蘭 SUSE「Apt Making It Work」身障留任就業計畫成果報告與四份雇主指引",
-    "summary": "蘇格蘭政府資助、SUSE執行之「Apt Making It Work」計畫發布成果報告，協助19家雇主改善身障者進用與留任。同步推出四份雇主指引，主題為職場導入與在職支持、職場溝通、數位無障礙及職場諮商，部長Tom Arthur到場。",
+    "summary": "蘇格蘭政府資助、SUSE執行之「Apt Making It Work」計畫發布成果報告，協助19家雇主改善身障者進用與留任。同步推出四份雇主指引，主題為職場導入與在職支持、職場溝通、數位無障礙及職場意見徵詢，部長Tom Arthur到場。",
     "url": "https://www.suse.org.uk/blog/employers-showcase-inclusive-employment-progress-as-suse-launches-new-workplace-guides/",
     "region": "英國"
   },
@@ -16636,7 +16636,7 @@
     "date": "2026-10-08",
     "source": "www.nlrbedge.com",
     "title": "美國NLRB Lancaster Coffee案：員工停工抗議後交出鑰匙不構成自願離職，四人均應復職並補發工資",
-    "summary": "美國國家勞資關係委員會10/8就紐約州Lancaster一家咖啡店案作成決定（案號03-CA-306479），四名員工因門鎖、瓦斯外洩、蟲害及薪資發放不穩定等問題停工並要求與店主會談，遭排除班表、換鎖並以非法侵入相威脅。委員會推翻行政法官認定其中一人自願離職之見解，認雇主主張棄職須有明確證據，四人均屬遭違法解僱，應復職並補發工資。",
+    "summary": "美國國家勞資關係委員會9/30就紐約州Lancaster一家咖啡店案作成決定（案號03-CA-306479），四名員工因門鎖、瓦斯外洩、蟲害及薪資發放不穩定等問題停工並要求與店主會談，遭排除班表、換鎖並以非法侵入相威脅。委員會推翻行政法官認定其中一人自願離職之見解，認雇主主張棄職須有明確證據，四人均屬遭違法解僱，應復職並補發工資。",
     "url": "https://www.nlrbedge.com/p/10082026-board-finds-employee-did",
     "region": "其他"
   },
@@ -16713,7 +16713,7 @@
     "date": "2026-10-07",
     "source": "日本厚生勞動省",
     "title": "毎月勤労統計調査 2026（令和８）年８月分結果速報",
-    "summary": "日本厚生勞動省10月7日發布8月每月勞動統計速報，僱用5人以上事業所每人平均現金薪資總額為311,364日圓，年增3.8%。按排除自有住宅設算租金的消費者物價指數調整後，實質薪資年增1.5%；按整體消費者物價指數調整則年增1.9%。官方提醒2026年1月更換部分樣本事業所造成統計銜接落差，速報亦可能在確報修訂，跨期與跨國比較須一併考量。",
+    "summary": "日本厚生勞動省10月7日發布8月每月勞動統計速報，僱用5人以上事業所每人平均現金薪資總額為311,364日圓，年增3.8%。按排除自有住宅設算租金的消費者物價指數調整後，實質薪資年增1.5%；按整體消費者物價指數調整則年增1.9%。官方提醒2026年1月更換部分樣本事業所造成統計銜接落差，速報亦可能在確報修訂。",
     "url": "https://www.mhlw.go.jp/toukei/itiran/roudou/monthly/r08/2608p/dl/houdou2608p.pdf",
     "region": "日本"
   },
@@ -16807,6 +16807,21 @@
     "title": "ILO GB.358/PFA/6《High-level evaluations of strategies and Decent Work Country Programmes》",
     "summary": "ILO第358屆理事會文件GB.358/PFA/6彙整高層級評估結果，含技能與終身學習策略2022–26之評估摘要。",
     "url": "https://www.ilo.org/resource/conference-paper/gb/gb358/high-level-evaluations-strategies-and-decent-work-country-programmes"
+  },
+  {
+    "id": "wk-3f018a10023a",
+    "kind": "news",
+    "line": "gov",
+    "tags": [
+      "職業安全衛生"
+    ],
+    "doc_type": "新聞",
+    "date": "2026-10-07",
+    "source": "英國HSE",
+    "title": "英國HSE：鈑金廠人工搬運壓傷罰4.8萬鎊",
+    "summary": "Fitzpatrick Fabrications Ltd 員工獨力搬移 133 公斤不鏽鋼料斗時滑落壓傷手部、失去部分右手拇指；HSE 調查發現未做風險評估、無安全作業程序，且數日前已有幾近相同事故。公司違反 1992 年人工搬運作業規則第4(1)條，10/6 遭 Warrington 治安法院判罰 4.8 萬鎊及訴訟費 10,089 鎊。",
+    "url": "https://press.hse.gov.uk/2026/10/07/sheet-metal-fabrication-company-fined-48000-after-employee-suffers-life-changing-injury/",
+    "region": "歐盟成員國"
   },
   {
     "id": "wk-1d443abd774c",
@@ -16959,24 +16974,8 @@
     "date": "2026-10-06",
     "source": "Cedefop；EU-OSHA",
     "title": "Job quality and labour shortages in Europe",
-    "summary": "Cedefop與EU-OSHA於10月6日以共同文章整合技能短缺與職業安全衛生證據，指出製造、營建、運輸及照顧等缺工職業常同時面對高負荷、不安全或不穩定工作條件。文章引用2025年OSH Pulse調查，29%受訪工作者表示工作造成或加重壓力、焦慮或憂鬱，2022年為27%。這是既有研究的綜整文章，重點在招募與留任不能只看技能供給，並非新發布的整套調查或新增法規。",
+    "summary": "Cedefop於10月6日發布文章，整合Cedefop與EU-OSHA的技能短缺與職業安全衛生證據，指出製造、營建、運輸及照顧等缺工職業常同時面對高負荷、不安全或不穩定工作條件。文章引用2025年OSH Pulse調查，29%受訪工作者表示工作造成或加重壓力、焦慮或憂鬱，2022年為27%。這是既有研究的綜整文章，重點在招募與留任不能只看技能供給，並非新發布的整套調查或新增法規。",
     "url": "https://www.cedefop.europa.eu/en/news/job-quality-labour-shortages-europe",
-    "region": "歐盟成員國"
-  },
-  {
-    "id": "wk-b115fe383fa2",
-    "kind": "report",
-    "line": "gov",
-    "tags": [
-      "社會保障",
-      "勞動條件與工時"
-    ],
-    "doc_type": "研究報告",
-    "date": "2026-10-06",
-    "source": "英國政府",
-    "title": "英國2030年4月起調整國家年金三重鎖",
-    "summary": "英國工作與年金部（DWP）分析頁指出，本屆國會任期內國家年金仍依三重鎖調升，取平均薪資成長、消費者物價指數漲幅或2.5%三者中最高值。自2030年4月起改為「調整後三重鎖」：每年至少隨物價或2.5%調升，並維持年金相對薪資的歷史高點，長期約隨平均薪資成長。DWP推估2049–50年度可節省約500億英鎊（名目），年長者扣除居住成本後相對貧窮率由約14%降至約8%。",
-    "url": "https://www.gov.uk/government/publications/state-pension-uprating-analysis-2026/state-pension-uprating",
     "region": "歐盟成員國"
   },
   {
@@ -17119,21 +17118,6 @@
     "region": "澳紐"
   },
   {
-    "id": "wk-3f018a10023a",
-    "kind": "news",
-    "line": "gov",
-    "tags": [
-      "職業安全衛生"
-    ],
-    "doc_type": "新聞",
-    "date": "2026-10-06",
-    "source": "英國HSE",
-    "title": "英國HSE：鈑金廠人工搬運壓傷罰4.8萬鎊",
-    "summary": "Fitzpatrick Fabrications Ltd 員工獨力搬移 133 公斤不鏽鋼料斗時滑落壓傷手部、失去部分右手拇指；HSE 調查發現未做風險評估、無安全作業程序，且數日前已有幾近相同事故。公司違反 1992 年人工搬運作業規則第4(1)條，10/6 遭 Warrington 治安法院判罰 4.8 萬鎊及訴訟費 10,089 鎊。",
-    "url": "https://press.hse.gov.uk/2026/10/07/sheet-metal-fabrication-company-fined-48000-after-employee-suffers-life-changing-injury/",
-    "region": "歐盟成員國"
-  },
-  {
     "id": "wk-3250b5a1ec75",
     "kind": "report",
     "line": "intl",
@@ -17243,6 +17227,21 @@
     "region": "歐盟成員國"
   },
   {
+    "id": "wk-ed832f802c18",
+    "kind": "news",
+    "line": "gov",
+    "tags": [
+      "勞動條件與工時"
+    ],
+    "doc_type": "新聞",
+    "date": "2026-10-05",
+    "source": "HC Online",
+    "title": "美國第九巡迴上訴法院：OHSU護理師疫苗宗教豁免案雇主勝訴",
+    "summary": "第九巡迴上訴法院10/2維持OHSU拒絕護理師以宗教理由申請COVID-19疫苗豁免之決定，依Groff v. DeJoy「實質增加成本」標準，認定未接種者照護免疫低下病童構成不當負擔；一位法官不同意見。報導指已有六個巡迴法院在醫療機構疫苗強制令問題上支持雇主。",
+    "url": "https://www.hcamag.com/us/specialization/employment-law/university-defeats-nurses-religious-exemption-challenge-to-covid-vaccine-mandate/592327",
+    "region": "其他"
+  },
+  {
     "id": "wk-eab8ebab4175",
     "kind": "news",
     "line": "gov",
@@ -17299,7 +17298,7 @@
     "date": "2026-10-05",
     "source": "VDAB",
     "title": "19% minder werkzoekenden met een uitkeringsaanvraag",
-    "summary": "比利時VDAB公布，2026年9月底佛拉芒登記無業求職者為219,430人，較去年同期約減少3%，求職者比率為6.7%。VDAB指出，隨失業給付期限限制，提出給付申請的求職者年減19%，原非勞動力求職者則增23%，後一組也包含近期失去失業給付者；因此給付申請人數下降不能直接解讀為全部轉入就業。",
+    "summary": "比利時VDAB公布，2026年9月底佛拉芒登記無業求職者為219,430人，較去年同期約減少3%，求職者比率為6.7%。VDAB指出，隨失業給付期限限制，提出給付申請的求職者年減19%，原非勞動力求職者則增23%，後一組也包含近期失去失業給付者。",
     "url": "https://www.vdab.be/nieuws-voor-de-pers/algemeen/19-minder-werkzoekenden-met-een-uitkeringsaanvraag",
     "region": "歐盟成員國"
   },
@@ -17486,7 +17485,7 @@
     "doc_type": "新聞",
     "date": "2026-10-03",
     "source": "中國外交部",
-    "title": "普丁獲邀出席深圳APEC領袖會議，中方表態歡迎",
+    "title": "中方歡迎普丁出席深圳APEC領袖會議",
     "summary": "中國外交部10/3表示歡迎普丁出席今年11月在深圳舉行的APEC領導人非正式會議，對中美俄三方會晤稱目前沒有可提供的信息。",
     "url": "https://www.mfa.gov.cn/fyrbt_673021/202610/t20261003_12035446.shtml"
   },
@@ -17536,21 +17535,6 @@
     "summary": "",
     "url": "https://www.tgi.or.th/news-detail/576",
     "region": "東南亞"
-  },
-  {
-    "id": "wk-ed832f802c18",
-    "kind": "news",
-    "line": "gov",
-    "tags": [
-      "勞動條件與工時"
-    ],
-    "doc_type": "新聞",
-    "date": "2026-10-02",
-    "source": "HC Online",
-    "title": "美國第九巡迴上訴法院：OHSU護理師疫苗宗教豁免案雇主勝訴",
-    "summary": "第九巡迴上訴法院10/2維持OHSU拒絕護理師以宗教理由申請COVID-19疫苗豁免之決定，依Groff v. DeJoy「實質增加成本」標準，認定未接種者照護免疫低下病童構成不當負擔；一位法官不同意見。報導指已有六個巡迴法院在醫療機構疫苗強制令問題上支持雇主。",
-    "url": "https://www.hcamag.com/us/specialization/employment-law/university-defeats-nurses-religious-exemption-challenge-to-covid-vaccine-mandate/592327",
-    "region": "其他"
   },
   {
     "id": "wk-e5dc3bd87e9a",
@@ -17687,7 +17671,7 @@
     "date": "2026-10-02",
     "source": "www.barrierfreenews.com",
     "title": "韓國勞動部、教育部與KEAD首度召集16個教育廳研商擴大身障者雇用",
-    "summary": "韓國雇用勞動部、教育部及韓國身障者雇用公團（KEAD）10/2邀集全國16個市道教育廳人事主管約40人座談，為三機關與各教育廳首次共同研商。會中針對教育廳公務員逾八成為教師、須經資格與分科甄試之結構限制，討論擴大身障教師培育任用，以及非教職領域適性職務開發與招募銜接；首爾市教育廳分享AI・EduTech身障教師支援團協助視障教師之做法。",
+    "summary": "韓國雇用勞動部、教育部及韓國身障者雇用公團（KEAD）10/2邀集全國16個市道教育廳人事承辦人員等40餘人座談，為三機關與各教育廳首次共同研商。會中針對教育廳公務員逾八成為教師、須經資格與分科甄試之結構限制，討論擴大身障教師培育任用，以及非教職領域適性職務開發與招募銜接；首爾市教育廳分享AI・EduTech身障教師支援團協助視障教師之做法。",
     "url": "https://www.barrierfreenews.com/news/articleView.html?idxno=55375",
     "region": "韓國"
   },
@@ -17903,7 +17887,7 @@
     "date": "2026-10",
     "source": "Learning and Work Institute",
     "title": "2026年10月英國勞動市場簡報（Learning and Work Institute）",
-    "summary": "依英國國家統計局2026年10月20日的資料，約100萬名青年未就學、未就業也未受訓。若要達到80%就業率目標，還需要再增加逾200萬名就業者。",
+    "summary": "英國學習與工作研究所2026年10月20日發布簡報，執行長表示約有100萬名青年未就學、未就業也未受訓。若要達到80%就業率目標，還需要再增加逾200萬名就業者。",
     "url": "https://learningandwork.org.uk/labour-market-briefing-october-2026/",
     "region": "歐盟成員國"
   },
@@ -18004,7 +17988,7 @@
     "date": "2026-10",
     "source": "NBER",
     "title": "NBER工作論文：加州速食業20美元最低工資就業效果估計（w35931）",
-    "summary": "論文用1,440種估計規格檢驗加州速食業最低時薪20美元的就業效果，逾96%的結果是負向，但大小差異很大，顯示結論受方法選擇影響；作者認為差異中之差異法較透明。",
+    "summary": "論文用1,440種合成控制法設定檢驗加州速食業最低時薪20美元的就業效果，逾96%的結果是負向，但大小差異很大，顯示合成控制法的結果容易受設定選擇影響；作者認為差異中之差異法較透明。",
     "url": "https://www.nber.org/papers/w35931",
     "region": "其他"
   },
@@ -18082,23 +18066,6 @@
     "title": "APEC Breast Cancer Roadmap 2026–2030",
     "summary": "APEC衛生工作小組指導下之自願性架構，提出照護流程與系統支撐兩大面向共十項行動。並附系統整備評估工具，供各經濟體於2026、2028、2030年追蹤進展。",
     "url": "https://www.apec.org/publications/2026/10/apec-breast-cancer-roadmap-2026-2030"
-  },
-  {
-    "id": "wk-394511aa117d",
-    "kind": "report",
-    "line": "gov",
-    "tags": [
-      "勞動條件與工時",
-      "社會保障",
-      "婦女就業"
-    ],
-    "doc_type": "研究報告",
-    "date": "2026-10",
-    "source": "IZA",
-    "title": "IZA DP18919：日本2016年擴大受僱者社會保險適用對女性就業與工時的影響",
-    "summary": "日本2016年10月起，501人以上企業的投保門檻由每週約30小時降為20小時。研究發現，45至59歲已婚女性留在每週20至29小時工作的機率下降7.55個百分點，顯示部分人為避開保費而調整工時。",
-    "url": "https://www.iza.org/publications/dp/18919",
-    "region": "日本"
   },
   {
     "id": "wk-1ac2cbcc6df7",
@@ -18334,7 +18301,7 @@
     "date": "2026-09-29",
     "source": "新華社",
     "title": "CEO Summit美國企業報名數居首",
-    "summary": "中國貿促會發言人9/29表示，美國為APEC工商領導人峰會目前報名企業數最多之經濟體，Amazon、Walmart、Apple、Google、ExxonMobil、Microsoft等已提出申請。峰會仍訂深圳11/17–18、約千名政商代表。單一通訊社（新華社）轉述官方說法。",
+    "summary": "中國貿促會發言人9/29表示，美國為APEC工商領導人峰會目前報名企業數最多之經濟體，Amazon、Walmart、Apple、Google、ExxonMobil、Microsoft等已提出申請。峰會預計約千名政商代表參加。單一通訊社（新華社）轉述官方說法。",
     "url": "https://english.news.cn/20260929/1b51e2e7b368483f9abeeaabe7dfb91e/c.html"
   },
   {
@@ -18351,6 +18318,22 @@
     "summary": "美國聯邦第十巡迴上訴法院9/29於Phillips v. Boilermaker-Blacksmith National Pension Trust案（No. 25-3160）作成公開判決，認定年金計畫所稱「完全退出」係指離開特定團體協約職務或監督職務，而非辭去提撥雇主之一切工作，受託人拒付提前退休給付欠缺計畫文字依據。法院維持退休者給付請求之勝訴判決，並廢棄66名退休者ERISA受託義務請求之駁回、發回地院審理。判決日期早於本期區間，因10/12判定未貼而一併列入；細節依法院案件頁及法律媒體摘要。",
     "url": "https://www.ca10.uscourts.gov/opinion/25-3160",
     "region": "其他"
+  },
+  {
+    "id": "wk-b115fe383fa2",
+    "kind": "report",
+    "line": "gov",
+    "tags": [
+      "社會保障",
+      "勞動條件與工時"
+    ],
+    "doc_type": "研究報告",
+    "date": "2026-09-29",
+    "source": "英國政府",
+    "title": "英國2030年4月起調整國家年金三重鎖",
+    "summary": "英國工作與年金部（DWP）分析頁指出，本屆國會任期內國家年金仍依三重鎖調升，取平均薪資成長、消費者物價指數漲幅或2.5%三者中最高值。自2030年4月起改為「調整後三重鎖」：每年至少隨物價或2.5%調升，並維持年金相對薪資的歷史高點，長期約隨平均薪資成長。DWP推估2049–50年度可節省約500億英鎊（名目），年長者扣除居住成本後相對貧窮率由約14%降至約8%。",
+    "url": "https://www.gov.uk/government/publications/state-pension-uprating-analysis-2026/state-pension-uprating",
+    "region": "歐盟成員國"
   },
   {
     "id": "wk-a50098b04b9c",
@@ -18426,7 +18409,7 @@
     "date": "2026-09-29",
     "source": "韓國日報",
     "title": "韓國關係企業共同設立障害者標準事業場實績為0",
-    "summary": "《한국일보》引述國會取得之雇用勞動部資料，修法允許控股公司體制下關係企業共同出資設立障害者標準事業場，自2026年4月施行以來實績為0。大企業集團障害者雇用率約2.56%（2025年），低於法定3.1%。官方尚未見對應新聞稿。",
+    "summary": "《한국일보》引述國會取得之雇用勞動部資料，修法允許控股公司體制下關係企業共同出資設立障害者標準事業場，自2026年4月施行以來實績為0。大企業集團障害者雇用率約2.56%（2025年），低於法定3.1%。",
     "url": "https://www.hankookilbo.com/news/article/A2026092621490003900",
     "region": "韓國"
   },
@@ -18689,7 +18672,7 @@
     "date": "2026-09-25",
     "source": "美國白宮",
     "title": "白宮事實清單：美中相互支持APEC與G20主辦，雙方有意出席對方峰會",
-    "summary": "白宮9/25發布習近平國是訪美事實清單，載明美中相互支持對方主辦G20與APEC，兩位領袖均有意出席對方峰會，即川普有意出席11/18–19深圳AELM。新華社同日亦報導相互支持主辦，但未提出席。川普具體行程白宮仍未公布。",
+    "summary": "白宮9/25發布習近平國是訪美事實清單，載明美中相互支持對方主辦G20與APEC，兩位領袖均有意出席對方峰會。",
     "url": "https://www.whitehouse.gov/fact-sheets/2026/09/fact-sheet-president-donald-j-trump-advances-a-fair-and-reciprocal-relationship-with-china-while-hosting-historic-state-visit/"
   },
   {
@@ -18884,7 +18867,7 @@
     "date": "2026-09-23",
     "source": "比利時Le Forem",
     "title": "比利時Le Forem啟用環境轉型職能訓練中心",
-    "summary": "Le Forem於Jemappes啟用約6,000 m²之Forem Environnement中心，整併Mons／Froyennes能量。聚焦冷凍空調、能源整修、循環經濟與材料再利用等綠能職能，並與UMons合作。目標2028年前培訓1,000名求職者。",
+    "summary": "Le Forem於Jemappes啟用約6,000 m²之Forem Environnement中心，整併Mons／Froyennes能量。聚焦冷凍空調、能源整修、循環經濟與材料再利用等綠能職能，並與UMons合作。目標2028年培訓1,000名求職者。",
     "url": "https://www.leforem.be/a-propos/communiques-presse/nouveau-centre-Forem-metiers-transition-environnementale.html",
     "region": "歐盟成員國"
   },
@@ -18947,22 +18930,6 @@
     "summary": "NLRB 於同日發布裁決（375 NLRB No. 42；案號 07-CA-261392）：若資料受律師—客戶保密特權（及律師工作成果特權）涵蓋，即無須再依 Detroit Edison 利益衡量向請求方提供；採納行政法官建議並駁回告訴。官方案件頁與裁決可查。",
     "url": "https://www.nlrb.gov/case/07-CA-261392",
     "region": "其他"
-  },
-  {
-    "id": "wk-06b0574262e9",
-    "kind": "news",
-    "line": "gov",
-    "tags": [
-      "身心障礙就業",
-      "職業安全衛生"
-    ],
-    "doc_type": "新聞",
-    "date": "2026-09-23",
-    "source": "arbeitgeber.de",
-    "title": "德國｜Inklusionspreis für die Wirtschaft 2026（BA＋BDA）得獎公告",
-    "summary": "聯邦就業署、BDA 與企業論壇頒發第 11 屆「經濟領域融合獎」。大型企業組 SMS group GmbH 獲獎，表彰包容性人力管理、心理健康、無障礙園區及資料導向「融合營運系統」等；另有中小企業組得獎（含 Cummins Deutschland、Moderne Floristik Steinbrecher 等）。監護人為聯邦勞動社會部長 Bärbel Bas。",
-    "url": "https://arbeitgeber.de/inklusionspreis-fuer-die-wirtschaft-2026/",
-    "region": "歐盟成員國"
   },
   {
     "id": "wk-ff62b1d35b96",
@@ -19066,6 +19033,22 @@
     "title": "ILO：日本支援PRS二期與PPLL於新德里結案（印／尼／巴非正式經濟）",
     "summary": "ILO於2026-09-21發布，日本厚勞省支援之PRS第二期與PPLL兩案在新德里結案研討會（會期09-14）公布成果。印度、尼泊爾、巴基斯坦約23,208名非正式經濟勞工改善正式就業與社會保護管道；印度Bihar／巴基斯坦Punjab等通過13項政策立法措施（含家務與清潔工人薪資改革）；尼泊爾納入童工立法改革、危險工作清單與勞動力調查童工模組。",
     "url": "https://www.ilo.org/resource/news/japan-supported-ilo-initiatives-strengthen-protections-workers-and-children"
+  },
+  {
+    "id": "wk-06b0574262e9",
+    "kind": "news",
+    "line": "gov",
+    "tags": [
+      "身心障礙就業",
+      "職業安全衛生"
+    ],
+    "doc_type": "新聞",
+    "date": "2026-09-21",
+    "source": "arbeitgeber.de",
+    "title": "德國｜Inklusionspreis für die Wirtschaft 2026（BA＋BDA）得獎公告",
+    "summary": "聯邦就業署、BDA 與企業論壇頒發第 11 屆「經濟領域融合獎」。大型企業組 SMS group GmbH 獲獎，表彰包容性人力管理、心理健康、無障礙園區及資料導向「融合營運系統」等；中型企業組由 Cummins Deutschland GmbH 獲獎，小型企業組由 Moderne Floristik Steinbrecher 獲獎。獎項榮譽贊助人為聯邦勞動社會部長 Bärbel Bas。",
+    "url": "https://arbeitgeber.de/inklusionspreis-fuer-die-wirtschaft-2026/",
+    "region": "歐盟成員國"
   },
   {
     "id": "wk-c3a634ad107b",
@@ -19944,6 +19927,23 @@
     "title": "Better Technology, Worse Motivation: Generative Artificial Intelligence’s Mediocrity Trap",
     "summary": "論文以隨機實驗觀察文字轉圖像AI對插畫工作的產出品質與投入動機影響。結果顯示AI可提高各時點的品質，但也降低持續投入的報酬，使部分參與者提早停止工作；作者指出工作設計與誘因會影響AI生產力效益。",
     "url": "https://www.adb.org/publications/better-technology-worse-motivation"
+  },
+  {
+    "id": "wk-394511aa117d",
+    "kind": "report",
+    "line": "gov",
+    "tags": [
+      "勞動條件與工時",
+      "社會保障",
+      "婦女就業"
+    ],
+    "doc_type": "研究報告",
+    "date": "2026-09",
+    "source": "IZA",
+    "title": "IZA DP18919：日本2016年擴大受僱者社會保險適用對女性就業與工時的影響",
+    "summary": "日本2016年10月起，501人以上企業的投保門檻由每週約30小時降為20小時。研究發現，45至59歲已婚女性留在每週20至29小時工作的機率下降7.55個百分點，作者認為其中降到20小時以下者，可能是勞工為避開保費，也可能是企業為控制人力成本。",
+    "url": "https://www.iza.org/publications/dp/18919",
+    "region": "日本"
   },
   {
     "id": "wk-0d80a16ac753",

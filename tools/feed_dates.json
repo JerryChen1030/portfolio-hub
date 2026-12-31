@@ -233,7 +233,7 @@
  "https://gov.uk/government/publications/evidence-review-young-people-and-work": {"date": "2026-11-26", "via": "label", "for": ["英國工作與年金部發布青年就業證據回顧報告"]},
  "https://gov.uk/government/publications/from-a-welfare-state-to-a-working-state-a-new-settlement-for-the-next-generation": {"date": "2026-11-17", "via": "label", "for": ["《從福利國家到工作國家》"]},
  "https://gov.uk/government/publications/international-approaches-to-addressing-skills-needs/international-approaches-to-addressing-skills-needs": {"date": "2026-12-14", "via": "label", "for": ["英國Skills England發布8地技能需求國際比較：挑戰在整合不在缺工具"]},
- "https://gov.uk/government/publications/state-pension-uprating-analysis-2026/state-pension-uprating": {"date": "2026-10-06", "via": "page", "for": ["英國2030年4月起調整國家年金三重鎖"]},
+ "https://gov.uk/government/publications/state-pension-uprating-analysis-2026/state-pension-uprating": {"date": "2026-09-29", "via": "page", "for": ["英國2030年4月起調整國家年金三重鎖"]},
  "https://gov.uk/government/statistics/announcements/connect-to-work-statistics-to-september-2026": {"date": "2026-12-10", "via": "page", "for": ["英國 DWP 預告 Connect to Work 統計"]},
  "https://gov.uk/government/statistics/the-employment-of-disabled-people-2026": {"date": "2026-11-04", "via": "page", "for": ["英國 2026 年身心障礙者就業官方統計"]},
  "https://gov.uk/government/statistics/the-employment-of-disabled-people-2026/the-employment-of-disabled-people-2026": {"date": "2026-11-04", "via": "jsonld", "for": ["英國發布《2026 年身障者就業》年度官方統計"]},
@@ -665,5 +665,9 @@
  "https://hdl.handle.net/10986/45680": {"date": "2026-10-01", "via": "page", "for": ["World Bank：Balancing Workers' Rights and Firm Efficiency: Business Ready's Labor Topic"]},
  "https://documents.worldbank.org/curated/en/099093026022018320": {"date": "2026-09-30", "via": "page", "for": ["World Bank：Mauritius Country Growth and Jobs Report 背景註記：Review of Labor Regulations and Reform Options"]},
  "https://documents.worldbank.org/curated/en/099031310062685635": {"date": "2026-10-06", "via": "page", "for": ["World Bank：Financing Pensions from Consumption Taxes"]},
- "https://hdl.handle.net/10986/45668": {"date": "2026-09-28", "via": "page", "for": ["World Bank：Global Working Hours"]}
+ "https://hdl.handle.net/10986/45668": {"date": "2026-09-28", "via": "page", "for": ["World Bank：Global Working Hours"]},
+ "https://press.hse.gov.uk/2026/10/07/sheet-metal-fabrication-company-fined-48000-after-employee-suffers-life-changing-injury": {"date": "2026-10-07", "via": "page", "for": ["英國HSE：鈑金廠人工搬運壓傷罰4.8萬鎊"]},
+ "https://hcamag.com/us/specialization/employment-law/university-defeats-nurses-religious-exemption-challenge-to-covid-vaccine-mandate/592327": {"date": "2026-10-05", "via": "page", "for": ["美國第九巡迴上訴法院：OHSU護理師疫苗宗教豁免案雇主勝訴"]},
+ "https://iza.org/publications/dp/18919": {"date": "2026-09", "via": "page", "for": ["IZA DP18919：日本2016年擴大受僱者社會保險適用對女性就業與工時的影響"]},
+ "https://arbeitgeber.de/inklusionspreis-fuer-die-wirtschaft-2026": {"date": "2026-09-21", "via": "page", "for": ["德國｜Inklusionspreis für die Wirtschaft 2026（BA＋BDA）得獎公告"]}
 }
