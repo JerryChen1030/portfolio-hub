@@ -17023,8 +17023,8 @@
     "doc_type": "新聞",
     "date": "2026-10-06",
     "source": "英國HSE",
-    "title": "英國 HSE：學徒油漆工在高壓電線旁移梯觸電死亡，獨資業主判緩刑",
-    "summary": "一名 24 歲學徒油漆工 2024 年 7 月於 Chester 附近住宅施工時移動梯子接觸架空電線觸電身亡。雇主（死者繼父）承認違反《2005年高處作業規則》第4條第1項，10/6 被判監禁 16 週、緩刑 12 個月，並負擔訴訟費 10,645 英鎊；HSE 強調鄰近架空電線作業須事前規劃並保持安全距離。",
+    "title": "英國 HSE：學徒油漆工在架空電線旁移梯觸電死亡，獨資業主判緩刑",
+    "summary": "一名 24 歲學徒油漆工 2024 年 7 月於 Chester 附近住宅施工時移動梯子，梯子碰到或過於靠近架空電線，因而觸電身亡。雇主（死者繼父）承認違反《2005年高處作業規則》第4條第1項，10/6 被判監禁 16 週、緩刑 12 個月，並負擔訴訟費 10,645 英鎊；HSE 強調鄰近架空電線作業須事前規劃並保持安全距離。",
     "url": "https://press.hse.gov.uk/2026/10/06/painter-and-decorator-sentenced-after-stepson-electrocuted-on-job/",
     "region": "歐盟成員國"
   },
@@ -17533,7 +17533,7 @@
     "date": "2026-10-02",
     "source": "英國HSE",
     "title": "英國HSE：營造商木工墜落致死罰12萬英鎊",
-    "summary": "W G Carter Limited在格洛斯特郡住宅翻修時，一名59歲木工自不安全之一樓樓板墜落身亡，HSE與警方調查認定高處作業未妥善規劃、監督與防護。公司9/24承認違反2005年高處作業規則第4(1)條，罰12萬英鎊並付訴訟費5,247英鎊。",
+    "summary": "W G Carter Limited在格洛斯特郡住宅翻修時，一名59歲木工自不安全之二樓樓板墜落至一樓混凝土地面身亡，HSE與警方調查認定高處作業未妥善規劃、監督與防護。公司9/24承認違反2005年高處作業規則第4(1)條，罰12萬英鎊並付訴訟費5,247英鎊。",
     "url": "https://press.hse.gov.uk/2026/10/02/construction-company-fined-120000-after-worker-dies-in-fall-from-height/",
     "region": "歐盟成員國"
   },
@@ -17595,7 +17595,7 @@
     "date": "2026-10-02",
     "source": "英國政府",
     "title": "英國DWP神經多樣性就業專家小組最終報告與政府回應",
-    "summary": "DWP發布獨立神經多樣性專家學術小組最終報告與政府回應，建議依個人需求與優勢（非僅依診斷）提供支持，並擴大職場通用設計。Connect to Work神經多樣性／學習障礙專門路徑截至6月底約1,000人就業（青年約470人），政府並啟動16週通用設計政策探索。報告專家小組主席Amanda Kirby表示，神經多樣者獲得所需支持時，員工、企業與整體經濟皆能受益。",
+    "summary": "DWP發布獨立神經多樣性專家學術小組最終報告與政府回應，建議依個人需求與優勢（而非依診斷）提供支持，並擴大職場通用設計。Connect to Work神經多樣性／學習障礙專門路徑截至6月底約1,000人就業（青年約470人），政府並啟動16週通用設計政策探索。報告專家小組主席Amanda Kirby表示，神經多樣者獲得所需支持時，員工、企業與整體經濟皆能受益。",
     "url": "https://www.gov.uk/government/news/new-report-backs-government-action-to-help-neurodivergent-people-succeed-at-work",
     "region": "歐盟成員國"
   },
@@ -17660,21 +17660,6 @@
     "summary": "韓國雇用勞動部、教育部及韓國身障者雇用公團（KEAD）10/2邀集全國16個市道教育廳人事承辦人員等40餘人座談，為三機關與各教育廳首次共同研商。會中針對教育廳公務員逾八成為教師、須經資格與分科甄試之結構限制，討論擴大身障教師培育任用，以及非教職領域適性職務開發與招募銜接；首爾市教育廳分享AI・EduTech身障教師支援團協助視障教師之做法。",
     "url": "https://www.barrierfreenews.com/news/articleView.html?idxno=55375",
     "region": "韓國"
-  },
-  {
-    "id": "wk-f1980d531aee",
-    "kind": "news",
-    "line": "gov",
-    "tags": [
-      "勞動條件與工時"
-    ],
-    "doc_type": "法規",
-    "date": "2026-10-01",
-    "source": "英國法規資料庫",
-    "title": "英國就業法庭多數請求時效由3個月延長為6個月",
-    "summary": "依Employment Rights Act 2025第152條及附表12，經SI 2026/954於2026-10-01生效，多數就業法庭請求時效由3個月延長為6個月，涵蓋不公平解雇、非法扣薪、平等法歧視與騷擾等。僅相關日在2026-10-01當日或之後之案件適用。",
-    "url": "https://www.legislation.gov.uk/uksi/2026/954/made/data.html",
-    "region": "歐盟成員國"
   },
   {
     "id": "wk-c84f401c27dc",
@@ -18286,7 +18271,7 @@
     "date": "2026-09-29",
     "source": "英國 Department for Work and Pensions",
     "title": "State Pension uprating analysis 2026",
-    "summary": "英國DWP於10月6日在《State Pension uprating analysis 2026》新增Triple Lock reform factsheet，母頁最初發布日為9月29日。已保存母頁說明分析涉及2030年4月起調整Triple Lock對長期退休者貧窮及年度管理支出的影響，但本次未取得新增說明文件正文，不能據此列出改革公式、節省金額或完整適用細節。",
+    "summary": "英國DWP於10月6日在《State Pension uprating analysis 2026》新增Triple Lock reform factsheet，母頁最初發布日為9月29日。母頁說明分析涉及2030年4月起調整Triple Lock對退休者貧窮的長期影響，以及年度管理支出的長期節省估計。",
     "url": "https://www.gov.uk/government/publications/state-pension-uprating-analysis-2026",
     "region": "歐盟成員國"
   },
@@ -18315,7 +18300,7 @@
     "date": "2026-09-29",
     "source": "美國第十巡迴上訴法院",
     "title": "美國第十巡迴法院鍋爐工年金案：退休者勝訴取得提前退休給付，66人受託義務請求發回",
-    "summary": "美國聯邦第十巡迴上訴法院9/29於Phillips v. Boilermaker-Blacksmith National Pension Trust案（No. 25-3160）作成公開判決，認定年金計畫所稱「完全退出」係指離開特定團體協約職務或監督職務，而非辭去提撥雇主之一切工作，受託人拒付提前退休給付欠缺計畫文字依據。法院維持退休者給付請求之勝訴判決，並廢棄66名退休者ERISA受託義務請求之駁回、發回地院審理。判決日期早於本期區間，因10/12判定未貼而一併列入；細節依法院案件頁及法律媒體摘要。",
+    "summary": "美國聯邦第十巡迴上訴法院9/29於Phillips v. Boilermaker-Blacksmith National Pension Trust案（No. 25-3160）作成公開判決，認定年金計畫所稱「完全退出」係指離開特定團體協約職務或監督職務，而非辭去提撥雇主之一切工作，受託人拒付提前退休給付欠缺計畫文字依據。法院維持退休者給付請求之勝訴判決，並廢棄66名退休者ERISA受託義務請求之駁回、發回地院審理。",
     "url": "https://www.ca10.uscourts.gov/opinion/25-3160",
     "region": "其他"
   },
@@ -18476,6 +18461,22 @@
     "title": "ILO：印度移工照護者，24個工會組織發表跨境合作聲明",
     "summary": "ILO Migrant Care計畫海德拉巴圓桌後，印度中央及部門工會與PSI、SARTUC、ITUC Asia Pacific等24個組織發表聯合聲明。要求雙邊勞動遷移協議由來源國與目的國工會共同參與制訂與監測，並主張零招募費、透明契約、資格承認、結社自由與可攜式社會保護。",
     "url": "https://www.ilo.org/resource/news/trade-unions-strengthen-cross-border-cooperation-promote-decent-work-indian"
+  },
+  {
+    "id": "wk-fd33b98bf1e9",
+    "kind": "news",
+    "line": "gov",
+    "tags": [
+      "職業訓練與技能",
+      "職業安全衛生"
+    ],
+    "doc_type": "新聞",
+    "date": "2026-09-28",
+    "source": "加拿大安大略省政府",
+    "title": "安大略St. Marys Cement學徒致死案罰47.5萬加元",
+    "summary": "St. Marys Cement就Bowmanville廠2023-03-21停機維修事故認罪，學徒在料斗閘門內作業時因他處計劃性停電致閘門關閉身亡，公司未依Ontario Reg. 213/91第108條設置阻擋裝置。法院判罰475,000加元，加計25%被害人附加費合計593,750加元。",
+    "url": "https://news.ontario.ca/en/court/1008057/cement-manufacturer-fined-475000-after-worker-fatality-at-bowmanville-plant",
+    "region": "其他"
   },
   {
     "id": "wk-edf06f57b8c7",
@@ -18956,7 +18957,7 @@
     "date": "2026-09-21",
     "source": "英國HSE",
     "title": "英國HSE：Hillbeck Homes工地未防護樓梯開口跌落案罰30萬英鎊",
-    "summary": "英國HSE於2026-09-21發布，Hillbeck Homes (Sowerby Bridge) Ltd工地未牢固覆蓋／護欄防護尚未安裝樓梯之開口，臨時勞工Joseph Tuck（24歲）自一層跌落混凝土，造成嚴重脊椎傷並無法返回體力工作。利茲地方法院2026-09-16依高處作業規管三項罪名裁定，罰£300,000、訟費約£9,284。",
+    "summary": "英國HSE於2026-09-21發布，Hillbeck Homes (Sowerby Bridge) Ltd工地未牢固覆蓋／護欄防護尚未安裝樓梯之開口，臨時勞工Joseph Tuck（24歲）跌落一層樓高、摔在混凝土上，造成嚴重脊椎傷並無法返回體力工作。利茲治安法院2026-09-16依高處作業規管三項罪名裁定，罰£300,000、訟費約£9,284。",
     "url": "https://press.hse.gov.uk/2026/09/21/construction-company-fined-after-24-year-old-father-falls-through-unprotected-stairwell-opening/",
     "region": "歐盟成員國"
   },
@@ -19141,7 +19142,7 @@
     "date": "2026-09-17",
     "source": "英國HSE",
     "title": "英國 HSE：滅火器回收廠爆炸致死罰 £40,000",
-    "summary": "Oldbury 廠處理壽終粉劑滅火器時筒體釋壓爆炸，員工頭部受創翌日死亡；未妥適風險評估與固定／儲存。公司承認違反第 2(1) 條，罰 £40,000 另費用約 £17,034。",
+    "summary": "Oldbury 廠處理壽終粉劑滅火器時筒體釋壓爆炸，員工頭部受創翌日死亡；未妥適風險評估與固定／儲存。公司承認違反《1974 年工作健康安全法》第 2(1) 條，罰 £40,000 另費用約 £17,034。",
     "url": "https://press.hse.gov.uk/2026/09/17/fire-extinguisher-recycling-company-fined-after-thoughtful-and-kind-man-killed-at-work/",
     "region": "歐盟成員國"
   },
@@ -19156,7 +19157,7 @@
     "date": "2026-09-17",
     "source": "APEC",
     "title": "APEC 首份心血管健康路線圖（HWG）",
-    "summary": "apec.org 宣布通過自願、非約束之 Cardiovascular Health Roadmap（泰主導、秘魯／菲律賓共同提案），涵蓋預防至長期復健與衛生系統強化，並強調衛生與財政政策連結；於 SOM3 場邊相關脈絡通過，與 Healthy Aging Action Plan 不同案。",
+    "summary": "apec.org 宣布通過自願、非約束之 Cardiovascular Health Roadmap（泰主導、秘魯／菲律賓共同提案），涵蓋預防至長期復健與衛生系統強化，並強調衛生與財政政策連結；於 SOM3 場邊相關脈絡通過。",
     "url": "https://www.apec.org/press/news-releases/2026/0917_HWG"
   },
   {
@@ -19268,22 +19269,6 @@
     "region": "日本"
   },
   {
-    "id": "wk-869dfa2c1415",
-    "kind": "news",
-    "line": "gov",
-    "tags": [
-      "身心障礙就業",
-      "就業服務"
-    ],
-    "doc_type": "研究報告",
-    "date": "2026-09-15",
-    "source": "日本厚生勞動省",
-    "title": "日本：未持身心障礙手冊之難病患者納入雇用率制度之個別判定方向",
-    "summary": "厚勞省障害者雇用分科會第142回續審難病患者於雇用率制度之定位。事務局傾向「本人申請＋重症度／就労困難性評估＋國設審查委員會個別判定」；達一定水準者先納入實雇用率一定算定，再視施行檢討雇用義務。疾病範圍傾向障害者総合支援法約376項；JEED 令和8–10年度調查進行中，法制化時程待設計。",
-    "url": "https://www.mhlw.go.jp/stf/newpage_76196.html",
-    "region": "日本"
-  },
-  {
     "id": "wk-5e8ebd3492a7",
     "kind": "report",
     "line": "gov",
@@ -19358,22 +19343,6 @@
     "url": "https://www.ilo.org/publications/main-features-national-social-dialogue-institutions-asia-and-pacific-0"
   },
   {
-    "id": "wk-fd33b98bf1e9",
-    "kind": "news",
-    "line": "gov",
-    "tags": [
-      "職業訓練與技能",
-      "職業安全衛生"
-    ],
-    "doc_type": "新聞",
-    "date": "2026-09-14",
-    "source": "加拿大安大略省政府",
-    "title": "安大略St. Marys Cement學徒致死案罰47.5萬加元",
-    "summary": "St. Marys Cement就Bowmanville廠2023-03-21停機維修事故認罪，學徒在料斗閘門內作業時因他處計劃性停電致閘門關閉身亡，公司未依Ontario Reg. 213/91第108條設置阻擋裝置。法院判罰475,000加元，加計25%被害人附加費合計593,750加元。",
-    "url": "https://news.ontario.ca/en/court/1008057/cement-manufacturer-fined-475000-after-worker-fatality-at-bowmanville-plant",
-    "region": "其他"
-  },
-  {
     "id": "wk-bd56a1cc9fb1",
     "kind": "report",
     "line": "gov",
@@ -19401,6 +19370,22 @@
     "title": "ILO：衣索比亞啟動公共基礎建設就業影響評估（EmpIA）",
     "summary": "都市暨基礎建設部與 ILO 於 Bishoftu 啟動 EmpIA，衡量公共投資直接／間接／誘發就業與工作品質並回饋規劃預算；荷蘭經 PROSPECTS 支持，目標是將評估制度化並納入國家規劃。",
     "url": "https://www.ilo.org/resource/article/ethiopia-launches-employment-impact-assessment-strengthen-job-outcomes"
+  },
+  {
+    "id": "wk-869dfa2c1415",
+    "kind": "news",
+    "line": "gov",
+    "tags": [
+      "身心障礙就業",
+      "就業服務"
+    ],
+    "doc_type": "研究報告",
+    "date": "2026-09-14",
+    "source": "日本厚生勞動省",
+    "title": "日本：未持身心障礙手冊之難病患者納入雇用率制度之個別判定方向",
+    "summary": "厚勞省障害者雇用分科會第142回續審難病患者於雇用率制度之定位。事務局傾向「本人申請＋重症度／就労困難性評估＋國設審查委員會個別判定」；達一定水準者先納入實雇用率一定算定，再視施行檢討雇用義務。疾病範圍傾向障害者総合支援法約376項；JEED 令和8–10年度調查進行中，法制化時程待設計。",
+    "url": "https://www.mhlw.go.jp/stf/newpage_76196.html",
+    "region": "日本"
   },
   {
     "id": "wk-5c32d27ea9cc",
@@ -19669,7 +19654,7 @@
       "就業服務"
     ],
     "doc_type": "政策計畫",
-    "date": "2026-09-04",
+    "date": "2026-09-05",
     "source": "APEC",
     "title": "第32屆中小企業部長會主席聲明（廣州）",
     "summary": "主席聲明已發布；主題為「創新驅動發展、夥伴關係帶動繁榮」，附錄為《中小微企業創新與韌性成長主席倡議》（廣州倡議，Guangzhou Proposal）。",
@@ -19717,6 +19702,21 @@
     "title": "ACCEPT無紙化貿易／電子單證互通試點",
     "summary": "CTI／ACCEPT於大連相關對話推動跨境電子貿易單證互通與無紙化試點，指紙本流程仍拖累數位貿易實務。",
     "url": "https://www.apec.org/press/news-releases/2026/paper-trail-holds-back-digital-trade-processes-as-apec--abac-push-practical-fixes"
+  },
+  {
+    "id": "wk-f1980d531aee",
+    "kind": "news",
+    "line": "gov",
+    "tags": [
+      "勞動條件與工時"
+    ],
+    "doc_type": "法規",
+    "date": "2026-09-01",
+    "source": "英國法規資料庫",
+    "title": "英國就業法庭多數請求時效由3個月延長為6個月",
+    "summary": "依Employment Rights Act 2025第152條及附表12，經SI 2026/954於2026-10-01生效，多數就業法庭請求時效由3個月延長為6個月，涵蓋不公平解雇、非法扣薪、平等法歧視與騷擾等。僅相關日在2026-10-01當日或之後之案件適用。",
+    "url": "https://www.legislation.gov.uk/uksi/2026/954/made/data.html",
+    "region": "歐盟成員國"
   },
   {
     "id": "wk-cf9db0de48c7",
@@ -20006,22 +20006,6 @@
     "url": "https://www.adb.org/publications/key-indicators-asia-and-pacific-2026"
   },
   {
-    "id": "wk-8ab334ffda0a",
-    "kind": "news",
-    "line": "gov",
-    "tags": [
-      "身心障礙就業",
-      "就業服務"
-    ],
-    "doc_type": "法規",
-    "date": "2026-08-31",
-    "source": "日本厚生勞動省",
-    "title": "日本：障害者雇用代行ビジネス法規制方向（第141回）",
-    "summary": "分科會擬於障害者雇用促進法定義「障害者雇用援助等事業」（暫稱），課開始申報、告示ガイドライン努力義務，並得對不適切事例報告徵收／指導／勸告；利用企業須於6月1日雇用狀況報告併報事業者與就業場所等。目標來年通常國會提出改正案。",
-    "url": "https://www.mhlw.go.jp/stf/newpage_75845.html",
-    "region": "日本"
-  },
-  {
     "id": "wk-1ac65a80d5cc",
     "kind": "report",
     "line": "gov",
@@ -20066,6 +20050,22 @@
     "title": "SOM3（大連）閉幕新聞",
     "summary": "主辦方提FTAAP獨立成果等；區域成長預估約3.2%（2026）",
     "url": "https://www.apec.org/press/news-releases/2026/0828_som3"
+  },
+  {
+    "id": "wk-8ab334ffda0a",
+    "kind": "news",
+    "line": "gov",
+    "tags": [
+      "身心障礙就業",
+      "就業服務"
+    ],
+    "doc_type": "法規",
+    "date": "2026-08-28",
+    "source": "日本厚生勞動省",
+    "title": "日本：障害者雇用代行ビジネス法規制方向（第141回）",
+    "summary": "分科會擬於障害者雇用促進法定義「障害者雇用援助等事業」（暫稱），課開始申報、告示ガイドライン努力義務，並得對不適切事例報告徵收／指導／勸告；利用企業須於6月1日雇用狀況報告併報事業者與就業場所等。",
+    "url": "https://www.mhlw.go.jp/stf/newpage_75845.html",
+    "region": "日本"
   },
   {
     "id": "wk-f6b6f496f6d8",
@@ -20415,7 +20415,7 @@
     "date": "2026-08",
     "source": "Cedefop / European Training Foundation",
     "title": "Future-proofing VET in Europe – Progress, challenges and policy directions: a synthesis of national policy developments from 2020 to 2025",
-    "summary": "Cedefop與ETF共同檢視歐盟會員國、冰島、挪威及五個候選國落實職業教育共同優先事項的進展。報告整合國家計畫、政策措施、訪談與統計，指出制度彈性與品質有所進展，但吸引力、包容性及治理協調仍有差異。",
+    "summary": "Cedefop與ETF共同檢視歐盟會員國、冰島、挪威及五個候選國落實職業教育共同優先事項的進展。報告整合國家計畫、政策措施、訪談與統計，指出制度彈性與品質有所進展，但各國在吸引力與包容性上的進展不一，且治理分散、協調有限。",
     "url": "https://www.cedefop.europa.eu/en/publications/3201",
     "region": "歐盟成員國"
   },
@@ -20819,7 +20819,7 @@
     "date": "2026-07-01",
     "source": "比利時Le Forem",
     "title": "Le Forem 2026短缺職業清單（144項）",
-    "summary": "瓦隆區公共就業服務Le Forem於2026-07-01公布2026年版短缺職業清單共144項（不含教學類），並改採批評性指數、新職業命名與BMO調查方法；可對應其培訓之短缺職類約82項。",
+    "summary": "瓦隆區公共就業服務Le Forem於2026-07-01公布2026年版短缺職業清單共144項（不含教學類），並改採整體關鍵程度指數、新職業命名與BMO調查方法；可對應其培訓之短缺職類約82項。",
     "url": "https://www.leforem.be/a-propos/communiques-presse/metiers-en-penurie-2026.html",
     "region": "歐盟成員國"
   },
@@ -21315,7 +21315,7 @@
     "date": "2026-06",
     "source": "UNICEF",
     "title": "Operational Note: Strengthening Social Protection Systems in Contexts of Forced Displacement",
-    "summary": "本操作說明聚焦被迫遷徙情境下社會保障制度的設計與可近性。文件按證據、政策、方案與行政層次提出實務考量，供政府及執行夥伴在危機與長期制度間安排支援。",
+    "summary": "本操作說明聚焦被迫遷徙情境下社會保障制度的設計與可近性。文件按證據、政策、方案與行政層次提出實務考量，供聯合國兒童基金會（UNICEF）人員及夥伴在危機與長期制度間安排支援。",
     "url": "https://www.unicef.org/media/182246/file/UNICEF-Operational-note-strengthening-social-protection-systems-contexts-forced-displacement-2026.pdf"
   },
   {
@@ -21669,7 +21669,7 @@
     "date": "2026-05-06",
     "source": "歐盟執委會",
     "title": "歐盟強化身障權利策略至2030（就業配套）",
-    "summary": "歐盟執委會於2026-05-06通過COM(2026) 541 Communication《Enhancing the strategy for the rights of persons with disabilities up to 2030》，屬2021–2030策略中期強化。就業面持續落實Disability Employment Package（職場AI／輔具、教育至就業轉銜、女性身障就業等），並評估合理調整、與OECD做成本效益分析、推動會員國設定身障就業國家目標。歐統數據：2024年工作年齡身障勞動參與約56.4%、就業落差約24百分點。",
+    "summary": "歐盟執委會於2026-05-06通過COM(2026) 541 Communication《Enhancing the strategy for the rights of persons with disabilities up to 2030》，屬2021–2030策略中期強化。就業面持續落實Disability Employment Package（職場AI／輔具、教育至就業轉銜、女性身障就業等），並評估合理調整、與OECD做成本效益分析、推動會員國設定身障就業國家目標。執委會文件引用的數據：2024年工作年齡身障勞動參與約56.4%、就業落差約24百分點。",
     "url": "https://commission.europa.eu/strategy-and-policy/policies/justice-and-fundamental-rights/disability/enhancing-strategy-rights-persons-disabilities-2030_en",
     "region": "歐盟成員國"
   },
