@@ -684,5 +684,12 @@
  "https://news.ontario.ca/en/court/1008057/cement-manufacturer-fined-475000-after-worker-fatality-at-bowmanville-plant": {"date": "2026-09-28", "via": "page", "for": ["安大略St. Marys Cement學徒致死案罰47.5萬加元"]},
  "https://legislation.gov.uk/uksi/2026/954/made/data.html": {"date": "2026-09-01", "via": "page", "for": ["英國就業法庭多數請求時效由3個月延長為6個月"]},
  "https://apec.org/meeting-papers/sectoral-ministerial-meetings/smallandmediumenterprise/0904_SMEMM_Chairs_Statement": {"date": "2026-09-05", "via": "page", "for": ["第32屆中小企業部長會主席聲明（廣州）"]},
- "https://mhlw.go.jp/stf/newpage_75845.html": {"date": "2026-08-28", "via": "page", "for": ["日本：障害者雇用代行ビジネス法規制方向（第141回）"]}
+ "https://mhlw.go.jp/stf/newpage_75845.html": {"date": "2026-08-28", "via": "page", "for": ["日本：障害者雇用代行ビジネス法規制方向（第141回）"]},
+ "https://federalregister.gov/documents/2026/02/27/2026-03955/withdrawal-of-2023-standard-for-determining-joint-employer-status": {"date": "2026-02-27", "via": "page", "for": ["美國：NLRB廢止2023共同雇主規則、回復2020規則"]},
+ "https://ilo.org/sites/default/files/2026-02/Technical%20brief%20on%20Fair%20Recruitment%20of%20Migrant%20Workers%20with%20Disabilities.pdf": {"date": "2026-01-29", "via": "page", "for": ["Technical brief on Fair Recruitment of Migrant Workers with Disabilities", "Technical report on Fair Recruitment of Migrant Workers with Disabilities"]},
+ "https://globalreporting.org/standards/standards-development/sector-standard-for-mining": {"date": "2026-01", "via": "page", "for": ["GRI 14: Mining Sector 2024 V1.1"]},
+ "https://globalreporting.org/standards/standards-development/sector-standard-for-oil-and-gas-gri-11": {"date": "2026-01", "via": "page", "for": ["GRI 11: Oil and Gas Sector 2021 V1.1"]},
+ "https://globalreporting.org/standards/standards-development/sector-standard-for-agriculture-aquaculture-and-fishing-gri-13": {"date": "2026-01", "via": "page", "for": ["GRI 13: Agriculture, Aquaculture and Fishing Sectors 2022 V1.1"]},
+ "https://d.repec.org/n?u=RePEc:zbw:faulre:344102": {"date": "2026", "via": "page", "for": ["限制性工時協議與企業退出團體協商後的工時調整", "限制性工時協議的迷思：企業退出團體協商後的工時調整"]},
+ "https://documents.worldbank.org/curated/en/099656210212622853": {"date": "2026-10-21", "via": "page", "for": ["全球工作與貧窮概況：20年證據"]}
 }
