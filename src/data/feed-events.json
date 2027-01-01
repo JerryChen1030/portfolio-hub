@@ -125,6 +125,25 @@
    ]
   },
   {
+   "d": "2026-12-30",
+   "k": 2,
+   "t": "美國總統簽署法案，取消同雇主夫妻合併休假上限",
+   "s": "FAIR Leave Act（S.3321）簽署即生效。受僱於同一雇主的合格配偶，因新生兒或照顧重病父母等事由，不再須合用12週，各自享有12週無薪且保障工作的家庭及醫療假。",
+   "a": [
+    "United States"
+   ],
+   "lv": "國會",
+   "st": "已生效",
+   "src": "官方",
+   "u": "https://www.whitehouse.gov/briefings-statements/2026/12/president-trump-signed-103-congressional-bills-into-law-and-issued-3-vetoes/",
+   "m": [
+    "https://mcbride.house.gov/media/press-releases/rep-mcbrides-bipartisan-fair-leave-act-becomes-law-delivering-expanded-leave"
+   ],
+   "tp": [
+    "性別"
+   ]
+  },
+  {
    "d": "2026-12-29",
    "k": 2,
    "t": "墨西哥更新數位平臺勞工淨收入計算規定",
@@ -164,6 +183,26 @@
    ]
   },
   {
+   "d": "2026-12-21",
+   "k": 2,
+   "t": "墨西哥公告2027年最低工資，一般地區調升10.5%",
+   "s": "全國最低工資委員會決議於官方公報公布，2027年1月1日生效。一般地區日薪調為348.12披索，增幅10.5%；北部邊境自由區為462.91披索，增幅5%。",
+   "a": [
+    "Mexico"
+   ],
+   "lv": "政府",
+   "st": "已生效",
+   "src": "官方",
+   "u": "https://www.gob.mx/conasami/es/articulos/se-publican-en-el-diario-oficial-de-la-federacion-los-salarios-minimos-vigentes-a-partir-del-1-de-enero-de-2027",
+   "m": [
+    "https://sidof.segob.gob.mx/notas/5808309",
+    "https://www.gob.mx/conasami/prensa/salario-minimo-aumenta-10-5-en-2027-y-alcanza-10-588-pesos-mensuales-avanza-la-recuperacion-del-poder-adquisitivo-442558?idiom=es"
+   ],
+   "tp": [
+    "工資與工時"
+   ]
+  },
+  {
    "d": "2026-12-17",
    "k": 1,
    "t": "秘魯勞動部與韓國KOICA簽職訓備忘錄",
@@ -188,7 +227,7 @@
    "d": "2026-12-16",
    "k": 2,
    "t": "美國海關修改對臺灣巨大機械的暫扣令，准許進口",
-   "s": "美國海關公告修改2025年9月24日發布的暫扣令，自2026年12月16日起准許巨大機械製造的自行車、零件與配件進口美國，貨品仍須符合美國其他法規。",
+   "s": "美國海關公告修改2025年9月24日發布的暫扣令，自2026年12月16日起准許巨大機械製造的自行車、零件與配件進口美國，貨品仍須符合美國其他法規。原暫扣令以有資訊合理顯示使用強迫勞動為由，在各入境口岸扣留巨大機械在臺灣製造的自行車、零件與配件。",
    "a": [
     "United States",
     "Chinese Taipei"
@@ -199,7 +238,8 @@
    "u": "https://content.govdelivery.com/accounts/USDHSCBP/bulletins/436a7c6",
    "m": [
     "https://www.cbp.gov/newsroom/national-media-release/cbp-modifies-withhold-release-order-giant-manufacturing-co-ltd",
-    "https://www.strtrade.com/trade-news-resources/str-trade-report/december/forced-labor-import-restrictions-on-bicycles-lifted"
+    "https://www.strtrade.com/trade-news-resources/str-trade-report/december/forced-labor-import-restrictions-on-bicycles-lifted",
+    "https://content.govdelivery.com/accounts/USDHSCBP/bulletins/3f3f8a1"
    ]
   },
   {
@@ -217,6 +257,48 @@
    "auto": 1,
    "tp": [
     "工資與工時"
+   ]
+  },
+  {
+   "d": "2026-12-16",
+   "k": 2,
+   "t": "加拿大C-39法案御准，修改聯邦勞資爭議規定",
+   "s": "聯邦管轄私部門的調解期改為90天，增設特別調解人，調整首次團體協約與部長介入勞資爭議規定，御准日起施行，部分須另訂法規；欠薪和解執行規定於御准180天後施行。",
+   "a": [
+    "Canada"
+   ],
+   "lv": "國會",
+   "st": "已生效",
+   "src": "官方",
+   "u": "https://www.canada.ca/en/one-canadian-economy/news/2026/12/implementation-of-bill-c-39-building-canada-strong-act.html",
+   "m": [
+    "https://www.parl.ca/legisinfo/en/bill/45-1/c-39"
+   ],
+   "tp": [
+    "勞資關係",
+    "工資與工時"
+   ]
+  },
+  {
+   "d": "2026-12-16",
+   "k": 2,
+   "t": "加拿大C-31法案御准，禁止聯邦管轄職場多數競業條款",
+   "s": "《2025年預算施行法第2號》修正勞動法典，禁止聯邦管轄雇主與員工或工會約定多數競業條款，設有例外；施行日由總督會同內閣以命令另定，既有條款於施行滿一年後失效。",
+   "a": [
+    "Canada"
+   ],
+   "lv": "國會",
+   "st": "已頒布",
+   "src": "官方",
+   "u": "https://www.parl.ca/DocumentViewer/en/45-1/bill/C-31/royal-assent",
+   "m": [
+    "https://www.parl.ca/legisinfo/en/bill/45-1/c-31",
+    "https://www.canada.ca/en/department-finance/news/2026/12/second-piece-of-legislation-passes-to-implement-budget-2025-canada-strong.html",
+    "https://www.mltaikins.com/insights/bill-c-31-receives-royal-assent/",
+    "https://www.bennettjones.com/insights/blogs/2026/12/new-non-compete-restrictions-under-the-canada-labour-code"
+   ],
+   "tp": [
+    "勞資關係"
    ]
   },
   {
@@ -270,6 +352,30 @@
     "技能與職訓",
     "就業服務",
     "AI與數位"
+   ]
+  },
+  {
+   "d": "2026-12-11",
+   "k": 2,
+   "t": "越南公布修法取消派遣及就業服務許可，增兩天有薪假",
+   "s": "第52/2026/QH16號法修正勞動法典、就業法等，2027年3月1日施行。勞務派遣、就業服務不再屬附條件營業項目；派遣企業須繳保證金並通報，就業服務業由許可改通報。勞工每年增7月27日、11月24日兩天有薪假。另增依國會決議免工作許可的外籍勞工情形。",
+   "a": [
+    "Viet Nam"
+   ],
+   "lv": "國會",
+   "st": "已頒布",
+   "src": "官方",
+   "u": "https://tcnnld.vn/news/detail/75543/Cong-bo-lenh-cua-Chu-tich-nuoc-ve-19-Luat-trong-do-co-04-Luat-thuoc-linh-vuc-Noi-vu.html",
+   "m": [
+    "https://luatvietnam.vn/legal-updates/law-no-52-2026-qh16-amending-the-labor-code-law-on-employment-law-on-gender-equality-and-others-issued-892-116666-article.html",
+    "https://xaydungchinhsach.chinhphu.vn/nhung-diem-moi-cua-04-luat-thuoc-linh-vuc-noi-vu-da-duoc-quoc-hoi-thong-qua-119261212075049128.htm",
+    "https://lsvn.vn/doanh-nghiep-hoat-dong-dich-vu-viec-lam-chuyen-tu-cap-phep-sang-thong-bao-tu-01-3-2027-a183769.html",
+    "https://luatvietan.vn/dieu-kien-kinh-doanh-dich-vu-cho-thue-lai-lao-dong.html"
+   ],
+   "tp": [
+    "勞資關係",
+    "就業服務",
+    "移工"
    ]
   },
   {
@@ -355,6 +461,47 @@
    ],
    "fm": [
     "雙邊"
+   ]
+  },
+  {
+   "d": "2026-11-30",
+   "k": 2,
+   "t": "俄羅斯簽署法律，調高2027年最低工資",
+   "s": "第357-FZ號聯邦法律規定，2027年1月1日起聯邦最低工資為每月28,935盧布，增幅6.8%；最低工資與工資中位數掛鉤的規定暫停適用三年。",
+   "a": [
+    "Russia"
+   ],
+   "lv": "國會",
+   "st": "已生效",
+   "src": "官媒",
+   "u": "https://www.pnp.ru/law/2026/11/30/federalnyy-zakon-357-fz.html",
+   "m": [
+    "https://www.consultant.ru/law/hotdocs/96447.html",
+    "https://rg.ru/2026/11/30/putin-podpisal-zakon-ob-uvelichenii-mrot-do-28-935-rublej.html"
+   ],
+   "tp": [
+    "工資與工時"
+   ]
+  },
+  {
+   "d": "2026-11-25",
+   "k": 2,
+   "t": "智利國會通過普及托育法案，取消女工人數門檻",
+   "s": "法案取消雇用20名以上女工才須提供托育的限制，分階段涵蓋受僱者、自營者與家事勞工，雇主按應計薪資0.30%提撥基金。依官方公報公布日起算分階段實施。",
+   "a": [
+    "Chile"
+   ],
+   "lv": "國會",
+   "st": "已通過",
+   "src": "官方",
+   "u": "https://www.mintrab.gob.cl/historico-senado-aprueba-proyecto-de-sala-cuna-universal-y-sera-ley/",
+   "m": [
+    "https://www.emol.com/noticias/Economia/2026/11/26/1218254/sala-cuna-implementacion-ley.html",
+    "https://www.latercera.com/nacional/noticia/tribunal-constitucional-da-luz-verde-a-sala-cuna-universal-y-se-convertira-en-ley/"
+   ],
+   "tp": [
+    "性別",
+    "社會保險"
    ]
   },
   {
@@ -508,6 +655,44 @@
    ]
   },
   {
+   "d": "2026-11-02",
+   "k": 2,
+   "t": "越南政府發布議定調高2027年地區最低工資",
+   "s": "第399/2026/ND-CP號議定適用勞動契約勞工與雇主，2027年1月1日施行。第一至四區最低月薪依序為570萬、508萬、445萬、404萬越盾，最低時薪為27,400至19,400越盾。",
+   "a": [
+    "Viet Nam"
+   ],
+   "lv": "政府",
+   "st": "已生效",
+   "src": "官媒",
+   "u": "https://www.vietnamplus.vn/luong-toi-thieu-chinh-thuc-tang-tu-dau-nam-2027-muc-thap-nhat-la-404-trieu-dong-post1145853.vnp",
+   "m": [
+    "https://hoatieu.vn/phap-luat/nghi-dinh-399-2026-nd-cp-quy-dinh-muc-luong-toi-thieu-doi-voi-nguoi-lao-dong-lam-viec-theo-hop-dong-lao-dong-262406"
+   ],
+   "tp": [
+    "工資與工時"
+   ]
+  },
+  {
+   "d": "2026-10-27",
+   "k": 2,
+   "t": "韓國公布產業安全保健法修正，擴大停工權",
+   "s": "勞工在有災害急迫危險或疑慮時可停止作業；雇主違反安全義務致1年內3人以上因災死亡，課營業利益5%以內課徵金。兩項2027年4月28日施行，舉報獎金等2027年1月28日施行。",
+   "a": [
+    "Korea"
+   ],
+   "lv": "國會",
+   "st": "已頒布",
+   "src": "官方",
+   "u": "https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=20147",
+   "m": [
+    "https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=20037"
+   ],
+   "tp": [
+    "職業安全"
+   ]
+  },
+  {
    "d": "2026-10-21",
    "k": 2,
    "t": "越南國會審議社會保險法與就業法修正草案",
@@ -577,16 +762,18 @@
    "d": "2026-10-06",
    "k": 2,
    "t": "印尼國會通過勞動保護法，勞動規範另立專法",
-   "s": "國會通過勞動保護法，回應憲法法院要求將勞動規範自就業創造法分離的裁決；全法23章313條，涵蓋工資、社會保障、僱用型態、解僱、資遣準備金、職安與罰則。",
+   "s": "國會通過勞動保護法，回應憲法法院要求將勞動規範自就業創造法分離的裁決；全法23章313條，涵蓋工資、社會保障、僱用型態、解僱、資遣準備金、職安與罰則。公布為2026年第27號法，2026年10月28日施行，取代2003年第13號勞動法。",
    "a": [
     "Indonesia"
    ],
    "lv": "國會",
-   "st": "已通過",
+   "st": "已生效",
    "src": "官媒",
    "u": "https://en.antaranews.com/news/434304/house-approves-bill-on-labor-protection-for-enactment-into-law",
    "m": [
-    "https://rri.co.id/en/national/2790708/house-approves-labor-protection-bill"
+    "https://rri.co.id/en/national/2790708/house-approves-labor-protection-bill",
+    "https://www.nortonrosefulbright.com/en/insights/publications/2026/11/indonesia-s-new-manpower-law",
+    "https://jdih.kemnaker.go.id/peraturan/detail/3126/undang-undang-nomor-27-tahun-2026"
    ],
    "tp": [
     "工資與工時",
@@ -694,6 +881,22 @@
    "u": "https://content.govdelivery.com/accounts/USDHSCBP/bulletins/42d0ee3"
   },
   {
+   "d": "2026-09-28",
+   "k": 2,
+   "t": "秘魯發布最高法令，分兩階段調高最低工資",
+   "s": "DS 015-2026-TR適用私部門勞動制度勞工，最低月薪由1,130索爾調至1,300索爾。第一階段2026年10月1日起為1,230索爾；其餘70索爾於2027年上半年另以法令訂定。",
+   "a": [
+    "Peru"
+   ],
+   "lv": "政府",
+   "st": "已生效",
+   "src": "官方",
+   "u": "https://busquedas.elperuano.pe/dispositivo/EX/2559163-1",
+   "tp": [
+    "工資與工時"
+   ]
+  },
+  {
    "d": "2026-09-24",
    "k": 1,
    "t": "中柬勞動部長簽署勞動與職訓合作備忘錄",
@@ -726,6 +929,25 @@
    "tp": [
     "高齡",
     "技能與職訓"
+   ]
+  },
+  {
+   "d": "2026-08-28",
+   "k": 2,
+   "t": "中國全國人大常委會通過醫療保障法",
+   "s": "該法共7章56條，建立以基本醫療保險為主體的多層次全民醫療保障體系，基本醫保含職工與城鄉居民兩類，並推進擴大生育保險覆蓋、規定基金專款專用。2027年1月1日起施行。",
+   "a": [
+    "China"
+   ],
+   "lv": "國會",
+   "st": "已生效",
+   "src": "官方",
+   "u": "https://www.gov.cn/yaowen/liebiao/202608/content_7079431.htm",
+   "m": [
+    "https://www.news.cn/politics/20260828/6a70759337ae4181803a2dfbebeb7738/c.html"
+   ],
+   "tp": [
+    "社會保險"
    ]
   },
   {
@@ -1236,6 +1458,29 @@
    ]
   },
   {
+   "d": "2026-07-17",
+   "k": 2,
+   "t": "日本公布勞災保險法修正，消除遺屬年金男女差異",
+   "s": "取消僅丈夫須年滿55歲或身心障礙的遺屬補償年金要件，單一遺屬給付為175日分；部分難認定疾病的請求時效延為5年。主要規定2027年4月1日施行。",
+   "a": [
+    "Japan"
+   ],
+   "lv": "國會",
+   "st": "已頒布",
+   "src": "官方",
+   "u": "https://www.mhlw.go.jp/stf/newpage_74735.html",
+   "m": [
+    "https://www.mhlw.go.jp/content/11200000/001725425.pdf",
+    "https://office-iwamoto.jp/archives/23342",
+    "https://www.psrn.jp/topics/detail.php?id=41704"
+   ],
+   "tp": [
+    "社會保險",
+    "職業安全",
+    "性別"
+   ]
+  },
+  {
    "d": "2026-07-16",
    "k": 2,
    "t": "澳洲宣布擬增訂未防範現代奴役罪",
@@ -1381,6 +1626,26 @@
    ],
    "fm": [
     "雙邊"
+   ]
+  },
+  {
+   "d": "2026-06-22",
+   "k": 2,
+   "t": "智利公布最低工資法，2027年1月依物價再調",
+   "s": "第21.830號法自2026年5月1日起將18至65歲勞工最低月薪調為553,553智利披索，未滿18歲及逾65歲為412,938披索；2027年1月1日依物價指數再調，政令須於1月15日前訂定。",
+   "a": [
+    "Chile"
+   ],
+   "lv": "國會",
+   "st": "已生效",
+   "src": "官方",
+   "u": "https://www.dt.gob.cl/legislacion/1624/w3-article-129410.html",
+   "m": [
+    "https://www.mintrab.gob.cl/ministro-tomas-rau-valora-despacho-a-ley-de-reajuste-del-salario-minimo/",
+    "https://www.cooperativa.cl/noticias/economia/sueldo-minimo/el-nuevo-sueldo-minimo-desde-el-1-de-enero-de-2027/2026-12-31/162843.html"
+   ],
+   "tp": [
+    "工資與工時"
    ]
   },
   {
@@ -1610,6 +1875,22 @@
    ]
   },
   {
+   "d": "2026-05-01",
+   "k": 2,
+   "t": "墨西哥公布勞動法修正，週工時分年降至40小時",
+   "s": "聯邦勞動法修正自2026年5月1日施行，每週正常工時由2026年的48小時逐年降到2030年的40小時，2027年為46小時，不得因此減薪。雇主須以電子方式記錄工時，相關規定2027年1月1日生效。",
+   "a": [
+    "Mexico"
+   ],
+   "lv": "國會",
+   "st": "已生效",
+   "src": "官方",
+   "u": "https://sidof.segob.gob.mx/notas/docFuente/5786537",
+   "tp": [
+    "工資與工時"
+   ]
+  },
+  {
    "d": "2026-05",
    "k": 0,
    "t": "秘魯勞動部長在波哥大分別會見三國勞動部長",
@@ -1729,10 +2010,31 @@
    ]
   },
   {
+   "d": "2026-04-01",
+   "k": 2,
+   "t": "新加坡公告法定退休年齡提高至64歲",
+   "s": "依《退休及重新僱用法》公告，2026年7月1日起法定最低退休年齡為64歲，適用新加坡公民與永久居民；重新僱用年齡同步提高至69歲。退休年齡2029年1月1日再升至65歲。",
+   "a": [
+    "Singapore"
+   ],
+   "lv": "政府",
+   "st": "已生效",
+   "src": "官方",
+   "u": "https://www.mom.gov.sg/employment-practices/retirement",
+   "m": [
+    "https://www.mom.gov.sg/newsroom/speeches/2026/0303-sms-speech-for-cos-2026",
+    "https://www.allenandgledhill.com/sg/publication/articles/32838/retirement-and-re-employment-ages-to-be-raised-to-64-and-69-from-1-july-2026",
+    "https://assets.egazette.gov.sg/2026/Legislative%20Supplements/Subsidiary%20Legislation%20Supplement/187.pdf"
+   ],
+   "tp": [
+    "高齡"
+   ]
+  },
+  {
    "d": "2026-03-31",
    "k": 2,
    "t": "馬來西亞2025年零工工作者法生效",
-   "s": "設申訴、調解與零工工作者仲裁庭，另設諮詢委員會與零工經濟委員會，子法與細則後續訂定。",
+   "s": "下議院於2025年8月28日通過，2026年3月31日施行。零工工作者可就報酬、停權與違約提出申訴，調解不成可送零工工作者仲裁庭；另設諮詢委員會與零工經濟委員會，子法與細則後續訂定。",
    "a": [
     "Malaysia"
    ],
@@ -1740,8 +2042,12 @@
    "st": "已生效",
    "src": "媒體",
    "u": "https://www.thestar.com.my/news/nation/2026/03/31/gig-workers-act-2025-comes-into-force-today",
+   "m": [
+    "https://www.thestar.com.my/news/nation/2025/08/28/gig-workers-bill-2025-passes-in-dewan-rakyat"
+   ],
    "tp": [
-    "就業服務"
+    "就業服務",
+    "AI與數位"
    ]
   },
   {
@@ -1872,6 +2178,27 @@
    "u": "https://content.govdelivery.com/accounts/USDHSCBP/bulletins/406a50d"
   },
   {
+   "d": "2026-01-21",
+   "k": 2,
+   "t": "臺灣公布勞保條例修正，政府最後支付責任入法",
+   "s": "勞工保險條例修正明定勞工保險財務由中央政府負最後支付責任，中央主管機關每年編列預算撥補基金，並至少每3年檢討保險財務。2026年1月21日公布施行。",
+   "a": [
+    "Chinese Taipei"
+   ],
+   "lv": "國會",
+   "st": "已生效",
+   "src": "官方",
+   "u": "https://www.mol.gov.tw/2578/21001/88158/",
+   "m": [
+    "https://laws.mol.gov.tw/flaw/FLAWDOC01.aspx?flno=69&id=FL014980",
+    "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=N0050001&flno=79",
+    "https://laws.gov.taipei/Law/LawSearch/LawArticleAmend/FL014980"
+   ],
+   "tp": [
+    "社會保險"
+   ]
+  },
+  {
    "d": "2026-01-15",
    "k": 2,
    "t": "美國海關修改對馬來西亞一家棕櫚油業者的暫扣令，准許進口",
@@ -1892,7 +2219,7 @@
    "d": "2026-01-01",
    "k": 2,
    "t": "越南2025年就業法生效",
-   "s": "第74/2025/QH15號就業法於2025年6月16日國會通過，2026年1月1日生效，取代2013年就業法。",
+   "s": "第74/2025/QH15號就業法於2025年6月16日國會通過，2026年1月1日生效，取代2013年就業法。全法8章55條，涵蓋職訓、就業服務、勞動登記與失業保險。雇主新進用身心障礙者，雇主應繳的失業保險費可減免，最長12個月。",
    "a": [
     "Viet Nam"
    ],
@@ -1900,8 +2227,14 @@
    "st": "已生效",
    "src": "法規資料庫",
    "u": "https://english.luatvietnam.vn/law-on-employment-no-74-2025-qh15-dated-june-16-2025-of-the-national-assembly-405176-doc1.html",
+   "m": [
+    "https://vietnamnews.vn/politics-laws/1719700/national-assembly-passes-amended-law-on-employment.html",
+    "https://xaydungchinhsach.chinhphu.vn/quy-dinh-muc-dong-bao-hiem-that-nghiep-119250711175950882.htm"
+   ],
    "tp": [
-    "就業服務"
+    "就業服務",
+    "技能與職訓",
+    "社會保險"
    ]
   },
   {
@@ -1941,6 +2274,25 @@
    ],
    "fm": [
     "雙邊"
+   ]
+  },
+  {
+   "d": "2025-12-17",
+   "k": 2,
+   "t": "印尼公布工資政府條例修正，調整最低工資公式",
+   "s": "2025年第49號政府條例修正工資制度，最低工資公式納入反映勞動貢獻的指數（alfa，0.5至0.9），恢復部門別最低工資，並規定破產或清算時優先支付勞工權益。2025年12月17日公布。",
+   "a": [
+    "Indonesia"
+   ],
+   "lv": "政府",
+   "st": "已生效",
+   "src": "官方",
+   "u": "https://jdih.kemnaker.go.id/peraturan/detail/2802/peraturan-pemerintah-nomor-49-tahun-2025",
+   "m": [
+    "https://finance.detik.com/berita-ekonomi-bisnis/d-8263460/prabowo-teken-aturan-kenaikan-upah-minimum-2026-ini-isinya"
+   ],
+   "tp": [
+    "工資與工時"
    ]
   },
   {
@@ -2191,7 +2543,7 @@
    "d": "2025-11-04",
    "k": 2,
    "t": "新加坡國會通過職場公平（爭議解決）法案",
-   "s": "建立歧視申訴調解與僱傭申訴庭管道，法律預定2027年底施行。",
+   "s": "歧視申訴先由公司內部處理，再經第三方調解，調解不成才送僱傭申訴庭或高等法院；僱傭申訴庭受理25萬新加坡元以下的案件。本案與2025年1月通過的第一部法案合為職場公平法，預定2027年底施行。",
    "a": [
     "Singapore"
    ],
@@ -2325,6 +2677,41 @@
    ]
   },
   {
+   "d": "2025-10-23",
+   "k": 2,
+   "t": "菲律賓總統簽署終身學習發展架構法",
+   "s": "RA 12313建立終身學習發展架構，擴大資格架構全國協調委員會職掌，要求6個月內訂全國總體計畫，鼓勵私部門提供員工進修與彈性安排；公布後15日施行。",
+   "a": [
+    "Philippines"
+   ],
+   "lv": "國會",
+   "st": "已生效",
+   "src": "法規資料庫",
+   "u": "https://lawphil.net/statutes/repacts/ra2025/ra_12313_2025.html",
+   "tp": [
+    "技能與職訓"
+   ]
+  },
+  {
+   "d": "2025-10-21",
+   "k": 2,
+   "t": "紐西蘭立法改組職業教育與技能培訓體系",
+   "s": "2026年1月1日起，原全國技職機構多數課程與人員移交區域理工學院，設8個產業主導的產業技能委員會訂定標準；在職訓練由委員會過渡管理最長2年。",
+   "a": [
+    "New Zealand"
+   ],
+   "lv": "國會",
+   "st": "已生效",
+   "src": "官方",
+   "u": "https://www.education.govt.nz/news/education-and-training-vocational-education-and-training-system-changes",
+   "m": [
+    "https://www.legislation.govt.nz/act/public/2025/56/en/latest/"
+   ],
+   "tp": [
+    "技能與職訓"
+   ]
+  },
+  {
    "d": "2025-10-20",
    "k": 0,
    "t": "第31屆巴紐與澳洲部長論壇談擴大勞動流動",
@@ -2402,23 +2789,6 @@
    ],
    "m": [
     "https://treatydatabase.overheid.nl/en/Treaty/Details/007229_w"
-   ]
-  },
-  {
-   "d": "2025-09-24",
-   "k": 2,
-   "t": "美國海關對臺灣巨大機械產製的自行車發布暫扣令（2026年12月已修改，准許進口）",
-   "s": "美國海關公告，自2025年9月24日起在各入境口岸扣留巨大機械在臺灣製造的自行車、零件與配件，理由是有資訊合理顯示使用強迫勞動，依據為關稅法第307條。2026年12月16日已修改暫扣令，准許進口。",
-   "a": [
-    "United States",
-    "Chinese Taipei"
-   ],
-   "lv": "政府",
-   "st": "已生效",
-   "src": "官方",
-   "u": "https://content.govdelivery.com/accounts/USDHSCBP/bulletins/3f3f8a1",
-   "m": [
-    "https://www.strtrade.com/trade-news-resources/str-trade-report/december/forced-labor-import-restrictions-on-bicycles-lifted"
    ]
   },
   {
@@ -2560,20 +2930,22 @@
    ]
   },
   {
-   "d": "2025-08-28",
+   "d": "2025-08-29",
    "k": 2,
-   "t": "馬來西亞下議院通過2025年零工工作者法案",
-   "s": "8月28日在23名議員二讀辯論後以口頭表決通過，旨在保障 p-hailing 與 e-hailing 等平台零工工作者的福利。",
+   "t": "澳洲立法禁止調降加班與假日加給",
+   "s": "公平工作委員會制定或變更現代裁定時，不得調降員工的加班費率與假日等加給費率，也不得以會減少加給所得的條款取代。2025年8月30日施行，適用現代裁定涵蓋的員工。",
    "a": [
-    "Malaysia"
+    "Australia"
    ],
    "lv": "國會",
-   "st": "已通過",
-   "src": "媒體",
-   "u": "https://www.thestar.com.my/news/nation/2025/08/28/gig-workers-bill-2025-passes-in-dewan-rakyat",
+   "st": "已生效",
+   "src": "官方",
+   "u": "https://www.legislation.gov.au/C2025A00037/asmade/2025-08-29/text/1/epub/OEBPS/document_1/document_1.html",
+   "m": [
+    "https://www.legislation.gov.au/C2025A00037/asmade/details"
+   ],
    "tp": [
-    "就業服務",
-    "AI與數位"
+    "工資與工時"
    ]
   },
   {
@@ -2716,6 +3088,25 @@
    ]
   },
   {
+   "d": "2025-07-04",
+   "k": 2,
+   "t": "香港刊憲修訂職工會條例，強化監管權力",
+   "s": "《2025年職工會（修訂）條例》增加職工會登記局局長監督及規管職工會的法定權力，官方說明目的是維護國家安全並改善規管制度，2026年1月5日生效。",
+   "a": [
+    "Hong Kong, China"
+   ],
+   "lv": "國會",
+   "st": "已生效",
+   "src": "官方",
+   "u": "https://www.labour.gov.hk/eng/labour/content3_4.htm",
+   "m": [
+    "https://www.info.gov.hk/gia/general/202506/25/P2025062500741.htm"
+   ],
+   "tp": [
+    "勞資關係"
+   ]
+  },
+  {
    "d": "2025-07-01",
    "k": 2,
    "t": "越南社會保險法施行細則生效",
@@ -2768,24 +3159,6 @@
    ]
   },
   {
-   "d": "2025-06-16",
-   "k": 2,
-   "t": "越南國會通過新版就業法",
-   "s": "國會以99.12%贊成通過就業法，含8章55條，涵蓋職訓、就業服務、勞動登記與失業保險。適用年滿15歲、有工作能力與需求的越南公民；勞工有辦理勞動登記的義務。",
-   "a": [
-    "Viet Nam"
-   ],
-   "lv": "國會",
-   "st": "已通過",
-   "src": "官媒",
-   "u": "https://vietnamnews.vn/politics-laws/1719700/national-assembly-passes-amended-law-on-employment.html",
-   "tp": [
-    "就業服務",
-    "技能與職訓",
-    "社會保險"
-   ]
-  },
-  {
    "d": "2025-06-13",
    "k": 2,
    "t": "日本通過年金制度改革法擴大納保",
@@ -2804,6 +3177,27 @@
     "社會保險",
     "高齡",
     "性別"
+   ]
+  },
+  {
+   "d": "2025-06-11",
+   "k": 2,
+   "t": "日本公布女性活躍推進法修正，擴大薪資差距揭露",
+   "s": "員工101人以上企業須公布男女薪資差距與女性管理職比率，2026年4月1日施行；法律效期延長10年至2036年3月31日。",
+   "a": [
+    "Japan"
+   ],
+   "lv": "國會",
+   "st": "已生效",
+   "src": "官方",
+   "u": "https://jsite.mhlw.go.jp/okayama-roudoukyoku/hourei_seido_tetsuzuki/koyou_kintou/hourei_seido/_120240/_120241.html",
+   "m": [
+    "https://jsite.mhlw.go.jp/miyagi-roudoukyoku/kaiseihou_20260100_.html",
+    "https://jsite.mhlw.go.jp/tochigi-roudoukyoku/newpage_01622.html"
+   ],
+   "tp": [
+    "性別",
+    "工資與工時"
    ]
   },
   {
@@ -3160,6 +3554,27 @@
    ]
   },
   {
+   "d": "2025-04-24",
+   "k": 2,
+   "t": "馬來西亞立法強制非公民僱員提撥公積金",
+   "s": "《2025年僱員公積金（修正）法》要求持有效護照與工作准證的外籍受僱者參加公積金，家庭幫傭除外，勞雇雙方各提撥月薪2%，自2025年10月薪資起適用。",
+   "a": [
+    "Malaysia"
+   ],
+   "lv": "國會",
+   "st": "已生效",
+   "src": "官媒",
+   "u": "https://www.bernama.com/en/general/news.php?id=2438262",
+   "m": [
+    "https://my.vlex.com/vid/employees-provident-fund-amendment-1103142940",
+    "https://www.ramco.com/hubfs/compliance-portal/Act%20A1760-%20EMPLOYEES%20PROVIDED%20FUND%20(AMENDMENT)%20ACT%202025.pdf"
+   ],
+   "tp": [
+    "移工",
+    "社會保險"
+   ]
+  },
+  {
    "d": "2025-04-23",
    "k": 1,
    "t": "泰國與柬埔寨簽署勞動合作備忘錄與僱用協議",
@@ -3211,6 +3626,27 @@
    "st": "已生效",
    "src": "官方",
    "u": "https://content.govdelivery.com/accounts/USDHSCBP/bulletins/3da4b2d"
+  },
+  {
+   "d": "2025-04-02",
+   "k": 2,
+   "t": "韓國公布國民年金法修正，費率逐年升至13%",
+   "s": "保險費率自2026年起每年升0.5個百分點，2033年達13%；所得替代率自2026年起固定為43%；生育年資加計擴及第一胎。2026年1月1日施行。",
+   "a": [
+    "Korea"
+   ],
+   "lv": "國會",
+   "st": "已生效",
+   "src": "官方",
+   "u": "https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=270511",
+   "m": [
+    "https://www.korea.kr/news/policyNewsView.do?newsId=148940810",
+    "https://nps.or.kr/pnsinfo/databbs/getOHAF0275M1Detail.do?hmpgBbsCd=BS20240144&hmpgCd=&menuId=MN24001492&pageIndex=1&pstId=LA202500000000030589&searchGbu=&searchText=&sortSe=FR"
+   ],
+   "tp": [
+    "社會保險",
+    "高齡"
+   ]
   },
   {
    "d": "2025-04-01",
@@ -3288,6 +3724,41 @@
    ],
    "fm": [
     "雙邊"
+   ]
+  },
+  {
+   "d": "2025-03-27",
+   "k": 2,
+   "t": "澳洲立法要求大型雇主設定性別平等目標",
+   "s": "員工500人以上的雇主須選定性別平等目標，並在三年週期內達成或取得進展，未遵守者可能被公開點名或影響聯邦採購投標資格。2025年3月27日御准，4月4日施行。",
+   "a": [
+    "Australia"
+   ],
+   "lv": "國會",
+   "st": "已生效",
+   "src": "官方",
+   "u": "https://www.legislation.gov.au/C2025A00025/asmade/2025-03-27/text/1/epub/OEBPS/document_1/document_1.html",
+   "m": [
+    "https://www.wgea.gov.au/newsroom/WGEA-setting-gender-equality-targets-act"
+   ],
+   "tp": [
+    "性別"
+   ]
+  },
+  {
+   "d": "2025-03-27",
+   "k": 2,
+   "t": "澳洲立法確立免學費職業訓練經常補助",
+   "s": "聯邦依協定持續補助各州及領地提供免學費TAFE與職業訓練名額，法定目標為全國每年至少10萬個名額；協定適用2027年起開課年度。2025年3月28日施行。",
+   "a": [
+    "Australia"
+   ],
+   "lv": "國會",
+   "st": "已生效",
+   "src": "官方",
+   "u": "https://www.legislation.gov.au/C2025A00026/asmade/2025-03-27/text/original/epub/OEBPS/document_1/document_1.html",
+   "tp": [
+    "技能與職訓"
    ]
   },
   {
@@ -3500,7 +3971,7 @@
    "d": "2025-01-08",
    "k": 2,
    "t": "新加坡國會通過職場公平法案",
-   "s": "法案禁止基於受保護特徵的不利僱用決定；人力部於同日發布新聞稿。",
+   "s": "禁止雇主依年齡、國籍、性別與家庭照顧責任、種族與宗教語言、身心障礙與心理健康狀況，作出不利的僱用決定，並要求雇主設申訴處理程序。本案與2025年11月通過的爭議解決法案合為職場公平法，預定2027年底施行。",
    "a": [
     "Singapore"
    ],
@@ -3508,8 +3979,13 @@
    "st": "已通過",
    "src": "官方",
    "u": "https://www.mom.gov.sg/newsroom/press-releases/2025/passing-of-workplace-fairness-bill-marks-next-step-in-building-fair-and-harmonious-workplaces",
+   "m": [
+    "https://www.mom.gov.sg/newsroom/press-releases/2025/workplace-fairness--dispute-resolution----bill-press-release"
+   ],
    "tp": [
-    "就業服務"
+    "就業服務",
+    "性別",
+    "身障"
    ]
   },
   {
@@ -3533,7 +4009,7 @@
    "d": "2025-01-01",
    "k": 2,
    "t": "新加坡平台工作者法施行",
-   "s": "自2025年1月1日起，在退休與住房保障、工傷補償及代表機制三方面保障平台工作者。",
+   "s": "國會於2024年9月10日通過，2025年1月1日施行。透過線上平台接案的計程車與私家出租車司機、外送人員，列為介於受僱者與自僱者之間的獨立類別，並在退休與住房保障、工傷補償及代表機制三方面提供保障。",
    "a": [
     "Singapore"
    ],
@@ -3541,6 +4017,9 @@
    "st": "已生效",
    "src": "官方",
    "u": "https://www.mom.gov.sg/newsroom/press-releases/2024/1217-commencement-of-platform-workers-act-from-1-jan-2025",
+   "m": [
+    "https://www.thestar.com.my/aseanplus/aseanplus-news/2024/09/10/singapore-passes-landmark-bill-recognising-ride-hail-delivery-gig-workers-as-distinct-labour-class"
+   ],
    "tp": [
     "就業服務",
     "社會保險",
@@ -3591,6 +4070,27 @@
    ]
   },
   {
+   "d": "2024-12-20",
+   "k": 2,
+   "t": "越南公布修正工會法，外籍勞工可加入工會",
+   "s": "工會法第50/2024/QH15號經國會通過後公布，2025年7月1日施行。在越南工作的外籍勞工可加入基層工會但不能籌組；無勞動關係的越南勞工可籌組、加入工會。",
+   "a": [
+    "Viet Nam"
+   ],
+   "lv": "國會",
+   "st": "已生效",
+   "src": "官媒",
+   "u": "https://www.vietnamplus.vn/cong-bo-lenh-cua-chu-tich-nuoc-ve-9-luat-vua-duoc-quoc-hoi-thong-qua-post1003233.vnp",
+   "m": [
+    "https://luatvietnam.vn/tin-van-ban-moi/da-co-toan-van-luat-cong-doan-sua-doi-186-100283-article.html",
+    "https://lsvn.vn/cong-bo-lenh-cua-chu-tich-nuoc-ve-9-luat-vua-duoc-quoc-hoi-thong-qua-a151675.html"
+   ],
+   "tp": [
+    "勞資關係",
+    "移工"
+   ]
+  },
+  {
    "d": "2024-12-19",
    "k": 2,
    "t": "墨西哥座椅法（Ley Silla）",
@@ -3630,6 +4130,26 @@
    ],
    "fm": [
     "雙邊"
+   ]
+  },
+  {
+   "d": "2024-12-16",
+   "k": 2,
+   "t": "墨西哥公布修法推動縮減性別薪資差距，增訂公務員收養假",
+   "s": "聯邦勞動法第86條增訂推動消除性別薪酬不平等作法；聯邦公務人員勞動法規定收養者享有相關規範的產假與陪產假。法令自官方公報公布次日施行。",
+   "a": [
+    "Mexico"
+   ],
+   "lv": "國會",
+   "st": "已生效",
+   "src": "官方",
+   "u": "https://sidof.segob.gob.mx/notas/docFuente/5745425",
+   "m": [
+    "https://sidof.segob.gob.mx/notas/5745425"
+   ],
+   "tp": [
+    "性別",
+    "工資與工時"
    ]
   },
   {
@@ -3774,6 +4294,26 @@
    ],
    "fm": [
     "多邊"
+   ]
+  },
+  {
+   "d": "2024-10-22",
+   "k": 2,
+   "t": "韓國修正勤勞基準法，加重欠薪雇主制裁",
+   "s": "常習欠薪雇主（如前一年欠薪達3個月分以上）受信用制裁並限制領政府補助；年利率20%遲延利息擴及在職者；惡意或長期欠薪可求償最高3倍。2025年10月23日施行。",
+   "a": [
+    "Korea"
+   ],
+   "lv": "國會",
+   "st": "已生效",
+   "src": "官方",
+   "u": "https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=18467",
+   "m": [
+    "https://www.moel.go.kr/local/cheongju/news/reportexplan/view.do?bbs_seq=20241201021"
+   ],
+   "tp": [
+    "工資與工時",
+    "勞資關係"
    ]
   },
   {
@@ -3925,23 +4465,6 @@
    ],
    "fm": [
     "多邊"
-   ]
-  },
-  {
-   "d": "2024-09-10",
-   "k": 2,
-   "t": "新加坡國會通過平台工作者法案",
-   "s": "新加坡國會於2024年9月10日通過平台工作者法案，為叫車與外送等平台工作者設立獨立法律類別，保護自2025年1月1日起實施。",
-   "a": [
-    "Singapore"
-   ],
-   "lv": "國會",
-   "st": "已通過",
-   "src": "媒體",
-   "u": "https://www.thestar.com.my/aseanplus/aseanplus-news/2024/09/10/singapore-passes-landmark-bill-recognising-ride-hail-delivery-gig-workers-as-distinct-labour-class",
-   "tp": [
-    "就業服務",
-    "AI與數位"
    ]
   },
   {
@@ -4593,6 +5116,24 @@
    ]
   },
   {
+   "d": "2024-05-24",
+   "k": 2,
+   "t": "菲律賓總統簽署影視產業勞工福利保護法",
+   "s": "RA 11996適用影視產業所有工作者，含受僱者與獨立承攬人。每日工時8小時、最長可延至14小時，每週不逾60小時，雇主須投保意外險；公布後15日施行。",
+   "a": [
+    "Philippines"
+   ],
+   "lv": "國會",
+   "st": "已生效",
+   "src": "法規資料庫",
+   "u": "https://lawphil.net/statutes/repacts/ra2024/ra_11996_2024.html",
+   "tp": [
+    "工資與工時",
+    "職業安全",
+    "社會保險"
+   ]
+  },
+  {
    "d": "2024-05-17",
    "k": 2,
    "t": "日本2024年雇用保險法等修正公布",
@@ -4669,6 +5210,27 @@
    "tp": [
     "社會保險",
     "高齡"
+   ]
+  },
+  {
+   "d": "2024-04-30",
+   "k": 2,
+   "t": "泰國以部令將家事勞工納入主要勞動保護",
+   "s": "第15號部令於2024年4月30日公布並施行，適用本國與移工家事勞工，納入最低工資、每日8小時工時、98天產假（45天有薪），並禁止以懷孕為由解僱。",
+   "a": [
+    "Thailand"
+   ],
+   "lv": "政府",
+   "st": "已生效",
+   "src": "國際組織",
+   "u": "https://www.ilo.org/resource/news/thailands-department-labour-protection-and-welfare-strengthens-protection",
+   "m": [
+    "https://www.thaipbs.or.th/news/content/339620"
+   ],
+   "tp": [
+    "移工",
+    "性別",
+    "工資與工時"
    ]
   },
   {
@@ -5042,14 +5604,17 @@
    "d": "2023-12-12",
    "k": 2,
    "t": "臺灣立法院三讀通過最低工資法",
-   "s": "最低工資法共19條，設勞資政學四方審議會每年第3季開會，以消費者物價指數年增率為應參採指標；低於最低工資者處新臺幣2萬至100萬元罰鍰，情節重大可至150萬元。",
+   "s": "最低工資法共19條，設勞資政學四方審議會每年第3季開會，以消費者物價指數年增率為應參採指標；低於最低工資者處新臺幣2萬至100萬元罰鍰，情節重大可至150萬元。2023年12月27日公布，2024年1月1日施行。",
    "a": [
     "Chinese Taipei"
    ],
    "lv": "國會",
-   "st": "已通過",
+   "st": "已生效",
    "src": "官方",
    "u": "https://www.mol.gov.tw/1607/1632/1640/65500/post",
+   "m": [
+    "https://www.mol.gov.tw/1607/1632/1640/65855/post"
+   ],
    "tp": [
     "工資與工時"
    ]
@@ -5708,9 +6273,12 @@
     "Japan"
    ],
    "lv": "國會",
-   "st": "已通過",
+   "st": "已生效",
    "src": "專業機構",
    "u": "https://chambers.com/articles/overview-of-the-new-freelance-act-and-some-remaining-issues-for-freelancers",
+   "m": [
+    "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/koyoukintou/zaitaku/index_00002.html"
+   ],
    "tp": [
     "就業服務"
    ]
@@ -6837,16 +7405,20 @@
    "d": "2022-06-09",
    "k": 2,
    "t": "香港立法會通過取消強制性公積金對沖安排條例草案",
-   "s": "取消以強制性公積金供款抵銷遣散費及長期服務金；政府預期2025年落實。",
+   "s": "取消以雇主強制性公積金供款抵銷遣散費及長期服務金。2022年6月17日刊憲，2025年5月1日實施，不追溯此前年資；外籍及本地家庭傭工等不受強制性公積金制度涵蓋的受僱者不適用。",
    "a": [
     "Hong Kong, China"
    ],
    "lv": "國會",
-   "st": "已通過",
+   "st": "已生效",
    "src": "官方",
    "u": "https://www.info.gov.hk/gia/general/202206/09/P2022060900383.htm",
+   "m": [
+    "https://www.info.gov.hk/gia/general/202206/17/P2022061700246.htm"
+   ],
    "tp": [
-    "社會保險"
+    "社會保險",
+    "勞資關係"
    ]
   },
   {
