@@ -107,6 +107,24 @@
  ],
  "events": [
   {
+   "d": "2026-12-30",
+   "k": 2,
+   "t": "智利勞動部長宣佈失業率下降並將推出就業措施",
+   "s": "勞動與社會保障部長指出失業率降至9.7%，將於下週與總統共同推出支援求職者的措施。",
+   "a": [
+    "Chile"
+   ],
+   "lv": "部長級",
+   "st": "已宣布",
+   "src": "官方",
+   "u": "https://www.mintrab.gob.cl/ministro-schalper-por-baja-del-desempleo-a-97-es-una-buena-senal-para-chile-y-adelanta-medidas-para-la-proxima-semana/",
+   "auto": 1,
+   "tp": [
+    "青年",
+    "性別"
+   ]
+  },
+  {
    "d": "2026-12-29",
    "k": 2,
    "t": "墨西哥更新數位平臺勞工淨收入計算規定",
