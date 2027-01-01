@@ -413,7 +413,7 @@
  "https://korea.kr/common/download.do?fileId=198621377&tblKey=GMN": {"kind": "captured", "via": "none", "for": ["韓國未充員10.5萬人四年來首增，製造業未充員率16.9%"]},
  "https://korea.kr/news/policyNewsView.do?newsId=148978474": {"date": "2026-12-22", "via": "jsonld", "for": ["韓國擬整合訓練卡與終身學習券為國民能力帳戶，2027年上半年公布細節"]},
  "https://korea.kr/news/policyNewsView.do?newsId=148978482": {"date": "2026-12-22", "via": "jsonld", "for": ["韓國2027年民生投入50兆韓元，就業訓練11.5兆涵蓋239萬人"]},
- "https://korea.kr/news/policyNewsView.do?newsId=148978923": {"kind": "captured", "via": "none", "again": true, "for": ["韓國2027年國民就業計畫投入11.5兆韓元，涵蓋239萬人"]},
+ "https://korea.kr/news/policyNewsView.do?newsId=148978923": {"date": "2026-12-30", "via": "jsonld", "for": ["韓國2027年國民就業計畫投入11.5兆韓元，涵蓋239萬人"]},
  "https://korea.net/Government/Briefing-Room/Press-Releases/view?articleId=2015482&insttCode=A260113&type=N": {"kind": "captured", "via": "none", "for": ["韓國2026年外國人僱用許可分五輪申請"]},
  "https://krivet.re.kr/kor/sub.do?menuSn=23&pstNo=NH0000000852": {"date": "2026-10-16", "via": "label", "for": ["韓國職業能力研究院：人工智慧個人化生涯教育效益成本比估達3.2倍"]},
  "https://krivet.re.kr/kor/sub.do?menuSn=23&pstNo=NH0000000853": {"date": "2026-10-20", "via": "label", "for": ["韓國職業能力研究院：職業類高中畢業生出路多元化，建議學校延伸支援長期職涯"]},
