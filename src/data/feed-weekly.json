@@ -7,7 +7,7 @@
       "職業安全衛生"
     ],
     "doc_type": "政策計畫",
-    "date": "2026-12-24",
+    "date": "2027-01-01",
     "source": "歐洲職業安全衛生署（EU-OSHA）",
     "title": "立陶宛歐盟輪值主席期聚焦心理健康與勞檢",
     "summary": "立陶宛2027年1月至6月擔任歐盟理事會輪值主席國，把優質工作與安全健康的工作環境列入議程：2月25日舉行職場心理健康高階會議，4月舉行就業與社會事務部長非正式會議，5月討論以資料為本的勞動檢查。",
@@ -4998,7 +4998,7 @@
     "date": "2026-12-09",
     "source": "德國聯邦職業教育訓練研究所（BIBB）",
     "title": "德國2026年新雙元培訓合約降至統一以來最低",
-    "summary": "德國聯邦職業教育訓練研究所（BIBB）公布，2026年德國全國約新簽45萬9,500份雙元培訓合約，比2025年少3.5%，是兩德統一以來最低，工業與商業領域減少最多。BIBB評估2020年職業教育法修法，發現最低培訓津貼有助拉高原本偏低的津貼。2025年約3萬3,200名非德國籍人士完成雙元培訓，比前一年多近12%。",
+    "summary": "德國聯邦職業教育訓練研究所（BIBB）公布，2026年德國全國約新簽45萬9,500份雙元培訓合約，比2025年少3.5%，是兩德統一以來最低，工業與商業領域減少最多。",
     "url": "https://www.bibb.de/de/pressemitteilung_231959.php",
     "region": "歐盟成員國"
   },
@@ -6575,7 +6575,7 @@
     "doc_type": "研究報告",
     "date": "2026-12-02",
     "source": "世界銀行",
-    "title": "Additional Financing",
+    "title": "世界銀行獅子山社會安全網與青年就業計畫追加融資：環境與社會承諾計畫",
     "summary": "世界銀行於2026年12月2日發布了「生產性社會安全網與青年就業」計畫（P176789）第2次追加融資的環境與社會承諾計畫。",
     "url": "http://documents.worldbank.org/curated/en/099120226155529698"
   },
@@ -6902,7 +6902,7 @@
     "doc_type": "研究報告",
     "date": "2026-12-02",
     "source": "世界銀行",
-    "title": "Additional Financing",
+    "title": "世界銀行獅子山社會安全網與青年就業計畫追加融資：利害關係人參與計畫",
     "summary": "世界銀行於2026年12月2日發布了「生產性社會安全網與青年就業」計畫（P176789）第2次追加融資的利害關係人參與計畫。",
     "url": "http://documents.worldbank.org/curated/en/099120226155538979"
   },
@@ -18409,7 +18409,7 @@
     "date": "2026-09-29",
     "source": "BLS",
     "title": "JOLTS (August 2026)",
-    "summary": "美國勞工統計局2026年8月職缺與勞動流動調查。",
+    "summary": "美國勞工統計局2026年8月職缺與勞動流動調查。（連結是每月更新的最新一期，現在看到的月份較新。）",
     "url": "https://www.bls.gov/news.release/jolts.nr0.htm",
     "region": "其他"
   },
@@ -18733,7 +18733,7 @@
     "date": "2026-09-24",
     "source": "中央社",
     "title": "明年最低工資調至新臺幣30,900元，勞團表遺憾",
-    "summary": "最低工資審議會9/24決議月薪由新臺幣29,500元調至30,900元、時薪205元，調幅4.745%，待行政院核定。產總、全金聯等勞團認為未達期待（目標約7.77%、底線約5%），會中勞資為約400元差距僵持。台灣勞工陣線另籲統一《最低工資法》違法裁罰基準。",
+    "summary": "最低工資審議會9/24決議月薪由新臺幣29,500元調至30,900元、時薪205元，調幅4.745%，待行政院核定。產總、全金聯等勞團認為未達期待（目標約7.77%、底線約5%）。台灣勞工陣線另籲統一《最低工資法》違法裁罰基準。",
     "url": "https://www.cna.com.tw/news/ahel/202609240332.aspx"
   },
   {
@@ -19067,6 +19067,22 @@
     "url": "https://www.cna.com.tw/news/acn/202609200210.aspx"
   },
   {
+    "id": "wk-8d17331b190e",
+    "kind": "news",
+    "line": "gov",
+    "tags": [
+      "身心障礙就業",
+      "就業服務"
+    ],
+    "doc_type": "新聞",
+    "date": "2026-09-19",
+    "source": "讀賣新聞",
+    "title": "日本：障害者雇用代行模式下農園職場勞災認定案例",
+    "summary": "讀賣新聞報導，川崎市農園（ネクストワン）堆肥作業之精神障礙男性吸入氨氣致肺疾患，經川崎北勞動基準監督署於2026年7月認定勞災；形式上為醫院職員、實際持續農務。",
+    "url": "https://www.yomiuri.co.jp/national/20260919-GYT1T00072/",
+    "region": "日本"
+  },
+  {
     "id": "wk-fd9e05f09772",
     "kind": "news",
     "line": "intl",
@@ -19098,22 +19114,6 @@
     "summary": "加拿大就業及社會發展部於2026年9月18日公布，推動80億加元的Team Canada Strong計畫，規劃於2030至2031年前招募、培訓與僱用8萬至10萬名紅印章技術工作者。該計畫以招募、訓練及僱用三項支柱，推動青年有薪工作體驗、雇主聘用學徒獎勵、訓練認證數位化及學徒所得支持。",
     "url": "https://www.canada.ca/en/employment-social-development/news/2026/09/backgrounder--team-canada-strong.html",
     "region": "其他"
-  },
-  {
-    "id": "wk-8d17331b190e",
-    "kind": "news",
-    "line": "gov",
-    "tags": [
-      "身心障礙就業",
-      "就業服務"
-    ],
-    "doc_type": "新聞",
-    "date": "2026-09-18",
-    "source": "讀賣新聞",
-    "title": "日本：障害者雇用代行模式下農園職場勞災認定案例",
-    "summary": "讀賣新聞2026-09-19與東京新聞2026-09-18報導，川崎市農園（ネクストワン）堆肥作業之精神障礙男性吸入氨氣致肺疾患，經川崎北勞動基準監督署於2026年7月認定勞災；形式上為醫院職員、實際持續農務。",
-    "url": "https://www.yomiuri.co.jp/national/20260919-GYT1T00072/",
-    "region": "日本"
   },
   {
     "id": "wk-69b783ce4aef",
@@ -19761,7 +19761,7 @@
     "date": "2026-09-01",
     "source": "ILO",
     "title": "ILO總幹事改選：三人候選人名單確定",
-    "summary": "ILO公布總幹事改選三位候選人：現任Houngbo、西班牙勞動部長Díaz、祕魯前外長González-Olaechea。後續時程含9/23公開互動、11/9聽證會、11/16秘密投票。",
+    "summary": "ILO公布總幹事改選三位候選人：現任Houngbo、西班牙勞動部長Díaz、祕魯前外長González-Olaechea。後續時程含9/23公開互動、11/9聽證會、11/16秘密投票。（11月16日投票，現任 Houngbo 連任。）",
     "url": "https://www.ilo.org/about-ilo/ilo-director-general/appointment-director-general-ilo"
   },
   {
@@ -19957,7 +19957,7 @@
     "date": "2026-09",
     "source": "DOL ODEP",
     "title": "Disability Employment Statistics (September 2026)",
-    "summary": "美國勞工部身障就業政策辦公室2026年9月身障就業統計。",
+    "summary": "美國勞工部身障就業政策辦公室2026年9月身障就業統計。（連結是每月更新的最新一期，現在看到的月份較新。）",
     "url": "https://www.dol.gov/agencies/odep/publications/statistics",
     "region": "其他"
   },
@@ -20939,7 +20939,7 @@
     "date": "2026-06-29",
     "source": "荷蘭政府",
     "title": "荷蘭《平台工作法》概念草案（轉置歐盟指令）",
-    "summary": "荷蘭政府發布《平台工作法》（Wet platformwerk）概念草案，轉置歐盟平台工作指令 Directive (EU) 2024/2831：含平台工作僱傭關係法律推定（五項準則至少兩項）、演算法管理透明與重大決定須由人為作成等。官方稱草案已上網際諮詢至2026-08-24；成員國轉置期限為2026-12-02，荷方公開說明承認該期限恐無法如期達成。",
+    "summary": "荷蘭政府發布《平台工作法》（Wet platformwerk）概念草案，轉置歐盟平台工作指令：含平台工作僱傭關係法律推定（五項準則至少兩項）、演算法管理透明與重大決定須由人為作成等。官方稱草案已上網際諮詢至2026-08-24。",
     "url": "https://www.rijksoverheid.nl/actueel/nieuws/2026/06/29/gelijker-speelveld-en-betere-positie-platformwerker-door-nieuwe-wet",
     "region": "歐盟成員國"
   },
@@ -24180,7 +24180,7 @@
     "date": "2026",
     "source": "ILO ILC",
     "title": "Decent Work in the Platform Economy Convention, 2026 (No. 193)",
-    "summary": "2026-06-12第114屆ILC以406票通過首部平台經濟公約，涵蓋結社、反歧視、職安、報酬、暴力騷擾與資料隱私。",
+    "summary": "2026-06-12第114屆ILC通過首部平台經濟公約，涵蓋結社、反歧視、職安、報酬、暴力騷擾與資料隱私。",
     "url": "https://www.ilo.org/resource/news/international-labour-conference-ends-adoption-first-convention-decent-work"
   },
   {
@@ -26985,21 +26985,6 @@
     "region": "韓國"
   },
   {
-    "id": "wk-1bbb4cdf4e0b",
-    "kind": "report",
-    "line": "intl",
-    "tags": [
-      "職業訓練與技能",
-      "青年就業"
-    ],
-    "doc_type": "研究報告",
-    "date": "2025-04-15",
-    "source": "Business for Social Responsibility（BSR）",
-    "title": "BSR Financial Resilience in Shea Program: Learnings Report",
-    "summary": "本報告整理迦納乳油木果採集與加工女性工作者財務韌性訓練的第二階段成果。研究比較四種擴大訓練模式，記錄財務知能與家庭及社區態度的變化，並提醒部分結果亦可能受其他因素影響。",
-    "url": "https://www.bsr.org/files/BSR-Financial-Resilience-in-Shea-Learnings-Report.pdf"
-  },
-  {
     "id": "wk-18229bc34c49",
     "kind": "paper",
     "line": "intl",
@@ -27520,6 +27505,21 @@
     "region": "日本"
   },
   {
+    "id": "wk-1bbb4cdf4e0b",
+    "kind": "report",
+    "line": "intl",
+    "tags": [
+      "職業訓練與技能",
+      "青年就業"
+    ],
+    "doc_type": "研究報告",
+    "date": "2025-03",
+    "source": "Business for Social Responsibility（BSR）",
+    "title": "BSR Financial Resilience in Shea Program: Learnings Report",
+    "summary": "本報告整理迦納乳油木果採集與加工女性工作者財務韌性訓練的第二階段成果。研究比較四種擴大訓練模式，記錄財務知能與家庭及社區態度的變化，並提醒部分結果亦可能受其他因素影響。",
+    "url": "https://www.bsr.org/files/BSR-Financial-Resilience-in-Shea-Learnings-Report.pdf"
+  },
+  {
     "id": "wk-1659f96c0943",
     "kind": "report",
     "line": "gov",
@@ -27720,7 +27720,7 @@
     "date": "2025-02-12",
     "source": "Employment and Social Development Canada (ESDC)",
     "title": "Canadian Occupational Projection System (COPS) - 2024 to 2033 projections",
-    "summary": "加拿大就業與社會發展部以COPS模型及NOC 2021職業分類，預測2024至2033年各職業的職缺與求職人數。資料將擴張及替補需求、畢業生、移民與其他求職來源分列，用於判斷中期人力短缺或過剩風險。",
+    "summary": "加拿大就業與社會發展部以COPS模型及NOC 2021職業分類，預測2024至2033年各職業的職缺與求職人數。資料將擴張及替補需求、畢業生、移民與其他求職來源分列，用於判斷中期人力短缺或過剩風險。（連結頁已改為 2026 至 2035 年版。）",
     "url": "https://open.canada.ca/data/en/dataset/e80851b8-de68-43bd-a85c-c72e1b3a3890",
     "region": "其他"
   },
@@ -29387,20 +29387,6 @@
     "url": "https://www.ilo.org/publications/making-social-protection-work-gender-equality-what-does-it-look-how-do-we"
   },
   {
-    "id": "wk-bede843aea18",
-    "kind": "report",
-    "line": "intl",
-    "tags": [
-      "身心障礙就業"
-    ],
-    "doc_type": "研究報告",
-    "date": "2024-12-03",
-    "source": "The Valuable 500",
-    "title": "Unlocking Disability-Inclusive Leadership",
-    "summary": "本白皮書以15個產業、33名全球高階主管的深度訪談為基礎，探討推動身心障礙共融領導的思考與決策模式。報告整理目的與策略、心理安全與信任、敘事與課責三個面向，並提供將共融納入企業核心策略的方向。",
-    "url": "https://www.thevaluable500.com/our-work/leadership/unlocking-disability-inclusive-leadership"
-  },
-  {
     "id": "wk-96b23813efe2",
     "kind": "report",
     "line": "aiwork",
@@ -29678,6 +29664,20 @@
     "summary": "白皮書提出改革就業、健康及技能支持，以降低非勞動力人口並協助民眾取得良好工作。文件將健康造成的就業障礙與身心障礙就業落差納入整體勞動參與改革，並附分析附件及資料表供檢視政策依據。",
     "url": "https://www.gov.uk/government/publications/get-britain-working-white-paper",
     "region": "歐盟成員國"
+  },
+  {
+    "id": "wk-bede843aea18",
+    "kind": "report",
+    "line": "intl",
+    "tags": [
+      "身心障礙就業"
+    ],
+    "doc_type": "研究報告",
+    "date": "2024-11-25",
+    "source": "The Valuable 500",
+    "title": "Unlocking Disability-Inclusive Leadership",
+    "summary": "本白皮書以15個產業、33名全球高階主管的深度訪談為基礎，探討推動身心障礙共融領導的思考與決策模式。報告整理目的與策略、心理安全與信任、敘事與課責三個面向，並提供將共融納入企業核心策略的方向。",
+    "url": "https://www.thevaluable500.com/our-work/leadership/unlocking-disability-inclusive-leadership"
   },
   {
     "id": "wk-38a2b1877bc3",
@@ -30254,6 +30254,20 @@
     "region": "歐盟成員國"
   },
   {
+    "id": "wk-03e44d6205c6",
+    "kind": "report",
+    "line": "intl",
+    "tags": [
+      "職業訓練與技能"
+    ],
+    "doc_type": "研究報告",
+    "date": "2024-09-19",
+    "source": "UNESCO Institute for Statistics",
+    "title": "World Education Statistics, 2024",
+    "summary": "年報彙整UIS教育統計並依SDG 4目標呈現11個主題，包括技職教育、就業技能及讀寫能力。另提供國家別指標資料與互動視覺化工具，支持跨國比較與統計解讀。",
+    "url": "https://www.unesco.org/en/articles/world-education-statistics-2024?hub=370"
+  },
+  {
     "id": "wk-b96982687d59",
     "kind": "report",
     "line": "intl",
@@ -30294,7 +30308,7 @@
     "date": "2024-09-05",
     "source": "美國勞工部國際勞工事務局",
     "title": "List of Goods Produced by Child Labor or Forced Labor",
-    "summary": "美國勞工部國際勞工事務局（ILAB）於2024年9月5日發布童工與強迫勞動製造商品清單，共收錄82個國家或地區的204種商品。常見農產品包括甘蔗與棉花，製造業為磚塊與成衣。此清單旨在推動防制意識，並協助企業進行供應鏈勞動人權盡職調查。",
+    "summary": "美國勞工部國際勞工事務局（ILAB）於2024年9月5日發布童工與強迫勞動製造商品清單，共收錄82個國家或地區的204種商品。常見農產品包括甘蔗與棉花，製造業為磚塊與成衣。此清單旨在推動防制意識，並協助企業進行供應鏈勞動人權盡職調查。（連結頁已更新到 2026 年 12 月 21 日：84 個國家、226 種商品。）",
     "url": "https://www.dol.gov/agencies/ilab/reports/child-labor/list-of-goods-print",
     "region": "其他"
   },
@@ -30422,20 +30436,6 @@
     "summary": "以設計階段預防危害為核心，協助營造公司與承攬商減少重要職業危害。工具包將消除風險的思考提前到工作設計，供工程規劃及現場管理應用。",
     "url": "https://www.cdc.gov/niosh/publications/numbered/2024-124.html",
     "region": "其他"
-  },
-  {
-    "id": "wk-03e44d6205c6",
-    "kind": "report",
-    "line": "intl",
-    "tags": [
-      "職業訓練與技能"
-    ],
-    "doc_type": "研究報告",
-    "date": "2024-09",
-    "source": "UNESCO Institute for Statistics",
-    "title": "World Education Statistics, 2024",
-    "summary": "年報彙整UIS教育統計並依SDG 4目標呈現11個主題，包括技職教育、就業技能及讀寫能力。另提供國家別指標資料與互動視覺化工具，支持跨國比較與統計解讀。",
-    "url": "https://www.unesco.org/en/articles/world-education-statistics-2024?hub=370"
   },
   {
     "id": "wk-533a1682df87",
@@ -32464,7 +32464,7 @@
     "date": "2024",
     "source": "美國勞工部",
     "title": "Child Labor in Uzbekistan: Findings from the U.S. Department of Labor",
-    "summary": "美國勞工部發布2024年報告指出，烏茲別克在消除最惡劣形式童工取得中度進展。該國5至14歲兒童工作率為8.6%，勞動監察局前11個月接獲22,985件投訴。",
+    "summary": "美國勞工部發布2024年報告指出，烏茲別克在消除最惡劣形式童工取得中度進展。該國5至14歲兒童工作率為8.6%，勞動監察局前11個月接獲22,985件投訴。（連結頁已更新為 2025 年報告：改列「顯著進展」，投訴逾 27,000 件。）",
     "url": "https://www.dol.gov/agencies/ilab/resources/reports/child-labor/uzbekistan",
     "region": "其他"
   },
@@ -35646,22 +35646,6 @@
     "url": "https://www.apec.org/publications/2023/03/apec-life-long-learning-and-skilling-project-creating-onramps-for-unemployed-and-displaced-adults-to-access-upskilling-and-reskilling-opportunities"
   },
   {
-    "id": "wk-0735e2a32d6d",
-    "kind": "news",
-    "line": "intl",
-    "tags": [
-      "跨國勞動力與移工",
-      "勞動條件與工時",
-      "再訓練與轉職"
-    ],
-    "doc_type": "政策計畫",
-    "date": "2023-03",
-    "source": "ILO",
-    "title": "FAIR: Integrated Programme on Fair Recruitment Phase III (2022-2025)",
-    "summary": "計畫文件說明FAIR第三階段如何在來源國、目的國與特定移工路徑推動公平招募。四大支柱為知識與政策證據、法規及執法、企業招募實務，以及勞工資訊與服務，並納入性別平等及公正轉型。",
-    "url": "https://www.ilo.org/publications/fair-integrated-programme-fair-recruitment-phase-iii-2022-2025"
-  },
-  {
     "id": "wk-048d8fc31a5a",
     "kind": "report",
     "line": "gov",
@@ -37034,6 +37018,22 @@
     "url": "https://www.ilo.org/publications/major-publications/asia-pacific-employment-and-social-outlook-2022-rethinking-sectoral"
   },
   {
+    "id": "wk-0735e2a32d6d",
+    "kind": "news",
+    "line": "intl",
+    "tags": [
+      "跨國勞動力與移工",
+      "勞動條件與工時",
+      "再訓練與轉職"
+    ],
+    "doc_type": "政策計畫",
+    "date": "2022-11-28",
+    "source": "ILO",
+    "title": "FAIR: Integrated Programme on Fair Recruitment Phase III (2022-2025)",
+    "summary": "計畫文件說明FAIR第三階段如何在來源國、目的國與特定移工路徑推動公平招募。四大支柱為知識與政策證據、法規及執法、企業招募實務，以及勞工資訊與服務，並納入性別平等及公正轉型。",
+    "url": "https://www.ilo.org/publications/fair-integrated-programme-fair-recruitment-phase-iii-2022-2025"
+  },
+  {
     "id": "wk-a5401808aa2c",
     "kind": "paper",
     "line": "gov",
@@ -37312,21 +37312,6 @@
     "title": "Disability, Work and Inclusion: Mainstreaming in All Policies and Practices",
     "summary": "報告比較OECD國家身心障礙者的就業、失業、所得與技能落差，指出長期推動就業導向政策仍未充分改善勞動市場參與。研究強調青年就業轉銜、成人學習與健康問題發生初期的支持，主張將身心障礙包容納入教育、就業、技能及社會保障等主流服務。",
     "url": "https://www.oecd.org/en/publications/disability-work-and-inclusion_1eaa5e9c-en.html"
-  },
-  {
-    "id": "wk-729da145d8f2",
-    "kind": "report",
-    "line": "intl",
-    "tags": [
-      "勞動條件與工時",
-      "勞資關係"
-    ],
-    "doc_type": "研究報告",
-    "date": "2022-10-03",
-    "source": "International Organisation of Employers；World Employment Confederation",
-    "title": "Diverse forms of work in the platform economy",
-    "summary": "本報告從雇主及人力服務業觀點整理平台工作的類型、法規脈絡、工作機會與風險。作者強調平台及工作者具有異質性，主張以在地社會對話和制度安排兼顧彈性與保障。",
-    "url": "https://www.ioe-emp.org/index.php?eID=dumpFile&f=157415&t=f&token=7ee65ed5e89e2ab03eb6c96c852f536969806380"
   },
   {
     "id": "wk-182fdfacf8a6",
@@ -37677,6 +37662,21 @@
     "summary": "說明營造業常用呼吸防護具及選用時應考量的危害與作業條件。文件提供雇主及呼吸防護計畫管理者集中式的選用參考。",
     "url": "https://www.cdc.gov/niosh/publications/numbered/2022-123.html",
     "region": "其他"
+  },
+  {
+    "id": "wk-729da145d8f2",
+    "kind": "report",
+    "line": "intl",
+    "tags": [
+      "勞動條件與工時",
+      "勞資關係"
+    ],
+    "doc_type": "研究報告",
+    "date": "2022-09",
+    "source": "International Organisation of Employers；World Employment Confederation",
+    "title": "Diverse forms of work in the platform economy",
+    "summary": "本報告從雇主及人力服務業觀點整理平台工作的類型、法規脈絡、工作機會與風險。作者強調平台及工作者具有異質性，主張以在地社會對話和制度安排兼顧彈性與保障。",
+    "url": "https://www.ioe-emp.org/index.php?eID=dumpFile&f=157415&t=f&token=7ee65ed5e89e2ab03eb6c96c852f536969806380"
   },
   {
     "id": "wk-3b1ccae8b139",
@@ -40747,6 +40747,23 @@
     "url": "https://www.ilo.org/publications/self-assessment-method-social-dialogue-institutions-sam-sdi"
   },
   {
+    "id": "wk-5874a7de17fb",
+    "kind": "news",
+    "line": "gov",
+    "tags": [
+      "再訓練與轉職",
+      "勞動條件與工時",
+      "勞資關係"
+    ],
+    "doc_type": "政策計畫",
+    "date": "2021-11-10",
+    "source": "International Organisation of Employers；Konrad-Adenauer-Stiftung",
+    "title": "Climate Change and the Human Rights Implications for Business",
+    "summary": "本文件由IOE與KAS共同撰寫，討論氣候變遷、企業責任與人權保障之間的連結。內容提出透過社會對話、氣候調適及以人為中心的公正轉型，讓雇主、工作者與受影響社群參與相關政策與盡職調查。",
+    "url": "https://www.kas.de/en/web/newyork/single-title/-/content/climate-change-and-the-human-rights",
+    "region": "歐盟成員國"
+  },
+  {
     "id": "wk-34c730ff40ee",
     "kind": "report",
     "line": "gov",
@@ -40805,23 +40822,6 @@
     "title": "Education Response to COVID-19 in the Asia-Pacific Region – Challenges and Solutions",
     "summary": "本調查報告整理COVID-19對APEC成員教育的影響、因應障礙與可能解方，涵蓋學前、基礎、高等及技職教育訓練。調查於2020年5至6月進行，由17個經濟體參與；報告於2021年11月出版，並以區域經驗支持教育品質與公平的政策規劃。",
     "url": "https://www.apec.org/publications/2021/11/education-response-to-covid-19-in-the-asia-pacific-region-challenges-and-solutions"
-  },
-  {
-    "id": "wk-5874a7de17fb",
-    "kind": "news",
-    "line": "gov",
-    "tags": [
-      "再訓練與轉職",
-      "勞動條件與工時",
-      "勞資關係"
-    ],
-    "doc_type": "政策計畫",
-    "date": "2021-11",
-    "source": "International Organisation of Employers；Konrad-Adenauer-Stiftung",
-    "title": "Climate Change and the Human Rights Implications for Business",
-    "summary": "本文件由IOE與KAS共同撰寫，討論氣候變遷、企業責任與人權保障之間的連結。內容提出透過社會對話、氣候調適及以人為中心的公正轉型，讓雇主、工作者與受影響社群參與相關政策與盡職調查。",
-    "url": "https://www.kas.de/en/web/newyork/single-title/-/content/climate-change-and-the-human-rights",
-    "region": "歐盟成員國"
   },
   {
     "id": "wk-13ee7defee0e",
