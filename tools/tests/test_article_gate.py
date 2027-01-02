@@ -31,11 +31,11 @@ class AddedLines(unittest.TestCase):
 
 class NewsWording(unittest.TestCase):
     def test_ordinary_news_is_not_a_working_note(self):
-        for s in ("實際調幅仍待勞動部核定公告", "工會指控資方違法解僱", "外界評價兩極", "以主管機關公告為準", "部長強調技能的重要性", "資料庫收錄三千筆職缺"):
+        for s in ("實際調幅仍待勞動部核定公告", "工會指控資方違法解僱", "外界評價兩極", "以主管機關公告為準", "部長強調技能的重要性", "資料庫收錄三千筆職缺", "夜市是觀光亮點", "此則公告自1月起生效"):
             self.assertIsNone(WORKNOTE.search(s), s)
 
     def test_internal_wording_still_blocks(self):
-        for s in ("待補", "本署業務", "日期未載", "優先級 P1", "擁有者裁決", "建議我國參考", "據標題推測", "收錄日"):
+        for s in ("待補", "本署業務", "日期未載", "優先級 P1", "擁有者裁決", "建議我國參考", "據標題推測", "收錄日", "此則的看點不在名額，而在承辦方式", "這則公告的重點"):
             self.assertIsNotNone(WORKNOTE.search(s), s)
 
 
