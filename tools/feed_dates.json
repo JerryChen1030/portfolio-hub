@@ -413,7 +413,6 @@
  "https://knews.com.tw/news/3C211FCDCF02C1C203283B4DA1C31EA2": {"date": "2026-11-11", "via": "jsonld", "for": ["審計部指徵才薪資揭露門檻4萬元逾7年未調，函請勞動部檢討"]},
  "https://knews.com.tw/news/818244A4EABB9798D8A5890459BE6B20": {"date": "2026-11-23", "via": "jsonld", "for": ["臺灣高雄水泥廠移工遭輸送帶捲夾亡！清料未停機 勞檢處勒令停工"]},
  "https://korea.kr/briefing/pressReleaseView.do?newsId=156794909": {"date": "2026-12-22", "via": "jsonld", "for": ["韓國公布2025年生命階段別行政統計，青年占總人口28.6%"]},
- "https://korea.kr/briefing/pressReleaseView.do?newsId=156795705": {"date": "2026-12-29", "via": "jsonld", "for": ["韓國NCS新增6職務改善57職務，機器人系統整合與低程式碼AI代理開發入列"]},
  "https://korea.kr/briefing/pressReleaseView.do?newsId=156795800": {"date": "2026-12-29", "via": "jsonld", "for": ["韓國移工基礎安全衛生教育2027年1月8日起擴及8種居留資格"]},
  "https://korea.kr/common/download.do?fileId=198620373&tblKey=GMN": {"kind": "captured", "via": "none", "for": ["韓國工資分開給付2027年擴及民間營造與造船，造船門檻2029年降至120億韓元"]},
  "https://korea.kr/common/download.do?fileId=198621120&tblKey=GMN": {"kind": "captured", "via": "none", "for": ["韓國發布勞動領域AI倫理七原則，招募評估指引後續制定"]},
